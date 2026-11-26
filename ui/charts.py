@@ -1,0 +1,54 @@
+"""Small SVG charts: portfolio donut and account-value line."""
+import math
+
+from ui.style import ACCENT, BAD, COLOR, GOOD, MUTED
+
+SEGMENTS = [("Cash", ACCENT), ("STRONGER", COLOR["STRONGER"]), ("VOLATILE", COLOR["VOLATILE"]), ("WEAK", COLOR["WEAK"])]
+NAMES = {"Cash": "Cash", "STRONGER": "Strong setups", "VOLATILE": "Volatile", "WEAK": "Low priority"}
+
+
+def donut(p, size=150):
+    """Ring showing how Gerbert's account is split between cash and coins."""
+    values = {"Cash": max(p["cash"], 0.0), **{k: float(p["by_group"].get(k, 0.0)) for k in ("STRONGER", "VOLATILE", "WEAK")}}
+    total = sum(values.values()) or 1.0
+    r, c = 52, 2 * math.pi * 52
+    arcs, offset = "", 0.0
+    for key, color in SEGMENTS:
+        share = values[key] / total
+        if share <= 0:
+            continue
+        arcs += (f'<circle cx="70" cy="70" r="{r}" fill="none" stroke="{color}" stroke-width="13" '
+                 f'stroke-dasharray="{share * c:.2f} {c:.2f}" stroke-dashoffset="{-offset * c:.2f}" '
+                 f'transform="rotate(-90 70 70)"/>')
+        offset += share
+    cash_pct = values["Cash"] / total * 100
+    svg = (f'<svg viewBox="0 0 140 140" width="{size}" height="{size}">'
+           f'<circle cx="70" cy="70" r="{r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="13"/>{arcs}'
+           f'<text x="70" y="68" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">{cash_pct:.1f}%</text>'
+           f'<text x="70" y="86" text-anchor="middle" fill="{MUTED}" font-size="10" letter-spacing="1.5">CASH</text></svg>')
+    rows = "".join(
+        f'<div class="mv"><span class="dot" style="background:{col}"></span><span>{NAMES[k]}</span>'
+        f'<b>${values[k]:,.2f}</b><i>{values[k] / total * 100:.1f}%</i></div>' for k, col in SEGMENTS)
+    return f'<div class="donutwrap"><div class="mvlist">{rows}</div><div>{svg}</div></div>'
+
+
+def equity_line(points, start, w=320, h=86):
+    """Account value over time, with the starting amount as a dashed reference."""
+    if len(points) < 2:
+        return f'<div class="sub" style="padding:10px 0">The account chart appears after Gerbert has been running a little while.</div>'
+    lo, hi = min(min(points), start), max(max(points), start)
+    pad = (hi - lo) * 0.12 or 1.0
+    lo, hi = lo - pad, hi + pad
+    xs = [i / (len(points) - 1) * (w - 8) + 4 for i in range(len(points))]
+    ys = [h - 6 - (v - lo) / (hi - lo) * (h - 12) for v in points]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
+    base = h - 6 - (start - lo) / (hi - lo) * (h - 12)
+    color = GOOD if points[-1] >= start else BAD
+    area = f"{xs[0]:.1f},{h} {line} {xs[-1]:.1f},{h}"
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="none">'
+            f'<defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".28"/>'
+            f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>'
+            f'<line x1="0" x2="{w}" y1="{base:.1f}" y2="{base:.1f}" stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>'
+            f'<polygon points="{area}" fill="url(#eqg)"/>'
+            f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="3.2" fill="{color}"/></svg>')

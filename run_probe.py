@@ -1,0 +1,49 @@
+"""Called by the GitHub workflow.
+
+    python run_probe.py --check    only answers "is the US stock market open right now?" (cheap, no packages needed)
+    python run_probe.py            takes one measurement run IF the market is open, and does nothing otherwise
+
+Results are appended to data/quote_age_log.csv. API keys come from environment variables (GitHub secrets).
+"""
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from datafeeds import probe
+
+LOG = Path("data/quote_age_log.csv")
+
+
+def _write_output(path, key, value):
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"{key}={value}\n")
+
+
+def check(now, output_path):
+    from datafeeds import market_calendar
+    ok, why = market_calendar.probe_window(now)
+    print(("OPEN: " if ok else "CLOSED: ") + why)
+    _write_output(output_path, "open", "true" if ok else "false")
+    return ok
+
+
+def measure(now, log_path, sources=None, symbols=None, rounds=None, **kw):
+    ran, why = probe.run_if_open(now, sources if sources is not None else probe.default_sources(),
+                                 symbols or probe.SYMBOLS, rounds or probe.ROUNDS, probe.EVERY_S, log_path, **kw)
+    print(("RAN: " if ran else "SKIPPED: ") + why)
+    return ran
+
+
+def main(argv):
+    import os
+    now = datetime.now(timezone.utc)
+    if "--check" in argv:
+        check(now, os.environ.get("GITHUB_OUTPUT"))
+    else:
+        measure(now, LOG)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

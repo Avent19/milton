@@ -1,0 +1,78 @@
+name: Bot update
+
+# NOTE: GitHub's scheduler is not precise. A job often starts 5 to 15 minutes late, and sometimes skips.
+# That is fine for measuring data sources and for slower strategies. It is a poor fit for true minute-by-minute trading.
+#
+# Times are UTC. 13:00-20:59 UTC covers the US stock market in both winter and summer time. Runs start at :07 and :37
+# (not :00, when GitHub is busiest). The first step asks the market calendar (holidays and early closes included)
+# whether the market is really open, and every later step is skipped when it is not, which saves free minutes.
+# A manual run (the "Run workflow" button) always builds and publishes the site, but only measures if the market is open.
+on:
+  schedule:
+    - cron: "7,37 13-20 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_PROJECT: ${{ secrets.CLOUDFLARE_PAGES_PROJECT }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-cloud.txt
+
+      - name: Is the US stock market open?
+        id: gate
+        run: python run_probe.py --check
+
+      - name: Install packages
+        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        run: pip install -r requirements-cloud.txt
+
+      # Safety tests run BEFORE anything else, exactly like the memecoin bot.
+      - name: Safety tests
+        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        run: python -m unittest discover tests
+
+      # Only this step sees the API keys. A key that is not set up is simply skipped (the Data sources page says so).
+      - name: Measure the data sources
+        if: steps.gate.outputs.open == 'true'
+        env:
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+        run: python run_probe.py
+
+      - name: Run the bot
+        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        run: python main.py
+
+      - name: Build the private website files
+        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        run: python build_site.py
+
+      - name: Save progress
+        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        run: bash cloud_save.sh
+
+      - name: Publish to Cloudflare Pages
+        if: (steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch') && env.CF_TOKEN != '' && env.CF_ACCOUNT != '' && env.CF_PROJECT != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=${{ secrets.CLOUDFLARE_PAGES_PROJECT }} --branch=main --commit-dirty=true
