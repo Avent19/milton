@@ -70,7 +70,7 @@ class DataPageTests(unittest.TestCase):
 
     def test_tab_appears_on_every_page_and_other_pages_still_build(self):
         self.build(SAMPLE)
-        for name in ("index.html", "results.html", "strategy.html", "data.html"):
+        for name in ("index.html", "results.html", "brain.html", "data.html"):
             page = (self.out / name).read_text(encoding="utf-8")
             self.assertIn('href="/data.html"', page, name)
             self.assertIn("Data sources", page, name)

@@ -8,7 +8,7 @@ and open `site/index.html` to see the same look with made-up stocks.
 |---|---|---|
 | `site_kit/kit.py` | The website's look: CSS, header, tabs, pills, tables, filter script | Only the name (`BRAND`) |
 | `ui/style.py`, `ui/fmt.py`, `ui/charts.py` | Colors, icons, number formatting, donut and equity charts | Wording ("Strong setup", "Avoid") |
-| `build_site.py` | Builds 4 pages: Watchlist, Results, Strategy, Data sources | New; the first three read `sample_data.py` for now, **Data sources shows real measurements** |
+| `build_site.py` | Builds 4 pages: Watchlist, Results, Milton's Brain, Data sources | New; the first three read `sample_data.py` for now, **Data sources shows real measurements** |
 | `sample_data.py` | Made-up stocks, positions and trades | Replace with real data later |
 | `trading/ledger.py` | Append-only record of every pretend dollar and share, plus a "do the books balance?" check | Unchanged |
 | `trading/risk.py` | Fixed bet sizing, exposure caps, circuit breaker (stops buying after a loss or odd data) | Unchanged |

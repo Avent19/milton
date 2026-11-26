@@ -1,0 +1,194 @@
+"""Tests for the black-and-green redesign. They build the real site into an empty temp folder (no network, no keys)
+and check the things the design brief asks for: Milton's name and logo, the green top bar, uniform cards, one green
+accent, the grouped guardrails on Milton's Brain and the status dots on the Data sources page."""
+import html as htmllib
+import re
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+import build_site
+from tests.test_stats import SAMPLE, write_log
+from trading import settings
+from ui.charts import equity_line
+
+NOW = datetime(2026, 11, 25, 15, 10, 10, tzinfo=timezone.utc)
+OLD_COLORS = ("#4DC8F4", "#2DD4BF", "#3DDC97", "#FF5C6C", "#5AA9FF", "#F2B84B", "#161619")   # cyan / mint / blue theme
+
+
+class Short(unittest.TestCase):
+    """assertIn-style checks whose failure messages stay short (a failing page would otherwise print 100 KB)."""
+    def has(self, needle, hay, msg=""):
+        if needle not in hay:
+            self.fail(f"missing {needle[:90]!r} {msg}")
+
+    def lacks(self, needle, hay, msg=""):
+        if needle in hay:
+            self.fail(f"should not contain {needle[:90]!r} {msg}")
+
+    def matches(self, hay, pattern, msg=""):
+        if not re.search(pattern, hay, re.S):
+            self.fail(f"pattern not found {pattern[:90]!r} {msg}")
+
+
+class SiteTests(Short):
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        root = Path(cls._tmp.name)
+        write_log(root / "data" / "quote_age_log.csv", SAMPLE)
+        build_site.build(out=root / "site", data_dir=root / "data", now=NOW)
+        cls.pages = {p.name: p.read_text(encoding="utf-8") for p in (root / "site").glob("*.html")}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    # ---- name and logo ----
+    def test_bot_panel_is_named_milton(self):
+        home = self.pages["index.html"]
+        self.matches(home, r'<div class="nm2">.*?MILTON</div>')
+        self.lacks("YOUR BOT", home.upper())
+
+    def test_no_page_still_says_trade_intelligence_or_your_bot(self):
+        for name, html in self.pages.items():
+            self.lacks("TRADE INTELLIGENCE", html.upper(), name)
+            self.lacks("YOUR BOT", html.upper(), name)
+
+    def test_header_has_the_milton_mark_and_wordmark(self):
+        for name, html in self.pages.items():
+            head = html.split("</header>")[0]
+            self.has('class="brand-mark"', head, name)
+            self.has('width="22" height="22"', head, name)
+            self.has(">MILTON<", head, name)
+            self.has(">TRADING<", head, name)
+
+    def test_header_is_a_full_width_green_bar_outside_the_page_wrapper(self):
+        html = self.pages["index.html"]
+        self.assertLess(html.index('<header class="hdr">'), html.index('<div class="wrap">'))
+        self.matches(html, r"\.hdr\{[^}]*background:#2E6F20")
+
+    def test_only_the_new_palette_is_used(self):
+        for name, html in self.pages.items():
+            for old in OLD_COLORS:
+                self.lacks(old.lower(), html.lower(), f"{old} still on {name}")
+        self.has("#0D0E0E", self.pages["index.html"])
+
+    # ---- watchlist ----
+    def test_filter_cards_are_uniform_with_only_a_thin_accent_color(self):
+        html = self.pages["index.html"]
+        cards = re.findall(r'<button type="button" class="stat".*?</button>', html, re.S)
+        self.assertEqual(len(cards), 4)
+        for c in cards:
+            self.lacks("linear-gradient", c)
+            self.matches(c, r'style="--c:#[0-9A-Fa-f]{6}"')
+
+    def test_stock_avatars_are_uniform_dark_badges(self):
+        html = self.pages["index.html"]
+        self.lacks("hsl(", html)
+        self.matches(html, r'<div class="logo">[A-Z]{1,2}</div>')
+
+    def test_strong_and_bot_holds_pills(self):
+        html = self.pages["index.html"]
+        self.has('class="pill v-STRONGER"', html)
+        self.has('class="pill v-hold"', html)
+        self.matches(html, r"\.pill\.v-STRONGER[^}]*#162914[^}]*#5CC447")
+
+    # ---- results ----
+    def test_only_account_value_card_has_the_green_top_bar(self):
+        html = self.pages["results.html"]
+        kpis = re.findall(r'<div class="(kpi(?: main| prov)?)">', html)
+        self.assertEqual(kpis, ["kpi main", "kpi", "kpi", "kpi"])
+        for card in re.findall(r'<div class="kpi[ "].*?</div></div>', html, re.S):
+            self.lacks("linear-gradient", card)
+            self.lacks("style=", card)
+        self.matches(re.search(r'<div class="kpi main">.*?</div></div>', html, re.S).group(0), "Account value")
+
+    def test_results_page_names_milton(self):
+        self.has("How is Milton doing?", self.pages["results.html"])
+
+    def test_chart_is_two_pixel_green_with_a_soft_fill(self):
+        svg = equity_line([500, 502, 501, 505], 500)
+        self.has('stroke="#4FA83B" stroke-width="2"', svg)
+        self.has('stop-opacity=".18"', svg)
+        self.has('vector-effect="non-scaling-stroke"', svg)
+        self.has('stroke="#3A3D3D"', svg)
+
+    def test_chart_turns_muted_red_below_the_start_line(self):
+        self.has("#E05252", equity_line([500, 497, 495], 500))
+
+    def test_chart_empty_message_names_milton(self):
+        msg = equity_line([500], 500)
+        self.has("Milton", msg)
+        self.lacks("Gerbert", msg)
+
+    # ---- data sources ----
+    def test_provider_cards_have_one_status_dot_each(self):
+        html = self.pages["data.html"]
+        cards = re.findall(r'<div class="kpi prov">.*?</div></div>', html, re.S)
+        self.assertEqual(len(cards), 4)
+        dots = [re.search(r'class="sdot" style="--d:(#[0-9A-Fa-f]{6})"', c).group(1) for c in cards]
+        # yfinance unreliable (red), Finnhub not set up (grey), Twelve Data no data (grey), Stooq delayed (amber)
+        self.assertEqual(dots, ["#E05252", "#555959", "#555959", "#D99B26"])
+
+    def test_how_to_read_card_is_a_quiet_reference_panel(self):
+        html = self.pages["data.html"]
+        self.matches(html, r'<div class="card note-card"><h3>How to read this</h3>')
+        self.matches(html, r"\.note-card\{[^}]*#141515[^}]*#262828")
+
+
+class GuardrailsTests(Short):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = build_site.page_brain(dict(settings.DEFAULTS))
+
+    def test_three_named_groups(self):
+        heads = [htmllib.unescape(h) for h in re.findall(r'<h4 class="gh">(.*?)</h4>', self.html)]
+        self.assertEqual(heads, ["Capital & Sizing", "Exposure & Risk Limits", "Execution & Exits"])
+
+    def test_every_setting_appears_once_with_its_exact_key_underneath(self):
+        for key in settings.DEFAULTS:
+            self.assertEqual(self.html.count(f'<div class="ptk">{key}</div>'), 1, key)
+        self.assertEqual(len(re.findall(r'class="ptk"', self.html)), 18)
+
+    def test_groups_hold_the_right_settings(self):
+        groups = re.split(r'<h4 class="gh">', self.html)[1:]
+        keys = [re.findall(r'<div class="ptk">(.*?)</div>', g) for g in groups]
+        self.assertEqual(keys[0], ["enabled", "start_cash", "sizing_capital", "compound_realized_pct", "max_trade_usd", "max_trade_pct"])
+        self.assertEqual(keys[1], ["max_total_exposure_pct", "max_token_exposure_usd", "max_group_exposure_pct",
+                                   "daily_loss_limit_pct", "max_drawdown_pct", "abnormal_move_pct"])
+        self.assertEqual(keys[2], ["half_spread_pct", "slippage_pct", "commission_usd", "stop_loss_pct", "take_profit_pct", "close_by"])
+
+    def test_values_are_formatted_with_units(self):
+        self.assertEqual(build_site.fmt_setting("start_cash", 500.0), "$500.00")
+        self.assertEqual(build_site.fmt_setting("max_total_exposure_pct", 60.0), "60.0%")
+        self.assertEqual(build_site.fmt_setting("half_spread_pct", 0.05), "0.05%")
+        self.assertEqual(build_site.fmt_setting("commission_usd", 0.0), "$0.00")
+        self.assertEqual(build_site.fmt_setting("close_by", "15:50"), "15:50 ET")
+
+    def test_odd_values_never_crash_or_inject_html(self):
+        self.assertEqual(build_site.fmt_setting("stop_loss_pct", "<b>x</b>"), "&lt;b&gt;x&lt;/b&gt;")
+        self.assertEqual(build_site.fmt_setting("max_trade_usd", None), "None")
+
+    def test_titles_are_plain_english(self):
+        self.has(">Max Total Exposure<", self.html)
+        self.has(">Daily Loss Limit<", self.html)
+        self.lacks(">max_total_exposure_pct<", self.html.replace('<div class="ptk">max_total_exposure_pct</div>', ""))
+
+    def test_enabled_is_a_status_pill_and_risk_values_are_colored(self):
+        self.has('<span class="pl g">Enabled</span>', self.html)
+        self.matches(self.html, r'class="ptv neg">3\.0%</div>')      # daily loss limit
+        self.matches(self.html, r'class="ptv neg">1\.0%</div>')      # stop loss
+        self.matches(self.html, r'class="ptv pos">2\.0%</div>')      # take profit
+        self.matches(self.html, r'class="ptv">\$25\.00</div>')       # neutral sizing value
+
+    def test_a_setting_nobody_planned_for_still_shows_up(self):
+        cfg = dict(settings.DEFAULTS, new_experiment_flag=7)
+        html = build_site.page_brain(cfg)
+        self.has('<div class="ptk">new_experiment_flag</div>', html)
+        self.has("New Experiment Flag", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -18,17 +18,16 @@ from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, icon, verdict_icon
 OUT = Path(__file__).resolve().parent / "site"
 DATA = Path(__file__).resolve().parent / "data"
 ORDER = ["STRONGER", "VOLATILE", "WEAK", "AVOID"]
-BOT = "Your bot"          # rename
+BOT = "Milton"
 
 
 def tile(row, held, idx):
     sym, name, sector, price, chg, rvol, score, v = row
-    col = COLOR[v]
     data = (f'data-v="{v}" data-chain="{esc(sector)}" data-score="{score}" data-att="{2 if rvol >= 2 else 1 if rvol >= 1.2 else 0}" '
             f'data-overall="{(3 - ORDER.index(v)) * 1000 + score}" data-liquidity="0" data-volume="{rvol}" data-change="{chg}" data-age="0"')
-    pill_ = f'<span class="pill" style="--c:{col};background:{col}24">{verdict_icon(v, 12)}{LABEL[v]}</span>'
-    hold = (f'<span class="pill" style="--c:{ACCENT};background:{ACCENT}24">{icon("bot", ACCENT, 12)}Bot holds</span>' if held else "")
-    return (f'<article class="tile" {data}><div class="ch">{logo_html({"symbol": sym})}<div class="id"><div class="sym">{esc(sym)}</div>'
+    pill_ = f'<span class="pill v-{v}">{verdict_icon(v, 12)}{LABEL[v]}</span>'
+    hold = (f'<span class="pill v-hold">{icon("bot", "#5CC447", 12)}Bot holds</span>' if held else "")
+    return (f'<article class="tile" {data}><div class="ch"><div class="logo">{esc(sym[:2].upper())}</div><div class="id"><div class="sym">{esc(sym)}</div>'
             f'<div class="nm">{esc(name)}</div></div><span class="rank"></span></div>'
             f'<div class="pills">{pill_}{hold}<span class="meta">{esc(sector)}</span></div>'
             f'<div class="foot"><div><span>Score</span><b>{score}</b></div><div><span>Price</span><b>${price:,.2f}</b></div>'
@@ -38,9 +37,9 @@ def tile(row, held, idx):
 def page_home():
     held = {p[0] for p in d.POSITIONS}
     rows = sorted(d.WATCHLIST, key=lambda r: ((3 - ORDER.index(r[7])) * 1000 + r[6]), reverse=True)
-    stats = "".join(f'<button type="button" class="stat" data-k="{v}" aria-pressed="false" style="--c:{KPI[v]};background:linear-gradient(135deg,{KPI[v]}2e,{KPI[v]}0d 70%);border-color:{KPI[v]}4d">'
+    stats = "".join(f'<button type="button" class="stat" data-k="{v}" aria-pressed="false" style="--c:{KPI[v]}">'
                     f'<span class="l">{verdict_icon(v, 18)}<span class="lab">{LABEL[v]}</span></span>'
-                    f'<span class="n" style="color:{KPI[v]}">{sum(r[7] == v for r in rows)}</span></button>' for v in ORDER)
+                    f'<span class="n">{sum(r[7] == v for r in rows)}</span></button>' for v in ORDER)
     sectors = sorted({r[2] for r in rows})
     bar = ('<div class="bar"><label class="f">Sector<select id="f-c"><option value="all">All</option>'
            + "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in sectors) + '</select></label>'
@@ -48,10 +47,13 @@ def page_home():
            '<label class="f">Sort<select id="f-o"><option value="overall">Best to worst</option><option value="score">Score</option>'
            '<option value="volume">Relative volume</option><option value="change">Day change</option></select></label>'
            '<label class="f rng">Min score<input type="range" id="f-s" min="0" max="100" value="0"><output id="f-s-out">0</output></label></div>')
+    done, goal, pct = practice_progress()
+    prac = (f'<a class="prac" href="/brain.html"><span>Practice <b>{done} / {goal}</b> trades</span>'
+            f'<span class="pb"><i style="width:{pct:.1f}%"></i></span></a>')
     a = d.ACCOUNT
     whole, cents = f"{a['equity']:,.2f}".split(".")
     side = (f'<div class="gerb"><div class="nm2">{icon("bot", ACCENT, 26, 1.5)}{esc(BOT.upper())}</div><span class="chip" style="color:{GOOD};border-color:{GOOD}">ACTIVE</span></div>'
-            f'<div class="lab">Trades on its own · pretend money</div>'
+            f'<div class="lab">Trades on its own · pretend money</div>{prac}'
             f'<div class="gcard"><div class="lab">Total portfolio value</div><div class="tpv">${whole}<small>.{cents}</small></div>'
             f'<div class="today" style="color:{GOOD}">{a["return_pct"]:+.2f}% since start</div>'
             f'<dl class="kv"><dt>Cash</dt><dd>${a["cash"]:,.2f}</dd><dt>Positions</dt><dd>${a["market_value"]:,.2f}</dd>'
@@ -63,19 +65,19 @@ def page_home():
     body = ('<div class="hero"><div class="lab">Watchlist</div><h1>Here is what is moving.</h1>'
             '<p>Research aid only, not financial advice.</p></div>'
             f'<div class="layout"><div>{main}</div><aside>{side}</aside></div>')
-    return shell("Trade Intelligence", "home", body, legend=True)
+    return shell("Watchlist", "home", body, legend=True)
 
 
 def page_results():
     a = d.ACCOUNT
     wins = sum(c[3] > 0 for c in d.CLOSED)
-    kp = lambda c, label, n, sub: (f'<div class="kpi" style="background:linear-gradient(135deg,{c}2e,{c}0d 70%);border-color:{c}4d">'
-                                   f'<span class="lab">{label}</span><div class="n">{n}</div><div class="s">{sub}</div></div>')
-    body = ('<div class="hero"><h1>How is the bot doing?</h1><p>Small samples are mostly luck. Judge it over weeks, not hours.</p></div>'
-            '<div class="kpis">' + kp("#2DD4BF", "Account value", f"${a['equity']:,.2f}", f"{money(a['equity'] - a['start'])} since start")
-            + kp("#5AA9FF", "Open trades", len(d.POSITIONS), f"${a['market_value']:,.2f} market value")
-            + kp("#F2B84B", "Closed trades", len(d.CLOSED), f"{wins}W / {len(d.CLOSED) - wins}L")
-            + kp("#3DDC97", "Win rate", f"{wins / len(d.CLOSED) * 100:.0f}%", "Need 5+ trades") + '</div>')
+    kp = lambda label, n, sub, main=False: (f'<div class="kpi{" main" if main else ""}">'
+                                            f'<span class="lab">{label}</span><div class="n">{n}</div><div class="s">{sub}</div></div>')
+    body = ('<div class="hero"><h1>How is Milton doing?</h1><p>Small samples are mostly luck. Judge him over weeks, not hours.</p></div>'
+            '<div class="kpis">' + kp("Account value", f"${a['equity']:,.2f}", f"{money(a['equity'] - a['start'])} since start", main=True)
+            + kp("Open trades", len(d.POSITIONS), f"${a['market_value']:,.2f} market value")
+            + kp("Closed trades", len(d.CLOSED), f"{wins}W / {len(d.CLOSED) - wins}L")
+            + kp("Win rate", f"{wins / len(d.CLOSED) * 100:.0f}%", "Need 5+ trades") + '</div>')
     body += (f'<div class="r2"><div class="card">{account_card(a)}</div><div class="card"><h3>Account value over time</h3>'
              f'{equity_line(d.EQUITY, a["start"], w=900, h=230)}<p class="cap">The dashed line is the starting amount.</p></div></div>')
     pos = [[f"<b>{s}</b>{tag_pill(sec)}", vpill(v), f"{sh:.3f}", f"${e:,.2f}", f"${l:,.2f}", signed((l / e - 1) * 100), t]
@@ -88,13 +90,153 @@ def page_results():
     return shell("Results", "results", body)
 
 
-def page_strategy():
-    cfg = settings.load()
-    items = "".join(f'<div class="kv2"><span>{esc(k)}</span><b>{esc(str(v))}</b></div>' for k, v in cfg.items())
-    body = ('<div class="hero"><div class="lab">Autopilot</div><h1>Rules in force.</h1><p>Every limit the bot obeys. '
-            'Edit <code class="chip">data/bot_settings.json</code> on GitHub to change one.</p></div>'
-            f'<div class="card"><h3>Guardrails</h3><div class="bento" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{items}</div></div>')
-    return shell("Strategy", "brain", body)
+SETTING_GROUPS = [
+    ("Capital & Sizing", ["enabled", "start_cash", "sizing_capital", "compound_realized_pct", "max_trade_usd", "max_trade_pct"]),
+    ("Exposure & Risk Limits", ["max_total_exposure_pct", "max_token_exposure_usd", "max_group_exposure_pct",
+                                "daily_loss_limit_pct", "max_drawdown_pct", "abnormal_move_pct"]),
+    ("Execution & Exits", ["half_spread_pct", "slippage_pct", "commission_usd", "stop_loss_pct", "take_profit_pct", "close_by"]),
+]
+SETTING_TITLES = {
+    "enabled": "Trading Enabled", "start_cash": "Starting Cash", "sizing_capital": "Sizing Capital",
+    "compound_realized_pct": "Compound Realized Profit", "max_trade_usd": "Max Trade Size", "max_trade_pct": "Max Trade Size (% of Capital)",
+    "max_total_exposure_pct": "Max Total Exposure", "max_token_exposure_usd": "Max Per-Stock Exposure",
+    "max_group_exposure_pct": "Max Sector Exposure", "daily_loss_limit_pct": "Daily Loss Limit", "max_drawdown_pct": "Max Drawdown",
+    "abnormal_move_pct": "Abnormal Move Alert", "half_spread_pct": "Assumed Half-Spread", "slippage_pct": "Assumed Slippage",
+    "commission_usd": "Commission Per Trade", "stop_loss_pct": "Stop Loss", "take_profit_pct": "Take Profit",
+    "close_by": "Close All Positions By",
+}
+LOSS_LIMITS = {"stop_loss_pct", "daily_loss_limit_pct", "max_drawdown_pct"}     # shown in muted red
+USD_KEYS = {"start_cash", "sizing_capital"}
+
+
+def fmt_setting(key, value):
+    """A setting as text with its unit ($500.00, 60.0%, 15:50 ET). Escaped; never raises on odd values."""
+    if key == "close_by":
+        return esc(f"{value} ET")
+    try:
+        x = float(value)
+    except (TypeError, ValueError):
+        return esc(str(value))
+    if key in USD_KEYS or key.endswith("_usd"):
+        return f"${x:,.2f}"
+    if key.endswith("_pct"):
+        t = f"{x:.4f}".rstrip("0")
+        return (t + "0" if t.endswith(".") else t) + "%"
+    return esc(str(value))
+
+
+def setting_tile(key, value):
+    if isinstance(value, bool):
+        shown, cls = pill("Enabled", "g") if value else pill("Disabled", "r"), ""
+    else:
+        shown = fmt_setting(key, value)
+        cls = " neg" if key in LOSS_LIMITS else " pos" if key == "take_profit_pct" else ""
+    title = SETTING_TITLES.get(key) or key.replace("_", " ").title()
+    return (f'<div class="pt"><div><div class="ptt">{esc(title)}</div><div class="ptk">{esc(key)}</div></div>'
+            f'<div class="ptv{cls}">{shown}</div></div>')
+
+
+def sample_badge():
+    """A small 'Sample data' tag for cards that still show made-up data."""
+    return '<span class="pl n smp">Sample data</span>' if d.IS_SAMPLE else ""
+
+
+def practice_progress():
+    """(closed practice trades, goal, percent of the way there). Counted from the log, never typed in."""
+    done, goal = len(d.PRACTICE_LOG), d.PRACTICE_GOAL
+    return done, goal, (min(done / goal, 1.0) * 100.0 if goal else 0.0)
+
+
+def factor_verdict(effect, unc):
+    """Only call a factor helpful or harmful when its effect is bigger than its uncertainty."""
+    if unc is None or abs(effect) <= unc:
+        return "Not sure yet", "n"
+    return ("Helps", "g") if effect > 0 else ("Hurts", "r")
+
+
+def factor_bar(effect, scale=25.0):
+    """A centred bar: green to the right helps, red to the left hurts. Clipped at +/- `scale` percent."""
+    w = min(abs(effect) / scale, 1.0) * 50.0
+    if w == 0:
+        return '<span class="div"></span>'
+    left, color = (50.0, "#4FA83B") if effect > 0 else (50.0 - w, "#E05252")
+    return f'<span class="div"><i style="left:{left:.1f}%;width:{w:.1f}%;background:{color}"></i></span>'
+
+
+def plan_stats(log, plans):
+    """Per exit plan: (name, take profit, stop loss, time limit, times used, average return or None). Counted from the log."""
+    out = []
+    for name, tp, sl, limit in plans:
+        rets = [r[5] for r in log if r[2] == name]
+        out.append((name, tp, sl, limit, len(rets), sum(rets) / len(rets) if rets else None))
+    return out
+
+
+def effect_cell(effect):
+    cls = "pos-c" if effect > 0 else "neg-c" if effect < 0 else ""
+    return f'<span class="ef"><b class="{cls}">{effect:+.1f}%</b>{factor_bar(effect)}</span>'
+
+
+def journal_item(when, kind, sym, txt, extra, sub):
+    label, tone = {"buy": ("Buy", "g"), "sell": ("Sell", "a"), "alert": ("Alert", "r")}.get(kind, ("System", "n"))
+    cls = {"buy": "buy", "sell": "sell", "alert": "warn"}.get(kind, "")
+    if kind == "buy":
+        head, right, line = f'{pill(label, tone)}<b>{esc(sym)}</b> {esc(txt)}', tag_pill(extra), sub
+    elif kind == "sell":
+        head, right, line = f'{pill(label, tone)}<b>{esc(sym)}</b> {esc(txt)}', signed(extra), sub
+    else:
+        head, right, line = pill(label, tone), "", txt
+    return (f'<li class="fi {cls}"><div class="ft">{esc(when)}</div><div class="fl"><span class="m">{head}</span>{right}</div>'
+            f'{f"<div class=\"fs\">{esc(line)}</div>" if line else ""}</li>')
+
+
+def page_brain(cfg=None):
+    """Milton's Brain: practice progress, what he has learned, his journal, exit plans, and the rules he obeys."""
+    cfg = settings.load() if cfg is None else cfg
+    badge = sample_badge()
+    done, goal, pct = practice_progress()
+    mode = "Practice mode" if done < goal else "Practice complete"
+    practice = (f'<div class="card practice"><div class="pc"><h3>Practice phase{badge}</h3><span class="pl c">{mode}</span></div>'
+                f'<div class="pb"><i style="width:{pct:.1f}%"></i></div>'
+                f'<div class="pc"><b>{done} / {goal} trades</b><span><i class="dot2"></i>Active · Small bets</span></div>'
+                '<p class="cap">Milton places small practice bets and writes a lesson after every closed trade.</p></div>')
+    learned = []
+    for group, items in d.FACTORS:
+        learned.append(f'<tr class="grp"><td colspan="4">{esc(group)}</td></tr>')
+        for label, effect, unc in items:
+            text, kind = factor_verdict(effect, unc)
+            learned.append([esc(label), effect_cell(effect), f"±{unc:.1f}", pill(text, kind)])
+    learned_card = (f'<div class="card"><h3>What Milton has learned{badge}</h3>'
+                    + dtable(["Factor", "Effect on a trade's return", "Uncertainty", "Verdict"], learned, num={2})
+                    + '<p class="cap">With few trades, most rows say "not sure yet". That is honest, not broken. '
+                      'The bar shows each factor\'s effect: green to the right helps, red to the left hurts.</p></div>')
+    journal = "".join(journal_item(*j) for j in d.JOURNAL)
+    journal_card = f'<div class="card"><h3>Journal{badge}</h3><ul class="feed">{journal}</ul></div>'
+    if d.PRACTICE_LOG:
+        rows = [[esc(when), f"<b>{esc(sym)}</b>", esc(plan), f"${entry:,.2f}", f"${exit_:,.2f}", signed(ret), esc(why),
+                 f'<span class="lesson">{esc(lesson)}</span>'] for when, sym, plan, entry, exit_, ret, why, lesson in d.PRACTICE_LOG]
+        log_html = dtable(["When", "Stock", "Exit plan", "Entry", "Exit", "Return", "Why it closed", "Lesson"], rows, num={3, 4, 5})
+    else:
+        log_html = '<p class="note">No practice trades yet. The first closed trade appears here with its lesson.</p>'
+    log_card = f'<div class="card below"><h3>Practice log{badge}</h3>{log_html}</div>'
+    plans = [[esc(name), f'<span class="c2 g">+{tp:g}%</span><span class="c2 r">-{sl:g}%</span><span class="c2">{esc(limit)}</span>',
+              str(used), signed(avg) if avg is not None else "-"] for name, tp, sl, limit, used, avg in plan_stats(d.PRACTICE_LOG, d.EXIT_PLANS)]
+    plans_card = (f'<div class="card below"><h3>How Milton likes to sell{badge}</h3>'
+                  + dtable(["Exit plan", "Take profit · stop loss · time limit", "Times used", "Average return"], plans, num={2, 3}) + '</div>')
+    groups = [(name, [k for k in keys if k in cfg]) for name, keys in SETTING_GROUPS]
+    known = {k for _, keys in SETTING_GROUPS for k in keys}
+    extra = [k for k in cfg if k not in known]              # a setting nobody planned for still shows up
+    if extra:
+        groups.append(("Other", extra))
+    sections = "".join(f'<div class="gsec"><h4 class="gh">{esc(name)}</h4><div class="pgrid">'
+                       + "".join(setting_tile(k, cfg[k]) for k in keys) + '</div></div>' for name, keys in groups if keys)
+    guard = ('<div class="card guard below"><h3>Guardrails in force</h3>' + sections
+             + '<div class="callout">To change a guardrail, edit <code class="chip">data/bot_settings.json</code> in your private GitHub '
+               'repository (open the file, click the pencil, change the number, click Commit). The page and Milton pick it up on the next update.</div></div>')
+    body = ('<div class="top2"><div class="hero"><div class="lab">Autopilot</div><h1>What Milton has learned.</h1>'
+            '<p>Milton decides what to buy, how much, and when to sell, and learns from every finished trade. This page is read-only.</p></div>'
+            f'{practice}</div><div class="bgrid">{learned_card}{journal_card}</div>{log_card}{plans_card}{guard}')
+    return shell("Milton's Brain", "brain", body)
 
 
 def age_text(s):
@@ -108,7 +250,7 @@ def age_text(s):
 
 STATUS = {"usable": ("Usable", "g"), "delayed": ("Delayed", "a"), "unreliable": ("Unreliable", "r"),
           "no_timestamp": ("Age unknown", "n"), "no_data": ("No data yet", "n"), "not_set_up": ("Not set up", "n")}
-STATUS_COLOR = {"usable": "#3DDC97", "delayed": "#F2B84B", "unreliable": "#FF5C6C"}
+STATUS_COLOR = {"usable": "#4FA83B", "delayed": "#D99B26", "unreliable": "#E05252"}     # anything else: grey #555959
 
 
 def page_data(summary, over, now):
@@ -119,13 +261,13 @@ def page_data(summary, over, now):
                  "taken from GitHub's servers while the US market was open.")
     else:
         intro = "No measurements yet. The first one is taken on the next run while the US market is open."
-    kp = lambda c, label, n, sub: (f'<div class="kpi" style="background:linear-gradient(135deg,{c}2e,{c}0d 70%);border-color:{c}4d">'
-                                   f'<span class="lab">{esc(label)}</span><div class="n">{n}</div><div class="s">{sub}</div></div>')
+    kp = lambda dot, label, n, sub: (f'<div class="kpi prov"><span class="sdot" style="--d:{dot}"></span>'
+                                     f'<span class="lab">{esc(label)}</span><div class="n">{n}</div><div class="s">{sub}</div></div>')
     cards, rows, todo = "", [], []
     for s in summary:
         v = stats.verdict(s)
         text, kind = STATUS[v]
-        cards += kp(STATUS_COLOR.get(v, "#8A93A3"), s["label"], age_text(s["avg_age"]),
+        cards += kp(STATUS_COLOR.get(v, "#555959"), s["label"], age_text(s["avg_age"]),
                     f"{s['ok']} of {s['requests']} succeeded" if s["requests"] else text)
         gap = "-" if s["gap_median_pct"] is None else f"{s['gap_median_pct']:.2f}%"
         last = "never" if s["last_run"] is None else f"{when(s['last_run'])} · {ago(s['last_run'], now)}"
@@ -152,7 +294,7 @@ def page_data(summary, over, now):
     body = (f'<div class="hero"><div class="lab">Data sources</div><h1>How fresh and reliable are the price feeds?</h1>'
             f'<p>{esc(intro)}</p></div><div class="kpis">{cards}</div>'
             f'<div class="card"><h3>Per source, all measurements so far</h3>{table}</div>'
-            f'<div class="card" style="margin-top:14px">{notes}</div>')
+            f'<div class="card note-card">{notes}</div>')
     return shell("Data sources", "data", body)
 
 
@@ -163,7 +305,7 @@ def build(out=OUT, data_dir=DATA, now=None):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    pages = {"index.html": page_home(), "results.html": page_results(), "strategy.html": page_strategy(),
+    pages = {"index.html": page_home(), "results.html": page_results(), "brain.html": page_brain(),
              "data.html": page_data(stats.per_source(rows), stats.overview(rows), now)}
     for name, html in pages.items():
         (out / name).write_text(html, encoding="utf-8")

@@ -1,13 +1,13 @@
 """Look and feel: colors, sharp line icons, and the page styling."""
 import base64
 
-ACCENT = "#4DC8F4"          # cyan from the reference design
-BG, PANEL, PANEL_HI = "#161619", "#222328", "#34353B"
-GRAD = "linear-gradient(150deg,#34353d 0%,#25262c 45%,#1a1b1f 100%)"
-LINE = "rgba(255,255,255,.08)"
-MUTED = "#9AA1AE"
-GOOD, BAD = "#3DDC97", "#FF5C6C"
-COLOR = {"STRONGER": "#3DDC97", "VOLATILE": "#F2B84B", "WEAK": "#8A93A3", "AVOID": "#FF5C6C"}
+ACCENT = "#4FA83B"          # Milton signature green
+BG, PANEL, PANEL_HI = "#0D0E0E", "#161717", "#222424"
+GRAD = "#161717"            # flat charcoal surface (no gradients)
+LINE = "#2A2C2C"
+MUTED = "#A0A5A5"
+GOOD, BAD = "#4FA83B", "#E05252"
+COLOR = {"STRONGER": "#5CC447", "VOLATILE": "#D99B26", "WEAK": "#8A8F8F", "AVOID": "#E05252"}
 LABEL = {"STRONGER": "Strong setup", "VOLATILE": "Volatile, watch",
          "WEAK": "Low priority", "AVOID": "Avoid"}
 ICON_OF = {"STRONGER": "flame", "VOLATILE": "question", "WEAK": "dash", "AVOID": "stop"}
@@ -22,7 +22,7 @@ PATHS = {
            '<path d="M2.800 12.500V16M21.200 12.500V16"/><path d="M9 19v2M15 19v2"/>',
     "warn": '<path d="M12 3.800 21.200 20H2.800z"/><path d="M12 10v4.600"/><path d="M12 17.300v.2"/>',
     "drop": '<path d="M12 3c3.200 4.200 6 7 6 10.200A6 6 0 0 1 6 13.200C6 10 8.800 7.200 12 3z"/>',
-    "mark": '<path d="M3 4.500 21 12 3 19.500l4.500-7.500z"/>',
+    "mark": '<path d="M3 19.500 6 8.500 12 15.500 17 4.500 21 19.500"/>',
 }
 
 
@@ -66,13 +66,13 @@ border-bottom:1px solid __LINE__}
 overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.35);gap:0 !important;padding:0 !important}
 [class*="st-key-tile_"] [data-testid="stExpander"]{border:none;border-top:1px solid __LINE__;border-radius:0}
 [class*="st-key-tile_"] [data-testid="stExpander"] summary{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
-.banner{border-top:3px solid var(--c,#4DC8F4);position:relative;height:108px;display:flex;align-items:center;justify-content:center;overflow:hidden;
-background:linear-gradient(135deg,rgba(77,200,244,.14),rgba(255,255,255,.02) 55%,rgba(0,0,0,.18))}
-.banner:before{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(77,200,244,.16);
+.banner{border-top:3px solid var(--c,#4FA83B);position:relative;height:108px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+background:linear-gradient(135deg,rgba(79,168,59,.14),rgba(255,255,255,.02) 55%,rgba(0,0,0,.18))}
+.banner:before{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(79,168,59,.16);
 border-radius:50%;right:-40px;top:-30px}
 .b-left,.b-right{position:absolute;top:10px;line-height:0;z-index:2}.b-left{left:12px}.b-right{right:12px}
 .logo{width:62px;height:62px;border-radius:50%;object-fit:cover;border:1.5px solid __ACCENT__;display:flex;
-align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem;background:#3a3b42;z-index:1}
+align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem;background:#222424;z-index:1}
 .body{padding:14px 16px 4px}
 .state{letter-spacing:.22em;text-transform:uppercase;font-size:.64rem;font-weight:700}
 .sym{font-size:1.5rem;font-weight:700;line-height:1.15;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

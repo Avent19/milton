@@ -31,3 +31,46 @@ HISTORY = [("2026-11-26 14:31", "NVDA", "buy", -25.00, 0.1, 0.0, 441.20),
            ("2026-11-26 14:05", "AMD", "buy", -25.00, 0.1, 0.0, 466.20),
            ("2026-11-26 13:40", "PLTR", "buy", -10.00, 0.1, 0.0, 491.20)]
 EQUITY = [500 + 1.8 * math.sin(i / 3) + i * 0.0 - (0.0 if i < 40 else (i - 40) * 0.03) for i in range(60)]
+
+# ---- Milton's Brain page (all made-up until the real paper trader and learner exist) ----
+IS_SAMPLE = True        # while True, the Brain page marks its cards "Sample data". Flip to False when the data is real.
+PRACTICE_GOAL = 20      # closed practice trades before the practice phase is over
+
+EXIT_PLANS = [  # name, take profit %, stop loss %, time limit. Milton tries several and compares them; "Balanced" = the settings defaults.
+    ("Tight and fast", 1.0, 0.5, "30 min"),
+    ("Quick scalp", 1.5, 0.75, "1 h"),
+    ("Balanced", 2.0, 1.0, "2 h"),
+    ("Patient", 3.0, 1.5, "4 h"),
+    ("Wide swing", 5.0, 2.5, "Until the close"),
+]
+
+PRACTICE_LOG = [  # newest first: closed, symbol, exit plan, entry, exit, return %, why it closed, lesson
+    ("Nov 25, 13:12", "KO", "Balanced", 62.77, 62.14, -1.0, "stop loss",
+     "A weak signal on low volume drifted down to the stop. One loss proves little; keep watching this pattern."),
+    ("Nov 25, 11:02", "TSLA", "Balanced", 248.80, 253.78, 2.0, "take profit",
+     "Hit the 2% target inside two hours. One win says almost nothing, so Milton keeps all exit plans in the mix."),
+    ("Nov 24, 15:50", "JPM", "Patient", 223.99, 224.89, 0.4, "closed before the bell",
+     "Never reached the target or the stop, so it was closed before the market closed. Small gain."),
+]
+
+FACTORS = [  # group, [(what was true when he bought, effect on a trade's return in %, uncertainty +/- %)]
+    ("Stock signals", [
+        ("Rated a strong setup", 0.0, 20.4), ("Rated volatile", -10.6, 19.0), ("Unusually high volume (2x or more)", -9.4, 18.5),
+        ("Higher score", -0.7, 20.2), ("Sector is rising", 4.9, 19.9)]),
+    ("Momentum", [
+        ("Gapped up at the open", -4.0, 19.4), ("Bought in the first hour", -6.5, 19.4), ("Near the high of the day", -0.7, 20.4),
+        ("Already up 3% or more today", 0.0, 20.4), ("Rising in the last hour", -0.4, 18.8)]),
+    ("Market context", [
+        ("Market (SPY) is rising", -10.6, 19.0), ("Market is falling", -5.2, 19.8), ("News in the last two hours", -0.7, 20.4)]),
+]
+
+JOURNAL = [  # newest first: when, kind, symbol, text, extra (exit plan for a buy, return % for a sell), small line
+    ("Nov 26, 14:31", "buy", "NVDA", "bought $25 at $141.50", "Balanced", "Practice trade, still learning"),
+    ("Nov 26, 14:05", "buy", "AMD", "bought $25 at $167.10", "Quick scalp", "Practice trade, still learning"),
+    ("Nov 26, 13:40", "buy", "PLTR", "bought $10 at $71.20", "Patient", "Practice trade, still learning"),
+    ("Nov 25, 13:12", "sell", "KO", "stop loss", -1.0, "Lesson saved: weak signal on low volume lost."),
+    ("Nov 25, 11:20", "alert", "", "Skipped TSLA: the two price sources disagreed by 0.9%, so no trade. Milton keeps managing open positions.", None, ""),
+    ("Nov 25, 11:02", "sell", "TSLA", "take profit", 2.0, "Lesson saved: the 2% target was reached inside two hours."),
+    ("Nov 24, 15:50", "sell", "JPM", "closed before the bell", 0.4, "Lesson saved: neither target nor stop was reached."),
+    ("Nov 24, 09:30", "system", "", "Milton opened a practice account with $500 of pretend money.", None, ""),
+]

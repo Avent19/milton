@@ -8,7 +8,7 @@ NAMES = {"Cash": "Cash", "STRONGER": "Strong setups", "VOLATILE": "Volatile", "W
 
 
 def donut(p, size=150):
-    """Ring showing how Gerbert's account is split between cash and coins."""
+    """Ring showing how Milton's account is split between cash and stocks."""
     values = {"Cash": max(p["cash"], 0.0), **{k: float(p["by_group"].get(k, 0.0)) for k in ("STRONGER", "VOLATILE", "WEAK")}}
     total = sum(values.values()) or 1.0
     r, c = 52, 2 * math.pi * 52
@@ -35,7 +35,7 @@ def donut(p, size=150):
 def equity_line(points, start, w=320, h=86):
     """Account value over time, with the starting amount as a dashed reference."""
     if len(points) < 2:
-        return f'<div class="sub" style="padding:10px 0">The account chart appears after Gerbert has been running a little while.</div>'
+        return f'<div class="sub" style="padding:10px 0">The account chart appears after Milton has been running a little while.</div>'
     lo, hi = min(min(points), start), max(max(points), start)
     pad = (hi - lo) * 0.12 or 1.0
     lo, hi = lo - pad, hi + pad
@@ -46,9 +46,9 @@ def equity_line(points, start, w=320, h=86):
     color = GOOD if points[-1] >= start else BAD
     area = f"{xs[0]:.1f},{h} {line} {xs[-1]:.1f},{h}"
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="none">'
-            f'<defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".28"/>'
+            f'<defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".18"/>'
             f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>'
-            f'<line x1="0" x2="{w}" y1="{base:.1f}" y2="{base:.1f}" stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>'
+            f'<line x1="0" x2="{w}" y1="{base:.1f}" y2="{base:.1f}" stroke="#3A3D3D" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>'
             f'<polygon points="{area}" fill="url(#eqg)"/>'
-            f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
             f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="3.2" fill="{color}"/></svg>')
