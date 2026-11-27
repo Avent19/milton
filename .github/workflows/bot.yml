@@ -7,6 +7,8 @@ name: Bot update
 # (not :00, when GitHub is busiest). The first step asks the market calendar (holidays and early closes included)
 # whether the market is really open, and every later step is skipped when it is not, which saves free minutes.
 # A manual run (the "Run workflow" button) always builds and publishes the site, but only measures if the market is open.
+# The paper trader uses a slightly wider window (until 45 minutes after the close, "trade"), so a run that GitHub starts
+# late can still close open positions instead of holding them overnight.
 on:
   schedule:
     - cron: "7,37 13-20 * * 1-5"
@@ -41,12 +43,12 @@ jobs:
         run: python run_probe.py --check
 
       - name: Install packages
-        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.gate.outputs.trade == 'true' || github.event_name == 'workflow_dispatch'
         run: pip install -r requirements-cloud.txt
 
       # Safety tests run BEFORE anything else, exactly like the memecoin bot.
       - name: Safety tests
-        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.gate.outputs.trade == 'true' || github.event_name == 'workflow_dispatch'
         run: python -m unittest discover tests
 
       # Only this step sees the API keys. A key that is not set up is simply skipped (the Data sources page says so).
@@ -57,20 +59,25 @@ jobs:
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
         run: python run_probe.py
 
-      - name: Run the bot
-        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+      # Paper trading only. The two optional free keys let Milton confirm prices with a second source before a buy
+      # (without them he uses Stooq, which needs no key).
+      - name: Run Milton (paper trader)
+        if: steps.gate.outputs.trade == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
         run: python main.py
 
       - name: Build the private website files
-        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.gate.outputs.trade == 'true' || github.event_name == 'workflow_dispatch'
         run: python build_site.py
 
       - name: Save progress
-        if: steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.gate.outputs.trade == 'true' || github.event_name == 'workflow_dispatch'
         run: bash cloud_save.sh
 
       - name: Publish to Cloudflare Pages
-        if: (steps.gate.outputs.open == 'true' || github.event_name == 'workflow_dispatch') && env.CF_TOKEN != '' && env.CF_ACCOUNT != '' && env.CF_PROJECT != ''
+        if: (steps.gate.outputs.trade == 'true' || github.event_name == 'workflow_dispatch') && env.CF_TOKEN != '' && env.CF_ACCOUNT != '' && env.CF_PROJECT != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

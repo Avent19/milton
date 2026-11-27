@@ -17,7 +17,7 @@ and open `site/index.html` to see the same look with made-up stocks.
 | `datafeeds/`, `run_probe.py` | Step 1: measures how old each free price source's quotes are, how often it works, and when it is rate-limited. Includes a market calendar (holidays, early closes) so it only runs when the market is open | New |
 | `tests/` | Tests that run in an empty temp folder with fake feeds. Run them with `python -m unittest discover tests` | New |
 | `core/io.py`, `core/http.py` | Safe file saving, web requests that retry | Unchanged |
-| `.github/workflows/bot.yml`, `cloud_save.sh`, `main.py` | Runs on GitHub, saves progress, publishes the site. `main.py` is an empty stub | New schedule (market hours) |
+| `.github/workflows/bot.yml`, `cloud_save.sh`, `main.py` | Runs on GitHub, saves progress, publishes the site. `main.py` runs Milton | New schedule (market hours) |
 
 ## Deliberately NOT copied
 The memecoin scanner, scam/security checks, DEX price verification (`pricing.py`), the pool-based `execution.py`, the
@@ -29,17 +29,17 @@ just add confusion. Their *ideas* carry over, see below.
 2. New Cloudflare Pages project with its own Access login, and its own three secrets
    (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_PAGES_PROJECT`). Never share the memecoin repo's data.
 
-## Suggested build order (one at a time)
-1. **Data**: write `scanner.py` that saves `data/watchlist.csv` (symbol, price, day %, volume, relative volume).
-   Free options: Alpaca (free account, paper trading and free IEX data, needs a free API key), or `yfinance` (no key, but
-   unofficial and delayed). Check each source's rules before relying on it.
-2. **Tests first**: copy the pattern from the memecoin `tests/test_gerbert.py`: every test runs in an empty temp folder with FAKE
-   price feeds, and after each scenario checks cash is never negative, ledger == trade list, and equity - start == realized + unrealized.
-3. **Paper trader** (`trading/paper_trader.py`): open and close positions through `execution.py`, write every move to `ledger.py`.
-4. **Risk**: wire `risk.allowed_size` into every buy and `risk.check_breaker` before every run.
-5. **Strategy**: start with something simple and explainable (e.g. opening-range breakout with a fixed stop and target).
-   Add any "learning" only after it beats a dumb baseline over many trades.
-6. **Replace `sample_data.py`** in `build_site.py` with real files.
+## Build status
+1. DONE: **Data**: `datafeeds/market_data.py` (yfinance, free, no key) + `trading/scanner.py` save `data/watchlist.csv`.
+   Free sources only. **Never Alpaca** (project rule), nothing that costs money.
+2. DONE: **Tests first**: every test runs in an empty temp folder with FAKE price feeds and checks cash is never negative,
+   ledger == trade list, and equity - start == realized + unrealized (`tests/test_paper_trader.py`, `tests/test_simulation.py`).
+3. DONE: **Paper trader** (`trading/paper_trader.py`), run by `main.py` about every 30 minutes on market days.
+4. DONE: **Risk**: `risk.allowed_size` on every buy, `risk.check_breaker` every run.
+5. DONE: **Strategy + learning** (`trading/brain.py`): buys only "Strong setup" stocks with a fresh price confirmed by a
+   second source; 5 exit plans; learns from observations (practice mode for the first 20 closed trades, then learning mode).
+6. DONE: the site reads the real files once Milton has run (`site_data.py`); until then it shows labelled sample data.
+7. NEXT: watch the first real runs on GitHub (the live price download could not be tested from the build computer).
 
 ## Lessons from the memecoin bot that matter even more for stocks
 - **Verify the price**: never trade on one unconfirmed number; reject stale quotes (check the timestamp, and that the market is open).

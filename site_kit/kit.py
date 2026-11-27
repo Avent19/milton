@@ -385,8 +385,8 @@ def header(nav, legend=False):
 
 
 def legend_tip():
-    rows = [("STRONGER", "Strong candidate"), ("VOLATILE", "Volatile, maybe"),
-            ("AVOID", "Possible scam"), ("WEAK", "Low priority")]
+    rows = [("STRONGER", "Strong setup"), ("VOLATILE", "Volatile, watch"),
+            ("AVOID", "Avoid"), ("WEAK", "Low priority")]
     items = "".join(f'<span class="r">{verdict_icon(v, 16)}<span>{t}</span></span>' for v, t in rows)
     items += f'<span class="r">{icon("bot", ACCENT, 16)}<span>Bot is holding it</span></span>'
     return f'<span class="lg" tabindex="0" role="button" aria-label="Legend"><span class="q">?</span><span class="lgbox">{items}</span></span>'

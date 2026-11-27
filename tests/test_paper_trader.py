@@ -1,0 +1,203 @@
+"""Scenario tests for the paper trader. Every test runs in an EMPTY temp folder with FAKE price feeds.
+After every scenario the money invariants are checked:
+  - cash is never negative
+  - the ledger and the trade list agree (reconcile)
+  - equity - start == realized + unrealized
+"""
+import os
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+from tests.fakes import FakeConfirm, FakeMarket, daily_bars, minute_bars
+from trading import ledger, paper_trader, settings
+
+ET = ZoneInfo("America/New_York")
+DAY = date(2026, 11, 25)
+UNI = {"AAA": ("Aaa Inc", "Tech"), "BBB": ("Bbb Corp", "Health")}
+
+
+def at(hh, mm, day=DAY):
+    return datetime(day.year, day.month, day.day, hh, mm, tzinfo=ET).astimezone(timezone.utc)
+
+
+def path_from(start_price, until, step=0.05, day=DAY, start="09:30"):
+    """Steadily rising 1-minute closes from 09:30 up to (not including) `until` (HH:MM)."""
+    h, m = (int(x) for x in until.split(":"))
+    n = (h * 60 + m) - (9 * 60 + 30)
+    return [round(start_price + i * step, 4) for i in range(n)]
+
+
+def market(until="10:30", aaa=None, bbb=None, day=DAY, extra_days=None):
+    aaa = aaa if aaa is not None else path_from(100.0, until)
+    bbb = bbb if bbb is not None else [50.0] * len(aaa)               # flat: a Weak stock, never bought
+    bars = {"AAA": minute_bars(day, aaa, volume=2000.0), "BBB": minute_bars(day, bbb, volume=2000.0),
+            "SPY": minute_bars(day, path_from(600.0, until, 0.01)[: len(aaa)], volume=9000.0)}
+    for d, extra in (extra_days or {}).items():
+        for s in bars:
+            bars[s] = pd.concat([extra[s], bars[s]]).sort_index()
+    daily = {"AAA": daily_bars(day, 100.0), "BBB": daily_bars(day, 50.0, volume=800000.0), "SPY": daily_bars(day, 600.0)}
+    return FakeMarket(bars, daily)
+
+
+class TraderTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self._old = os.getcwd()
+        os.chdir(self._tmp.name)
+        Path("data").mkdir()
+
+    def tearDown(self):
+        os.chdir(self._old)
+        self._tmp.cleanup()
+
+    def run_at(self, now, mk, confirm=None, cfg=None):
+        res = paper_trader.run(now, fetch=mk, confirm=confirm or FakeConfirm(), universe=UNI, cfg=cfg)
+        self.check_books()
+        return res
+
+    def trades(self):
+        p = Path("data/milton_trades.csv")
+        return pd.read_csv(p) if p.exists() else pd.DataFrame()
+
+    def journal(self):
+        return pd.read_csv("data/journal.csv")
+
+    def check_books(self):
+        if not Path("data/milton_ledger.csv").exists():
+            return
+        led = ledger.read()
+        self.assertGreaterEqual(led["cash_after"].min(), -0.01, "cash went negative")
+        t = self.trades()
+        if t.empty:
+            t = pd.DataFrame(columns=["id", "stake", "proceeds", "qty", "qty_open"])
+        rec = ledger.reconcile(t)
+        self.assertTrue(rec["ok"], rec["problems"])
+        if not Path("data/equity_log.csv").exists():
+            return
+        eq = pd.read_csv("data/equity_log.csv").iloc[-1]
+        start = settings.DEFAULTS["start_cash"]
+        self.assertAlmostEqual(eq["equity"] - start, eq["realized"] + eq["unrealized"], delta=0.0001)   # 6-decimal rounding
+
+
+class Basics(TraderTest):
+    def test_first_run_opens_the_account_and_buys_a_confirmed_strong_setup(self):
+        res = self.run_at(at(10, 30), market())
+        led = ledger.read()
+        self.assertEqual(led.iloc[0]["kind"], "deposit")
+        t = self.trades()
+        self.assertEqual(list(t["symbol"]), ["AAA"])                      # BBB is flat: Weak, not bought
+        self.assertEqual(t.iloc[0]["status"], "open")
+        self.assertAlmostEqual(t.iloc[0]["stake"], 25.0)
+        self.assertAlmostEqual(led.iloc[-1]["cash_after"], 475.0)
+        self.assertEqual(res["bought"], ["AAA"])
+        self.assertTrue(Path("data/watchlist.csv").exists())
+
+    def test_a_held_stock_is_not_bought_twice(self):
+        self.run_at(at(10, 30), market())
+        self.run_at(at(10, 37), market("10:37"))
+        self.assertEqual(len(self.trades()), 1)
+
+    def test_market_closed_today_writes_nothing(self):
+        res = self.run_at(at(11, 0, date(2026, 11, 26)), market())         # Thanksgiving
+        self.assertEqual(res["status"], "closed")
+        self.assertFalse(Path("data/milton_ledger.csv").exists())
+
+    def test_disabled_does_nothing(self):
+        res = self.run_at(at(10, 30), market(), cfg=dict(settings.DEFAULTS, enabled=False))
+        self.assertEqual(res["status"], "disabled")
+        self.assertEqual(self.trades().shape[0], 0)
+
+
+class DataQuality(TraderTest):
+    def test_sources_that_disagree_mean_no_buy(self):
+        self.run_at(at(10, 30), market(), confirm=FakeConfirm(default_gap=0.9))
+        self.assertTrue(self.trades().empty)
+        self.assertIn("disagree", " ".join(self.journal()["text"].astype(str)))
+
+    def test_no_second_source_means_no_buy(self):
+        self.run_at(at(10, 30), market(), confirm=FakeConfirm({"AAA": ConnectionError("down")}))
+        self.assertTrue(self.trades().empty)
+        self.assertIn("could not confirm", " ".join(self.journal()["text"].astype(str)))
+
+    def test_stale_prices_mean_no_buy(self):
+        mk = market("10:30")
+        self.run_at(at(10, 45), mk)                                         # newest bar is 15 minutes old
+        self.assertTrue(self.trades().empty)
+
+    def test_a_download_failure_is_logged_not_a_crash(self):
+        res = self.run_at(at(10, 30), FakeMarket(fail=True))
+        self.assertEqual(res["status"], "no_data")
+        self.assertIn("could not download prices", " ".join(self.journal()["text"].astype(str)))
+
+
+class Exits(TraderTest):
+    def test_take_profit_between_runs(self):
+        self.run_at(at(10, 30), market())
+        entry = self.trades().iloc[0]
+        target = entry["entry_fill"] * (1 + entry["tp"] / 100)
+        path = path_from(100.0, "10:30") + [round(106.0 + i * 0.01, 4) for i in range(30)]   # jumps 3% at 10:30
+        self.run_at(at(11, 0), market(aaa=path))
+        t = self.trades().iloc[0]
+        self.assertEqual(t["status"], "closed")
+        self.assertEqual(t["reason"], "take profit")
+        self.assertGreater(t["return_pct"], 0)
+        self.assertIsInstance(t["lesson"], str)
+        self.assertAlmostEqual(t["exit_level"], target, places=6)
+
+    def test_stop_loss_between_runs(self):
+        self.run_at(at(10, 30), market())
+        path = path_from(100.0, "10:30") + [95.0] * 30
+        self.run_at(at(11, 0), market(aaa=path))
+        t = self.trades().iloc[0]
+        self.assertEqual(t["reason"], "stop loss")
+        self.assertLess(t["return_pct"], 0)
+
+    def test_last_run_of_the_day_closes_everything(self):
+        self.run_at(at(10, 30), market())
+        flat_after = path_from(100.0, "10:30") + [103.0] * (5 * 60 + 7)        # drifts sideways until 15:37
+        self.run_at(at(15, 37), market(aaa=flat_after))
+        t = self.trades().iloc[0]
+        self.assertEqual(t["status"], "closed")
+        self.assertIn(t["reason"], {"closed before the bell", "time limit"})
+        self.assertTrue(self.trades()["status"].eq("closed").all())
+
+    def test_no_new_buys_late_in_the_day(self):
+        self.run_at(at(15, 7), market("15:07"))
+        self.assertTrue(self.trades().empty)
+
+
+class Breaker(TraderTest):
+    def test_daily_loss_limit_stops_buying(self):
+        self.run_at(at(10, 30), market())
+        eq = pd.read_csv("data/equity_log.csv")
+        eq.loc[0, "equity"] = 520.0                                        # pretend we started the day $20 higher
+        eq.to_csv("data/equity_log.csv", index=False)
+        self.run_at(at(11, 0), market("11:00", bbb=path_from(50.0, "11:00", 0.015)))   # BBB is now a strong setup
+        self.assertNotIn("BBB", list(self.trades()["symbol"]))
+        self.assertIn("daily loss limit", " ".join(self.journal()["text"].astype(str)))
+
+
+class Learning(TraderTest):
+    def test_observations_are_recorded_and_resolved(self):
+        self.run_at(at(10, 30), market())
+        files = list(Path("data/observations").glob("*.csv"))
+        self.assertEqual(len(files), 1)
+        obs = pd.read_csv(files[0])
+        self.assertEqual(set(obs["symbol"]), {"AAA", "BBB"})
+        self.assertTrue(obs["status"].eq("open").all())
+        self.run_at(at(16, 30), market("16:00"))                           # after the close: everything resolves
+        obs = pd.read_csv(files[0])
+        self.assertTrue(obs["status"].isin(["done"]).all(), obs["status"].tolist())
+
+    def test_mode_is_counted_from_closed_trades(self):
+        res = self.run_at(at(10, 30), market())
+        self.assertEqual(res["mode"], "practice")
+
+
+if __name__ == "__main__":
+    unittest.main()

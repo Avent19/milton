@@ -1,0 +1,268 @@
+"""Milton's paper trader: one run = scan, manage open positions, maybe buy, observe, learn. Pretend money only.
+
+Files it writes (all under data/, saved to GitHub by cloud_save.sh):
+  milton_ledger.csv   every pretend dollar and share (append-only)     milton_trades.csv  one row per trade
+  equity_log.csv      account value after every run                    journal.csv        what he did and why
+  watchlist.csv       the latest scan                                  observations/YYYY-MM.csv  what he watched
+"""
+import json
+from datetime import timedelta
+from pathlib import Path
+
+import pandas as pd
+
+from core.io import write_csv
+from datafeeds import market_data
+from trading import brain, clock, execution, ledger, quotes, risk, scanner, settings
+
+DATA = Path("data")
+TRADE_COLS = ["id", "symbol", "sector", "status", "mode", "plan_key", "plan", "tp", "sl", "limit_min", "why_plan",
+              "opened_at", "quote", "quote_source2", "quote2", "entry_fill", "qty", "qty_open", "stake", "spy_entry",
+              "flags", "closed_at", "exit_level", "exit_fill", "proceeds", "reason", "return_pct", "spy_exit",
+              "spy_return_pct", "held_min", "lesson"]
+JOURNAL_COLS = ["ts", "kind", "symbol", "text", "extra", "sub"]
+EQUITY_COLS = ["ts", "cash", "market_value", "equity", "realized", "unrealized", "open_positions", "mode", "halted"]
+
+
+def _read(path, cols):
+    try:
+        df = pd.read_csv(path)
+    except (OSError, ValueError, pd.errors.EmptyDataError):
+        return pd.DataFrame(columns=cols)
+    for c in cols:
+        if c not in df:
+            df[c] = None
+    return df[cols]
+
+
+def _obs_path(day):
+    return DATA / "observations" / f"{day:%Y-%m}.csv"
+
+
+class Run:
+    def __init__(self, now, cfg, fetch, confirm, universe):
+        self.now, self.cfg, self.fetch, self.confirm, self.universe = now, cfg, fetch, confirm, universe
+        self.trades = _read(DATA / "milton_trades.csv", TRADE_COLS).astype(object)   # mixed text and numbers
+        self.journal_rows = []
+        self.bought = []
+
+    # ---------- small helpers ----------
+    def say(self, kind, text, symbol="", extra="", sub=""):
+        self.journal_rows.append({"ts": clock.utc_text(self.now), "kind": kind, "symbol": symbol, "text": text,
+                                  "extra": extra, "sub": sub})
+
+    def open_trades(self):
+        return self.trades[self.trades["status"] == "open"]
+
+    def closed_count(self):
+        return int((self.trades["status"] == "closed").sum())
+
+    def last_price(self, sym):
+        b = self.md["bars"].get(sym)
+        b = b[b.index + timedelta(minutes=1) <= self.now] if b is not None else None
+        if b is None or not len(b):
+            return None, None
+        return float(b["close"].iloc[-1]), (self.now - (b.index[-1] + timedelta(minutes=1))).total_seconds()
+
+    # ---------- the run ----------
+    def go(self):
+        cfg, now = self.cfg, self.now
+        if not cfg.get("enabled", True):
+            return {"status": "disabled"}
+        if clock.session(now) is None and self.open_trades().empty:
+            return {"status": "closed"}
+        if ledger.read().empty:
+            ledger.add("deposit", float(cfg["start_cash"]), note="practice account opened", ts=clock.utc_text(now))
+            self.say("system", f"Milton opened a practice account with ${cfg['start_cash']:,.0f} of pretend money.")
+        symbols = sorted(set(self.universe) | {market_data.MARKET} | set(self.open_trades()["symbol"]))
+        try:
+            self.md = self.fetch(symbols, now)
+        except Exception as e:
+            self.say("alert", f"Milton could not download prices ({type(e).__name__}: {str(e)[:120]}). No trades this run; "
+                              "open positions are kept and checked next run.")
+            self.save()
+            return {"status": "no_data", "mode": brain.mode(self.closed_count(), cfg), "bought": []}
+
+        rows = scanner.scan(self.md, now, cfg, self.universe)
+        write_csv(scanner.watchlist_frame(rows, now), DATA / "watchlist.csv")
+        obs = self.load_obs()
+        stats = brain.factor_stats(obs)
+        self.manage_exits(stats)
+        equity = self.value()
+        halted, why = self.check_breaker(equity)
+        mode = brain.mode(self.closed_count(), cfg)
+        buy_ok, buy_why = clock.can_buy(now, cfg)
+        if halted:
+            self.say_once("alert", f"No new buys: {why}.")
+        elif buy_ok:
+            self.buy(rows, stats, brain.plan_stats(obs), mode)
+        if buy_ok:
+            obs = pd.concat([obs, pd.DataFrame(brain.observe(rows, now, cfg))], ignore_index=True)
+        obs = brain.resolve(obs, self.md["bars"], now, cfg)
+        self.save_obs(obs)
+        self.log_equity(equity, mode, halted)
+        self.save()
+        return {"status": "ran", "mode": mode, "bought": self.bought, "halted": halted, "buy_window": buy_why or "open"}
+
+    # ---------- exits ----------
+    def manage_exits(self, stats):
+        cfg, now = self.cfg, self.now
+        today = clock.market_date(now)
+        for i, t in self.open_trades().iterrows():
+            opened = pd.Timestamp(t["opened_at"], tz="UTC").to_pydatetime()
+            p = {"key": t["plan_key"], "name": t["plan"], "tp": float(t["tp"]), "sl": float(t["sl"]),
+                 "limit_min": None if pd.isna(t["limit_min"]) else float(t["limit_min"])}
+            dl = clock.deadline(opened, cfg) or opened
+            ex = brain.simulate_exit(self.md["bars"].get(t["symbol"]), opened, float(t["entry_fill"]), p, dl, now, resting_only=True)
+            if ex:
+                self.close(i, ex["price"], ex["time"], ex["reason"], stats)
+                continue
+            price, age = self.last_price(t["symbol"])
+            reason = None
+            if clock.market_date(opened) < today:
+                reason = "held overnight (a run was missed), closed at the first chance"
+            elif p["limit_min"] is not None and now >= opened + timedelta(minutes=p["limit_min"]):
+                reason = "time limit"
+            elif clock.must_flatten(now, cfg):
+                reason = "closed before the bell"
+            if reason is None:
+                continue
+            if price is None:
+                self.say("alert", f"Wanted to sell {t['symbol']} ({reason}) but there is no price. Will try again next run.",
+                         t["symbol"])
+                continue
+            note = "" if age <= cfg["max_quote_age_s"] else f" (price was {age:.0f} s old)"
+            self.close(i, price, now, reason + note, stats)
+
+    def close(self, i, level, when, reason, stats):
+        t = self.trades.loc[i]
+        sell = execution.sim_sell(float(t["qty_open"]), level, self.cfg)
+        ledger.add("sell", sell["proceeds"], -float(t["qty_open"]), trade_id=t["id"], symbol=t["symbol"], price=sell["fill_price"],
+                   fee_usd=sell["fee_usd"], impact_pct=sell["cost_pct"], note=reason, ts=clock.utc_text(self.now))
+        ret = (sell["proceeds"] / float(t["stake"]) - 1) * 100
+        spy_now, _ = self.last_price(market_data.MARKET)
+        spy_ret = (spy_now / float(t["spy_entry"]) - 1) * 100 if spy_now and pd.notna(t["spy_entry"]) and t["spy_entry"] else None
+        opened = pd.Timestamp(t["opened_at"], tz="UTC")
+        held = max(0, int((pd.Timestamp(when) - opened).total_seconds() // 60))
+        info = {"symbol": t["symbol"], "plan": t["plan"], "reason": reason, "return_pct": ret, "held_min": held,
+                "flags": json.loads(t["flags"]) if isinstance(t["flags"], str) else {}, "spy_return_pct": spy_ret}
+        text = brain.lesson(info, stats, self.closed_count() + 1, self.cfg)
+        self.trades.loc[i, ["status", "closed_at", "exit_level", "exit_fill", "proceeds", "reason", "return_pct", "spy_exit",
+                            "spy_return_pct", "held_min", "lesson", "qty_open"]] = [
+            "closed", clock.utc_text(pd.Timestamp(when).to_pydatetime()), level, sell["fill_price"], sell["proceeds"], reason,
+            round(ret, 4), spy_now, None if spy_ret is None else round(spy_ret, 4), held, text, 0.0]
+        self.say("sell", reason, t["symbol"], round(ret, 2), "Lesson saved: " + text)
+
+    # ---------- money ----------
+    def value(self):
+        cash = float(ledger.read()["cash_after"].iloc[-1])
+        mv = unreal = 0.0
+        for _, t in self.open_trades().iterrows():
+            price, _ = self.last_price(t["symbol"])
+            price = price if price is not None else float(t["entry_fill"])      # no price: value at cost, never guess up
+            v = float(t["qty_open"]) * price
+            mv += v
+            unreal += v - float(t["stake"])
+        closed = self.trades[self.trades["status"] == "closed"]
+        realized = float((pd.to_numeric(closed["proceeds"]) - pd.to_numeric(closed["stake"])).sum()) if len(closed) else 0.0
+        return {"cash": cash, "market_value": mv, "equity": cash + mv, "realized": realized, "unrealized": unreal}
+
+    def check_breaker(self, equity):
+        rec = ledger.reconcile(self.trades.rename(columns={}).fillna({"proceeds": 0.0}))
+        self.reconcile_ok = rec["ok"]
+        if not rec["ok"]:
+            self.say("alert", "The books do not balance: " + "; ".join(rec["problems"][:3]))
+        log = _read(DATA / "equity_log.csv", EQUITY_COLS)
+        self.base = risk.sizing_base(self.cfg, equity["equity"], equity["realized"], rec["ok"])
+        return risk.check_breaker(self.cfg, equity["equity"], log if len(log) else None, rec["ok"], self.base, now=self.now)
+
+    def say_once(self, kind, text):
+        old = _read(DATA / "journal.csv", JOURNAL_COLS)
+        if not len(old) or str(old["text"].iloc[-1]) != text:
+            self.say(kind, text)
+
+    # ---------- buys ----------
+    def buy(self, rows, stats, plan_summary, mode):
+        cfg = self.cfg
+        held = set(self.open_trades()["symbol"])
+        cands = [r for r in rows if r["bucket"] == "STRONGER" and r["symbol"] not in held]
+        cands.sort(key=lambda r: r["score"] + brain.bonus(r["flags"], stats, cfg), reverse=True)
+        for r in cands:
+            if len(self.bought) >= int(cfg["max_new_buys_per_run"]):
+                break
+            sym, f = r["symbol"], r["f"]
+            bad = brain.veto(r["flags"], stats, mode, cfg)
+            if bad:
+                self.say("alert", f"Skipped {sym}: what Milton has learned says {', '.join(scanner.FACTORS[k].lower() for k in bad)} hurts.", sym)
+                continue
+            if f["quote_age_s"] > cfg["max_quote_age_s"]:
+                continue
+            open_df = self.open_trades()[["symbol", "sector", "stake", "qty", "qty_open"]]
+            cash = float(ledger.read()["cash_after"].iloc[-1])
+            size, cut = risk.allowed_size(float(cfg["max_trade_usd"]), sym, r["sector"], open_df, cash, 0.0, self.base, cfg)
+            if size < float(cfg["min_trade_usd"]):
+                self.say_once("alert", f"No room for new trades ({cut or 'size too small'}).")
+                break
+            src2, p2 = None, None
+            if cfg.get("require_second_source", True):
+                try:
+                    src2, p2 = self.confirm(sym, f["price"])
+                except Exception as e:
+                    self.say("alert", f"Skipped {sym}: could not confirm the price with a second source ({str(e)[:100]}).", sym)
+                    continue
+                gap = quotes.gap_pct(f["price"], p2)
+                if gap > cfg["max_price_gap_pct"]:
+                    self.say("alert", f"Skipped {sym}: the price sources disagree by {gap:.2f}% "
+                                      f"(yfinance ${f['price']:,.2f}, {src2} ${p2:,.2f}). No trade on conflicting data.", sym)
+                    continue
+            p, why = brain.choose_plan(len(self.trades), self.closed_count(), plan_summary, cfg)
+            b = execution.sim_buy(size, f["price"], cfg)
+            tid = int(pd.to_numeric(self.trades["id"]).max()) + 1 if len(self.trades) else 1
+            ledger.add("buy", -size, b["shares"], trade_id=tid, symbol=sym, price=b["fill_price"], fee_usd=b["fee_usd"],
+                       impact_pct=b["cost_pct"], note=p["name"], ts=clock.utc_text(self.now))
+            row = {c: None for c in TRADE_COLS}
+            row.update({"id": tid, "symbol": sym, "sector": r["sector"], "status": "open", "mode": mode, "plan_key": p["key"],
+                        "plan": p["name"], "tp": p["tp"], "sl": p["sl"], "limit_min": p["limit_min"], "why_plan": why,
+                        "opened_at": clock.utc_text(f["quote_time"]), "quote": f["price"], "quote_source2": src2, "quote2": p2,
+                        "entry_fill": b["fill_price"], "qty": b["shares"], "qty_open": b["shares"], "stake": size,
+                        "spy_entry": r.get("spy_price"), "flags": json.dumps(r["flags"]), "proceeds": 0.0})
+            self.trades = pd.concat([self.trades, pd.DataFrame([row]).astype(object)], ignore_index=True)
+            self.bought.append(sym)
+            self.say("buy", f"bought ${size:,.2f} at ${b['fill_price']:,.2f}", sym, p["name"],
+                     f"{'Practice' if mode == 'practice' else 'Learning'} trade; exit plan: {why}. "
+                     f"Price {f['quote_age_s']:.0f} s old" + (f", confirmed by {src2} within {quotes.gap_pct(f['price'], p2):.2f}%." if src2 else "."))
+
+    # ---------- files ----------
+    def load_obs(self):
+        day = clock.market_date(self.now)
+        prev = (day.replace(day=1) - timedelta(days=1))
+        frames = [pd.read_csv(p) for p in {_obs_path(prev), _obs_path(day)} if p.exists()]
+        return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+    def save_obs(self, obs):
+        if obs is None or obs.empty:
+            return
+        months = pd.to_datetime(obs["date"]).dt.strftime("%Y-%m")
+        for m, part in obs.groupby(months):
+            path = DATA / "observations" / f"{m}.csv"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            write_csv(part, path)
+
+    def log_equity(self, e, mode, halted):
+        log = _read(DATA / "equity_log.csv", EQUITY_COLS)
+        row = {"ts": clock.utc_text(self.now), **{k: round(v, 6) for k, v in e.items()},
+               "open_positions": len(self.open_trades()), "mode": mode, "halted": bool(halted)}
+        write_csv(pd.concat([log, pd.DataFrame([row])], ignore_index=True)[EQUITY_COLS], DATA / "equity_log.csv")
+
+    def save(self):
+        DATA.mkdir(exist_ok=True)
+        write_csv(self.trades[TRADE_COLS], DATA / "milton_trades.csv")
+        if self.journal_rows:
+            old = _read(DATA / "journal.csv", JOURNAL_COLS)
+            write_csv(pd.concat([old, pd.DataFrame(self.journal_rows)], ignore_index=True)[JOURNAL_COLS], DATA / "journal.csv")
+
+
+def run(now, fetch=None, confirm=None, universe=None, cfg=None):
+    """One run. `fetch` and `confirm` are swapped for fakes in tests."""
+    r = Run(now, cfg or settings.load(), fetch or market_data.fetch, confirm or quotes.confirm, universe or market_data.UNIVERSE)
+    return r.go()
