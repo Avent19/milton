@@ -47,13 +47,16 @@ def page_home():
            '<label class="f">Sort<select id="f-o"><option value="overall">Best to worst</option><option value="score">Score</option>'
            '<option value="volume">Relative volume</option><option value="change">Day change</option></select></label>'
            '<label class="f rng">Min score<input type="range" id="f-s" min="0" max="100" value="0"><output id="f-s-out">0</output></label></div>')
+    chip = (f'<span class="chip" style="color:{GOOD};border-color:{GOOD}">Active</span>' if d.IS_TRADING
+            else '<span class="chip off">Not trading yet</span>')
+    tagline = "Trades on its own · pretend money" if d.IS_TRADING else "Will trade on his own · pretend money"
     done, goal, pct = practice_progress()
     prac = (f'<a class="prac" href="/brain.html"><span>Practice <b>{done} / {goal}</b> trades</span>'
             f'<span class="pb"><i style="width:{pct:.1f}%"></i></span></a>')
     a = d.ACCOUNT
     whole, cents = f"{a['equity']:,.2f}".split(".")
-    side = (f'<div class="gerb"><div class="nm2">{icon("bot", ACCENT, 26, 1.5)}{esc(BOT.upper())}</div><span class="chip" style="color:{GOOD};border-color:{GOOD}">ACTIVE</span></div>'
-            f'<div class="lab">Trades on its own · pretend money</div>{prac}'
+    side = (f'<div class="gerb"><div class="nm2">{icon("bot", ACCENT, 26, 1.5)}{esc(BOT.upper())}</div>{chip}</div>'
+            f'<div class="lab">{tagline}{sample_badge()}</div>{prac}'
             f'<div class="gcard"><div class="lab">Total portfolio value</div><div class="tpv">${whole}<small>.{cents}</small></div>'
             f'<div class="today" style="color:{GOOD}">{a["return_pct"]:+.2f}% since start</div>'
             f'<dl class="kv"><dt>Cash</dt><dd>${a["cash"]:,.2f}</dd><dt>Positions</dt><dd>${a["market_value"]:,.2f}</dd>'
@@ -73,7 +76,7 @@ def page_results():
     wins = sum(c[3] > 0 for c in d.CLOSED)
     kp = lambda label, n, sub, main=False: (f'<div class="kpi{" main" if main else ""}">'
                                             f'<span class="lab">{label}</span><div class="n">{n}</div><div class="s">{sub}</div></div>')
-    body = ('<div class="hero"><h1>How is Milton doing?</h1><p>Small samples are mostly luck. Judge him over weeks, not hours.</p></div>'
+    body = (f'<div class="hero"><h1>How is Milton doing?{sample_badge()}</h1><p>Small samples are mostly luck. Judge him over weeks, not hours.</p></div>'
             '<div class="kpis">' + kp("Account value", f"${a['equity']:,.2f}", f"{money(a['equity'] - a['start'])} since start", main=True)
             + kp("Open trades", len(d.POSITIONS), f"${a['market_value']:,.2f} market value")
             + kp("Closed trades", len(d.CLOSED), f"{wins}W / {len(d.CLOSED) - wins}L")
@@ -196,9 +199,10 @@ def page_brain(cfg=None):
     badge = sample_badge()
     done, goal, pct = practice_progress()
     mode = "Practice mode" if done < goal else "Practice complete"
+    status = '<i class="dot2"></i>Active · Small bets' if d.IS_TRADING else '<i class="dot2 off"></i>Not trading yet'
     practice = (f'<div class="card practice"><div class="pc"><h3>Practice phase{badge}</h3><span class="pl c">{mode}</span></div>'
                 f'<div class="pb"><i style="width:{pct:.1f}%"></i></div>'
-                f'<div class="pc"><b>{done} / {goal} trades</b><span><i class="dot2"></i>Active · Small bets</span></div>'
+                f'<div class="pc"><b>{done} / {goal} trades</b><span>{status}</span></div>'
                 '<p class="cap">Milton places small practice bets and writes a lesson after every closed trade.</p></div>')
     learned = []
     for group, items in d.FACTORS:
@@ -233,8 +237,10 @@ def page_brain(cfg=None):
     guard = ('<div class="card guard below"><h3>Guardrails in force</h3>' + sections
              + '<div class="callout">To change a guardrail, edit <code class="chip">data/bot_settings.json</code> in your private GitHub '
                'repository (open the file, click the pencil, change the number, click Commit). The page and Milton pick it up on the next update.</div></div>')
+    intro = (("Milton decides" if d.IS_TRADING else "Once he is trading, Milton will decide")
+             + " what to buy, how much, and when to sell, and learns from every finished trade. This page is read-only.")
     body = ('<div class="top2"><div class="hero"><div class="lab">Autopilot</div><h1>What Milton has learned.</h1>'
-            '<p>Milton decides what to buy, how much, and when to sell, and learns from every finished trade. This page is read-only.</p></div>'
+            f'<p>{intro}</p></div>'
             f'{practice}</div><div class="bgrid">{learned_card}{journal_card}</div>{log_card}{plans_card}{guard}')
     return shell("Milton's Brain", "brain", body)
 

@@ -33,6 +33,7 @@ HISTORY = [("2026-11-26 14:31", "NVDA", "buy", -25.00, 0.1, 0.0, 441.20),
 EQUITY = [500 + 1.8 * math.sin(i / 3) + i * 0.0 - (0.0 if i < 40 else (i - 40) * 0.03) for i in range(60)]
 
 # ---- Milton's Brain page (all made-up until the real paper trader and learner exist) ----
+IS_TRADING = False      # Milton does not trade yet. Pages say "Not trading yet" until the real paper trader sets this to True.
 IS_SAMPLE = True        # while True, the Brain page marks its cards "Sample data". Flip to False when the data is real.
 PRACTICE_GOAL = 20      # closed practice trades before the practice phase is over
 

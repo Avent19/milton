@@ -255,6 +255,9 @@ article.tile{background:#161717;border:1px solid #2A2C2C;border-radius:10px}
 .pill.v-WEAK{background:#222424;color:#8A8F8F;border-color:#3A3D3D}
 /* Milton panel */
 .gerb .nm2{color:#fff}
+.gerb .chip{text-transform:uppercase;white-space:nowrap}
+.chip.off{color:#A0A5A5;border-color:#3A3D3D}
+.dot2.off{background:#555959}
 .chip{background:transparent}
 .gcard{background:#161717;border:1px solid #2A2C2C;border-radius:10px}
 .tpv{color:#fff}.tpv small{color:#A0A5A5;opacity:1}
