@@ -32,6 +32,13 @@ HISTORY = [("2026-11-26 14:31", "NVDA", "buy", -25.00, 0.1, 0.0, 441.20),
            ("2026-11-26 13:40", "PLTR", "buy", -10.00, 0.1, 0.0, 491.20)]
 EQUITY = [500 + 1.8 * math.sin(i / 3) + i * 0.0 - (0.0 if i < 40 else (i - 40) * 0.03) for i in range(60)]
 
+# Made-up "Milton vs. just holding SPY" scoreboard (Results page) until real runs exist.
+_SPY = [500 * (1 + 0.0004 * i) for i in range(60)]
+SCOREBOARD = {"available": True, "since": "2026-11-24 14:37:00", "milton_line": EQUITY, "spy_line": _SPY,
+              "milton_pct": (EQUITY[-1] / EQUITY[0] - 1) * 100, "spy_pct": (_SPY[-1] / _SPY[0] - 1) * 100,
+              "trades": 3, "beat": 1, "edge": -0.3, "unc": 1.9, "verdict": "Too early to tell"}
+SCOREBOARD["diff_pts"] = SCOREBOARD["milton_pct"] - SCOREBOARD["spy_pct"]
+
 # ---- Milton's Brain page (all made-up until the real paper trader and learner exist) ----
 IS_TRADING = False      # Milton does not trade yet. Pages say "Not trading yet" until the real paper trader sets this to True.
 IS_SAMPLE = True        # while True, the Brain page marks its cards "Sample data". Flip to False when the data is real.

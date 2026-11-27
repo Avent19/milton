@@ -29,9 +29,8 @@ def check(now, output_path):
     trade, why2 = market_calendar.trade_window(now)
     print(("TRADE: " if trade else "NO TRADE: ") + why2)
     _write_output(output_path, "trade", "true" if trade else "false")
-    # Measuring the data sources takes ~2 minutes, so it runs only on the :07 run each hour (free minutes are shared
-    # with other private repositories). Milton does not need the probe to trade.
-    _write_output(output_path, "probe", "true" if ok and now.minute < 30 else "false")
+    # Milton runs once an hour, so the data-source probe (~2 minutes) runs on every run while the market is open.
+    _write_output(output_path, "probe", "true" if ok else "false")
     return ok
 
 

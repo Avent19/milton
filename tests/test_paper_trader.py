@@ -194,6 +194,11 @@ class Learning(TraderTest):
         obs = pd.read_csv(files[0])
         self.assertTrue(obs["status"].isin(["done"]).all(), obs["status"].tolist())
 
+    def test_spy_price_is_logged_every_run_for_the_scoreboard(self):
+        self.run_at(at(10, 30), market())
+        eq = pd.read_csv("data/equity_log.csv")
+        self.assertAlmostEqual(eq["spy"].iloc[-1], path_from(600.0, "10:30", 0.01)[-1])
+
     def test_mode_is_counted_from_closed_trades(self):
         res = self.run_at(at(10, 30), market())
         self.assertEqual(res["mode"], "practice")

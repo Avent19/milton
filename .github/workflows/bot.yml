@@ -3,15 +3,16 @@ name: Bot update
 # NOTE: GitHub's scheduler is not precise. A job often starts 5 to 15 minutes late, and sometimes skips.
 # That is fine for measuring data sources and for slower strategies. It is a poor fit for true minute-by-minute trading.
 #
-# Times are UTC. 13:00-20:59 UTC covers the US stock market in both winter and summer time. Runs start at :07 and :37
-# (not :00, when GitHub is busiest). The data-source probe only runs on the :07 run (once an hour) to save free minutes. The first step asks the market calendar (holidays and early closes included)
+# Times are UTC. 13:00-20:59 UTC covers the US stock market in both winter and summer time. Runs start once an hour at
+# :37 (not :00, when GitHub is busiest), to save free minutes (shared with another private repository). That gives
+# runs at 9:37 ... 15:37 New York time all year; the 15:37 run closes every position (flatten_lead_min = 60). The first step asks the market calendar (holidays and early closes included)
 # whether the market is really open, and every later step is skipped when it is not, which saves free minutes.
 # A manual run (the "Run workflow" button) always builds and publishes the site, but only measures if the market is open.
 # The paper trader uses a slightly wider window (until 45 minutes after the close, "trade"), so a run that GitHub starts
 # late can still close open positions instead of holding them overnight.
 on:
   schedule:
-    - cron: "7,37 13-20 * * 1-5"
+    - cron: "37 13-20 * * 1-5"
   workflow_dispatch:
 
 permissions:

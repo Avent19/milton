@@ -22,11 +22,10 @@ class RunProbeScriptTests(unittest.TestCase):
         self.assertFalse(run_probe.check(datetime(2026, 11, 26, 15, 0, tzinfo=timezone.utc), out))
         self.assertEqual(out.read_text(), "open=true\ntrade=true\nprobe=true\nopen=false\ntrade=false\nprobe=false\n")
 
-    def test_the_probe_runs_once_an_hour_to_save_free_minutes(self):
+    def test_the_probe_runs_on_every_hourly_run_while_open(self):
         out = self.dir / "gh_output"
-        run_probe.check(datetime(2026, 11, 25, 15, 7, tzinfo=timezone.utc), out)     # the :07 run measures
-        run_probe.check(datetime(2026, 11, 25, 15, 37, tzinfo=timezone.utc), out)    # the :37 run does not
-        self.assertEqual(out.read_text(), "open=true\ntrade=true\nprobe=true\nopen=true\ntrade=true\nprobe=false\n")
+        run_probe.check(datetime(2026, 11, 25, 15, 37, tzinfo=timezone.utc), out)
+        self.assertEqual(out.read_text(), "open=true\ntrade=true\nprobe=true\n")
 
     def test_trade_stays_true_after_the_close_so_a_late_run_can_still_close_positions(self):
         out = self.dir / "gh_output"
