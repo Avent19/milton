@@ -28,9 +28,14 @@
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).
-- GitHub runs ~14 times per market day; if the repo is private, watch the free Actions minutes (2,000/month on the free plan).
+- The repo is PRIVATE and shares the free 2,000 Actions minutes/month with Gerbert (also private, also on Actions).
+  Savings in place: the probe runs only on the :07 run (hourly); the 12-day simulation runs only on code pushes
+  (`tests.yml`), scheduled runs use MILTON_QUICK_TESTS=1. Estimate ~600-800 min/month for Milton: NOT yet measured.
+- Honest outlook told to the owner: Milton is very unlikely to beat just holding SPY after costs, and $25 bets mean
+  tiny dollars either way. Treat him as a paper experiment and learning project, not a money maker.
 - Calendar covers 2026-2027 only; add 2028 from NYSE's official list before the end of 2027.
 
 ## Next step
 Watch the first market-day runs on GitHub (Actions tab -> "Bot update"): check the "Run Milton" step log and the
-journal on the Brain page. Fix whatever the real data reveals.
+journal on the Brain page, and check real minute usage in GitHub Settings -> Billing after a few days.
+Idea offered, not built: a "Milton vs. just holding SPY" scoreboard on the Results page.

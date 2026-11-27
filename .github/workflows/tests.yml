@@ -1,0 +1,27 @@
+name: Tests
+
+# Runs the FULL test suite (including the 12-day simulation) whenever code is pushed, on any branch.
+# Data-only saves by the bot do not trigger it (GitHub never starts workflows from the bot's own pushes, and data/ is ignored).
+on:
+  push:
+    paths-ignore:
+      - "data/**"
+      - "**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-cloud.txt
+      - run: pip install -r requirements-cloud.txt
+      - run: python -m unittest discover tests

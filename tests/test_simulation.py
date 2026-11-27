@@ -29,6 +29,8 @@ def market_days(start, n):
     return out
 
 
+@unittest.skipIf(os.environ.get("MILTON_QUICK_TESTS") == "1",
+                 "long simulation: runs on every code change (tests.yml), not on every scheduled run, to save free minutes")
 class LongRun(TraderTest):
     def test_twelve_days(self):
         rng = np.random.default_rng(7)

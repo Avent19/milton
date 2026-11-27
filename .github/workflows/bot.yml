@@ -4,7 +4,7 @@ name: Bot update
 # That is fine for measuring data sources and for slower strategies. It is a poor fit for true minute-by-minute trading.
 #
 # Times are UTC. 13:00-20:59 UTC covers the US stock market in both winter and summer time. Runs start at :07 and :37
-# (not :00, when GitHub is busiest). The first step asks the market calendar (holidays and early closes included)
+# (not :00, when GitHub is busiest). The data-source probe only runs on the :07 run (once an hour) to save free minutes. The first step asks the market calendar (holidays and early closes included)
 # whether the market is really open, and every later step is skipped when it is not, which saves free minutes.
 # A manual run (the "Run workflow" button) always builds and publishes the site, but only measures if the market is open.
 # The paper trader uses a slightly wider window (until 45 minutes after the close, "trade"), so a run that GitHub starts
@@ -46,14 +46,17 @@ jobs:
         if: steps.gate.outputs.trade == 'true' || github.event_name == 'workflow_dispatch'
         run: pip install -r requirements-cloud.txt
 
-      # Safety tests run BEFORE anything else, exactly like the memecoin bot.
+      # Safety tests run BEFORE anything else. The 30-second 12-day simulation is left out here to save free minutes;
+      # it runs on every code change instead (.github/workflows/tests.yml).
       - name: Safety tests
         if: steps.gate.outputs.trade == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          MILTON_QUICK_TESTS: "1"
         run: python -m unittest discover tests
 
       # Only this step sees the API keys. A key that is not set up is simply skipped (the Data sources page says so).
       - name: Measure the data sources
-        if: steps.gate.outputs.open == 'true'
+        if: steps.gate.outputs.probe == 'true'
         env:
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
