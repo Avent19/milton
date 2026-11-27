@@ -143,20 +143,21 @@ class GuardrailsTests(Short):
     def setUpClass(cls):
         cls.html = build_site.page_brain(dict(settings.DEFAULTS))
 
-    def test_three_named_groups(self):
+    def test_five_named_groups(self):
         heads = [htmllib.unescape(h) for h in re.findall(r'<h4 class="gh">(.*?)</h4>', self.html)]
-        self.assertEqual(heads, ["Capital & Sizing", "Exposure & Risk Limits", "Execution & Exits"])
+        self.assertEqual(heads, ["Capital & Sizing", "Exposure & Risk Limits", "Execution & Exits",
+                                 "Timing & Data Quality", "Learning"])
 
     def test_every_setting_appears_once_with_its_exact_key_underneath(self):
         for key in settings.DEFAULTS:
             self.assertEqual(self.html.count(f'<div class="ptk">{key}</div>'), 1, key)
-        self.assertEqual(len(re.findall(r'class="ptk"', self.html)), 18)
+        self.assertEqual(len(re.findall(r'class="ptk"', self.html)), len(settings.DEFAULTS))
 
     def test_groups_hold_the_right_settings(self):
         groups = re.split(r'<h4 class="gh">', self.html)[1:]
         keys = [re.findall(r'<div class="ptk">(.*?)</div>', g) for g in groups]
         self.assertEqual(keys[0], ["enabled", "start_cash", "sizing_capital", "compound_realized_pct", "max_trade_usd", "max_trade_pct"])
-        self.assertEqual(keys[1], ["max_total_exposure_pct", "max_token_exposure_usd", "max_group_exposure_pct",
+        self.assertEqual(keys[1], ["max_total_exposure_pct", "max_stock_exposure_usd", "max_group_exposure_pct",
                                    "daily_loss_limit_pct", "max_drawdown_pct", "abnormal_move_pct"])
         self.assertEqual(keys[2], ["half_spread_pct", "slippage_pct", "commission_usd", "stop_loss_pct", "take_profit_pct", "close_by"])
 

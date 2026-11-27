@@ -188,15 +188,15 @@ class BrainPageTests(Short):
         card = re.search(r"<h3>How Milton likes to sell.*?</table>", self.brain, re.S).group(0)
         row = re.search(r"<tr><td[^>]*>Balanced</td>(.*?)</tr>", card, re.S).group(1)
         cells = [text(c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-        self.assertEqual(cells[-2:], ["2", "+0.5%"])        # TSLA +2.0 and KO -1.0 in the sample log
+        self.assertEqual(cells[1:3], ["2", "+0.5%"])        # TSLA +2.0 and KO -1.0 in the sample log
         patient = re.search(r"<tr><td[^>]*>Patient</td>(.*?)</tr>", card, re.S).group(1)
-        self.assertEqual([text(c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", patient, re.S)][-2:], ["1", "+0.4%"])
+        self.assertEqual([text(c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", patient, re.S)][1:3], ["1", "+0.4%"])
 
     def test_unused_exit_plan_shows_a_dash_not_a_zero_average(self):
         card = re.search(r"<h3>How Milton likes to sell.*?</table>", self.brain, re.S).group(0)
         row = re.search(r"<tr><td[^>]*>Tight and fast</td>(.*?)</tr>", card, re.S).group(1)
         cells = [text(c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-        self.assertEqual(cells[-2:], ["0", "-"])
+        self.assertEqual(cells[1:3], ["0", "-"])
 
     # ---- layout guards (found by looking at real screenshots) ----
     def test_sidebar_progress_bar_is_a_block_so_it_has_a_height(self):

@@ -20,7 +20,12 @@ class RunProbeScriptTests(unittest.TestCase):
         out = self.dir / "gh_output"
         self.assertTrue(run_probe.check(datetime(2026, 11, 25, 15, 0, tzinfo=timezone.utc), out))
         self.assertFalse(run_probe.check(datetime(2026, 11, 26, 15, 0, tzinfo=timezone.utc), out))
-        self.assertEqual(out.read_text(), "open=true\nopen=false\n")
+        self.assertEqual(out.read_text(), "open=true\ntrade=true\nopen=false\ntrade=false\n")
+
+    def test_trade_stays_true_after_the_close_so_a_late_run_can_still_close_positions(self):
+        out = self.dir / "gh_output"
+        self.assertFalse(run_probe.check(datetime(2026, 11, 25, 21, 20, tzinfo=timezone.utc), out))   # 4:20 p.m. ET
+        self.assertEqual(out.read_text(), "open=false\ntrade=true\n")
 
     def test_check_works_without_an_output_file(self):
         self.assertFalse(run_probe.check(datetime(2026, 11, 28, 15, 0, tzinfo=timezone.utc), None))

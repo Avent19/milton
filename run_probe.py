@@ -1,6 +1,7 @@
 """Called by the GitHub workflow.
 
-    python run_probe.py --check    only answers "is the US stock market open right now?" (cheap, no packages needed)
+    python run_probe.py --check    answers "is the US stock market open right now?" (open=...) and "may the paper trader
+                                   run?" (trade=..., which lasts until 45 minutes after the close). Cheap, no packages.
     python run_probe.py            takes one measurement run IF the market is open, and does nothing otherwise
 
 Results are appended to data/quote_age_log.csv. API keys come from environment variables (GitHub secrets).
@@ -25,6 +26,9 @@ def check(now, output_path):
     ok, why = market_calendar.probe_window(now)
     print(("OPEN: " if ok else "CLOSED: ") + why)
     _write_output(output_path, "open", "true" if ok else "false")
+    trade, why2 = market_calendar.trade_window(now)
+    print(("TRADE: " if trade else "NO TRADE: ") + why2)
+    _write_output(output_path, "trade", "true" if trade else "false")
     return ok
 
 

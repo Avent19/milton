@@ -1,5 +1,5 @@
-"""The transaction ledger: an append-only record of every pretend dollar and coin that moves.
-Nothing is ever edited or deleted in it. Cash and coin quantities can always be rebuilt from it,
+"""The transaction ledger: an append-only record of every pretend dollar and share that moves.
+Nothing is ever edited or deleted in it. Cash and share quantities can always be rebuilt from it,
 and reconcile() checks it against the trade list so double-counting cannot hide."""
 from datetime import datetime, timezone
 from pathlib import Path
@@ -8,8 +8,8 @@ import pandas as pd
 
 from core.io import write_csv
 
-LEDGER = Path("data/gerbert_ledger.csv")
-COLUMNS = ["seq", "ts", "trade_id", "symbol", "kind", "cash_delta", "token_delta", "price",
+LEDGER = Path("data/milton_ledger.csv")
+COLUMNS = ["seq", "ts", "trade_id", "symbol", "kind", "cash_delta", "share_delta", "price",
            "fee_usd", "impact_pct", "cash_after", "note"]
 TOL = 0.01          # one cent
 
@@ -37,17 +37,17 @@ def read(path=None):
     return led
 
 
-def add(kind, cash_delta=0.0, token_delta=0.0, trade_id="", symbol="", price=0.0, fee_usd=0.0,
-        impact_pct=0.0, note="", path=None):
-    """Append one row. Refuses to let cash go negative."""
+def add(kind, cash_delta=0.0, share_delta=0.0, trade_id="", symbol="", price=0.0, fee_usd=0.0,
+        impact_pct=0.0, note="", path=None, ts=None):
+    """Append one row. Refuses to let cash go negative. `ts` (UTC text) defaults to now."""
     path = Path(path or LEDGER)
     old = read(path)
     cash_before = float(old["cash_after"].iloc[-1]) if len(old) else 0.0
     after = round(cash_before + cash_delta, 6)
     if after < -TOL:
         raise ValueError(f"ledger refused: cash would become ${after:,.2f}")
-    row = {"seq": len(old) + 1, "ts": _now(), "trade_id": tid(trade_id), "symbol": symbol, "kind": kind,
-           "cash_delta": round(cash_delta, 6), "token_delta": token_delta, "price": price,
+    row = {"seq": len(old) + 1, "ts": ts or _now(), "trade_id": tid(trade_id), "symbol": symbol, "kind": kind,
+           "cash_delta": round(cash_delta, 6), "share_delta": share_delta, "price": price,
            "fee_usd": round(fee_usd, 6), "impact_pct": round(impact_pct, 4), "cash_after": after, "note": note}
     path.parent.mkdir(parents=True, exist_ok=True)
     write_csv(pd.concat([old, pd.DataFrame([row])], ignore_index=True)[COLUMNS], path)
@@ -76,21 +76,21 @@ def reconcile(trades, path=None, equity_path=None):
 
     ids = set(led["trade_id"]) - {""}
     for _, r in t.iterrows():
-        trade = globals()["tid"](r.get("id"))
+        trade = tid(r.get("id"))
         sub = led[led["trade_id"] == trade]
         if sub.empty:
             problems.append(f"trade {trade} has no ledger entries")
             continue
-        coins = float(sub["token_delta"].sum())
-        if abs(coins - float(r["qty_open"])) > max(1e-9, 1e-6 * max(float(r["qty"]), 1e-12)):
-            problems.append(f"trade {trade}: ledger holds {coins:.6g} coins, trade list says {float(r['qty_open']):.6g}")
+        shares = float(sub["share_delta"].sum())
+        if abs(shares - float(r["qty_open"])) > max(1e-9, 1e-6 * max(float(r["qty"]), 1e-12)):
+            problems.append(f"trade {trade}: ledger holds {shares:.6g} shares, trade list says {float(r['qty_open']):.6g}")
         spent = -float(sub.loc[sub["kind"] == "buy", "cash_delta"].sum())
         if abs(spent - float(r["stake"])) > TOL:
             problems.append(f"trade {trade}: bought for ${spent:,.2f} in the ledger but stake is ${float(r['stake']):,.2f}")
         got = float(sub.loc[sub["kind"] == "sell", "cash_delta"].sum())
         if abs(got - float(r["proceeds"])) > TOL:
             problems.append(f"trade {trade}: ledger sale proceeds ${got:,.2f} but trade list says ${float(r['proceeds']):,.2f}")
-    for missing in ids - {globals()["tid"](x) for x in t["id"]}:
+    for missing in ids - {tid(x) for x in t.get("id", [])}:
         problems.append(f"ledger mentions trade {missing} which is not in the trade list")
 
     eq = Path(equity_path) if equity_path else None

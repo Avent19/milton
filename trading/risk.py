@@ -2,12 +2,13 @@
 
  - Bets are sized from a FIXED base (sizing_capital, default $500), never from reported equity.
    The base can only shrink when verified equity falls below it (or grow by a % of REALIZED profit if you allow it).
- - Hard caps: dollars per trade, % per trade, total exposure, one token, one chain (shared market risk).
+ - Hard caps: dollars per trade, % per trade, total exposure, one stock, one sector (shared market risk).
  - Circuit breaker: daily loss, max drawdown, abnormal equity jump, or a failed reconciliation stops all
    new buying. Drawdown / abnormal / reconcile trips stay latched until you delete data/circuit_breaker.json.
 """
 import json
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,7 @@ import pandas as pd
 from core.io import write_text
 
 BREAKER = Path("data/circuit_breaker.json")
+ET = ZoneInfo("America/New_York")
 
 
 def sizing_base(cfg, verified_equity, realized, reconcile_ok):
@@ -26,30 +28,29 @@ def sizing_base(cfg, verified_equity, realized, reconcile_ok):
 
 
 def exposures(open_df):
-    """Dollars at cost (what was paid for what is still held), by token and by chain."""
-    if open_df.empty:
-        return 0.0, {}, {}, {}
+    """Dollars at cost (what was paid for what is still held): total, by stock symbol and by sector."""
+    if open_df is None or open_df.empty:
+        return 0.0, {}, {}
     d = open_df.copy()
     d["stake"] = pd.to_numeric(d["stake"], errors="coerce").fillna(0.0)
     f = (pd.to_numeric(d["qty_open"], errors="coerce") / pd.to_numeric(d["qty"], errors="coerce")).fillna(1.0).clip(0, 1)
     d["at_cost"] = d["stake"] * f
-    by_addr = d.groupby(d["address"].astype(str).str.lower())["at_cost"].sum().to_dict()
     by_sym = d.groupby(d["symbol"].astype(str).str.upper())["at_cost"].sum().to_dict()
-    by_chain = d.groupby(d["chain"].astype(str).str.lower())["at_cost"].sum().to_dict()
-    return float(d["at_cost"].sum()), by_addr, by_sym, by_chain
+    by_sector = d.groupby(d["sector"].astype(str).str.lower())["at_cost"].sum().to_dict()
+    return float(d["at_cost"].sum()), by_sym, by_sector
 
 
-def allowed_size(want, token, open_df, cash, reserve, base, cfg):
-    """Largest bet <= want that respects EVERY limit. Returns (size, reason_if_cut)."""
-    total, by_addr, by_sym, by_chain = exposures(open_df)
-    addr, sym, chain = str(token.get("address")).lower(), str(token.get("symbol")).upper(), str(token.get("chain")).lower()
+def allowed_size(want, symbol, sector, open_df, cash, reserve, base, cfg):
+    """Largest bet <= want that respects EVERY limit. Returns (size, name_of_the_limit_that_cut_it)."""
+    total, by_sym, by_sector = exposures(open_df)
+    sym, sec = str(symbol).upper(), str(sector).lower()
     caps = {
         "dollar cap per trade": cfg["max_trade_usd"],
         "percent cap per trade": base * cfg["max_trade_pct"] / 100,
         "cash reserve": cash - reserve,
         "total exposure limit": base * cfg["max_total_exposure_pct"] / 100 - total,
-        "single token limit": cfg["max_token_exposure_usd"] - max(by_addr.get(addr, 0.0), by_sym.get(sym, 0.0)),
-        "same-chain limit": base * cfg["max_group_exposure_pct"] / 100 - by_chain.get(chain, 0.0),
+        "single stock limit": cfg["max_stock_exposure_usd"] - by_sym.get(sym, 0.0),
+        "same-sector limit": base * cfg["max_group_exposure_pct"] / 100 - by_sector.get(sec, 0.0),
     }
     reason, cap = min(caps.items(), key=lambda kv: kv[1])
     if want <= cap:
@@ -71,8 +72,9 @@ def trip(reason, kind="latched"):
     return state
 
 
-def check_breaker(cfg, equity, equity_log, reconcile_ok, base):
-    """Return (halted, reason). `equity_log` is the equity history DataFrame (before this check's row)."""
+def check_breaker(cfg, equity, equity_log, reconcile_ok, base, now=None):
+    """Return (halted, reason). `equity_log` is the equity history DataFrame (before this check's row), with UTC
+    timestamps. "Today" for the daily loss limit is the US market's date (New York time), not the UTC date."""
     state = breaker_state()
     if state.get("kind") == "latched":
         return True, f"circuit breaker tripped: {state.get('reason')} (delete data/circuit_breaker.json to resume)"
@@ -89,8 +91,10 @@ def check_breaker(cfg, equity, equity_log, reconcile_ok, base):
             if peak > 0 and (peak - equity) / peak * 100 >= cfg["max_drawdown_pct"]:
                 trip(f"drawdown of {(peak - equity) / peak * 100:.0f}% from the peak of ${peak:,.2f}")
                 return True, "circuit breaker tripped: maximum drawdown reached"
-        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        today = equity_log[equity_log["ts"].astype(str).str.startswith(day)]
+        now = now or datetime.now(timezone.utc)
+        day = now.astimezone(ET).date()
+        stamps = pd.to_datetime(equity_log["ts"], utc=True, errors="coerce")
+        today = equity_log[stamps.dt.tz_convert(ET).dt.date == day]
         if len(today):
             start_of_day = float(pd.to_numeric(today["equity"], errors="coerce").iloc[0])
             loss = start_of_day - equity

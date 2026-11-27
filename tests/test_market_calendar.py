@@ -93,5 +93,21 @@ class ProbeWindowTests(unittest.TestCase):
             mc.probe_window(datetime(2026, 11, 25, 15, 0))
 
 
+
+class TradeWindow(unittest.TestCase):
+    def utc(self, *a):
+        return datetime(*a, tzinfo=timezone.utc)
+
+    def test_open_day_from_the_open_until_45_minutes_after_the_close(self):
+        self.assertFalse(mc.trade_window(self.utc(2026, 11, 25, 14, 31))[0])   # 9:31 ET
+        self.assertTrue(mc.trade_window(self.utc(2026, 11, 25, 14, 33))[0])
+        self.assertTrue(mc.trade_window(self.utc(2026, 11, 25, 21, 40))[0])    # 4:40 p.m. ET
+        self.assertFalse(mc.trade_window(self.utc(2026, 11, 25, 21, 50))[0])
+
+    def test_closed_days_and_unknown_years(self):
+        self.assertFalse(mc.trade_window(self.utc(2026, 11, 26, 16, 0))[0])
+        self.assertFalse(mc.trade_window(self.utc(2031, 3, 4, 16, 0))[0])
+
+
 if __name__ == "__main__":
     unittest.main()

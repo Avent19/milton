@@ -6,7 +6,8 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
-import sample_data as d
+import sample_data
+import site_data
 from datafeeds import probe, stats
 from site_kit import kit
 from site_kit.kit import (JS, KPI, NOW, account_card, dtable, money, pill, shell, signed, tabbed, tag_pill, vpill)
@@ -19,6 +20,7 @@ OUT = Path(__file__).resolve().parent / "site"
 DATA = Path(__file__).resolve().parent / "data"
 ORDER = ["STRONGER", "VOLATILE", "WEAK", "AVOID"]
 BOT = "Milton"
+d = sample_data          # build() swaps in the real data (site_data.load) once Milton has run
 
 
 def tile(row, held, idx):
@@ -65,8 +67,14 @@ def page_home():
             f'<p class="disc">Simulated paper trading with pretend money. Results are estimates.</p></div>')
     main = (f'<div class="stats4">{stats}</div>{bar}<p class="note">Click a card above to filter by it. Showing <b id="count">0</b> stocks.</p>'
             f'<div class="grid" id="grid">{"".join(tile(r, r[0] in held, i) for i, r in enumerate(rows))}</div>')
+    fresh = ""
+    if getattr(d, "SCANNED", ""):
+        ages = getattr(d, "AGES", None)
+        fresh = (f" Prices from yfinance, scanned {esc(d.SCANNED)} UTC"
+                 + (f"; the newest was {ages[0]:.0f} s old, the oldest {ages[1]:.0f} s." if ages else ".")
+                 + " Stocks with old prices are marked Avoid.")
     body = ('<div class="hero"><div class="lab">Watchlist</div><h1>Here is what is moving.</h1>'
-            '<p>Research aid only, not financial advice.</p></div>'
+            f'<p>Research aid only, not financial advice.{fresh}</p></div>'
             f'<div class="layout"><div>{main}</div><aside>{side}</aside></div>')
     return shell("Watchlist", "home", body, legend=True)
 
@@ -80,14 +88,14 @@ def page_results():
             '<div class="kpis">' + kp("Account value", f"${a['equity']:,.2f}", f"{money(a['equity'] - a['start'])} since start", main=True)
             + kp("Open trades", len(d.POSITIONS), f"${a['market_value']:,.2f} market value")
             + kp("Closed trades", len(d.CLOSED), f"{wins}W / {len(d.CLOSED) - wins}L")
-            + kp("Win rate", f"{wins / len(d.CLOSED) * 100:.0f}%", "Need 5+ trades") + '</div>')
+            + kp("Win rate", f"{wins / len(d.CLOSED) * 100:.0f}%" if d.CLOSED else "-", "Need 5+ trades") + '</div>')
     body += (f'<div class="r2"><div class="card">{account_card(a)}</div><div class="card"><h3>Account value over time</h3>'
              f'{equity_line(d.EQUITY, a["start"], w=900, h=230)}<p class="cap">The dashed line is the starting amount.</p></div></div>')
-    pos = [[f"<b>{s}</b>{tag_pill(sec)}", vpill(v), f"{sh:.3f}", f"${e:,.2f}", f"${l:,.2f}", signed((l / e - 1) * 100), t]
-           for s, sec, v, sh, e, l, t in d.POSITIONS]
-    closed = [[f"<b>{s}</b>", vpill(v), f"${st:,.2f}", why, signed(r), w] for s, v, st, r, why, w in d.CLOSED]
-    hist = [[t, f"<b>{s}</b>", pill(k, "g" if k == "buy" else "a"), f"{c:+,.2f}", f"{i:.1f}%", f"{f:,.3f}", f"{ca:,.2f}"] for t, s, k, c, i, f, ca in d.HISTORY]
-    body += tabbed([("open", "Open positions", (dtable(["Stock", "Signal", "Shares", "Entry", "Last", "Return", "Held"], pos, num={2, 3, 4, 5, 6}), len(pos))),
+    pos = [[f"<b>{esc(p[0])}</b>{tag_pill(p[1])}", vpill(p[2]), f"{p[3]:.3f}", f"${p[4]:,.2f}", f"${p[5]:,.2f}",
+            signed((p[5] / p[4] - 1) * 100) if p[4] else "-", esc(p[6]), esc(p[7] if len(p) > 7 else "-")] for p in d.POSITIONS]
+    closed = [[f"<b>{esc(s)}</b>", vpill(v), f"${st:,.2f}", esc(why), signed(r), esc(w)] for s, v, st, r, why, w in d.CLOSED]
+    hist = [[esc(t), f"<b>{esc(s)}</b>", pill(k, "g" if k == "buy" else "a"), f"{c:+,.2f}", f"{i:.1f}%", f"{f:,.3f}", f"{ca:,.2f}"] for t, s, k, c, i, f, ca in d.HISTORY]
+    body += tabbed([("open", "Open positions", (dtable(["Stock", "Signal", "Shares", "Entry", "Last", "Return", "Held", "Price age"], pos, num={2, 3, 4, 5, 6, 7}), len(pos))),
                     ("closed", "Closed trades", (dtable(["Stock", "Signal", "Stake", "Why it sold", "Return", "Sold"], closed, num={2, 4, 5}), len(closed))),
                     ("hist", "Trade history", (dtable(["Time", "Stock", "Type", "Cash change ($)", "Cost %", "Fee ($)", "Cash after ($)"], hist, num={3, 4, 5, 6}), len(hist)))])
     return shell("Results", "results", body)
@@ -95,27 +103,40 @@ def page_results():
 
 SETTING_GROUPS = [
     ("Capital & Sizing", ["enabled", "start_cash", "sizing_capital", "compound_realized_pct", "max_trade_usd", "max_trade_pct"]),
-    ("Exposure & Risk Limits", ["max_total_exposure_pct", "max_token_exposure_usd", "max_group_exposure_pct",
+    ("Exposure & Risk Limits", ["max_total_exposure_pct", "max_stock_exposure_usd", "max_group_exposure_pct",
                                 "daily_loss_limit_pct", "max_drawdown_pct", "abnormal_move_pct"]),
     ("Execution & Exits", ["half_spread_pct", "slippage_pct", "commission_usd", "stop_loss_pct", "take_profit_pct", "close_by"]),
+    ("Timing & Data Quality", ["flatten_lead_min", "no_new_buys_after", "max_new_buys_per_run", "min_trade_usd", "max_quote_age_s",
+                               "max_price_gap_pct", "require_second_source", "min_price", "min_avg_dollar_volume"]),
+    ("Learning", ["practice_goal", "learn_min_days", "explore_every", "max_observations_per_run"]),
 ]
 SETTING_TITLES = {
     "enabled": "Trading Enabled", "start_cash": "Starting Cash", "sizing_capital": "Sizing Capital",
     "compound_realized_pct": "Compound Realized Profit", "max_trade_usd": "Max Trade Size", "max_trade_pct": "Max Trade Size (% of Capital)",
-    "max_total_exposure_pct": "Max Total Exposure", "max_token_exposure_usd": "Max Per-Stock Exposure",
+    "max_total_exposure_pct": "Max Total Exposure", "max_stock_exposure_usd": "Max Per-Stock Exposure",
     "max_group_exposure_pct": "Max Sector Exposure", "daily_loss_limit_pct": "Daily Loss Limit", "max_drawdown_pct": "Max Drawdown",
     "abnormal_move_pct": "Abnormal Move Alert", "half_spread_pct": "Assumed Half-Spread", "slippage_pct": "Assumed Slippage",
     "commission_usd": "Commission Per Trade", "stop_loss_pct": "Stop Loss", "take_profit_pct": "Take Profit",
     "close_by": "Close All Positions By",
+    "flatten_lead_min": "Start Closing Before Deadline", "no_new_buys_after": "No New Buys After",
+    "max_new_buys_per_run": "Max New Buys Per Run", "min_trade_usd": "Smallest Trade", "max_quote_age_s": "Oldest Usable Price",
+    "max_price_gap_pct": "Max Gap Between Sources", "require_second_source": "Second Source Required", "min_price": "Minimum Stock Price",
+    "min_avg_dollar_volume": "Minimum Daily Dollar Volume", "practice_goal": "Practice Trades Before Learning",
+    "learn_min_days": "Market Days Before a Lesson Counts", "explore_every": "Keep Exploring Every Nth Trade",
+    "max_observations_per_run": "Stocks Watched Per Run",
 }
 LOSS_LIMITS = {"stop_loss_pct", "daily_loss_limit_pct", "max_drawdown_pct"}     # shown in muted red
-USD_KEYS = {"start_cash", "sizing_capital"}
+USD_KEYS = {"start_cash", "sizing_capital", "min_price", "min_avg_dollar_volume"}
 
 
 def fmt_setting(key, value):
     """A setting as text with its unit ($500.00, 60.0%, 15:50 ET). Escaped; never raises on odd values."""
-    if key == "close_by":
+    if key in ("close_by", "no_new_buys_after"):
         return esc(f"{value} ET")
+    if key == "flatten_lead_min":
+        return esc(f"{value} min")
+    if key == "max_quote_age_s":
+        return esc(f"{value} s")
     try:
         x = float(value)
     except (TypeError, ValueError):
@@ -198,21 +219,27 @@ def page_brain(cfg=None):
     cfg = settings.load() if cfg is None else cfg
     badge = sample_badge()
     done, goal, pct = practice_progress()
-    mode = "Practice mode" if done < goal else "Practice complete"
+    mode = "Practice mode" if done < goal else "Learning mode"
     status = '<i class="dot2"></i>Active · Small bets' if d.IS_TRADING else '<i class="dot2 off"></i>Not trading yet'
     practice = (f'<div class="card practice"><div class="pc"><h3>Practice phase{badge}</h3><span class="pl c">{mode}</span></div>'
                 f'<div class="pb"><i style="width:{pct:.1f}%"></i></div>'
                 f'<div class="pc"><b>{done} / {goal} trades</b><span>{status}</span></div>'
-                '<p class="cap">Milton places small practice bets and writes a lesson after every closed trade.</p></div>')
+                '<p class="cap">Milton places small practice bets and writes a lesson after every closed trade. '
+                'After the goal he switches to learning mode: he uses what his observations have proven.</p>'
+                + (f'<p class="cap">Observations: <b>{d.OBS["watched"]}</b> stocks watched, <b>{d.OBS["resolved"]}</b> '
+                   f'finished, over <b>{d.OBS["days"]}</b> market day{"" if d.OBS["days"] == 1 else "s"}.</p>' if hasattr(d, "OBS") else "")
+                + '</div>')
     learned = []
     for group, items in d.FACTORS:
         learned.append(f'<tr class="grp"><td colspan="4">{esc(group)}</td></tr>')
         for label, effect, unc in items:
             text, kind = factor_verdict(effect, unc)
-            learned.append([esc(label), effect_cell(effect), f"±{unc:.1f}", pill(text, kind)])
+            learned.append([esc(label), effect_cell(effect), "-" if unc is None else f"±{unc:.1f}", pill(text, kind)])
     learned_card = (f'<div class="card"><h3>What Milton has learned{badge}</h3>'
                     + dtable(["Factor", "Effect on a trade's return", "Uncertainty", "Verdict"], learned, num={2})
-                    + '<p class="cap">With few trades, most rows say "not sure yet". That is honest, not broken. '
+                    + '<p class="cap">Learned from his observations: stocks with each factor against stocks without it, '
+                      'on the same day, using the Balanced plan\'s result after costs. Uncertainty shows "-" until he has '
+                      'enough market days. With little evidence, most rows say "not sure yet". That is honest, not broken. '
                       'The bar shows each factor\'s effect: green to the right helps, red to the left hurts.</p></div>')
     journal = "".join(journal_item(*j) for j in d.JOURNAL)
     journal_card = f'<div class="card"><h3>Journal{badge}</h3><ul class="feed">{journal}</ul></div>'
@@ -223,10 +250,22 @@ def page_brain(cfg=None):
     else:
         log_html = '<p class="note">No practice trades yet. The first closed trade appears here with its lesson.</p>'
     log_card = f'<div class="card below"><h3>Practice log{badge}</h3>{log_html}</div>'
+    seen = getattr(d, "PLAN_OBS", {})
+
+    def observed(name):
+        s = seen.get(name)
+        if not s or s.get("mean") is None:
+            return "-"
+        unc = "" if s.get("unc") is None else f" ±{s['unc']:.2f}"
+        return f'{signed(s["mean"], "{:+.2f}%")}{unc} <span class="c2">{s["n"]} over {s["days"]} d</span>'
     plans = [[esc(name), f'<span class="c2 g">+{tp:g}%</span><span class="c2 r">-{sl:g}%</span><span class="c2">{esc(limit)}</span>',
-              str(used), signed(avg) if avg is not None else "-"] for name, tp, sl, limit, used, avg in plan_stats(d.PRACTICE_LOG, d.EXIT_PLANS)]
+              str(used), signed(avg) if avg is not None else "-", observed(name)]
+             for name, tp, sl, limit, used, avg in plan_stats(d.PRACTICE_LOG, d.EXIT_PLANS)]
     plans_card = (f'<div class="card below"><h3>How Milton likes to sell{badge}</h3>'
-                  + dtable(["Exit plan", "Take profit · stop loss · time limit", "Times used", "Average return"], plans, num={2, 3}) + '</div>')
+                  + dtable(["Exit plan", "Take profit · stop loss · time limit", "Times used", "Average return",
+                            "Observed average (watched, not traded)"], plans, num={2, 3})
+                  + '<p class="cap">"Times used" and "Average return" come from his real paper trades. The observed average comes '
+                    'from stocks he watched but did not buy, replayed minute by minute after costs.</p></div>')
     groups = [(name, [k for k in keys if k in cfg]) for name, keys in SETTING_GROUPS]
     known = {k for _, keys in SETTING_GROUPS for k in keys}
     extra = [k for k in cfg if k not in known]              # a setting nobody planned for still shows up
@@ -305,7 +344,9 @@ def page_data(summary, over, now):
 
 
 def build(out=OUT, data_dir=DATA, now=None):
+    global d
     now = now or datetime.now(timezone.utc)
+    d = site_data.load(data_dir, now) or sample_data          # real files once Milton has run, else labelled samples
     rows = stats.load_log(Path(data_dir) / "quote_age_log.csv")
     out = Path(out)
     if out.exists():

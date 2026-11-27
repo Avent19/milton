@@ -1,0 +1,126 @@
+"""Reads Milton's REAL files from data/ into the same shapes as sample_data.py, so build_site.py can show either.
+load() returns None until the paper trader has run at least once (no ledger yet); then the site shows real data only.
+Nothing here is typed in: every number is counted from a file."""
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from types import SimpleNamespace
+
+import pandas as pd
+
+from datafeeds import market_data
+from trading import brain, paper_trader, scanner, settings
+from ui.fmt import span
+
+
+def _csv(path, cols=None):
+    try:
+        df = pd.read_csv(path)
+    except (OSError, ValueError, pd.errors.EmptyDataError):
+        return pd.DataFrame(columns=cols or [])
+    return df
+
+
+def _when(ts):
+    t = pd.to_datetime(ts, utc=True, errors="coerce")
+    return "" if pd.isna(t) else t.strftime("%b %d, %H:%M")
+
+
+def _num(x, default=0.0):
+    v = pd.to_numeric(x, errors="coerce")
+    return default if pd.isna(v) else float(v)
+
+
+def load(data_dir, now=None, cfg=None):
+    data = Path(data_dir)
+    if not (data / "milton_ledger.csv").exists():
+        return None
+    now = now or datetime.now(timezone.utc)
+    cfg = cfg or settings.load()
+    trades = _csv(data / "milton_trades.csv", paper_trader.TRADE_COLS)
+    for c in paper_trader.TRADE_COLS:
+        if c not in trades:
+            trades[c] = None
+    led = _csv(data / "milton_ledger.csv")
+    eq = _csv(data / "equity_log.csv", paper_trader.EQUITY_COLS)
+    wl = _csv(data / "watchlist.csv")
+    jr = _csv(data / "journal.csv", paper_trader.JOURNAL_COLS)
+    obs_files = sorted((data / "observations").glob("*.csv")) if (data / "observations").exists() else []
+    obs = pd.concat([pd.read_csv(p) for p in obs_files], ignore_index=True) if obs_files else pd.DataFrame()
+
+    buckets = dict(zip(wl.get("symbol", []), wl.get("bucket", [])))
+    prices = {r["symbol"]: (r.get("price"), r.get("quote_age_s")) for _, r in wl.iterrows()} if len(wl) else {}
+    scanned = _when(wl["scanned_at"].iloc[0]) if len(wl) and "scanned_at" in wl else ""
+    ages = pd.to_numeric(wl.get("quote_age_s", pd.Series(dtype=float)), errors="coerce").dropna()
+
+    watch = []
+    for _, r in wl.iterrows():
+        if pd.isna(r.get("price")):
+            continue
+        watch.append((r["symbol"], r["name"], r["sector"], _num(r["price"]), _num(r.get("day_pct")), _num(r.get("rvol")),
+                      int(_num(r.get("score"))), r["bucket"]))
+
+    start = float(cfg["start_cash"])
+    if len(eq):
+        last = eq.iloc[-1]
+        acct = {k: _num(last[k]) for k in ("cash", "market_value", "realized", "unrealized", "equity")}
+    else:
+        cash = _num(led["cash_after"].iloc[-1]) if len(led) else start
+        acct = {"cash": cash, "market_value": 0.0, "realized": 0.0, "unrealized": 0.0, "equity": cash}
+    acct["start"] = start
+    acct["return_pct"] = (acct["equity"] / start - 1) * 100 if start else 0.0
+
+    open_t = trades[trades["status"] == "open"]
+    closed = trades[trades["status"] == "closed"].iloc[::-1]
+    positions = []
+    for _, t in open_t.iterrows():
+        last, age = prices.get(t["symbol"], (None, None))
+        last = _num(last, _num(t["entry_fill"]))
+        held = span(pd.to_datetime(t["opened_at"], utc=True).to_pydatetime(), now)
+        age_txt = "-" if age is None or pd.isna(age) else f"{_num(age):.0f} s"
+        positions.append((t["symbol"], t["sector"], buckets.get(t["symbol"], "WEAK"), _num(t["qty_open"]),
+                          _num(t["entry_fill"]), last, held, age_txt))
+    closed_rows = [(t["symbol"], buckets.get(t["symbol"], "WEAK"), _num(t["stake"]), _num(t["return_pct"]),
+                    str(t["reason"]), _when(t["closed_at"])) for _, t in closed.iterrows()]
+    history = []
+    for _, r in led.iloc[::-1].iterrows():
+        if r["kind"] == "deposit":
+            continue
+        cost = _num(r.get("impact_pct"))
+        history.append((_when(r["ts"]) + " UTC", r["symbol"], r["kind"], _num(r["cash_delta"]), cost, _num(r.get("fee_usd")),
+                        _num(r["cash_after"])))
+
+    stats = brain.factor_stats(obs)
+    factors = []
+    for group, keys in scanner.FACTOR_GROUPS:
+        items = []
+        for k in keys:
+            fx = stats[k]
+            ready = fx["unc"] is not None and fx["days"] >= cfg["learn_min_days"]
+            items.append((scanner.FACTORS[k], fx["effect"], fx["unc"] if ready else None))
+        factors.append((group, items))
+
+    ps = brain.plan_stats(obs)
+    plans = [(p["name"], p["tp"], p["sl"], brain.limit_text(p)) for p in brain._plans(cfg)]
+    plan_obs = {p["name"]: ps[p["key"]] for p in brain._plans(cfg)}
+    practice_log = [(_when(t["closed_at"]), t["symbol"], t["plan"], _num(t["entry_fill"]), _num(t["exit_fill"]),
+                     _num(t["return_pct"]), str(t["reason"]), str(t["lesson"])) for _, t in closed.iterrows()]
+    journal = []
+    for _, j in jr.iloc[::-1].head(60).iterrows():
+        extra = j.get("extra")
+        if j["kind"] == "sell":
+            extra = _num(extra)
+        journal.append((_when(j["ts"]), j["kind"], "" if pd.isna(j.get("symbol")) else str(j["symbol"]), str(j["text"]),
+                        None if pd.isna(extra) else extra, "" if pd.isna(j.get("sub")) else str(j["sub"])))
+    resolved = obs[obs["status"] == "done"] if len(obs) and "status" in obs else obs
+    n_closed = len(closed)
+    return SimpleNamespace(
+        WATCHLIST=watch, ACCOUNT=acct, POSITIONS=positions, CLOSED=closed_rows, HISTORY=history,
+        EQUITY=[_num(x) for x in eq.get("equity", [])], IS_TRADING=bool(cfg.get("enabled", True)), IS_SAMPLE=False,
+        PRACTICE_GOAL=int(cfg["practice_goal"]), EXIT_PLANS=plans, PRACTICE_LOG=practice_log, FACTORS=factors,
+        JOURNAL=journal, PLAN_OBS=plan_obs, MODE=brain.mode(n_closed, cfg), SCANNED=scanned,
+        AGES=(float(ages.min()), float(ages.max())) if len(ages) else None,
+        OBS={"watched": len(obs), "resolved": len(resolved),
+             "days": int(resolved["date"].nunique()) if len(resolved) else 0},
+        HALTED=bool(eq["halted"].iloc[-1]) if len(eq) and "halted" in eq else False,
+    )
