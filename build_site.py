@@ -12,7 +12,7 @@ from datafeeds import probe, stats
 from site_kit import kit
 from site_kit.kit import (JS, KPI, NOW, account_card, dtable, money, pill, shell, signed, tabbed, tag_pill, vpill)
 from trading import settings
-from ui.charts import equity_line
+from ui.charts import compare_lines, equity_line
 from ui.fmt import ago, esc, logo_html
 from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, icon, verdict_icon
 
@@ -89,6 +89,7 @@ def page_results():
             + kp("Open trades", len(d.POSITIONS), f"${a['market_value']:,.2f} market value")
             + kp("Closed trades", len(d.CLOSED), f"{wins}W / {len(d.CLOSED) - wins}L")
             + kp("Win rate", f"{wins / len(d.CLOSED) * 100:.0f}%" if d.CLOSED else "-", "Need 5+ trades") + '</div>')
+    body += scoreboard_card(getattr(d, "SCOREBOARD", None))
     body += (f'<div class="r2"><div class="card">{account_card(a)}</div><div class="card"><h3>Account value over time</h3>'
              f'{equity_line(d.EQUITY, a["start"], w=900, h=230)}<p class="cap">The dashed line is the starting amount.</p></div></div>')
     pos = [[f"<b>{esc(p[0])}</b>{tag_pill(p[1])}", vpill(p[2]), f"{p[3]:.3f}", f"${p[4]:,.2f}", f"${p[5]:,.2f}",
@@ -99,6 +100,36 @@ def page_results():
                     ("closed", "Closed trades", (dtable(["Stock", "Signal", "Stake", "Why it sold", "Return", "Sold"], closed, num={2, 4, 5}), len(closed))),
                     ("hist", "Trade history", (dtable(["Time", "Stock", "Type", "Cash change ($)", "Cost %", "Fee ($)", "Cash after ($)"], hist, num={3, 4, 5, 6}), len(hist)))])
     return shell("Results", "results", body)
+
+
+VERDICT_TONE = {"Ahead of SPY": "g", "Behind SPY": "r", "No clear difference": "a", "Too early to tell": "n"}
+
+
+def scoreboard_card(sb):
+    """'Milton vs. just holding SPY': the honest benchmark. Every number comes from his own files."""
+    if not sb:
+        return ""
+    head = f'<h3>Milton vs. just holding SPY{sample_badge()}</h3>'
+    kp = lambda label, n, sub: (f'<div class="kpi"><span class="lab">{label}</span><div class="n">{n}</div>'
+                                f'<div class="s">{sub}</div></div>')
+    if sb.get("available"):
+        since = esc(str(sb["since"])[:16]) + " UTC"
+        cards = (kp("Milton", signed(sb["milton_pct"], "{:+.2f}%"), f"since {since}")
+                 + kp("Just holding SPY", signed(sb["spy_pct"], "{:+.2f}%"), "same money, same moment, after buying costs")
+                 + kp("Difference", signed(sb["diff_pts"], "{:+.2f}"), "percentage points (Milton minus SPY)"))
+        chart = (compare_lines(sb["milton_line"], sb["spy_line"])
+                 + '<p class="cap">Solid green: Milton\'s account. Dashed grey: the same money put into SPY and held.</p>')
+    else:
+        cards, chart = "", '<p class="note">No SPY prices logged yet. The comparison starts with the next run.</p>'
+    edge = "-" if sb.get("edge") is None else signed(sb["edge"], "{:+.2f}")
+    unc = "" if sb.get("unc") is None else f" ±{sb['unc']:.2f}"
+    cards += kp("Trades that beat SPY", f'{sb["trades"] and sb["beat"]} of {sb["trades"]}',
+                f'average edge {edge}{unc} points a trade')
+    verdict = pill(sb["verdict"], VERDICT_TONE.get(sb["verdict"], "n"))
+    return (f'<div class="card below">{head}<div class="kpis">{cards}</div>{chart}'
+            f'<p class="cap">Verdict: {verdict} Per trade, Milton\'s return is compared with what SPY did over the same '
+            f'minutes. Under {30} closed trades the verdict is always "too early to tell"; after that it says ahead or '
+            'behind only when the average edge is bigger than its uncertainty. Most day-trading strategies end up behind.</p></div>')
 
 
 SETTING_GROUPS = [

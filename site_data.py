@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pandas as pd
 
 from datafeeds import market_data
-from trading import brain, paper_trader, scanner, settings
+from trading import benchmark, brain, paper_trader, scanner, settings
 from ui.fmt import span
 
 
@@ -123,4 +123,5 @@ def load(data_dir, now=None, cfg=None):
         OBS={"watched": len(obs), "resolved": len(resolved),
              "days": int(resolved["date"].nunique()) if len(resolved) else 0},
         HALTED=bool(eq["halted"].iloc[-1]) if len(eq) and "halted" in eq else False,
+        SCOREBOARD=benchmark.scoreboard(eq, trades, cfg),
     )

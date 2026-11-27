@@ -27,16 +27,19 @@ class Deadline(unittest.TestCase):
 
 class MustFlatten(unittest.TestCase):
     def test_the_last_scheduled_run_of_the_day_closes_everything(self):
-        # The workflow runs at :07 and :37 UTC; the last run inside the session is 15:37 ET in winter AND summer.
+        # The workflow runs hourly at :37 UTC; the last run inside the session is 15:37 ET in winter AND summer.
         self.assertTrue(clock.must_flatten(et(2026, 12, 1, 15, 37), CFG))     # winter (EST)
         self.assertTrue(clock.must_flatten(et(2026, 7, 1, 15, 37), CFG))      # summer (EDT)
 
     def test_the_run_before_it_does_not(self):
-        self.assertFalse(clock.must_flatten(et(2026, 12, 1, 15, 7), CFG))
+        self.assertFalse(clock.must_flatten(et(2026, 12, 1, 14, 37), CFG))
+
+    def test_a_late_start_of_the_last_run_still_closes_everything(self):
+        self.assertTrue(clock.must_flatten(et(2026, 12, 1, 15, 52), CFG))
 
     def test_early_close_last_run(self):
         self.assertTrue(clock.must_flatten(et(2026, 11, 27, 12, 37), CFG))
-        self.assertFalse(clock.must_flatten(et(2026, 11, 27, 12, 7), CFG))
+        self.assertFalse(clock.must_flatten(et(2026, 11, 27, 11, 37), CFG))
 
     def test_after_the_close_or_on_a_closed_day_anything_still_open_must_go(self):
         self.assertTrue(clock.must_flatten(et(2026, 11, 25, 17, 0), CFG))
@@ -52,14 +55,15 @@ class CanBuy(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("open", why)
 
-    def test_not_after_the_cutoff(self):
-        ok, why = clock.can_buy(et(2026, 11, 25, 15, 7), CFG)
+    def test_last_buying_run_is_1437_and_the_cutoff_is_the_flatten_time(self):
+        self.assertTrue(clock.can_buy(et(2026, 11, 25, 14, 37), CFG)[0])
+        ok, why = clock.can_buy(et(2026, 11, 25, 14, 51), CFG)
         self.assertFalse(ok)
-        self.assertIn("15:00", why)
+        self.assertIn("14:50", why)
 
     def test_early_close_cutoff_is_the_flatten_time(self):
-        self.assertTrue(clock.can_buy(et(2026, 11, 27, 12, 7), CFG)[0])
-        self.assertFalse(clock.can_buy(et(2026, 11, 27, 12, 21), CFG)[0])
+        self.assertTrue(clock.can_buy(et(2026, 11, 27, 11, 37), CFG)[0])
+        self.assertFalse(clock.can_buy(et(2026, 11, 27, 11, 51), CFG)[0])
 
     def test_closed_days_and_uncovered_years(self):
         self.assertFalse(clock.can_buy(et(2026, 11, 26, 11, 0), CFG)[0])

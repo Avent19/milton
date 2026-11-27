@@ -1,4 +1,4 @@
-"""A long simulation: 12 market days of random (but repeatable) fake prices, Milton run every 30 minutes like on GitHub.
+"""A long simulation: 12 market days of random (but repeatable) fake prices, Milton run hourly at :37 like on GitHub.
 Checks after EVERY run: cash never negative, ledger == trade list, equity - start == realized + unrealized.
 Checks after every day: nothing is held overnight. At the end: the practice -> learning switch happened."""
 import os
@@ -49,7 +49,7 @@ class LongRun(TraderTest):
                 intraday[s] = intraday[s][-5:]
                 history[s].append((day, closes[-1], sum(vols)))
                 price[s] = closes[-1]
-            for hh, mm in [(9, 37)] + [(h, m) for h in range(10, 16) for m in (7, 37)]:
+            for hh, mm in [(h, 37) for h in range(9, 16)]:
                 now = datetime(day.year, day.month, day.day, hh, mm, tzinfo=ET).astimezone(timezone.utc)
                 bars = {s: pd.concat(intraday[s]) for s in price}
                 daily = {s: pd.DataFrame({"open": [c for _, c, _ in history[s]], "high": [c for _, c, _ in history[s]],
@@ -72,7 +72,7 @@ class LongRun(TraderTest):
         obs = pd.concat(pd.read_csv(p) for p in Path("data/observations").glob("*.csv"))
         self.assertGreater((obs["status"] == "done").sum(), 50)
         eq = pd.read_csv("data/equity_log.csv")
-        self.assertEqual(len(eq), 12 * 13)
+        self.assertEqual(len(eq), 12 * 7)
 
 
 if __name__ == "__main__":

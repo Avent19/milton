@@ -99,7 +99,8 @@ class SiteTests(Short):
     def test_only_account_value_card_has_the_green_top_bar(self):
         html = self.pages["results.html"]
         kpis = re.findall(r'<div class="(kpi(?: main| prov)?)">', html)
-        self.assertEqual(kpis, ["kpi main", "kpi", "kpi", "kpi"])
+        self.assertEqual(kpis[:4], ["kpi main", "kpi", "kpi", "kpi"])
+        self.assertEqual(kpis.count("kpi main"), 1)                   # the SPY scoreboard cards stay plain
         for card in re.findall(r'<div class="kpi[ "].*?</div></div>', html, re.S):
             self.lacks("linear-gradient", card)
             self.lacks("style=", card)

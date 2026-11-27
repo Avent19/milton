@@ -65,9 +65,20 @@ class RealSite(Short):
         self.has("1 / 20 trades", pages["brain.html"])
         self.has("Lesson", pages["brain.html"])
 
+    def test_results_page_has_the_spy_scoreboard_with_real_numbers(self):
+        paper_trader.run(at(10, 30), fetch=market(), confirm=FakeConfirm(), universe=UNI)
+        paper_trader.run(at(11, 30), fetch=market("11:30"), confirm=FakeConfirm(), universe=UNI)
+        page = self.build(at(11, 31))["results.html"]
+        self.has("Milton vs. just holding SPY", page)
+        self.has("Too early to tell", page)
+        self.has("Just holding SPY", page)
+        self.matches(page, r"<polyline[^>]+stroke-dasharray")           # SPY drawn as a dashed second line
+
     def test_empty_folder_still_shows_labelled_sample_data(self):
         pages = self.build(at(10, 31))
         self.has("Sample data", pages["brain.html"])
+        self.has("Milton vs. just holding SPY", pages["results.html"])
+        self.matches(pages["results.html"], r"Milton vs\. just holding SPY<span class=\"pl n smp\">Sample data")
 
 
 class Fixes(Short):

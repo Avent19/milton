@@ -32,6 +32,23 @@ def donut(p, size=150):
     return f'<div class="donutwrap"><div class="mvlist">{rows}</div><div>{svg}</div></div>'
 
 
+def compare_lines(milton, spy, w=900, h=230):
+    """Milton's account value (solid green) and the same money held in SPY (dashed grey), on one scale."""
+    if len(milton) < 2 or len(spy) != len(milton):
+        return '<div class="sub" style="padding:10px 0">The comparison chart appears after a few runs.</div>'
+    lo, hi = min(min(milton), min(spy)), max(max(milton), max(spy))
+    pad = (hi - lo) * 0.12 or 1.0
+    lo, hi = lo - pad, hi + pad
+    xs = [i / (len(milton) - 1) * (w - 8) + 4 for i in range(len(milton))]
+    pts = lambda vals: " ".join(f"{x:.1f},{h - 6 - (v - lo) / (hi - lo) * (h - 12):.1f}" for x, v in zip(xs, vals))
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="none" role="img" '
+            f'aria-label="Milton compared with holding SPY">'
+            f'<polyline points="{pts(spy)}" fill="none" stroke="#8A8F8F" stroke-width="2" stroke-dasharray="5 5" '
+            f'vector-effect="non-scaling-stroke"/>'
+            f'<polyline points="{pts(milton)}" fill="none" stroke="{GOOD}" stroke-width="2" stroke-linejoin="round" '
+            f'vector-effect="non-scaling-stroke"/></svg>')
+
+
 def equity_line(points, start, w=320, h=86):
     """Account value over time, with the starting amount as a dashed reference."""
     if len(points) < 2:

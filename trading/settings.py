@@ -19,7 +19,7 @@ DEFAULTS = {
     "half_spread_pct": 0.05, "slippage_pct": 0.05, "commission_usd": 0.0,
     "stop_loss_pct": 1.0, "take_profit_pct": 2.0, "close_by": "15:50",   # flat before the close (US Eastern time)
     # ---- added for the real paper trader. Starting points chosen when the trader was built; change them freely. ----
-    "flatten_lead_min": 30,          # start closing everything this many minutes before the deadline (runs are ~30 min apart)
+    "flatten_lead_min": 60,          # start closing everything this many minutes before the deadline (runs are 1 hour apart)
     "no_new_buys_after": "15:00",    # no new buys after this time (US Eastern)
     "max_new_buys_per_run": 2,
     "min_trade_usd": 5.0,            # a bet smaller than this is skipped

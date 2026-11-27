@@ -1,6 +1,6 @@
 """When Milton may buy, and when he must close everything.
 
-GitHub runs Milton about every 30 minutes (and sometimes late), so "close by 15:50" cannot wait for a run at 15:50:
+GitHub runs Milton once an hour at :37 (and sometimes late), so "close by 15:50" cannot wait for a run at 15:50:
 there usually isn't one. Instead he starts closing `flatten_lead_min` minutes before the deadline, so the last run of
 the day always closes everything. On early-close days (1:00 p.m.) the deadline moves to 10 minutes before the close.
 """

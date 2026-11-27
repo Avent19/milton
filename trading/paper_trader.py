@@ -21,7 +21,7 @@ TRADE_COLS = ["id", "symbol", "sector", "status", "mode", "plan_key", "plan", "t
               "flags", "closed_at", "exit_level", "exit_fill", "proceeds", "reason", "return_pct", "spy_exit",
               "spy_return_pct", "held_min", "lesson"]
 JOURNAL_COLS = ["ts", "kind", "symbol", "text", "extra", "sub"]
-EQUITY_COLS = ["ts", "cash", "market_value", "equity", "realized", "unrealized", "open_positions", "mode", "halted"]
+EQUITY_COLS = ["ts", "cash", "market_value", "equity", "realized", "unrealized", "open_positions", "mode", "halted", "spy"]
 
 
 def _read(path, cols):
@@ -251,7 +251,8 @@ class Run:
     def log_equity(self, e, mode, halted):
         log = _read(DATA / "equity_log.csv", EQUITY_COLS)
         row = {"ts": clock.utc_text(self.now), **{k: round(v, 6) for k, v in e.items()},
-               "open_positions": len(self.open_trades()), "mode": mode, "halted": bool(halted)}
+               "open_positions": len(self.open_trades()), "mode": mode, "halted": bool(halted),
+               "spy": self.last_price(market_data.MARKET)[0]}          # for the "Milton vs. just holding SPY" scoreboard
         write_csv(pd.concat([log, pd.DataFrame([row])], ignore_index=True)[EQUITY_COLS], DATA / "equity_log.csv")
 
     def save(self):
