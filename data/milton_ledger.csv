@@ -1,0 +1,4 @@
+seq,ts,trade_id,symbol,kind,cash_delta,share_delta,price,fee_usd,impact_pct,cash_after,note
+1,2026-11-27 14:36:37,,,deposit,500.0,0.0,0.0,0.0,0.0,500.0,practice account opened
+2,2026-11-27 14:36:37,1,COST,buy,-25.0,0.0228301349145552,1095.0439011230467,0.0,0.1,475.0,Tight and fast
+3,2026-11-27 14:36:37,2,JPM,buy,-25.0,0.07730530352191173,323.39307733154294,0.0,0.1,450.0,Quick scalp
