@@ -48,6 +48,16 @@
 - Price confirmation now depends on Finnhub alone (FINNHUB_KEY secret is set: it answered every request, ~20 s old).
 - pandas 3 is installed: `astype(str)` keeps blanks as blanks; use `.fillna("")` first when joining text.
 
+## Mon Nov 30: no trades - the plan crashed (fixed)
+- Every plan run (6:51 a.m. to 1:18 p.m. NY, 6 times) crashed: IndexingError in planner.py. The only observations on
+  file were Friday's old hourly-Milton rows WITHOUT an f_in_news column; the fallback empty Series did not match the
+  index. No plan -> no sprint -> no trades. The evening review worked (replayed Nov 23-30).
+- Fixed (tests first, reproduced with the real 11:52 UTC data): missing f_in_news column handled; and a SAFETY NET in
+  main.run_day: if planning crashes, planner.backup() writes a "backup plan" (default window, whole watchlist), the
+  journal says so, and the sprint still runs. On the real Nov 30 data the fixed planner gives: Midday (starting rule),
+  focus NVDA AMZN GOOGL TSLA MSFT, avoid UNH CVX, 956 headlines.
+- Lesson: test with OLD data shapes too (files written by earlier versions of Milton).
+
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).

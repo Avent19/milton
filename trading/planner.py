@@ -73,7 +73,10 @@ def run(now, cfg=None, universe=None, news_ok=True):
     # ---- when ----
     obs = _obs()
     stats = sprint.window_stats(obs, cfg)
-    news_obs = obs[pd.to_numeric(obs.get("f_in_news", pd.Series(dtype=float)), errors="coerce") == 1] if len(obs) else obs
+    if len(obs) and "f_in_news" in obs.columns:            # observations from before the news features have no column
+        news_obs = obs[pd.to_numeric(obs["f_in_news"], errors="coerce") == 1]
+    else:
+        news_obs = obs.iloc[0:0]
     news_stats = sprint.window_stats(news_obs, cfg)
     urgent_now = [f["symbol"] for f in focus if _is_urgent(f)]
     w_news, why_news = sprint.choose_window(news_stats, cfg, day)
@@ -106,6 +109,22 @@ def run(now, cfg=None, universe=None, news_ok=True):
     _journal(f"Plan for {day}: sprint in the {sprint.LABELS[window]} window ({why}). Focus: {names}."
              + (f" Avoid today (negative-sounding news): {', '.join(a['symbol'] for a in avoid)}." if avoid else "")
              + f" Based on {plan['inputs']['headlines_considered']} headlines since the last close.", now)
+    return plan
+
+
+def backup(now, cfg, reason):
+    """If planning crashes, a simple plan so the day is not lost: the default window, the whole watchlist."""
+    day = clock.market_date(now)
+    window, _ = sprint.choose_window({}, cfg, day)
+    b = sprint.bounds(window, day, cfg)
+    plan = {"date": str(day), "made_at": clock.utc_text(now), "window": window, "label": sprint.LABELS[window],
+            "start": clock.utc_text(b[0]) if b else "", "end": clock.utc_text(b[1]) if b else "", "rule": "backup plan",
+            "why": f"the normal plan crashed ({reason}), so the default window with the whole watchlist",
+            "focus": [], "avoid": [], "focus_note": "Backup plan: the whole watchlist.", "news_ok": False, "news": {},
+            "inputs": {}}
+    (DATA / "plans").mkdir(parents=True, exist_ok=True)
+    write_text(DATA / "plans" / f"{day}.json", json.dumps(plan, indent=1))
+    write_text(DATA / "day_plan.json", json.dumps(plan, indent=1))
     return plan
 
 
