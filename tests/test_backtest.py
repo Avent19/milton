@@ -87,13 +87,28 @@ class Engine(unittest.TestCase):
         res = engine.run(gap, Once("AAA", on=1, off=99, weight=0.5, stop_pct=8.0), start=0, cash=1000.0)
         self.assertAlmostEqual(res["trades"].iloc[0]["exit_fill"], 80 * (1 - COST))  # gapped below: the worse price
 
-    def test_no_trading_before_the_start_and_no_shares_on_a_missing_day(self):
+    def test_days_held_counts_trading_days_from_the_buy_to_the_sell(self):
+        p = panel({"AAA": [10.0] * 8})
+        t = engine.run(p, Once("AAA", on=1, off=4), start=0, cash=1000.0)["trades"].iloc[0]
+        self.assertEqual(p["open"].index.get_loc(t["exit_date"]) - p["open"].index.get_loc(t["entry_date"]), 3)
+        self.assertEqual(t["days_held"], 3)                                       # bought day 2, sold day 5
+
+    def test_a_buy_with_no_opening_price_expires_instead_of_waiting_with_a_stale_size(self):
         p = panel({"AAA": [10.0] * 6})
         p["open"].iloc[2, 0] = np.nan                                             # no price that morning
         res = engine.run(p, Once("AAA", on=1, off=99), start=0, cash=1000.0)
-        buy = res["fills"].iloc[0]
-        self.assertEqual((buy["side"], buy["date"]), ("buy", p["open"].index[3]))  # waits for the next real open
-        self.assertEqual(res["still_open"], ["AAA"])
+        self.assertEqual(len(res["fills"]), 0)                                    # the order did NOT linger
+        self.assertEqual(res["expired"]["symbol"].tolist(), ["AAA"])
+        self.assertEqual(res["expired"]["date"].tolist(), [p["open"].index[2]])
+
+    def test_an_expired_buy_is_placed_again_only_if_the_strategy_still_wants_it(self):
+        class Twice(Once):
+            def decide(self, i, p, held, equity):
+                return ({}, [(self.sym, self.weight)]) if i in (1, 2) and self.sym not in held else ({}, [])
+        p = panel({"AAA": [10.0] * 6})
+        p["open"].iloc[2, 0] = np.nan
+        res = engine.run(p, Twice("AAA", on=1, off=99), start=0, cash=1000.0)
+        self.assertEqual(res["fills"]["date"].tolist(), [p["open"].index[3]])   # re-decided at day 2's close
 
 
 class NoLookAhead(unittest.TestCase):

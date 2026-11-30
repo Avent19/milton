@@ -29,7 +29,9 @@ DEFAULTS = {
     "min_price": 5.0,                # cheaper stocks are marked Avoid
     "min_avg_dollar_volume": 20000000.0,   # stocks that trade less than this per day (on average) are marked Avoid
     "practice_goal": 20,             # closed trades in practice mode before Milton starts using what he learned
-    "learn_min_days": 5,             # a lesson needs evidence from at least this many different market days
+    "learn_min_days": 15,            # a lesson needs evidence from at least this many different market days
+    "proof_se": 3.5,                 # ...and an effect bigger than this many standard errors (16 factors are tested at
+                                     # once and checked every day: 2 SE / 5 days gave an 86% chance of a false lesson)
     "explore_every": 5,              # in learning mode, every 5th trade still tries a different exit plan
     "max_observations_per_run": 10,  # stocks Milton watches "on paper" each run, to learn without trading
     # ---- sprints: one 2-hour trading window a day, chosen by Milton; learning the rest of the time ----

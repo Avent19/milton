@@ -112,7 +112,7 @@ class Run:
         rows = scanner.scan(self.md, now, cfg, self.universe, news=self.news)
         write_csv(scanner.watchlist_frame(rows, now), DATA / "watchlist.csv")
         obs = self.load_obs()
-        stats = brain.factor_stats(obs)
+        stats = brain.factor_stats(obs, cfg)
         self.manage_exits(stats)
         equity = self.value()
         halted, why = self.check_breaker(equity)
@@ -121,7 +121,7 @@ class Run:
         if halted:
             self.say_once("alert", f"No new buys: {why}.")
         elif buy_ok:
-            self.buy(rows, stats, brain.plan_stats(obs), mode)
+            self.buy(rows, stats, brain.plan_stats(obs, cfg), mode)
         if self.observe:                                     # sprints skip this: the after-close review observes
             if buy_ok:
                 obs = pd.concat([obs, pd.DataFrame(brain.observe(rows, now, cfg))], ignore_index=True)

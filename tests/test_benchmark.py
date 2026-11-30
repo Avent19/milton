@@ -56,6 +56,12 @@ class PerTrade(unittest.TestCase):
         self.assertEqual(benchmark.scoreboard(eq([]), trades(behind), CFG)["verdict"], "Behind SPY")
         self.assertEqual(benchmark.scoreboard(eq([]), trades(noisy), CFG)["verdict"], "No clear difference")
 
+    def test_uncertainty_uses_the_same_3_5_standard_error_rule(self):
+        import statistics
+        ex = [1.0, -0.5, 0.25, 2.0]
+        sb = benchmark.scoreboard(eq([]), trades([(x, 0.0) for x in ex]), CFG)
+        self.assertAlmostEqual(sb["unc"], 3.5 * statistics.stdev(ex) / 2)
+
     def test_open_trades_and_trades_without_spy_are_left_out(self):
         t = pd.DataFrame([{"status": "open", "return_pct": None, "spy_return_pct": None},
                           {"status": "closed", "return_pct": 1.0, "spy_return_pct": None}])

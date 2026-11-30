@@ -62,19 +62,19 @@ class Choosing(unittest.TestCase):
         self.assertIn("not enough evidence", why)
 
     def test_the_best_cautious_window_wins_once_there_is_evidence(self):
-        stats = sprint.window_stats(self.days(8, open_r=-0.4, close_r=0.6))
+        stats = sprint.window_stats(self.days(16, open_r=-0.4, close_r=0.6))
         self.assertAlmostEqual(stats["close"]["mean"], 0.6, places=6)
-        self.assertEqual(stats["close"]["days"], 8)
+        self.assertEqual(stats["close"]["days"], 16)
         w, why = sprint.choose_window(stats, CFG)
         self.assertEqual(w, "close")
         self.assertIn("best so far", why)
 
     def test_too_few_days_is_still_the_default(self):
-        w, _ = sprint.choose_window(sprint.window_stats(self.days(3, -0.4, 0.6)), CFG)
+        w, _ = sprint.choose_window(sprint.window_stats(self.days(14, -0.4, 0.6)), CFG)
         self.assertEqual(w, "open")
 
     def test_a_window_that_does_not_exist_today_is_never_chosen(self):
-        stats = sprint.window_stats(self.days(8, open_r=-0.4, close_r=0.6))
+        stats = sprint.window_stats(self.days(16, open_r=-0.4, close_r=0.6))
         w, _ = sprint.choose_window(stats, CFG, day=date(2026, 11, 27))            # early close: no "close" window
         self.assertIn(w, ("open", "midday"))
 

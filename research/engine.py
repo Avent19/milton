@@ -2,7 +2,9 @@
 
 Each day, in this order:
   1. OPEN   orders decided at yesterday's close are filled at today's open (sells first, then buys with the cash
-            that is really there). No open price that day (holiday for that stock, not listed yet): the order waits.
+            that is really there). A BUY is good for that one morning only: with no open price (not listed yet,
+            missing data) it expires and is logged; the strategy decides again from fresh data at the close.
+            A SELL waits for the next real open (the position must not be forgotten).
   2. DAY    stop losses work like orders waiting at a broker: if today's low reaches the stop, the position is sold
             at the stop, or at the open if the stock opened below it (the worse price).
   3. CLOSE  the account is valued at the close, then the strategy decides, using ONLY data up to today's close.
@@ -16,14 +18,14 @@ from trading import execution, settings
 CFG = dict(settings.DEFAULTS)
 
 
-def _sell(pos, price, date, reason, trades, fills):
+def _sell(pos, price, date, i, reason, trades, fills):
     s = execution.sim_sell(pos["shares"], price, CFG)
     fills.append({"date": date, "symbol": pos["symbol"], "side": "sell", "fill": s["fill_price"], "shares": pos["shares"],
                   "reason": reason})
     trades.append({"symbol": pos["symbol"], "entry_date": pos["entry_date"], "entry_fill": pos["entry_fill"],
                    "exit_date": date, "exit_fill": s["fill_price"], "stake": pos["stake"], "proceeds": s["proceeds"],
                    "return_pct": (s["proceeds"] / pos["stake"] - 1) * 100, "reason": reason,
-                   "days_held": pos["days"]})
+                   "days_held": i - pos["entry_i"]})            # trading days from the buy to the sell
     return s["proceeds"]
 
 
@@ -35,7 +37,7 @@ def run(p, strategy, start, cash=10000.0):
     last_close = p["close"].ffill().to_numpy(dtype=float)
     col = {s: j for j, s in enumerate(p["close"].columns)}
     strategy.prepare(p)
-    held, trades, fills, orders = {}, [], [], []
+    held, trades, fills, orders, expired = {}, [], [], [], []
     pend_sell, pend_buy = {}, []
     eq_out, cash_out, inv_out = [], [], []
     stop = getattr(strategy, "stop_pct", None)
@@ -46,15 +48,14 @@ def run(p, strategy, start, cash=10000.0):
             if sym not in held:
                 del pend_sell[sym]
             elif not np.isnan(px):
-                cash += _sell(held.pop(sym), px, idx[i], reason, trades, fills)
+                cash += _sell(held.pop(sym), px, idx[i], i, reason, trades, fills)
                 del pend_sell[sym]
-        waiting = []
         for sym, weight, eq in pend_buy:
             px = o[i, col[sym]]
             if sym in held:
                 continue
             if np.isnan(px):
-                waiting.append((sym, weight, eq))
+                expired.append({"date": idx[i], "symbol": sym})      # good for one morning only
                 continue
             dollars = min(weight * eq, cash)
             if dollars < 1.0:
@@ -64,17 +65,16 @@ def run(p, strategy, start, cash=10000.0):
             fills.append({"date": idx[i], "symbol": sym, "side": "buy", "fill": b["fill_price"], "shares": b["shares"],
                           "reason": ""})
             held[sym] = {"symbol": sym, "shares": b["shares"], "entry_fill": b["fill_price"], "stake": dollars,
-                         "entry_date": idx[i], "entry_i": i, "days": 0,
+                         "entry_date": idx[i], "entry_i": i,
                          "stop": b["fill_price"] * (1 - stop / 100) if stop else None}
-        pend_buy = waiting
+        pend_buy = []
         # 2. DAY: stop losses
         for sym in list(held):
             pos = held[sym]
-            pos["days"] = i - pos["entry_i"]
             j = col[sym]
             if pos["stop"] is not None and not np.isnan(lo[i, j]) and lo[i, j] <= pos["stop"]:
                 fill = min(pos["stop"], o[i, j]) if not np.isnan(o[i, j]) else pos["stop"]
-                cash += _sell(held.pop(sym), fill, idx[i], "stop loss", trades, fills)
+                cash += _sell(held.pop(sym), fill, idx[i], i, "stop loss", trades, fills)
                 pend_sell.pop(sym, None)
         # 3. CLOSE: value the account, then decide
         invested = sum(pos["shares"] * last_close[i, col[s]] for s, pos in held.items())
@@ -88,8 +88,7 @@ def run(p, strategy, start, cash=10000.0):
                 orders += [{"decided": idx[i], "symbol": s, "side": "sell", "detail": r} for s, r in sells.items()]
                 orders += [{"decided": idx[i], "symbol": s, "side": "buy", "detail": f"{w:.4f}"} for s, w in buys]
                 pend_sell.update(sells)
-                queued = {s for s, _, _ in pend_buy}             # orders still waiting for an open price stay queued
-                pend_buy += [(s, w, equity) for s, w in buys if s not in queued]
+                pend_buy = [(s, w, equity) for s, w in buys]
     out_idx = idx[start:]
     cols = ["symbol", "entry_date", "entry_fill", "exit_date", "exit_fill", "stake", "proceeds", "return_pct", "reason",
             "days_held"]
@@ -97,6 +96,7 @@ def run(p, strategy, start, cash=10000.0):
             "invested": pd.Series(inv_out, index=out_idx), "trades": pd.DataFrame(trades, columns=cols),
             "fills": pd.DataFrame(fills, columns=["date", "symbol", "side", "fill", "shares", "reason"]),
             "orders": pd.DataFrame(orders, columns=["decided", "symbol", "side", "detail"]),
+            "expired": pd.DataFrame(expired, columns=["date", "symbol"]),
             "still_open": sorted(held)}
 
 

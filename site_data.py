@@ -97,7 +97,7 @@ def load(data_dir, now=None, cfg=None):
         history.append((_when(r["ts"]) + " UTC", r["symbol"], r["kind"], _num(r["cash_delta"]), cost, _num(r.get("fee_usd")),
                         _num(r["cash_after"])))
 
-    stats = brain.factor_stats(obs)
+    stats = brain.factor_stats(obs, cfg)
     factors = []
     for group, keys in scanner.FACTOR_GROUPS:
         items = []
@@ -107,7 +107,7 @@ def load(data_dir, now=None, cfg=None):
             items.append((scanner.FACTORS[k], fx["effect"], fx["unc"] if ready else None))
         factors.append((group, items))
 
-    ps = brain.plan_stats(obs)
+    ps = brain.plan_stats(obs, cfg)
     plans = [(p["name"], p["tp"], p["sl"], brain.limit_text(p)) for p in brain._plans(cfg)]
     plan_obs = {p["name"]: ps[p["key"]] for p in brain._plans(cfg)}
     practice_log = [(_when(t["closed_at"]), t["symbol"], t["plan"], _num(t["entry_fill"]), _num(t["exit_fill"]),
@@ -131,5 +131,5 @@ def load(data_dir, now=None, cfg=None):
              "days": int(resolved["date"].nunique()) if len(resolved) else 0},
         HALTED=bool(eq["halted"].iloc[-1]) if len(eq) and "halted" in eq else False,
         SCOREBOARD=benchmark.scoreboard(eq, trades, cfg),
-        PLAN=_plan(data), WINDOW_STATS=sprint.window_stats(obs),
+        PLAN=_plan(data), WINDOW_STATS=sprint.window_stats(obs, cfg),
     )

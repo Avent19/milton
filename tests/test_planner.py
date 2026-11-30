@@ -88,7 +88,7 @@ class When(PlannerTest):
     def test_learned_evidence_about_news_stocks_beats_the_starting_rule(self):
         write_news([("AAA", (2, 5, 0), "Aaa FDA approval", 1, True), ("AAA", (2, 6, 0), "Aaa earnings beat", 1, True)])
         rows = []
-        for i in range(8):
+        for i in range(16):
             d = str(date(2026, 11, 2) + timedelta(days=i))
             for j in range(3):
                 wig = 0.05 if (i + j) % 2 else -0.05
