@@ -89,7 +89,14 @@ def run_day(now, cfg, collect, plan, sprint, review, trade_once, output=None, ma
         collect(now, cfg=cfg)
     elif ph == "plan":
         res = collect(now, cfg=cfg)
-        today_plan = plan(now, news_ok=res.get("status") == "ok", cfg=cfg)
+        try:
+            today_plan = plan(now, news_ok=res.get("status") == "ok", cfg=cfg)
+        except Exception as e:                              # a planning bug must never cost a whole trading day
+            traceback.print_exc()
+            reason = f"{type(e).__name__}: {str(e)[:120]}"
+            today_plan = planner.backup(now, cfg, reason)
+            _alert(f"Milton could not write its plan ({reason}). He uses a backup plan instead: the default "
+                   f"{today_plan['label']} window with the whole watchlist. See the GitHub Actions log.", now)
         now = time_now()                                      # planning took a while: decide with the time NOW
         if sprint_mod.phase(now, today_plan, reviewed_days(), cfg) == "sprint":
             ph = "sprint"

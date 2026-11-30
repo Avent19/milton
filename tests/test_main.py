@@ -119,5 +119,21 @@ class GeminiReview(Phases):
         self.assertEqual(alerts, [])
 
 
+class PlanCrashSafetyNet(Phases):
+    def test_a_crashing_plan_falls_back_to_a_simple_plan_and_still_sprints(self):
+        def broken_plan(now, news_ok, **kw):
+            raise ValueError("planner bug")
+        f = self.f
+        ph = main.run_day(et(9, 40), cfg=dict(settings.DEFAULTS), collect=f.collect, plan=broken_plan, sprint=f.sprint,
+                          review=f.review, trade_once=f.trade_once, output=self.out, time_now=lambda: et(9, 40))
+        self.assertEqual(ph, "sprint")
+        self.assertEqual(f.calls[-1], ("sprint", "09:35", "11:35"))             # default window, still trading
+        saved = json.loads(Path("data/day_plan.json").read_text())
+        self.assertEqual((saved["window"], saved["rule"], saved["focus"]), ("open", "backup plan", []))
+        self.assertIn("planner bug", saved["why"])
+        journal = Path("data/journal.csv").read_text()
+        self.assertIn("could not write its plan", journal)
+
+
 if __name__ == "__main__":
     unittest.main()

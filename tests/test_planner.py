@@ -106,6 +106,19 @@ class When(PlannerTest):
         self.assertIn("whole watchlist", p["focus_note"])
 
 
+class OldObservations(PlannerTest):
+    def test_observations_saved_before_the_news_features_existed_do_not_crash_the_plan(self):
+        # Nov 30: the only observations on file came from the old hourly Milton and had no f_in_news column.
+        # The plan crashed six times and Milton could not trade that day.
+        Path("data/observations").mkdir()
+        pd.DataFrame([{"date": "2026-11-27", "window": None, "bucket": "STRONGER", "r_balanced": 0.2, "f_spy_up": 1}]
+                     ).to_csv("data/observations/2026-11.csv", index=False)
+        write_news([("AAA", (2, 5, 0), "Aaa wins contract", 1, False)])
+        p = self.plan()
+        self.assertEqual(p["window"], "open")
+        self.assertEqual(p["inputs"]["news_windows"]["open"]["days"], 0)
+
+
 class Saved(PlannerTest):
     def test_plan_is_stored_by_date_and_as_todays_plan_with_its_inputs(self):
         write_news([("AAA", (2, 5, 0), "Aaa wins contract", 1, False)])
