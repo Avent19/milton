@@ -71,6 +71,13 @@
   schedule, manual click or pushes by people with write access (no pull_request/issue triggers). The owner's Gmail
   is in 7 commit authors; owner chose to accept that (option A) and to turn on GitHub's private-email settings.
 
+- Web security check (Nov 30, 20 common attacks: Next.js header, .git, Supabase, browser prices, credential stuffing,
+  open DB, Polyfill.io, SMS pumping, prompt injection, JWT, race conditions, pre-hijacking, subdomain takeover, SSRF,
+  path traversal, reset poisoning, source maps, clickjacking, open redirect, user enumeration): none apply. The site
+  is 6 static files, no external scripts, strict CSP + X-Frame-Options DENY; Milton contacts only 4 fixed hosts;
+  no AI, no accounts, no database. Owner CONFIRMED the website is behind a Cloudflare login. Owner declined (for now)
+  pinning Python package versions and GitHub actions to commit hashes (supply-chain hardening): offer again later.
+
 ## Outside review by Gemini (Dec 1) - checked against the code
 - Fixed (tests first): a full sector/stock no longer stops buying in other sectors (continue vs break); the trader
   loads ALL months of observations like the planner and site; main re-reads the clock after planning before
