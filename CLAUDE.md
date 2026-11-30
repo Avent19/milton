@@ -76,6 +76,20 @@
   news selection from 3-minute timing, computed in the review from bars; (3) headline ATTENTION (count vs. the stock's
   normal count) instead of word-count tone, once a few weeks of data/news exist to know what "normal" is.
 
+## Research: swing-strategy backtester (Dec 1) - separate from live Milton
+- `research/` (never imported by the live bot): `data.py` (10 y of adjusted daily bars via yfinance, cached in
+  data/backtest_cache/, gitignored, reused the same day), `engine.py` (decide at close T, fill at open T+1, stops fill
+  at the stop or a worse opening gap, Milton's costs both ways, every fill and every DECISION logged),
+  `strategies.py` (A: dip buyer = above 200-day avg + RSI(2) < 15, exit close > 5-day avg / 10 days / 8% stop,
+  10 x 10%; B: momentum = monthly top 5 by 6-month return, 20% each, cash when SPY < 200-day avg),
+  `report.py` (total, CAGR, worst drop, trades, win rate, avg trade, time invested, year by year, two halves split at
+  2022, verdict vs SPY AND vs equal-weight 33, survivorship + overfitting warnings), `backtest.py` (the command).
+- No-look-ahead test scrambles all prices after many cut-off days (incl. every month-end) and requires identical
+  decisions, fills and equity before each cut; two deliberate "cheater" strategies (1-day peek) must be caught.
+- Run it: GitHub Actions tab -> "Run backtest" -> Run workflow (`.github/workflows/backtest.yml`, read-only, no secrets).
+  Report on the run page + artifact "backtest-report". Not yet run on real data (this computer cannot reach Yahoo).
+- Rule agreed with the owner: fixed rules, tested once; do not tune and re-run until something looks good.
+
 ## Next step
 Watch the first full day: data/news/ filling overnight, data/plans/<date>.json at ~7 a.m., the sprint's
 "Milton (collect / plan / sprint / review)" step log (a line every 3 minutes), and the evening review in the journal.
