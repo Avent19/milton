@@ -184,7 +184,7 @@ class FullRun(unittest.TestCase):
             self.assertLess(took, 30.0)
             self.assertTrue((Path(tmp) / "report.md").exists())
             self.assertTrue((Path(tmp) / "trades_A.csv").exists())
-        for must in ("A: Buying the dip", "B: Riding the winners", "Buy & hold SPY", "Equal-weight 33", "2020", "2022",
+        for must in ("A: Buying the dip", "B: Riding the winners", "Buy & hold SPY", "Equal-weight basket", "2020", "2022",
                      "Survivorship", "BOTH halves"):
             self.assertIn(must, text)
 
@@ -271,10 +271,49 @@ class Metrics(unittest.TestCase):
         idx = pd.bdate_range("2016-01-01", periods=600)
         eq = pd.Series(np.linspace(10000, 12000, 600), index=idx)
         results = {"A": {"equity": eq, "trades": pd.DataFrame({"return_pct": [1.0]}), "invested": pd.Series(1.0, index=idx)}}
-        text = report.render(results, {"SPY": eq, "Equal-weight 33": eq}, split="2022-01-01")
+        text = report.render(results, {"SPY": eq, "Equal-weight basket": eq}, split="2022-01-01")
         self.assertIn("survivorship", text.lower())
         self.assertIn("2016", text)
         self.assertIn("SPY", text)
+
+
+class SameStocksForEveryone(unittest.TestCase):
+    """Option B (chosen by the owner): a stock that was not trading on the first day of the test is left out of the
+    strategies AND the equal-weight basket, so every contender picks from the same menu."""
+
+    def late_panel(self, n=600, listing=400):
+        rng = np.random.default_rng(4)
+        prices = {s: list(40 * np.cumprod(1 + rng.normal(0.0006, 0.02, n))) for s in "ABCD"}
+        late = list(20 * np.cumprod(1 + rng.normal(0.004, 0.03, n)))           # a late listing that soars
+        prices["LATE"] = [np.nan] * listing + late[listing:]
+        prices["SPY"] = list(300 * np.cumprod(1 + rng.normal(0.0005, 0.01, n)))
+        return panel(prices, start="2016-01-04")
+
+    def test_late_listings_are_left_out_and_spy_is_kept(self):
+        from research import backtest
+        kept, dropped = backtest.common_universe(self.late_panel(), ["A", "B", "C", "D", "LATE"], start=200)
+        self.assertEqual((kept, dropped), (["A", "B", "C", "D"], ["LATE"]))
+
+    def test_neither_the_strategies_nor_the_basket_ever_hold_the_late_listing(self):
+        from research import backtest
+        p = self.late_panel()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = backtest.run_all(p, ["A", "B", "C", "D", "LATE"], start=200, out_dir=Path(tmp))
+            for name, r in out["results"].items():
+                self.assertNotIn("LATE", set(r["fills"]["symbol"]), name)
+            basket = engine.buy_and_hold({k: v[["A", "B", "C", "D"]] for k, v in p.items()}, ["A", "B", "C", "D"], start=200)
+            pd.testing.assert_series_equal(out["benchmarks"]["Equal-weight basket"], basket, check_names=False)
+        self.assertIn("Left out", out["text"])
+        self.assertIn("LATE", out["text"])
+        self.assertIn("not trading on the first day", out["text"])
+
+    def test_nothing_left_out_says_so(self):
+        from research import backtest
+        rng = np.random.default_rng(1)
+        p = panel({s: list(40 * np.cumprod(1 + rng.normal(0.0005, 0.02, 400))) for s in ["A", "B", "SPY"]})
+        with tempfile.TemporaryDirectory() as tmp:
+            out = backtest.run_all(p, ["A", "B"], start=200, out_dir=Path(tmp))
+        self.assertIn("every stock had a price on the first day", out["text"])
 
 
 class Cache(unittest.TestCase):

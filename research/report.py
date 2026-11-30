@@ -4,8 +4,8 @@ import pandas as pd
 WARNINGS = """## Read this before trusting any number above
 - **Survivorship bias (big here):** the 33 stocks were chosen in 2026, partly because they did well (NVIDIA, AMD,
   Palantir, Eli Lilly...). Any strategy that picks from this list looks better than it would have in real time.
-  That is why "Equal-weight 33" is shown: a strategy that does not beat simply holding the same 33 stocks has no edge;
-  the list did the work.
+  That is why "Equal-weight basket" is shown: a strategy that does not beat simply holding the same stocks has no
+  edge; the list did the work. Stocks that were not trading on the first day are left out for everyone.
 - **One fixed set of rules, tested once.** Tweaking the rules after seeing these results and re-running until something
   looks good finds luck, not skill. A real edge should show up in BOTH halves of the period.
 - **Costs:** 0.05% half-spread + 0.05% slippage on every buy and every sell (0.20% a round trip), no commission.
@@ -40,13 +40,20 @@ def _pct(x, d=1):
     return "-" if x is None else f"{x:+.{d}f}%"
 
 
-def render(results, benchmarks, split="2022-01-01"):
-    """results: {name: {"equity", "trades", "invested"}}; benchmarks: {name: equity}. Returns Markdown text."""
+def render(results, benchmarks, split="2022-01-01", kept=None, left_out=None):
+    """results: {name: {"equity", "trades", "invested"}}; benchmarks: {name: equity}. Returns Markdown text.
+    `kept` / `left_out`: the stocks every contender could use, and the ones left out (not trading on day one)."""
     rows = {**{n: (r["equity"], r["trades"], r["invested"]) for n, r in results.items()},
             **{n: (e, None, None) for n, e in benchmarks.items()}}
     any_eq = next(iter(rows.values()))[0]
     lines = [f"# Swing-strategy backtest: {any_eq.index[0]:%Y-%m-%d} to {any_eq.index[-1]:%Y-%m-%d}", "",
              "Daily bars, decisions at the close, trades at the NEXT day's open. Start: $10,000 each.", "",
+             (f"**Same stocks for everyone:** {len(kept)} stocks, used by both strategies and the equal-weight basket. "
+              if kept is not None else "")
+             + (f"**Left out** (not trading on the first day of the test, so no contender may use them): "
+                f"{', '.join(left_out)}." if left_out else
+                "Nothing left out: every stock had a price on the first day of the test." if kept is not None else ""),
+             "",
              "| | Total | Per year (CAGR) | Worst drop | Trades | Win rate | Avg trade (after costs) | Time invested |",
              "|---|---|---|---|---|---|---|---|"]
     mets = {}
@@ -74,7 +81,7 @@ def render(results, benchmarks, split="2022-01-01"):
         halves[name] = (ha, hb)
         lines.append(f"| {name} | {_pct(ha)} | {_pct(hb)} |")
     lines += ["", "## Plain-English verdict", ""]
-    spy, basket = mets.get("Buy & hold SPY"), mets.get("Equal-weight 33")
+    spy, basket = mets.get("Buy & hold SPY"), mets.get("Equal-weight basket")
     for name in results:
         m = mets[name]
         bits = []
@@ -83,7 +90,7 @@ def render(results, benchmarks, split="2022-01-01"):
                         f"({_pct(m['cagr_pct'])} vs {_pct(spy['cagr_pct'])} a year)")
             bits.append(f"its worst drop was {m['max_drawdown_pct']:.0f}% vs SPY's {spy['max_drawdown_pct']:.0f}%")
         if basket:
-            bits.append(f"{'beat' if m['cagr_pct'] > basket['cagr_pct'] else 'did NOT beat'} simply holding the same 33 "
+            bits.append(f"{'beat' if m['cagr_pct'] > basket['cagr_pct'] else 'did NOT beat'} simply holding the same "
                         f"stocks ({_pct(basket['cagr_pct'])} a year)")
         if spy and name in halves and None not in halves[name] and None not in halves["Buy & hold SPY"]:
             both = all(halves[name][k] > halves["Buy & hold SPY"][k] for k in (0, 1))
