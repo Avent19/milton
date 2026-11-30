@@ -57,12 +57,19 @@ class Run:
     def closed_count(self):
         return int((self.trades["status"] == "closed").sum())
 
-    def last_price(self, sym):
+    def last_price(self, sym, at=None):
+        """(price, age in seconds) of the newest bar that had started by `at` (default: now). The age is measured
+        from the bar's START (cautious; never a time in the future)."""
+        at = at or self.now
         b = self.md["bars"].get(sym)
-        b = b[b.index + timedelta(minutes=1) <= self.now] if b is not None else None
+        b = b[b.index <= at] if b is not None else None
         if b is None or not len(b):
             return None, None
-        return float(b["close"].iloc[-1]), (self.now - (b.index[-1] + timedelta(minutes=1))).total_seconds()
+        return float(b["close"].iloc[-1]), (self.now - b.index[-1]).total_seconds()
+
+    def market_open_now(self):
+        s = clock.session(self.now)
+        return s is not None and s[0] <= self.now < s[1]
 
     # ---------- the run ----------
     def go(self):
@@ -100,7 +107,7 @@ class Run:
             obs = pd.concat([obs, pd.DataFrame(brain.observe(rows, now, cfg))], ignore_index=True)
         obs = brain.resolve(obs, self.md["bars"], now, cfg)
         self.save_obs(obs)
-        self.log_equity(equity, mode, halted)
+        self.log_equity(self.value(), mode, halted)          # after the buys, so the log matches what is really held
         self.save()
         return {"status": "ran", "mode": mode, "bought": self.bought, "halted": halted, "buy_window": buy_why or "open"}
 
@@ -127,6 +134,12 @@ class Run:
                 reason = "closed before the bell"
             if reason is None:
                 continue
+            if not self.market_open_now():
+                # A sale after the bell at the last trading price could not really happen. Keep the position and sell
+                # it at the next open (stops and targets stay active, and a gap is filled at the worse price).
+                self.say("alert", f"Could not sell {t['symbol']} ({reason}): the market had already closed when this run "
+                                  "started (GitHub started it late). It will be sold at the next open.", t["symbol"])
+                continue
             if price is None:
                 self.say("alert", f"Wanted to sell {t['symbol']} ({reason}) but there is no price. Will try again next run.",
                          t["symbol"])
@@ -140,7 +153,7 @@ class Run:
         ledger.add("sell", sell["proceeds"], -float(t["qty_open"]), trade_id=t["id"], symbol=t["symbol"], price=sell["fill_price"],
                    fee_usd=sell["fee_usd"], impact_pct=sell["cost_pct"], note=reason, ts=clock.utc_text(self.now))
         ret = (sell["proceeds"] / float(t["stake"]) - 1) * 100
-        spy_now, _ = self.last_price(market_data.MARKET)
+        spy_now, _ = self.last_price(market_data.MARKET, at=pd.Timestamp(when).to_pydatetime())   # same minutes as the trade
         spy_ret = (spy_now / float(t["spy_entry"]) - 1) * 100 if spy_now and pd.notna(t["spy_entry"]) and t["spy_entry"] else None
         opened = pd.Timestamp(t["opened_at"], tz="UTC")
         held = max(0, int((pd.Timestamp(when) - opened).total_seconds() // 60))
@@ -203,12 +216,17 @@ class Run:
             if size < float(cfg["min_trade_usd"]):
                 self.say_once("alert", f"No room for new trades ({cut or 'size too small'}).")
                 break
-            src2, p2 = None, None
+            src2, p2, age2 = None, None, None
             if cfg.get("require_second_source", True):
                 try:
-                    src2, p2 = self.confirm(sym, f["price"])
+                    src2, p2, age2 = self.confirm(sym, f["price"])
                 except Exception as e:
                     self.say("alert", f"Skipped {sym}: could not confirm the price with a second source ({str(e)[:100]}).", sym)
+                    continue
+                if age2 is None or age2 > cfg["max_quote_age_s"]:
+                    old = "has no timestamp" if age2 is None else f"was {age2:.0f} s old"
+                    self.say("alert", f"Skipped {sym}: the second price ({src2}) {old}, too old to confirm. "
+                                      "No trade on an unconfirmed price.", sym)
                     continue
                 gap = quotes.gap_pct(f["price"], p2)
                 if gap > cfg["max_price_gap_pct"]:
@@ -223,14 +241,15 @@ class Run:
             row = {c: None for c in TRADE_COLS}
             row.update({"id": tid, "symbol": sym, "sector": r["sector"], "status": "open", "mode": mode, "plan_key": p["key"],
                         "plan": p["name"], "tp": p["tp"], "sl": p["sl"], "limit_min": p["limit_min"], "why_plan": why,
-                        "opened_at": clock.utc_text(f["quote_time"]), "quote": f["price"], "quote_source2": src2, "quote2": p2,
+                        "opened_at": clock.utc_text(self.now), "quote": f["price"], "quote_source2": src2, "quote2": p2,
                         "entry_fill": b["fill_price"], "qty": b["shares"], "qty_open": b["shares"], "stake": size,
                         "spy_entry": r.get("spy_price"), "flags": json.dumps(r["flags"]), "proceeds": 0.0})
             self.trades = pd.concat([self.trades, pd.DataFrame([row]).astype(object)], ignore_index=True)
             self.bought.append(sym)
             self.say("buy", f"bought ${size:,.2f} at ${b['fill_price']:,.2f}", sym, p["name"],
                      f"{'Practice' if mode == 'practice' else 'Learning'} trade; exit plan: {why}. "
-                     f"Price {f['quote_age_s']:.0f} s old" + (f", confirmed by {src2} within {quotes.gap_pct(f['price'], p2):.2f}%." if src2 else "."))
+                     f"yfinance price at most {f['quote_age_s']:.0f} s old"
+                     + (f", confirmed by {src2} ({age2:.0f} s old) within {quotes.gap_pct(f['price'], p2):.2f}%." if src2 else "."))
 
     # ---------- files ----------
     def load_obs(self):

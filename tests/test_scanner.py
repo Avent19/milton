@@ -1,6 +1,6 @@
 """Tests for the scanner (turning 1-minute bars into the watchlist) and for parsing yfinance's download format."""
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -35,8 +35,16 @@ class Features(unittest.TestCase):
         self.assertAlmostEqual(f["range_pos"], 1.0)
         self.assertGreater(f["mom_30"], 0)
         self.assertTrue(f["above_vwap"])
-        self.assertAlmostEqual(f["quote_age_s"], 0.0)                 # the last bar (10:29) ends at 10:30
+        # The newest bar starts at 10:29. Its last trade happened somewhere between 10:29 and now (10:30), so the
+        # honest, cautious age is measured from the bar's START: 60 s. Never a time in the future.
+        self.assertAlmostEqual(f["quote_age_s"], 60.0)
+        self.assertLessEqual(f["quote_time"], at(10, 30))
         self.assertEqual(f["minutes_open"], 60)
+
+    def test_a_still_forming_bar_is_never_called_zero_seconds_old(self):
+        bars = minute_bars(DAY, rising(61), volume=2000.0)          # the 10:30 bar has only just started
+        f = scanner.features(bars, daily_bars(DAY), at(10, 30) + timedelta(seconds=37), "Tech")
+        self.assertAlmostEqual(f["quote_age_s"], 37.0)
 
     def test_only_todays_regular_session_bars_count(self):
         y = minute_bars(date(2026, 11, 24), [50.0] * 30, volume=99999.0)

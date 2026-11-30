@@ -29,6 +29,18 @@
 - Results page: "Milton vs. just holding SPY" scoreboard (`trading/benchmark.py`): account vs. SPY bought at the same
   moment (with buying costs), and per-trade edge vs. SPY. "Too early to tell" under 30 trades.
 
+## First real day (Fri Nov 27, early close) and the honesty audit (Nov 30)
+- 4 runs, 6 practice trades, books balanced (+$0.55). Milton +0.11% vs. SPY +0.40% (behind; too early to tell).
+- The 12:37 closing run started 43 min LATE (13:20 ET, after the 1 p.m. close). Found and fixed:
+  sales after the close at stale prices (now: hold, sell at the next open); "0 s old" prices from a still-forming
+  bar (now: age from the bar's start, trades stamped at the run time); SPY compared to the run time instead of the
+  exit time; first equity-log line taken before the buys; a stale second source could "confirm" a price (now must
+  be <= max_quote_age_s; Stooq dropped: HTTP 404 every request; Twelve Data's prices were ~68 min old).
+- INTC's +2.90% win happened at 12:59, after Milton's own 12:50 deadline, only because the run was late (his rules
+  give ~-0.7%). Recorded trades were NOT rewritten (append-only ledger).
+- Price confirmation now depends on Finnhub alone (FINNHUB_KEY secret is set: it answered every request, ~20 s old).
+- pandas 3 is installed: `astype(str)` keeps blanks as blanks; use `.fillna("")` first when joining text.
+
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).
@@ -41,5 +53,5 @@
 - Calendar covers 2026-2027 only; add 2028 from NYSE's official list before the end of 2027.
 
 ## Next step
-Watch the first market-day runs on GitHub (Actions tab -> "Bot update"): check the "Run Milton" step log and the
-journal on the Brain page, and check real minute usage in GitHub Settings -> Billing after a few days.
+Watch this week's runs, especially whether the 15:37 closing run starts late; if late starts are common, consider
+flatten_lead_min = 120 (the 14:37 run closes everything, 15:37 is the backup). Check minute usage in Billing.
