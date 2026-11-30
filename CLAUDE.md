@@ -91,8 +91,10 @@
   Report on the run page + artifact "backtest-report". Not yet run on real data (this computer cannot reach Yahoo).
 - Rule agreed with the owner: fixed rules, tested once; do not tune and re-run until something looks good.
 - Gemini review 2 (Dec 1): fixed days_held off-by-one (now i - entry_i at the sell); buy orders are good for ONE
-  morning (no open price -> logged in res["expired"], the strategy re-decides; sells still wait). OPEN QUESTION for the
-  owner: Equal-weight 33 leaves out late-listing stocks (PLTR, Sep 2020) because it buys on day start+1 only.
+  morning (no open price -> logged in res["expired"], the strategy re-decides; sells still wait). Owner chose option B
+  "same stocks for everyone": research/backtest.common_universe() keeps only stocks with a price on day one (close of
+  `start`, open of start+1); everything else (PLTR in a 10-year test) is left out of BOTH strategies and the basket,
+  and the report lists it. The basket is now called "Equal-weight basket" (it may hold fewer than 33).
 
 ## Next step
 Watch the first full day: data/news/ filling overnight, data/plans/<date>.json at ~7 a.m., the sprint's
