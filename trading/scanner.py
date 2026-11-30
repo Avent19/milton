@@ -75,7 +75,9 @@ def features(bars, daily, now, sector):
     ref = float(back["close"].iloc[-1]) if len(back) else opened
     typical = (day["high"] + day["low"] + day["close"]) / 3
     vwap = float((typical * day["volume"]).sum() / vol) if vol > 0 else price
-    last_end = day.index[-1] + timedelta(minutes=1)
+    # The newest bar may still be forming: its last trade happened somewhere between the bar's start and now.
+    # So the age is measured from the bar's START: cautious, and never a time in the future.
+    last_start = day.index[-1]
     return {
         "sector": sector, "price": price, "open": opened, "high": hi, "low": lo, "prev_close": prev_close,
         "day_pct": (price / prev_close - 1) * 100 if prev_close else None,
@@ -86,7 +88,7 @@ def features(bars, daily, now, sector):
         "mom_30": (price / ref - 1) * 100 if ref else 0.0,
         "vwap": vwap, "above_vwap": price > vwap,
         "avg_dollar_volume": avg_vol * prev_close if avg_vol and prev_close else None,
-        "quote_time": last_end, "quote_age_s": max(0.0, (now - last_end).total_seconds()),
+        "quote_time": last_start, "quote_age_s": max(0.0, (now - last_start).total_seconds()),
         "minutes_open": round(minutes_open),
     }
 

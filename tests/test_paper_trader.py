@@ -135,6 +135,51 @@ class DataQuality(TraderTest):
         self.assertIn("could not download prices", " ".join(self.journal()["text"].astype(str)))
 
 
+class Honesty(TraderTest):
+    def test_a_trade_is_never_stamped_in_the_future(self):
+        now = at(10, 30) + timedelta(seconds=37)
+        self.run_at(now, market("10:31"))                                 # the 10:30 bar is still forming
+        t = self.trades().iloc[0]
+        self.assertLessEqual(pd.Timestamp(t["opened_at"], tz="UTC"), pd.Timestamp(now))
+        self.assertNotIn("Price 0 s old", " ".join(self.journal()["sub"].fillna("").astype(str)))
+
+    def test_no_sale_after_the_market_has_closed_it_waits_for_the_next_open(self):
+        self.run_at(at(10, 30), market())
+        day_path = [103.0] * 390                                             # sideways all day, no stop or target
+        self.run_at(at(16, 20), market("16:00", aaa=day_path))            # the closing run came 50 minutes late
+        t = self.trades().iloc[0]
+        self.assertEqual(t["status"], "open")
+        self.assertIn("market had already closed", " ".join(self.journal()["text"].astype(str)))
+        nxt = date(2026, 11, 27)
+        mk = market("10:00", aaa=[103.5] * 30, day=nxt)
+        mk.bars["AAA"] = pd.concat([minute_bars(DAY, [103.0] * 390, volume=2000.0), mk.bars["AAA"]])
+        self.run_at(at(10, 0, nxt), mk)
+        t = self.trades().iloc[0]
+        self.assertEqual(t["status"], "closed")
+        self.assertIn("held overnight", t["reason"])
+
+    def test_stale_second_source_is_not_a_confirmation(self):
+        self.run_at(at(10, 30), market(), confirm=FakeConfirm(age=4000.0))
+        self.assertTrue(self.trades().empty)
+        self.assertIn("too old to confirm", " ".join(self.journal()["text"].astype(str)))
+
+    def test_second_source_without_a_timestamp_is_not_a_confirmation(self):
+        self.run_at(at(10, 30), market(), confirm=FakeConfirm(age=None))
+        self.assertTrue(self.trades().empty)
+
+    def test_spy_is_compared_over_the_same_minutes_as_the_trade(self):
+        self.run_at(at(10, 30), market())
+        aaa = path_from(100.0, "10:30") + [95.0] * 60                      # stop hit at 10:30
+        mk = market("11:30", aaa=aaa)
+        base = path_from(600.0, "10:30", 0.01)
+        spy = base + [base[-1]] + [700.0] * 59                               # SPY jumps one minute AFTER the stop
+        mk.bars["SPY"] = minute_bars(DAY, spy, volume=9000.0)
+        self.run_at(at(11, 30), mk)
+        t = self.trades().iloc[0]
+        self.assertEqual(t["reason"], "stop loss")
+        self.assertLess(abs(t["spy_return_pct"]), 1.0)                     # not the +16% jump that came later
+
+
 class Exits(TraderTest):
     def test_take_profit_between_runs(self):
         self.run_at(at(10, 30), market())
@@ -193,6 +238,13 @@ class Learning(TraderTest):
         self.run_at(at(16, 30), market("16:00"))                           # after the close: everything resolves
         obs = pd.read_csv(files[0])
         self.assertTrue(obs["status"].isin(["done"]).all(), obs["status"].tolist())
+
+    def test_the_first_log_line_is_taken_after_the_buys(self):
+        self.run_at(at(10, 30), market())
+        eq = pd.read_csv("data/equity_log.csv").iloc[0]
+        self.assertEqual(eq["open_positions"], 1)
+        self.assertAlmostEqual(eq["cash"], 475.0)
+        self.assertGreater(eq["market_value"], 24.0)
 
     def test_spy_price_is_logged_every_run_for_the_scoreboard(self):
         self.run_at(at(10, 30), market())

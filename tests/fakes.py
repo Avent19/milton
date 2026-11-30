@@ -48,13 +48,14 @@ class FakeMarket:
 
 
 class FakeConfirm:
-    """Stands in for the second price source. `prices` maps symbol -> price (or an Exception to raise)."""
-    def __init__(self, prices=None, default_gap=0.0):
-        self.prices, self.default_gap, self.calls = prices or {}, default_gap, []
+    """Stands in for the second price source. `prices` maps symbol -> price (or an Exception to raise).
+    Returns (source, price, age_in_seconds); `age` is how old the second source's price is (None = no timestamp)."""
+    def __init__(self, prices=None, default_gap=0.0, age=5.0):
+        self.prices, self.default_gap, self.age, self.calls = prices or {}, default_gap, age, []
 
     def __call__(self, symbol, price):
         self.calls.append(symbol)
         p = self.prices.get(symbol)
         if isinstance(p, Exception):
             raise p
-        return ("fake", p if p is not None else price * (1 + self.default_gap / 100))
+        return ("fake", p if p is not None else price * (1 + self.default_gap / 100), self.age)
