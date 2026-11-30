@@ -81,11 +81,11 @@ if __name__ == "__main__":
 
 @unittest.skipIf(os.environ.get("MILTON_QUICK_TESTS") == "1", "long simulation: runs on every code change (tests.yml)")
 class SprintDays(TraderTest):
-    """6 market days of the new routine: scout -> 2-hour sprint (a check every 3 minutes) -> review.
+    """6 market days of the new routine: plan -> 2-hour sprint (a check every 3 minutes) -> review.
     Checks the books after EVERY check, that nothing is held after a sprint, and that the review keeps learning."""
 
     def test_six_sprint_days(self):
-        from trading import review, scout, sprint
+        from trading import planner, review, sprint
         rng = np.random.default_rng(11)
         days = market_days(date(2026, 11, 30), 6)
         cfg = dict(settings.DEFAULTS, learn_min_days=3)
@@ -107,7 +107,7 @@ class SprintDays(TraderTest):
                                      index=pd.DatetimeIndex([pd.Timestamp(d) for d, _, _ in history[s]])) for s in price}
             mk = FakeMarket({s: pd.concat(intraday[s]) for s in price}, daily)
             et = lambda hh, mm: datetime(day.year, day.month, day.day, hh, mm, tzinfo=ET).astimezone(timezone.utc)
-            plan = scout.run(et(8, 40), news_getter=None, universe=UNI, cfg=cfg, environ={})
+            plan = planner.run(et(7, 0), cfg=cfg, universe=UNI, news_ok=False)
             start, end = sprint.bounds(plan["window"], day, cfg)
             clock_now = [et(9, 5)]
 

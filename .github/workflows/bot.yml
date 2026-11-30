@@ -1,21 +1,26 @@
 name: Bot update
 
 # Milton's day (pretend money only). Times below are UTC; each pair covers New York winter AND summer time.
-#   scout  ~ 7:40 / 8:40 a.m. NY   count news, choose today's 2-hour sprint window
-#   sprint ~ 30 min before each possible window (9:35 / 11:35 / 13:45 NY): only the chosen window sprints; the others
-#            see "idle" and stop after a minute. A sprint job waits for its window, checks every 3 minutes, and closes
-#            everything at the end on its own clock, so a late GitHub start cannot strand a position.
-#   review ~ 4:20 p.m. NY          replay the day to learn, without trading
-# GitHub's scheduler often starts jobs late and sometimes skips one: the scout is optional (the sprint falls back to
-# the default window), and a missed review is caught up the next evening.
+#   collect ~ 8 p.m., midnight, 4 a.m., 6:30 a.m. NY (and after the review): store every new headline
+#   plan    ~ 7:00 a.m. NY        write the day's plan: focus stocks and when to sprint
+#   sprint  ~ 30 min before each possible window (9:35 / 11:35 / 13:45 NY): only the planned window sprints; the
+#           others stop after a minute. A sprint job waits for its window, checks every 3 minutes, and closes
+#           everything at the end on its own clock, so a late GitHub start cannot strand a position.
+#   review  ~ 4:20 p.m. NY        replay the day to learn, without trading
+# GitHub's scheduler often starts jobs late and sometimes skips one: a missed plan is written by the next run, and a
+# missed review is caught up the next evening.
 # The repository is PUBLIC, so these minutes are free. Never make it private again without shortening the sprint:
 # a 2-hour sprint every market day would use more than the free 2,000 private minutes a month.
 on:
   schedule:
-    - cron: "40 12,13 * * 1-5"
-    - cron: "5 13,14,15,16 * * 1-5"
-    - cron: "15 17,18 * * 1-5"
-    - cron: "20 20,21 * * 1-5"
+    - cron: "7 0,1 * * 2-6"          # collect ~8 p.m. NY (Mon-Fri evenings)
+    - cron: "7 4,5 * * 1-5"          # collect ~midnight NY
+    - cron: "7 8,9 * * 1-5"          # collect ~4 a.m. NY
+    - cron: "37 10,11 * * 1-5"       # collect ~6:30 a.m. NY
+    - cron: "2 11,12 * * 1-5"        # plan ~7:00 a.m. NY
+    - cron: "5 13,14,15,16 * * 1-5"  # sprint launches before the open and midday windows
+    - cron: "15 17,18 * * 1-5"       # sprint launch before the close window
+    - cron: "20 20,21 * * 1-5"       # review ~4:20 p.m. NY
   workflow_dispatch:
 
 permissions:
@@ -52,9 +57,9 @@ jobs:
           MILTON_QUICK_TESTS: "1"
         run: python -m unittest discover tests
 
-      # Paper trading only. The free Finnhub key is used for news (scout) and to confirm prices before a buy.
+      # Paper trading only. The free Finnhub key is used for news and to confirm prices before a buy.
       # It is a GitHub secret: never in the code, and GitHub hides it in these public logs.
-      - name: Milton (scout / sprint / review)
+      - name: Milton (collect / plan / sprint / review)
         id: milton
         env:
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
@@ -70,8 +75,9 @@ jobs:
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
         run: python run_probe.py
 
+      # The website is rebuilt after a plan, a sprint or a review (not after every news collection).
       - name: Build the private website files
-        if: steps.milton.outputs.phase != 'idle' || github.event_name == 'workflow_dispatch'
+        if: contains(fromJSON('["plan","sprint","review","crashed"]'), steps.milton.outputs.phase) || github.event_name == 'workflow_dispatch'
         run: python build_site.py
 
       - name: Save progress
@@ -79,7 +85,7 @@ jobs:
         run: bash cloud_save.sh
 
       - name: Publish to Cloudflare Pages
-        if: (steps.milton.outputs.phase != 'idle' || github.event_name == 'workflow_dispatch') && env.CF_TOKEN != '' && env.CF_ACCOUNT != '' && env.CF_PROJECT != ''
+        if: (contains(fromJSON('["plan","sprint","review","crashed"]'), steps.milton.outputs.phase) || github.event_name == 'workflow_dispatch') && env.CF_TOKEN != '' && env.CF_ACCOUNT != '' && env.CF_PROJECT != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

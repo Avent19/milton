@@ -103,26 +103,39 @@ def page_results():
 
 
 def sprint_card():
-    """Today's sprint window (why it was chosen, the news count) and how each window has done on paper so far."""
+    """Today's plan: focus stocks (with reasons and headlines), when he sprints and why, and the window evidence."""
     from trading import sprint
     plan, stats = getattr(d, "PLAN", None), getattr(d, "WINDOW_STATS", None)
     if plan is None and stats is None:
         return ""
     cfg = settings.load()
-    head = f'<h3>Sprint plan{sample_badge()}</h3>'
+    head = f'<h3>Today\'s plan{sample_badge()}</h3>'
     if plan:
         when = ""
         if plan.get("start") and plan.get("end"):
             fmt = lambda t: datetime.strptime(t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(sprint.ET).strftime("%H:%M")
             when = f' ({fmt(plan["start"])} to {fmt(plan["end"])} New York time)'
-        news = plan.get("news") or {}
-        busy = sorted((s for s, n in news.items() if n), key=lambda s: -news[s])
-        news_txt = (f'{len(busy)} of {len(news)} stocks in the news' + (f' (most: {esc(", ".join(busy[:3]))})' if busy else '')
-                    if plan.get("news_ok") else "news unknown today")
-        top = (f'<p class="note">{esc(plan.get("date", ""))}: sprinting in the <b>{esc(plan.get("label") or plan.get("window", ""))}</b>'
-               f' window{esc(when)}, {esc(plan.get("why", ""))}. Scout: {news_txt}.</p>')
+        rule = {"evidence": pill("From evidence", "g"), "starting rule": pill("Starting rule, not proven", "a"),
+                "default": pill("Default", "n")}.get(plan.get("rule"), "")
+        inp = plan.get("inputs") or {}
+        top = (f'<p class="note">{esc(plan.get("date", ""))}: sprint in the <b>{esc(plan.get("label") or plan.get("window", ""))}</b>'
+               f' window{esc(when)} {rule}<br>Why: {esc(plan.get("why", ""))}.'
+               + (f' Based on {inp.get("headlines_considered", 0)} headlines since the last close.' if plan.get("news_ok") else "")
+               + '</p>')
+        focus = plan.get("focus") or []
+        if focus:
+            rows = [[f'<b>{esc(f["symbol"])}</b>', esc(f.get("reason", "")),
+                     '<br>'.join(esc(h) for h in (f.get("headlines") or [])[:2])] for f in focus]
+            top += ('<h4 class="ph">Focus stocks (he buys only these, and only if their setup appears)</h4>'
+                    + dtable(["Stock", "Why", "Latest headlines"], rows))
+        else:
+            top += f'<p class="note">{esc(plan.get("focus_note") or "No focus stocks: the whole watchlist.")}</p>'
+        avoid = plan.get("avoid") or []
+        if avoid:
+            top += ('<p class="note">Avoid today (news sounds negative): '
+                    + ", ".join(f'<b>{esc(a["symbol"])}</b> ({a.get("tone", 0):+d})' for a in avoid) + '</p>')
     else:
-        top = '<p class="note">No plan yet. The scout chooses a window before the next open.</p>'
+        top = '<p class="note">No plan yet. Milton writes one from about 6:45 a.m. New York time.</p>'
     rows = []
     for w, label in sprint.LABELS.items():
         s = (stats or {}).get(w) or {}
@@ -134,9 +147,10 @@ def sprint_card():
                      pill({"Helps": "Worth it", "Hurts": "Loses money"}.get(text, text), kind)])
     table = dtable(["Window", "Average Strong-setup trade (paper)", "Uncertainty", "Days", "Observations", "Verdict"],
                    rows, num={1, 2, 3, 4})
-    return (f'<div class="card below">{head}{top}{table}<p class="cap">Every evening the review replays the whole day, so all '
-            'three windows keep collecting evidence whichever one Milton trades. He switches windows only when one is '
-            f'better beyond its uncertainty, after at least {cfg["learn_min_days"]} market days.</p></div>')
+    return (f'<div class="card below">{head}{top}<h4 class="ph">When does sprinting pay? (evidence from his reviews)</h4>{table}'
+            '<p class="cap">Every evening the review replays the whole day, so all three windows keep collecting evidence '
+            'whichever one Milton trades. Headline tone is a simple word count, often wrong: he has to learn whether it '
+            f'means anything. Nothing counts as proven before {cfg["learn_min_days"]} market days.</p></div>')
 
 
 VERDICT_TONE = {"Ahead of SPY": "g", "Behind SPY": "r", "No clear difference": "a", "Too early to tell": "n"}
@@ -177,7 +191,8 @@ SETTING_GROUPS = [
     ("Timing & Data Quality", ["flatten_lead_min", "no_new_buys_after", "max_new_buys_per_run", "min_trade_usd", "max_quote_age_s",
                                "max_price_gap_pct", "require_second_source", "min_price", "min_avg_dollar_volume"]),
     ("Learning", ["practice_goal", "learn_min_days", "explore_every", "max_observations_per_run"]),
-    ("Sprints", ["sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min", "review_top_n"]),
+    ("Sprints", ["sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min", "review_top_n",
+                 "plan_focus_max"]),
 ]
 SETTING_TITLES = {
     "enabled": "Trading Enabled", "start_cash": "Starting Cash", "sizing_capital": "Sizing Capital",
@@ -195,6 +210,7 @@ SETTING_TITLES = {
     "max_observations_per_run": "Stocks Watched Per Run",
     "sprint_minutes": "Sprint Length", "check_every_min": "Check Every", "stop_buying_before_end_min": "Stop Buying Before Sprint End",
     "review_every_min": "Review Replays Every", "review_top_n": "Stocks Recorded Per Replay Step",
+    "plan_focus_max": "Most Focus Stocks In a Plan",
 }
 LOSS_LIMITS = {"stop_loss_pct", "daily_loss_limit_pct", "max_drawdown_pct"}     # shown in muted red
 USD_KEYS = {"start_cash", "sizing_capital", "min_price", "min_avg_dollar_volume"}

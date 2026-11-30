@@ -29,11 +29,15 @@ FACTORS = {                         # name: plain-English label shown on Milton'
     "rising_30m": "Rising in the last 30 minutes",
     "above_vwap": "Above today's average price (VWAP)",
     "spy_up": "Market (SPY) is up today",
-    "in_news": "In the news (the scout found headlines)",
+    "in_news": "In the news since the last close",
+    "news_positive": "News sounds positive (simple word count)",
+    "news_negative": "News sounds negative (simple word count)",
+    "news_urgent": "Urgent news (FDA, earnings, merger, halt...)",
 }
 FACTOR_GROUPS = [("Stock signals", ["strong", "volatile", "high_volume", "high_score", "sector_up"]),
                  ("Momentum", ["gap_up", "first_hour", "near_high", "up_3pct", "rising_30m", "above_vwap"]),
-                 ("Market context", ["spy_up", "in_news"])]
+                 ("Market context", ["spy_up"]),
+                 ("News", ["in_news", "news_positive", "news_negative", "news_urgent"])]
 
 
 def _today(bars, now):
@@ -128,8 +132,9 @@ def score(f):
 
 def scan(md, now, cfg, universe=None, news=None):
     """One dict per stock in the universe (stocks with no data are AVOID, never guessed).
-    `news` = {symbol: headline count} from this morning's scout (None = unknown, counted as not in the news)."""
-    news = news or {}
+    `news` = {symbol: {"count", "tone", "urgent"}} from this morning's plan (or a plain headline count).
+    None = unknown, counted as not in the news."""
+    news = {s: (v if isinstance(v, dict) else {"count": v}) for s, v in (news or {}).items()}
     universe = universe or market_data.UNIVERSE
     spy = features(md["bars"].get(market_data.MARKET), md["daily"].get(market_data.MARKET), now, "Market")
     spy_up = bool(spy and spy["day_pct"] is not None and spy["day_pct"] > 0)
@@ -152,7 +157,10 @@ def scan(md, now, cfg, universe=None, news=None):
             "gap_up": (f.get("gap_pct") or 0) >= 1, "first_hour": f.get("minutes_open", 999) < 60,
             "near_high": f.get("range_pos", 0) >= 0.9, "up_3pct": (f.get("day_pct") or 0) >= 3,
             "rising_30m": (f.get("mom_30") or 0) > 0, "above_vwap": bool(f.get("above_vwap")), "spy_up": spy_up,
-            "in_news": int(news.get(r["symbol"], 0) or 0) > 0,
+            "in_news": int(news.get(r["symbol"], {}).get("count") or 0) > 0,
+            "news_positive": int(news.get(r["symbol"], {}).get("tone") or 0) > 0,
+            "news_negative": int(news.get(r["symbol"], {}).get("tone") or 0) < 0,
+            "news_urgent": int(news.get(r["symbol"], {}).get("urgent") or 0) > 0,
         }
     return rows
 

@@ -109,20 +109,25 @@ if __name__ == "__main__":
 
 
 class SprintCard(RealSite):
-    def test_brain_page_shows_todays_sprint_plan_and_window_evidence(self):
+    def test_brain_page_shows_the_plan_focus_stocks_and_window_evidence(self):
         Path("data/day_plan.json").write_text(json.dumps({
-            "date": "2026-11-25", "window": "open", "label": "Open (9:35)", "start": "2026-11-25 14:35:00",
-            "end": "2026-11-25 16:35:00", "why": "not enough evidence yet, so the default (Open (9:35))",
-            "news_ok": True, "news": {"AAA": 2, "BBB": 0}}))
+            "date": "2026-11-25", "window": "midday", "label": "Midday (11:35)", "start": "2026-11-25 16:35:00",
+            "end": "2026-11-25 18:35:00", "rule": "starting rule",
+            "why": "urgent news for AAA: waiting for Midday so the first reaction can settle (a starting rule, not proven yet)",
+            "news_ok": True, "focus_note": "", "inputs": {"headlines_considered": 3},
+            "focus": [{"symbol": "AAA", "reason": "2 headlines since the last close, tone +1, 2 urgent",
+                       "headlines": ["Aaa <b>FDA</b> approval"]}],
+            "avoid": [{"symbol": "BBB", "tone": -1}], "news": {"AAA": {"count": 2, "tone": 1, "urgent": 2}}}))
         paper_trader.run(at(10, 30), fetch=market(), confirm=FakeConfirm(), universe=UNI)
         brain = self.build(at(10, 31))["brain.html"]
-        self.has("Sprint plan", brain)
-        self.has("Open (9:35)", brain)
-        self.has("not enough evidence yet", brain)
-        self.has("1 of 2 stocks in the news", brain)
+        self.has("Today's plan", brain)
         self.has("Midday (11:35)", brain)
+        self.has("Starting rule, not proven", brain)
+        self.has("Focus stocks", brain)
+        self.has("Aaa &lt;b&gt;FDA&lt;/b&gt; approval", brain)          # headlines are outside text: always escaped
+        self.has("Avoid today", brain)
         self.has("Close (13:45)", brain)
 
-    def test_sample_site_labels_the_sprint_card_as_sample(self):
+    def test_sample_site_labels_the_plan_card_as_sample(self):
         brain = self.build(at(10, 31))["brain.html"]
-        self.matches(brain, r"Sprint plan<span class=\"pl n smp\">Sample data")
+        self.matches(brain, r"Today's plan<span class=\"pl n smp\">Sample data")

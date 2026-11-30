@@ -40,9 +40,9 @@ def _obs_path(day):
 
 
 class Run:
-    def __init__(self, now, cfg, fetch, confirm, universe, window=None, flatten=False, observe=True, news=None):
+    def __init__(self, now, cfg, fetch, confirm, universe, window=None, flatten=False, observe=True, news=None, focus=None):
         self.now, self.cfg, self.fetch, self.confirm, self.universe = now, cfg, fetch, confirm, universe
-        self.window, self.flatten, self.observe, self.news = window, flatten, observe, news
+        self.window, self.flatten, self.observe, self.news, self.focus = window, flatten, observe, news, focus
         self.trades = _read(DATA / "milton_trades.csv", TRADE_COLS).astype(object)   # mixed text and numbers
         self.journal_rows = []
         self.bought = []
@@ -220,7 +220,8 @@ class Run:
     def buy(self, rows, stats, plan_summary, mode):
         cfg = self.cfg
         held = set(self.open_trades()["symbol"])
-        cands = [r for r in rows if r["bucket"] == "STRONGER" and r["symbol"] not in held]
+        cands = [r for r in rows if r["bucket"] == "STRONGER" and r["symbol"] not in held
+                 and (not self.focus or r["symbol"] in self.focus)]          # the plan's focus stocks only, if any
         cands.sort(key=lambda r: r["score"] + brain.bonus(r["flags"], stats, cfg), reverse=True)
         for r in cands:
             if len(self.bought) >= int(cfg["max_new_buys_per_run"]):
@@ -304,9 +305,10 @@ class Run:
             write_csv(pd.concat([old, pd.DataFrame(self.journal_rows)], ignore_index=True)[JOURNAL_COLS], DATA / "journal.csv")
 
 
-def run(now, fetch=None, confirm=None, universe=None, cfg=None, window=None, flatten=False, observe=True, news=None):
+def run(now, fetch=None, confirm=None, universe=None, cfg=None, window=None, flatten=False, observe=True, news=None,
+        focus=None):
     """One run. `fetch` and `confirm` are swapped for fakes in tests. In a sprint, `window` = (start, end),
-    `flatten=True` on the final check, `observe=False`, and `news` = the scout's headline counts."""
+    `flatten=True` on the final check, `observe=False`, and `news` = the plan's news labels, and `focus` = the plan's focus stocks."""
     r = Run(now, cfg or settings.load(), fetch or market_data.fetch, confirm or quotes.confirm,
-            universe or market_data.UNIVERSE, window, flatten, observe, news)
+            universe or market_data.UNIVERSE, window, flatten, observe, news, focus)
     return r.go()

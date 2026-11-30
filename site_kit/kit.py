@@ -307,6 +307,7 @@ code.chip{font-family:var(--mono);font-size:.78rem;background:#121313;border:1px
 .guard{border-top:2px solid #4FA83B}
 .gsec+.gsec{border-top:1px solid #242626;margin-top:18px;padding-top:16px}
 .gh{margin:0 0 10px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#A0A5A5;font-weight:600}
+.ph{margin:16px 0 8px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#A0A5A5;font-weight:600}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#111212;border:1px solid #242626;border-radius:8px;padding:10px 12px}
 .pt:hover{background:#1A1C1C}

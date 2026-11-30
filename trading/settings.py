@@ -38,6 +38,7 @@ DEFAULTS = {
     "stop_buying_before_end_min": 15,  # no new buys in the last 15 minutes of a sprint
     "review_every_min": 3,           # the after-close review replays the day at this step
     "review_top_n": 5,               # stocks recorded per replay step (best scores, never Avoid)
+    "plan_focus_max": 5,             # at most this many focus stocks in the morning plan
 }
 RENAMED = {"max_token_exposure_usd": "max_stock_exposure_usd"}   # old names from the memecoin bot still work
 

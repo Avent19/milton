@@ -1,4 +1,5 @@
-"""Tests for main.py: each GitHub run figures out its phase (scout / sprint / review / idle) and does only that."""
+"""Tests for main.py: each GitHub run works out its phase (collect / plan / sprint / review / idle) and does only that."""
+import json
 import os
 import tempfile
 import unittest
@@ -12,23 +13,26 @@ from trading import settings
 ET = ZoneInfo("America/New_York")
 
 
-def et(hh, mm):
-    return datetime(2026, 12, 1, hh, mm, tzinfo=ET).astimezone(timezone.utc)
+def et(hh, mm, d=1):
+    return datetime(2026, 12, d, hh, mm, tzinfo=ET).astimezone(timezone.utc)
 
 
 class Fakes:
     def __init__(self):
         self.calls = []
 
-    def scout(self, now, **kw):
-        self.calls.append("scout")
-        plan = {"date": "2026-12-01", "window": "open", "news": {"AAA": 1}, "news_ok": True}
-        Path("data/day_plan.json").write_text(__import__("json").dumps(plan))
+    def collect(self, now, **kw):
+        self.calls.append("collect")
+        return {"status": "ok", "new": 3, "failed": 0}
+
+    def plan(self, now, news_ok, **kw):
+        self.calls.append(("plan", news_ok))
+        plan = {"date": "2026-12-01", "window": "open", "focus": [{"symbol": "AAA"}], "news": {}, "news_ok": news_ok}
+        Path("data/day_plan.json").write_text(json.dumps(plan))
         return plan
 
     def sprint(self, start, end, **kw):
         self.calls.append(("sprint", start.astimezone(ET).strftime("%H:%M"), end.astimezone(ET).strftime("%H:%M")))
-        return 41
 
     def review(self, now, **kw):
         self.calls.append("review")
@@ -52,27 +56,34 @@ class Phases(unittest.TestCase):
         self._tmp.cleanup()
 
     def go(self, now, manual=False):
-        return main.run_day(now, cfg=dict(settings.DEFAULTS), scout=self.f.scout, sprint=self.f.sprint,
-                            review=self.f.review, trade_once=self.f.trade_once, output=self.out, manual=manual)
+        f = self.f
+        return main.run_day(now, cfg=dict(settings.DEFAULTS), collect=f.collect, plan=f.plan, sprint=f.sprint,
+                            review=f.review, trade_once=f.trade_once, output=self.out, manual=manual)
 
-    def test_scout_then_straight_into_the_sprint_when_it_is_close(self):
-        self.assertEqual(self.go(et(8, 45)), "sprint")
-        self.assertEqual(self.f.calls, ["scout", ("sprint", "09:35", "11:35")])
-        self.assertIn("phase=sprint", self.out.read_text())
+    def test_overnight_collects_news(self):
+        self.assertEqual(self.go(et(0, 7)), "collect")
+        self.assertEqual(self.f.calls, ["collect"])
 
-    def test_early_scout_only(self):
-        self.assertEqual(self.go(et(7, 40)), "scout")
-        self.assertEqual(self.f.calls, ["scout"])
+    def test_plan_collects_the_latest_news_first(self):
+        self.assertEqual(self.go(et(7, 2)), "plan")
+        self.assertEqual(self.f.calls, ["collect", ("plan", True)])
+        self.assertIn("phase=plan", self.out.read_text())
 
-    def test_review_after_the_close(self):
+    def test_a_late_plan_goes_straight_into_the_sprint(self):
+        self.assertEqual(self.go(et(9, 40)), "sprint")
+        self.assertEqual(self.f.calls, ["collect", ("plan", True), ("sprint", "09:35", "11:35")])
+
+    def test_review_then_evening_news(self):
         self.assertEqual(self.go(et(16, 20)), "review")
-        self.assertEqual(self.f.calls, ["review"])
+        self.assertEqual(self.f.calls, ["review", "collect"])
 
     def test_idle_does_nothing_on_a_schedule(self):
+        Path("data/day_plan.json").write_text(json.dumps({"date": "2026-12-01", "window": "open"}))
         self.assertEqual(self.go(et(12, 30)), "idle")
         self.assertEqual(self.f.calls, [])
 
     def test_a_manual_run_while_idle_manages_open_positions_only(self):
+        Path("data/day_plan.json").write_text(json.dumps({"date": "2026-12-01", "window": "open"}))
         self.assertEqual(self.go(et(12, 30), manual=True), "idle")
         self.assertEqual(self.f.calls, ["once"])
 

@@ -8,29 +8,33 @@
   Don't invent numbers. Warn before anything uses a free allowance (GitHub Actions minutes, API limits).
 - Website is PRIVATE (owner + a few trusted evaluators): keep noindex, no analytics, no external fonts/scripts, strict CSP.
 
-## What exists (Dec 1, 2026): Scout -> Sprint -> Review
+## What exists (Dec 1, 2026): Collect -> Plan -> Sprint -> Review   (repo is PUBLIC since Dec 1)
 - `main.py` works out the phase each GitHub run (`trading/sprint.py: phase`):
-  - scout (7:00 until the open; `trading/scout.py`): counts each stock's Finnhub headlines from the last 24 h
-    (count only, no sentiment: that would need a paid AI), chooses today's window, writes data/day_plan.json.
-  - sprint (`sprint.run_sprint`): ONE long job, a check every 3 min inside the chosen 2-hour window
-    (open 9:35, midday 11:35, close 13:45; cut before 12:50 on early-close days), no new buys in the last 15 min,
-    everything closed at the window end on the job's own clock. Daily bars fetched once, then today's bars only.
-  - review (after close+10 min; `trading/review.py`): replays each unreviewed day every 3 min using ONLY bars
-    known at that moment (tests check no look-ahead), top 5 stocks per step, same stock not again within 15 min;
-    outcomes per exit plan; data/reviews.csv lists reviewed days; missed evenings are caught up (~5 days of bars).
-- Window choice: Strong-setup observations (Balanced plan, after costs), daily averages, best cautious estimate
-  after learn_min_days; default "open". All windows collect evidence every day via the review.
-- Trader (`trading/paper_trader.py`): buys only Strong setups with a fresh price confirmed by Finnhub (<= 120 s old,
-  within 0.5%). Stops/targets checked minute by minute between checks; no sales after the close (sell at next open).
-  Factors now include in_news. Practice mode (20 closed trades, rotate exit plans) -> learning mode.
-- Workflow `.github/workflows/bot.yml`: launches at ~7:40/8:40, ~30 min before each window, and 16:20 New York time;
-  wrong-phase launches stop after a minute. timeout 210 min. The REPO MUST BE PUBLIC for this (free minutes);
-  a 2-hour daily sprint on a private repo would use ~2,600 min/month. `tests.yml` runs the full suite on every push.
-- Website: Brain page "Sprint plan" card (today's window, why, news count, window evidence); Results page
-  "Milton vs. just holding SPY" scoreboard (`trading/benchmark.py`).
+  - collect (evenings, overnight, weekends; `trading/news.py`): every Finnhub headline for the 33 stocks stored once in
+    data/news/YYYY-MM.csv with simple labels: tone (word count, whole words) and urgent (FDA/earnings/merger/halt...).
+    Error texts are never stored (could contain the key).
+  - plan (from 6:45 a.m.; a missed plan is written by the next run and goes straight into the sprint;
+    `trading/planner.py`): news since the last close -> focus stocks (news, tone >= 0, ranked urgent > count > tone,
+    max plan_focus_max = 5), "avoid today" (negative tone), window: evidence for news stocks > STARTING RULE (urgent
+    news -> wait for Midday; labelled "not proven") > normal window evidence > default Open. Every input recorded.
+    Saved to data/plans/YYYY-MM-DD.json (kept) and data/day_plan.json (today).
+  - sprint (`sprint.run_sprint`): one long job, a check every 3 min in the planned 2-hour window (open 9:35,
+    midday 11:35, close 13:45; cut before 12:50 on early-close days), focus stocks only (whole watchlist if none),
+    no new buys in the last 15 min, everything closed at the end on the job's own clock. No trade on a focus day ->
+    journal "Waited for X; their setups never appeared" (allowed).
+  - review (after close+10 min; `trading/review.py`): replays each unreviewed day every 3 min using ONLY bars known
+    at that moment (tested), top 5 per step, no repeat within 15 min, with that day's plan news; then evening collect.
+- Factors now include in_news, news_positive, news_negative, news_urgent (Milton must learn if they mean anything).
+- Window choice evidence: Strong-setup observations (Balanced plan, after costs), daily averages, after learn_min_days.
+- Trader: Strong setups only, fresh price confirmed by Finnhub (<= 120 s, within 0.5%); stops/targets minute by minute;
+  no sales after the close (sell at next open). Practice mode (20 closed trades) -> learning mode.
+- Workflow `.github/workflows/bot.yml`: 8 cron lines (collect x4, plan, sprint launches, review), each a winter/summer
+  pair; site rebuilt+published only after plan/sprint/review/crash/manual; data saved after every non-idle run.
+  timeout 210 min. MUST STAY PUBLIC (private: ~2,600+ min/month). `tests.yml`: full suite on every push.
+- Website: Brain page "Today's plan" card (focus stocks, headlines, avoid list, rule tag, window evidence);
+  Results page "Milton vs. just holding SPY".
 - Data files: milton_ledger.csv, milton_trades.csv, equity_log.csv, journal.csv, watchlist.csv, day_plan.json,
-  scout/YYYY-MM-DD.json (every morning report, kept forever), reviews.csv, observations/YYYY-MM.csv (old live rows have no kind/window; replay rows kind=replay),
-  quote_age_log.csv.
+  plans/YYYY-MM-DD.json, news/YYYY-MM.csv, reviews.csv, observations/YYYY-MM.csv, quote_age_log.csv.
 
 ## First real day (Fri Nov 27, early close) and the honesty audit (Nov 30)
 - 4 runs, 6 practice trades, books balanced (+$0.55). Milton +0.11% vs. SPY +0.40% (behind; too early to tell).
@@ -58,5 +62,6 @@
   is in 7 commit authors; owner chose to accept that (option A) and to turn on GitHub's private-email settings.
 
 ## Next step
-Owner switches the repo to PUBLIC, then merge the sprint branch. Then watch the first scout/sprint/review day:
-the "Milton (scout / sprint / review)" step log, the journal, and the Sprint plan card.
+Watch the first full day: data/news/ filling overnight, data/plans/<date>.json at ~7 a.m., the sprint's
+"Milton (collect / plan / sprint / review)" step log (a line every 3 minutes), and the evening review in the journal.
+NOT yet tested live: Finnhub company-news, 3-minute Yahoo downloads, a 2-hour job on GitHub.

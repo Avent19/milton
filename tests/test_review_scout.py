@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from tests.fakes import FakeMarket, daily_bars, minute_bars
-from trading import review, scout, settings
+from trading import planner, review, settings
 
 ET = ZoneInfo("America/New_York")
 DAY = date(2026, 12, 1)
@@ -101,10 +101,11 @@ class ReviewFiles(unittest.TestCase):
 
 class CaughtUpReviewKeepsItsNews(ReviewFiles):
     def test_a_missed_day_is_reviewed_with_that_days_own_news(self):
-        getter = FakeNews({"AAA": [{"datetime": at(8, 0).timestamp(), "headline": "x"}]})
-        scout.run(at(8, 40), news_getter=getter, universe=UNI, cfg=CFG)                  # Dec 1: AAA in the news
+        from tests.test_planner import write_news
+        write_news([("AAA", (1, 6, 0), "Aaa FDA approval", 1, True)])
+        planner.run(at(7, 0), cfg=CFG, universe=UNI, news_ok=True)                   # Dec 1 plan: AAA urgent news
+        planner.run(at(7, 0, date(2026, 12, 2)), cfg=CFG, universe=UNI, news_ok=True)  # Dec 2 replaces day_plan
         nxt = date(2026, 12, 2)
-        scout.run(at(8, 40, nxt), news_getter=FakeNews({}), universe=UNI, cfg=CFG)       # Dec 2 replaces day_plan
         mk = day_market()
         for s in ("AAA", "BBB", "SPY"):
             mk.bars[s] = pd.concat([mk.bars[s], minute_bars(nxt, [float(mk.bars[s]["close"].iloc[-1])] * 390, volume=3000.0)])
@@ -112,79 +113,8 @@ class CaughtUpReviewKeepsItsNews(ReviewFiles):
         obs = pd.read_csv("data/observations/2026-12.csv")
         dec1 = obs[(obs["date"] == "2026-12-01") & (obs["symbol"] == "AAA")]
         self.assertTrue((dec1["f_in_news"] == 1).all())
-
-
-class FakeNews:
-    def __init__(self, items, fail=()):
-        self.items, self.fail, self.calls = items, set(fail), []
-
-    def __call__(self, symbol, start, end):
-        self.calls.append(symbol)
-        if symbol in self.fail:
-            raise ConnectionError("down")
-        return self.items.get(symbol, [])
-
-
-class Scout(unittest.TestCase):
-    def setUp(self):
-        self._tmp = tempfile.TemporaryDirectory()
-        self._old = os.getcwd()
-        os.chdir(self._tmp.name)
-        Path("data").mkdir()
-
-    def tearDown(self):
-        os.chdir(self._old)
-        self._tmp.cleanup()
-
-    def test_counts_only_headlines_from_the_last_24_hours(self):
-        now = at(8, 40)
-        t = lambda h: (now - timedelta(hours=h)).timestamp()
-        news = FakeNews({"AAA": [{"datetime": t(1), "headline": "x"}, {"datetime": t(30), "headline": "old"}],
-                         "BBB": [{"datetime": t(2) + 10 * 3600, "headline": "from the future"}]})
-        counts = scout.count_news(list(UNI), now, news, pause=0)
-        self.assertEqual(counts, {"AAA": 1, "BBB": 0})
-
-    def test_a_failed_lookup_is_unknown_not_zero(self):
-        counts = scout.count_news(list(UNI), at(8, 40), FakeNews({}, fail={"BBB"}), pause=0)
-        self.assertNotIn("BBB", counts)
-
-    def test_plan_file_and_journal(self):
-        plan = scout.run(at(8, 40), news_getter=FakeNews({"AAA": [{"datetime": at(8, 0).timestamp(), "headline": "x"}]}),
-                         universe=UNI, cfg=CFG)
-        saved = json.loads(Path("data/day_plan.json").read_text())
-        self.assertEqual(saved["date"], "2026-12-01")
-        self.assertEqual(saved["window"], "open")
-        self.assertIn("not enough evidence", saved["why"])
-        self.assertEqual(saved["news"], {"AAA": 1, "BBB": 0})
-        self.assertTrue(saved["news_ok"])
-        self.assertIn("Scout", " ".join(pd.read_csv("data/journal.csv")["text"].astype(str)))
-        self.assertEqual(plan, saved)
-
-    def test_every_scouting_report_is_kept_in_its_own_dated_file(self):
-        getter = FakeNews({"AAA": [{"datetime": at(8, 0).timestamp(), "headline": "x"}]})
-        scout.run(at(8, 40), news_getter=getter, universe=UNI, cfg=CFG)
-        nxt = date(2026, 12, 2)
-        scout.run(at(8, 40, nxt), news_getter=FakeNews({}), universe=UNI, cfg=CFG)
-        first = json.loads(Path("data/scout/2026-12-01.json").read_text())
-        second = json.loads(Path("data/scout/2026-12-02.json").read_text())
-        self.assertEqual(first["news"], {"AAA": 1, "BBB": 0})
-        self.assertEqual(second["news"], {"AAA": 0, "BBB": 0})
-        self.assertEqual(json.loads(Path("data/day_plan.json").read_text())["date"], "2026-12-02")
-
-    def test_no_news_key_means_news_unknown_and_the_plan_says_so(self):
-        plan = scout.run(at(8, 40), news_getter=None, universe=UNI, cfg=CFG, environ={})
-        self.assertFalse(plan["news_ok"])
-        self.assertEqual(plan["news"], {})
-
-    def test_the_api_key_never_appears_in_saved_files(self):
-        secret = "sekrit-key-123456"
-
-        def leaky(symbol, start, end):
-            raise ConnectionError(f"GET https://finnhub.io/api/v1/company-news?token={secret} failed")
-        scout.run(at(8, 40), news_getter=leaky, universe=UNI, cfg=CFG, environ={"FINNHUB_KEY": secret})
-        for p in Path("data").rglob("*"):
-            if p.is_file():
-                self.assertNotIn(secret, p.read_text(), p.name)
+        self.assertTrue((dec1["f_news_urgent"] == 1).all())
+        self.assertTrue((dec1["f_news_positive"] == 1).all())
 
 
 if __name__ == "__main__":

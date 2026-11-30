@@ -1,7 +1,8 @@
 """Sprints: instead of jogging all day, Milton trades hard for one 2-hour window a day and learns the rest of the time.
 
 THE DAY
-  scout   (before the open)  count each stock's news headlines and choose today's window
+  collect (evening, overnight) gather every new headline (trading/news.py)
+  plan    (from 6:45 a.m.)   focus stocks and today's window, from the news and the evidence (trading/planner.py)
   sprint  (2 hours)          one long job: a check every 3 minutes, no new buys in the last 15 minutes, and at the
                              end of the window everything is closed by the job itself, on its own clock
   review  (after the close)  replay the whole day every 3 minutes (only using prices known at each moment), see what
@@ -25,7 +26,7 @@ WINDOWS = {"open": "09:35", "midday": "11:35", "close": "13:45"}       # start t
 LABELS = {"open": "Open (9:35)", "midday": "Midday (11:35)", "close": "Close (13:45)"}
 DEFAULT = "open"
 MIN_LEFT = timedelta(minutes=30)          # a window cut shorter than this by an early close does not exist that day
-SCOUT_FROM = (7, 0)                       # scouting is allowed from 7:00 a.m. New York time
+PLAN_FROM = (6, 45)                       # the day's plan is written from 6:45 a.m. New York time
 EARLY_START = timedelta(minutes=60)       # a sprint job may start up to an hour early and wait
 REVIEW_AFTER_CLOSE = timedelta(minutes=10)
 
@@ -91,23 +92,33 @@ def choose_window(stats, cfg, day=None):
 
 
 def phase(now, plan, reviewed, cfg):
-    """What this run should do: "scout", "sprint", "review" or "idle"."""
+    """What this run should do: "collect" (news), "plan", "sprint", "review" or "idle"."""
     s = clock.session(now)
     if s is None:
-        return "idle"
+        return "collect"                                    # weekends and holidays: keep collecting headlines
     opens, closes = s
     today = str(clock.market_date(now))
     if now >= closes + REVIEW_AFTER_CLOSE:
-        return "idle" if today in reviewed else "review"
-    have_plan = bool(plan) and plan.get("date") == today
+        return "collect" if today in reviewed else "review"
     et = now.astimezone(ET)
-    if not have_plan and (et.hour, et.minute) >= SCOUT_FROM and now < opens:
-        return "scout"
-    window = plan["window"] if have_plan else choose_window({}, cfg, clock.market_date(now))[0]
-    b = bounds(window, clock.market_date(now), cfg)
+    if not (bool(plan) and plan.get("date") == today):
+        return "plan" if (et.hour, et.minute) >= PLAN_FROM else "collect"
+    b = bounds(plan["window"], clock.market_date(now), cfg)
     if b and b[0] - EARLY_START <= now < b[1]:
         return "sprint"
-    return "idle"
+    return "collect" if now < opens else "idle"
+
+
+def waited_note(trades, plan):
+    """If the plan had focus stocks and no trade was opened that day: a journal note saying he waited (that is fine)."""
+    focus = [f["symbol"] for f in (plan or {}).get("focus") or []]
+    if not focus:
+        return None
+    opened = pd.to_datetime(trades["opened_at"], utc=True, errors="coerce") if len(trades) else pd.Series(dtype="datetime64[ns, UTC]")
+    if (opened.dt.tz_convert(ET).dt.date.astype(str) == plan["date"]).any():
+        return None
+    return (f"Waited for {', '.join(focus)} during the {plan.get('label', 'planned')} sprint: their setups never appeared, "
+            "so no trade today. That is allowed: not buying is a decision too.")
 
 
 def run_sprint(start, end, now, sleep, run, save, every_min=3, save_every_min=30, on_error=None):

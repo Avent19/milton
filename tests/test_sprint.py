@@ -82,29 +82,54 @@ class Choosing(unittest.TestCase):
 class Phase(unittest.TestCase):
     PLAN = {"date": "2026-12-01", "window": "open"}
 
-    def test_before_the_open_is_scouting(self):
-        self.assertEqual(sprint.phase(et(2026, 12, 1, 8, 40), None, set(), CFG), "scout")
+    def ph(self, hh, mm, plan=None, reviewed=(), day=1):
+        return sprint.phase(et(2026, 12, day, hh, mm), plan, set(reviewed), CFG)
 
-    def test_scouting_happens_once(self):
-        self.assertEqual(sprint.phase(et(2026, 12, 1, 9, 5), self.PLAN, set(), CFG), "sprint")
+    def test_overnight_runs_collect_news(self):
+        self.assertEqual(self.ph(0, 7), "collect")
+        self.assertEqual(self.ph(6, 30), "collect")
 
-    def test_sprint_starts_up_to_an_hour_early_and_waits(self):
-        self.assertEqual(sprint.phase(et(2026, 12, 1, 8, 40), self.PLAN, set(), CFG), "sprint")
-        self.assertEqual(sprint.phase(et(2026, 12, 1, 11, 0), self.PLAN, set(), CFG), "sprint")
+    def test_the_plan_is_written_from_645(self):
+        self.assertEqual(self.ph(6, 50), "plan")
+        self.assertEqual(self.ph(7, 2), "plan")
+
+    def test_a_missed_plan_is_written_late_rather_than_never(self):
+        self.assertEqual(self.ph(9, 40), "plan")
+
+    def test_with_a_plan_the_sprint_job_starts_up_to_an_hour_early_and_waits(self):
+        self.assertEqual(self.ph(8, 0, self.PLAN), "collect")
+        self.assertEqual(self.ph(8, 40, self.PLAN), "sprint")
+        self.assertEqual(self.ph(11, 0, self.PLAN), "sprint")
 
     def test_after_the_window_it_is_idle_until_the_close(self):
-        self.assertEqual(sprint.phase(et(2026, 12, 1, 12, 5), self.PLAN, set(), CFG), "idle")
+        self.assertEqual(self.ph(12, 5, self.PLAN), "idle")
 
-    def test_after_the_close_is_review_once(self):
-        self.assertEqual(sprint.phase(et(2026, 12, 1, 16, 20), self.PLAN, set(), CFG), "review")
-        self.assertEqual(sprint.phase(et(2026, 12, 1, 16, 20), self.PLAN, {"2026-12-01"}, CFG), "idle")
+    def test_after_the_close_review_once_then_collect(self):
+        self.assertEqual(self.ph(16, 20, self.PLAN), "review")
+        self.assertEqual(self.ph(16, 20, self.PLAN, {"2026-12-01"}), "collect")
+        self.assertEqual(self.ph(20, 7, self.PLAN, {"2026-12-01"}), "collect")
 
-    def test_no_plan_by_sprint_time_still_sprints_with_the_default(self):
-        self.assertEqual(sprint.phase(et(2026, 12, 1, 9, 40), None, set(), CFG), "sprint")
+    def test_weekends_and_holidays_collect(self):
+        self.assertEqual(sprint.phase(et(2026, 11, 26, 9, 40), None, set(), CFG), "collect")   # Thanksgiving
+        self.assertEqual(sprint.phase(et(2026, 12, 5, 12, 0), None, set(), CFG), "collect")    # Saturday
 
-    def test_closed_days_are_idle(self):
-        self.assertEqual(sprint.phase(et(2026, 11, 26, 9, 40), None, set(), CFG), "idle")
-        self.assertEqual(sprint.phase(et(2026, 11, 28, 16, 20), None, set(), CFG), "idle")
+
+class Waited(unittest.TestCase):
+    PLAN = {"date": "2026-12-01", "label": "Open (9:35)", "focus": [{"symbol": "AAA"}, {"symbol": "BBB"}]}
+
+    def trades(self, opened):
+        return pd.DataFrame({"opened_at": opened})
+
+    def test_no_trade_on_focus_day_is_reported_as_waiting(self):
+        note = sprint.waited_note(self.trades(["2026-11-30 15:00:00"]), self.PLAN)
+        self.assertIn("AAA, BBB", note)
+        self.assertIn("never appeared", note)
+
+    def test_nothing_to_report_when_he_traded(self):
+        self.assertIsNone(sprint.waited_note(self.trades(["2026-12-01 15:00:00"]), self.PLAN))
+
+    def test_nothing_to_report_without_focus_stocks(self):
+        self.assertIsNone(sprint.waited_note(self.trades([]), dict(self.PLAN, focus=[])))
 
 
 class Loop(unittest.TestCase):

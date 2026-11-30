@@ -85,9 +85,9 @@ def _journal(text, now):
 
 
 def _plan_news(day):
-    """That day's own scouting report (data/scout/YYYY-MM-DD.json), so a caught-up review keeps its news."""
+    """That day's own plan (data/plans/YYYY-MM-DD.json), so a caught-up review keeps that day's news."""
     import json
-    for path in (DATA / "scout" / f"{day}.json", DATA / "day_plan.json"):
+    for path in (DATA / "plans" / f"{day}.json", DATA / "day_plan.json"):
         try:
             p = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
