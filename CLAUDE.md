@@ -69,7 +69,8 @@
 - Not a bug: headline-id 12345 vs 12345.0 (pandas unifies the column type before the text keys; a test guards it).
 - STATISTICS PROBLEM CONFIRMED BY SIMULATION (16 factors, pure noise): with the current 2 x SE and 5 days, 86% chance
   of at least one false "Helps/Hurts" on day 5 and ~100% within 60 days of daily looks. 3.0 x SE / 15 days: 14% / 45%.
-  3.5 x SE / 15 days: 5% / 18%. Recommendation given to the owner: 3.5 x SE and 15 market days (pending approval).
+  3.5 x SE / 15 days: 5% / 18%. APPROVED and done (Dec 1): settings proof_se = 3.5, learn_min_days = 15, used by
+  brain.uncertainty() for factors, exit plans, sprint windows AND the SPY scoreboard (one shared function).
 - Ideas for after 2-3 weeks of live data: (1) a daily "why no trade" summary per focus stock (which filter blocked:
   bucket/volume/VWAP, stale price, Finnhub gap, limits): worth doing SOON, it is cheap and the first live days may
   show zero trades; (2) a focus-stock baseline (buy the plan's focus stocks at 9:35, sell at 15:50) to separate
@@ -89,6 +90,9 @@
 - Run it: GitHub Actions tab -> "Run backtest" -> Run workflow (`.github/workflows/backtest.yml`, read-only, no secrets).
   Report on the run page + artifact "backtest-report". Not yet run on real data (this computer cannot reach Yahoo).
 - Rule agreed with the owner: fixed rules, tested once; do not tune and re-run until something looks good.
+- Gemini review 2 (Dec 1): fixed days_held off-by-one (now i - entry_i at the sell); buy orders are good for ONE
+  morning (no open price -> logged in res["expired"], the strategy re-decides; sells still wait). OPEN QUESTION for the
+  owner: Equal-weight 33 leaves out late-listing stocks (PLTR, Sep 2020) because it buys on day start+1 only.
 
 ## Next step
 Watch the first full day: data/news/ filling overnight, data/plans/<date>.json at ~7 a.m., the sprint's

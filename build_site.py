@@ -190,7 +190,7 @@ SETTING_GROUPS = [
     ("Execution & Exits", ["half_spread_pct", "slippage_pct", "commission_usd", "stop_loss_pct", "take_profit_pct", "close_by"]),
     ("Timing & Data Quality", ["flatten_lead_min", "no_new_buys_after", "max_new_buys_per_run", "min_trade_usd", "max_quote_age_s",
                                "max_price_gap_pct", "require_second_source", "min_price", "min_avg_dollar_volume"]),
-    ("Learning", ["practice_goal", "learn_min_days", "explore_every", "max_observations_per_run"]),
+    ("Learning", ["practice_goal", "learn_min_days", "proof_se", "explore_every", "max_observations_per_run"]),
     ("Sprints", ["sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min", "review_top_n",
                  "plan_focus_max"]),
 ]
@@ -206,7 +206,7 @@ SETTING_TITLES = {
     "max_new_buys_per_run": "Max New Buys Per Run", "min_trade_usd": "Smallest Trade", "max_quote_age_s": "Oldest Usable Price",
     "max_price_gap_pct": "Max Gap Between Sources", "require_second_source": "Second Source Required", "min_price": "Minimum Stock Price",
     "min_avg_dollar_volume": "Minimum Daily Dollar Volume", "practice_goal": "Practice Trades Before Learning",
-    "learn_min_days": "Market Days Before a Lesson Counts", "explore_every": "Keep Exploring Every Nth Trade",
+    "learn_min_days": "Market Days Before a Lesson Counts", "proof_se": "Proof Needed (Standard Errors)", "explore_every": "Keep Exploring Every Nth Trade",
     "max_observations_per_run": "Stocks Watched Per Run",
     "sprint_minutes": "Sprint Length", "check_every_min": "Check Every", "stop_buying_before_end_min": "Stop Buying Before Sprint End",
     "review_every_min": "Review Replays Every", "review_top_n": "Stocks Recorded Per Replay Step",

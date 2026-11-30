@@ -116,7 +116,7 @@ def run(now, fetch=None, universe=None, cfg=None):
             old = pd.DataFrame()
         DATA.mkdir(exist_ok=True)
         write_csv(pd.concat([old, log], ignore_index=True), REVIEWS)
-        stats = sprint.window_stats(pd.DataFrame(rows)) if rows else {}
+        stats = sprint.window_stats(pd.DataFrame(rows), cfg) if rows else {}
         best = max(((v["mean"], w) for w, v in stats.items() if v["mean"] is not None), default=None)
         _journal(f"Review of {day}: replayed the day every {cfg['review_every_min']} minutes and wrote down {len(rows)} "
                  "observations (watched, not traded)."

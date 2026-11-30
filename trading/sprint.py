@@ -54,13 +54,14 @@ def window_of(t, cfg):
     return None
 
 
-def _mean_unc(vals):
+def _mean_unc(vals, cfg=None):
+    from trading.brain import uncertainty
     if not vals:
         return None, None
-    return statistics.mean(vals), (2 * statistics.stdev(vals) / len(vals) ** 0.5 if len(vals) >= 2 else None)
+    return statistics.mean(vals), uncertainty(vals, cfg)
 
 
-def window_stats(obs):
+def window_stats(obs, cfg=None):
     """{window: {"mean", "unc", "days", "n"}} from Strong-setup observations (Balanced plan, after costs)."""
     out = {}
     ok = obs is not None and len(obs) and {"window", "bucket", "r_balanced", "date"} <= set(obs.columns)
@@ -72,7 +73,7 @@ def window_stats(obs):
             sub = sub.dropna(subset=["r_balanced"])
             n = len(sub)
             daily = [float(g["r_balanced"].mean()) for _, g in sub.groupby("date")]
-        m, u = _mean_unc(daily)
+        m, u = _mean_unc(daily, cfg)
         out[w] = {"mean": m, "unc": u, "days": len(daily), "n": n}
     return out
 

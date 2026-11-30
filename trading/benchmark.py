@@ -5,11 +5,13 @@ Two comparisons:
     SPY pays the same buying cost Milton pays (half-spread + slippage), so neither side gets a free ride.
  2. Per trade (the real test of skill): each closed trade's return minus what SPY did over the same minutes.
     The verdict follows the brain's honesty rule: under 30 trades "Too early to tell"; after that "Ahead" or
-    "Behind" only when the average edge is bigger than its uncertainty (about 2 standard errors).
+    "Behind" only when the average edge is bigger than its uncertainty (`proof_se` = 3.5 standard errors).
 """
 import statistics
 
 import pandas as pd
+
+from trading.brain import uncertainty
 
 MIN_TRADES = 30
 
@@ -36,7 +38,7 @@ def scoreboard(equity, trades, cfg):
         ex = (r - s)[r.notna() & s.notna()].tolist()
         if ex:
             out.update(trades=len(ex), beat=sum(x > 0 for x in ex), edge=statistics.mean(ex),
-                       unc=2 * statistics.stdev(ex) / len(ex) ** 0.5 if len(ex) >= 2 else None)
+                       unc=uncertainty(ex, cfg))
             if len(ex) >= MIN_TRADES and out["unc"] is not None:
                 if out["edge"] - out["unc"] > 0:
                     out["verdict"] = "Ahead of SPY"

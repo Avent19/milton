@@ -107,9 +107,9 @@ class Learning(unittest.TestCase):
         return pd.DataFrame(rows)
 
     def test_a_clear_effect_over_many_days_is_learned(self):
-        fx = brain.factor_stats(self.frame(8, effect=-1.5))["high_volume"]
+        fx = brain.factor_stats(self.frame(16, effect=-1.5))["high_volume"]
         self.assertAlmostEqual(fx["effect"], -1.5, delta=0.2)
-        self.assertEqual(fx["days"], 8)
+        self.assertEqual(fx["days"], 16)
         self.assertEqual(brain.verdict(fx, CFG), "Hurts")
 
     def test_one_day_is_never_enough(self):
@@ -118,8 +118,8 @@ class Learning(unittest.TestCase):
         self.assertEqual(brain.verdict(fx, CFG), "Not sure yet")
 
     def test_too_few_days_is_not_sure_even_if_the_effect_is_big(self):
-        fx = brain.factor_stats(self.frame(3, effect=-5.0))["high_volume"]
-        self.assertEqual(brain.verdict(fx, CFG), "Not sure yet")            # learn_min_days = 5
+        fx = brain.factor_stats(self.frame(14, effect=-5.0))["high_volume"]
+        self.assertEqual(brain.verdict(fx, CFG), "Not sure yet")            # learn_min_days = 15
 
     def test_unresolved_observations_are_ignored(self):
         df = self.frame(6, effect=1.0)
@@ -127,9 +127,9 @@ class Learning(unittest.TestCase):
         self.assertEqual(brain.factor_stats(df)["high_volume"]["n"], len(df) - 6)
 
     def test_plan_stats_and_choice(self):
-        df = self.frame(8, effect=0.0, noise=0.05)
+        df = self.frame(16, effect=0.0, noise=0.05)
         ps = brain.plan_stats(df)
-        self.assertEqual(ps["quick_scalp"]["days"], 8)
+        self.assertEqual(ps["quick_scalp"]["days"], 16)
         plan, why = brain.choose_plan(trades_opened=30, closed=25, plan_summary=ps, cfg=CFG)
         self.assertEqual(plan["key"], "quick_scalp")                          # +0.1 beats ~0 for Balanced
         self.assertIn("best", why)
@@ -137,6 +137,36 @@ class Learning(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(brain.factor_stats(pd.DataFrame())["spy_up"]["n"], 0)
         self.assertEqual(brain.plan_stats(pd.DataFrame())["balanced"]["n"], 0)
+
+
+class ProofRule(unittest.TestCase):
+    """A lesson counts only beyond 3.5 standard errors and after 15 market days (approved Dec 1, after a simulation
+    showed 2 SE / 5 days gave an 86% chance of a false lesson among 16 factors)."""
+
+    def test_the_settings(self):
+        self.assertEqual((CFG["proof_se"], CFG["learn_min_days"]), (3.5, 15))
+
+    def test_uncertainty_is_3_5_standard_errors(self):
+        vals = [1.0, 2.0, 3.0, 4.0]
+        import statistics
+        self.assertAlmostEqual(brain.uncertainty(vals, CFG), 3.5 * statistics.stdev(vals) / 2)
+        self.assertIsNone(brain.uncertainty([1.0], CFG))
+
+    def test_the_boundary(self):
+        self.assertEqual(brain.verdict({"effect": 3.4, "unc": 3.5, "days": 15}, CFG), "Not sure yet")
+        self.assertEqual(brain.verdict({"effect": 3.6, "unc": 3.5, "days": 15}, CFG), "Helps")
+        self.assertEqual(brain.verdict({"effect": -9.0, "unc": 3.5, "days": 14}, CFG), "Not sure yet")
+
+    def test_pure_noise_rarely_teaches_a_false_lesson(self):
+        import numpy as np
+        rng = np.random.default_rng(42)
+        sims, false = 2000, 0
+        for _ in range(sims):
+            d = rng.normal(0, 1, (16, 15))                           # 16 factors, 15 days, no real effect at all
+            hits = [brain.verdict({"effect": float(x.mean()), "unc": brain.uncertainty(list(x), CFG), "days": 15}, CFG)
+                    != "Not sure yet" for x in d]
+            false += any(hits)
+        self.assertLess(false / sims, 0.10)                       # was ~86% with 2 SE / 5 days
 
 
 class Switch(unittest.TestCase):
@@ -158,8 +188,8 @@ class Switch(unittest.TestCase):
         self.assertEqual(sum("trying" in k for k in keys), 2)
 
     def test_veto_only_in_learning_mode_and_only_for_proven_harm(self):
-        stats = {"high_volume": {"effect": -2.0, "unc": 0.5, "days": 9, "n": 50},
-                 "spy_up": {"effect": -2.0, "unc": 3.0, "days": 9, "n": 50}}
+        stats = {"high_volume": {"effect": -2.0, "unc": 0.5, "days": 16, "n": 50},
+                 "spy_up": {"effect": -2.0, "unc": 3.0, "days": 16, "n": 50}}
         flags = {"high_volume": True, "spy_up": True}
         self.assertEqual(brain.veto(flags, stats, "learning", CFG), ["high_volume"])
         self.assertEqual(brain.veto(flags, stats, "practice", CFG), [])

@@ -72,9 +72,9 @@ def run(now, cfg=None, universe=None, news_ok=True):
 
     # ---- when ----
     obs = _obs()
-    stats = sprint.window_stats(obs)
+    stats = sprint.window_stats(obs, cfg)
     news_obs = obs[pd.to_numeric(obs.get("f_in_news", pd.Series(dtype=float)), errors="coerce") == 1] if len(obs) else obs
-    news_stats = sprint.window_stats(news_obs)
+    news_stats = sprint.window_stats(news_obs, cfg)
     urgent_now = [f["symbol"] for f in focus if _is_urgent(f)]
     w_news, why_news = sprint.choose_window(news_stats, cfg, day)
     w_all, why_all = sprint.choose_window(stats, cfg, day)

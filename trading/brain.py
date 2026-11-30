@@ -5,9 +5,10 @@ HOW HE LEARNS (all from his own observations, nothing typed in by hand):
     factors that were true at that moment. Later runs replay the real 1-minute bars to find out what each of the
     5 exit plans would have returned, after spread and slippage. This costs nothing and gives him many examples a day.
  2. Factors. For each factor he compares stocks WITH it against stocks WITHOUT it on the SAME day (so a good market
-    day cannot fool him), then averages those daily differences. The uncertainty is about 2 standard errors across
-    days. He only calls a factor "Helps" or "Hurts" when the effect is bigger than its uncertainty AND he has seen
-    at least `learn_min_days` market days.
+    day cannot fool him), then averages those daily differences. The uncertainty is `proof_se` (3.5) standard errors
+    across days: strict on purpose, because 16 factors are tested at once and re-checked every day. He only calls a
+    factor "Helps" or "Hurts" when the effect is bigger than its uncertainty AND he has seen at least `learn_min_days`
+    (15) market days.
  3. Practice -> learning switch (counted from his closed trades, never typed in):
     - practice mode (fewer than `practice_goal` closed trades): rotate through every exit plan, ignore lessons.
     - learning mode: use the exit plan with the best cautious estimate (average minus uncertainty), still try a
@@ -136,14 +137,21 @@ def resolve(obs, bars_by_symbol, now, cfg):
 
 
 # ---------------- what he learns ----------------
-def _mean_unc(values):
+def uncertainty(values, cfg=None):
+    """`proof_se` standard errors of the mean (None with fewer than 2 values). Used for every verdict Milton makes."""
+    cfg = cfg or settings.load()
+    if len(values) < 2:
+        return None
+    return float(cfg["proof_se"]) * statistics.stdev(values) / len(values) ** 0.5
+
+
+def _mean_unc(values, cfg=None):
     if not values:
         return None, None
-    m = statistics.mean(values)
-    return m, (2 * statistics.stdev(values) / len(values) ** 0.5 if len(values) >= 2 else None)
+    return statistics.mean(values), uncertainty(values, cfg)
 
 
-def factor_stats(obs):
+def factor_stats(obs, cfg=None):
     """{factor: {"effect", "unc", "days", "n", "n_with"}}: effect in % return (with minus without, same day)."""
     out = {}
     have = obs is not None and not obs.empty and OUTCOME in obs
@@ -160,7 +168,7 @@ def factor_stats(obs):
                 yes, no = g[g[col] == 1][OUTCOME], g[g[col] == 0][OUTCOME]
                 if len(yes) and len(no):
                     diffs.append(float(yes.mean() - no.mean()))
-        effect, unc = _mean_unc(diffs)
+        effect, unc = _mean_unc(diffs, cfg)
         out[k] = {"effect": effect if effect is not None else 0.0, "unc": unc, "days": len(diffs), "n": n, "n_with": n_with}
     return out
 
@@ -171,7 +179,7 @@ def verdict(fx, cfg):
     return "Helps" if fx["effect"] > 0 else "Hurts"
 
 
-def plan_stats(obs):
+def plan_stats(obs, cfg=None):
     """{plan_key: {"mean", "unc", "days", "n"}} from resolved observations (average of daily averages)."""
     out = {}
     for p in EXIT_PLANS:
@@ -183,7 +191,7 @@ def plan_stats(obs):
             vals = vals.dropna()
             n = len(vals)
             daily = [float(g[col].mean()) for _, g in vals.groupby("date")]
-        m, u = _mean_unc(daily)
+        m, u = _mean_unc(daily, cfg)
         out[p["key"]] = {"mean": m, "unc": u, "days": len(daily), "n": n}
     return out
 
