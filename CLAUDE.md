@@ -29,7 +29,7 @@
 - Website: Brain page "Sprint plan" card (today's window, why, news count, window evidence); Results page
   "Milton vs. just holding SPY" scoreboard (`trading/benchmark.py`).
 - Data files: milton_ledger.csv, milton_trades.csv, equity_log.csv, journal.csv, watchlist.csv, day_plan.json,
-  reviews.csv, observations/YYYY-MM.csv (old live rows have no kind/window; replay rows kind=replay),
+  scout/YYYY-MM-DD.json (every morning report, kept forever), reviews.csv, observations/YYYY-MM.csv (old live rows have no kind/window; replay rows kind=replay),
   quote_age_log.csv.
 
 ## First real day (Fri Nov 27, early close) and the honesty audit (Nov 30)

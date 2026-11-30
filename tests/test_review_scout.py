@@ -99,6 +99,21 @@ class ReviewFiles(unittest.TestCase):
         self.assertEqual(res["days"], ["2026-12-01", "2026-12-02"])
 
 
+class CaughtUpReviewKeepsItsNews(ReviewFiles):
+    def test_a_missed_day_is_reviewed_with_that_days_own_news(self):
+        getter = FakeNews({"AAA": [{"datetime": at(8, 0).timestamp(), "headline": "x"}]})
+        scout.run(at(8, 40), news_getter=getter, universe=UNI, cfg=CFG)                  # Dec 1: AAA in the news
+        nxt = date(2026, 12, 2)
+        scout.run(at(8, 40, nxt), news_getter=FakeNews({}), universe=UNI, cfg=CFG)       # Dec 2 replaces day_plan
+        mk = day_market()
+        for s in ("AAA", "BBB", "SPY"):
+            mk.bars[s] = pd.concat([mk.bars[s], minute_bars(nxt, [float(mk.bars[s]["close"].iloc[-1])] * 390, volume=3000.0)])
+        review.run(at(16, 30, nxt), fetch=mk, universe=UNI, cfg=CFG)                     # Dec 1 was never reviewed
+        obs = pd.read_csv("data/observations/2026-12.csv")
+        dec1 = obs[(obs["date"] == "2026-12-01") & (obs["symbol"] == "AAA")]
+        self.assertTrue((dec1["f_in_news"] == 1).all())
+
+
 class FakeNews:
     def __init__(self, items, fail=()):
         self.items, self.fail, self.calls = items, set(fail), []
@@ -144,6 +159,17 @@ class Scout(unittest.TestCase):
         self.assertTrue(saved["news_ok"])
         self.assertIn("Scout", " ".join(pd.read_csv("data/journal.csv")["text"].astype(str)))
         self.assertEqual(plan, saved)
+
+    def test_every_scouting_report_is_kept_in_its_own_dated_file(self):
+        getter = FakeNews({"AAA": [{"datetime": at(8, 0).timestamp(), "headline": "x"}]})
+        scout.run(at(8, 40), news_getter=getter, universe=UNI, cfg=CFG)
+        nxt = date(2026, 12, 2)
+        scout.run(at(8, 40, nxt), news_getter=FakeNews({}), universe=UNI, cfg=CFG)
+        first = json.loads(Path("data/scout/2026-12-01.json").read_text())
+        second = json.loads(Path("data/scout/2026-12-02.json").read_text())
+        self.assertEqual(first["news"], {"AAA": 1, "BBB": 0})
+        self.assertEqual(second["news"], {"AAA": 0, "BBB": 0})
+        self.assertEqual(json.loads(Path("data/day_plan.json").read_text())["date"], "2026-12-02")
 
     def test_no_news_key_means_news_unknown_and_the_plan_says_so(self):
         plan = scout.run(at(8, 40), news_getter=None, universe=UNI, cfg=CFG, environ={})

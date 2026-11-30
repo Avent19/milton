@@ -5,7 +5,8 @@ Only a COUNT of headlines from the last 24 hours is used ("is this stock in the 
 good or bad would need a paid AI service, which breaks the free-only rule. A failed lookup is "unknown", never zero.
 The API key is never written to any file.
 
-Plan: data/day_plan.json, read by the sprint and shown on Milton's Brain page.
+Plan: data/day_plan.json (today's, read by the sprint and shown on Milton's Brain page). Every report is ALSO kept in
+data/scout/YYYY-MM-DD.json, so the history is never lost and a caught-up review uses that day's own news.
 """
 import json
 import os
@@ -75,6 +76,8 @@ def run(now, news_getter=None, universe=None, cfg=None, environ=None):
             "windows": {w: {k: (None if v is None else round(float(v), 4)) for k, v in s.items()} for w, s in stats.items()}}
     DATA.mkdir(exist_ok=True)
     write_text(PLAN, json.dumps(plan, indent=1))
+    (DATA / "scout").mkdir(exist_ok=True)
+    write_text(DATA / "scout" / f"{day}.json", json.dumps(plan, indent=1))
     in_news = sorted((s for s, n in news.items() if n), key=lambda s: -news[s])
     from trading.review import _journal
     _journal(f"Scout: today's sprint window is {sprint.LABELS[window]}, {why}. "

@@ -85,12 +85,16 @@ def _journal(text, now):
 
 
 def _plan_news(day):
-    try:
-        import json
-        p = json.loads((DATA / "day_plan.json").read_text(encoding="utf-8"))
-        return p.get("news") if p.get("date") == str(day) and p.get("news_ok") else None
-    except (OSError, ValueError):
-        return None
+    """That day's own scouting report (data/scout/YYYY-MM-DD.json), so a caught-up review keeps its news."""
+    import json
+    for path in (DATA / "scout" / f"{day}.json", DATA / "day_plan.json"):
+        try:
+            p = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if p.get("date") == str(day):
+            return p.get("news") if p.get("news_ok") else None
+    return None
 
 
 def run(now, fetch=None, universe=None, cfg=None):
