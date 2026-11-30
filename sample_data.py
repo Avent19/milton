@@ -39,6 +39,13 @@ SCOREBOARD = {"available": True, "since": "2026-11-24 14:37:00", "milton_line": 
               "trades": 3, "beat": 1, "edge": -0.3, "unc": 1.9, "verdict": "Too early to tell"}
 SCOREBOARD["diff_pts"] = SCOREBOARD["milton_pct"] - SCOREBOARD["spy_pct"]
 
+# Made-up sprint plan and window evidence (Milton's Brain page) until real scouting and reviews exist.
+PLAN = {"date": "2026-11-26", "window": "open", "label": "Open (9:35)", "start": "2026-11-26 14:35:00",
+        "end": "2026-11-26 16:35:00", "why": "not enough evidence yet, so the default (Open (9:35))",
+        "news_ok": True, "news": {"NVDA": 4, "TSLA": 2, "AMD": 1, "KO": 0, "XOM": 0}}
+WINDOW_STATS = {"open": {"mean": 0.12, "unc": 0.31, "days": 3, "n": 41}, "midday": {"mean": -0.05, "unc": 0.22, "days": 3, "n": 37},
+                "close": {"mean": 0.02, "unc": 0.40, "days": 3, "n": 39}}
+
 # ---- Milton's Brain page (all made-up until the real paper trader and learner exist) ----
 IS_TRADING = False      # Milton does not trade yet. Pages say "Not trading yet" until the real paper trader sets this to True.
 IS_SAMPLE = True        # while True, the Brain page marks its cards "Sample data". Flip to False when the data is real.

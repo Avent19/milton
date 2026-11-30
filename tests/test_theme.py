@@ -144,10 +144,10 @@ class GuardrailsTests(Short):
     def setUpClass(cls):
         cls.html = build_site.page_brain(dict(settings.DEFAULTS))
 
-    def test_five_named_groups(self):
+    def test_six_named_groups(self):
         heads = [htmllib.unescape(h) for h in re.findall(r'<h4 class="gh">(.*?)</h4>', self.html)]
         self.assertEqual(heads, ["Capital & Sizing", "Exposure & Risk Limits", "Execution & Exits",
-                                 "Timing & Data Quality", "Learning"])
+                                 "Timing & Data Quality", "Learning", "Sprints"])
 
     def test_every_setting_appears_once_with_its_exact_key_underneath(self):
         for key in settings.DEFAULTS:

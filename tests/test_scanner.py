@@ -113,6 +113,15 @@ class Scan(unittest.TestCase):
         self.assertEqual(set(flags), set(scanner.FACTORS))
 
 
+class News(unittest.TestCase):
+    def test_in_news_flag_comes_from_the_scouts_counts(self):
+        md = {"bars": {"AAA": minute_bars(DAY, rising(60), volume=2000.0), "BBB": minute_bars(DAY, rising(60), volume=2000.0)},
+              "daily": {"AAA": daily_bars(DAY), "BBB": daily_bars(DAY)}}
+        rows = scanner.scan(md, at(10, 30), CFG, universe={"AAA": ("A", "Tech"), "BBB": ("B", "Tech")}, news={"AAA": 2})
+        by = {r["symbol"]: r["flags"]["in_news"] for r in rows}
+        self.assertEqual(by, {"AAA": True, "BBB": False})
+
+
 class ParseYfinance(unittest.TestCase):
     def test_multi_ticker_frame_is_split_per_symbol_and_converted_to_utc(self):
         idx = pd.DatetimeIndex([datetime(2026, 11, 25, 9, 30, tzinfo=ET), datetime(2026, 11, 25, 9, 31, tzinfo=ET)])

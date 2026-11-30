@@ -1,5 +1,6 @@
 """The website built from Milton's REAL files (after the paper trader has run), not the sample data.
 Also the crash fixes: zero closed trades, factors with no uncertainty yet, and stock wording in the legend."""
+import json
 import os
 import tempfile
 import unittest
@@ -105,3 +106,23 @@ class Fixes(Short):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SprintCard(RealSite):
+    def test_brain_page_shows_todays_sprint_plan_and_window_evidence(self):
+        Path("data/day_plan.json").write_text(json.dumps({
+            "date": "2026-11-25", "window": "open", "label": "Open (9:35)", "start": "2026-11-25 14:35:00",
+            "end": "2026-11-25 16:35:00", "why": "not enough evidence yet, so the default (Open (9:35))",
+            "news_ok": True, "news": {"AAA": 2, "BBB": 0}}))
+        paper_trader.run(at(10, 30), fetch=market(), confirm=FakeConfirm(), universe=UNI)
+        brain = self.build(at(10, 31))["brain.html"]
+        self.has("Sprint plan", brain)
+        self.has("Open (9:35)", brain)
+        self.has("not enough evidence yet", brain)
+        self.has("1 of 2 stocks in the news", brain)
+        self.has("Midday (11:35)", brain)
+        self.has("Close (13:45)", brain)
+
+    def test_sample_site_labels_the_sprint_card_as_sample(self):
+        brain = self.build(at(10, 31))["brain.html"]
+        self.matches(brain, r"Sprint plan<span class=\"pl n smp\">Sample data")

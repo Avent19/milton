@@ -11,7 +11,7 @@ import site_data
 from datafeeds import probe, stats
 from site_kit import kit
 from site_kit.kit import (JS, KPI, NOW, account_card, dtable, money, pill, shell, signed, tabbed, tag_pill, vpill)
-from trading import settings
+from trading import brain, settings
 from ui.charts import compare_lines, equity_line
 from ui.fmt import ago, esc, logo_html
 from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, icon, verdict_icon
@@ -102,6 +102,43 @@ def page_results():
     return shell("Results", "results", body)
 
 
+def sprint_card():
+    """Today's sprint window (why it was chosen, the news count) and how each window has done on paper so far."""
+    from trading import sprint
+    plan, stats = getattr(d, "PLAN", None), getattr(d, "WINDOW_STATS", None)
+    if plan is None and stats is None:
+        return ""
+    cfg = settings.load()
+    head = f'<h3>Sprint plan{sample_badge()}</h3>'
+    if plan:
+        when = ""
+        if plan.get("start") and plan.get("end"):
+            fmt = lambda t: datetime.strptime(t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(sprint.ET).strftime("%H:%M")
+            when = f' ({fmt(plan["start"])} to {fmt(plan["end"])} New York time)'
+        news = plan.get("news") or {}
+        busy = sorted((s for s, n in news.items() if n), key=lambda s: -news[s])
+        news_txt = (f'{len(busy)} of {len(news)} stocks in the news' + (f' (most: {esc(", ".join(busy[:3]))})' if busy else '')
+                    if plan.get("news_ok") else "news unknown today")
+        top = (f'<p class="note">{esc(plan.get("date", ""))}: sprinting in the <b>{esc(plan.get("label") or plan.get("window", ""))}</b>'
+               f' window{esc(when)}, {esc(plan.get("why", ""))}. Scout: {news_txt}.</p>')
+    else:
+        top = '<p class="note">No plan yet. The scout chooses a window before the next open.</p>'
+    rows = []
+    for w, label in sprint.LABELS.items():
+        s = (stats or {}).get(w) or {}
+        fx = {"effect": s.get("mean") or 0.0, "unc": s.get("unc"), "days": s.get("days", 0)}
+        text, kind = ("Not sure yet", "n") if brain.verdict(fx, cfg) == "Not sure yet" else (
+            ("Helps", "g") if fx["effect"] > 0 else ("Hurts", "r"))
+        rows.append([esc(label), "-" if s.get("mean") is None else signed(s["mean"], "{:+.2f}%"),
+                     "-" if s.get("unc") is None else f"±{s['unc']:.2f}", str(s.get("days", 0)), str(s.get("n", 0)),
+                     pill({"Helps": "Worth it", "Hurts": "Loses money"}.get(text, text), kind)])
+    table = dtable(["Window", "Average Strong-setup trade (paper)", "Uncertainty", "Days", "Observations", "Verdict"],
+                   rows, num={1, 2, 3, 4})
+    return (f'<div class="card below">{head}{top}{table}<p class="cap">Every evening the review replays the whole day, so all '
+            'three windows keep collecting evidence whichever one Milton trades. He switches windows only when one is '
+            f'better beyond its uncertainty, after at least {cfg["learn_min_days"]} market days.</p></div>')
+
+
 VERDICT_TONE = {"Ahead of SPY": "g", "Behind SPY": "r", "No clear difference": "a", "Too early to tell": "n"}
 
 
@@ -140,6 +177,7 @@ SETTING_GROUPS = [
     ("Timing & Data Quality", ["flatten_lead_min", "no_new_buys_after", "max_new_buys_per_run", "min_trade_usd", "max_quote_age_s",
                                "max_price_gap_pct", "require_second_source", "min_price", "min_avg_dollar_volume"]),
     ("Learning", ["practice_goal", "learn_min_days", "explore_every", "max_observations_per_run"]),
+    ("Sprints", ["sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min", "review_top_n"]),
 ]
 SETTING_TITLES = {
     "enabled": "Trading Enabled", "start_cash": "Starting Cash", "sizing_capital": "Sizing Capital",
@@ -155,6 +193,8 @@ SETTING_TITLES = {
     "min_avg_dollar_volume": "Minimum Daily Dollar Volume", "practice_goal": "Practice Trades Before Learning",
     "learn_min_days": "Market Days Before a Lesson Counts", "explore_every": "Keep Exploring Every Nth Trade",
     "max_observations_per_run": "Stocks Watched Per Run",
+    "sprint_minutes": "Sprint Length", "check_every_min": "Check Every", "stop_buying_before_end_min": "Stop Buying Before Sprint End",
+    "review_every_min": "Review Replays Every", "review_top_n": "Stocks Recorded Per Replay Step",
 }
 LOSS_LIMITS = {"stop_loss_pct", "daily_loss_limit_pct", "max_drawdown_pct"}     # shown in muted red
 USD_KEYS = {"start_cash", "sizing_capital", "min_price", "min_avg_dollar_volume"}
@@ -164,7 +204,7 @@ def fmt_setting(key, value):
     """A setting as text with its unit ($500.00, 60.0%, 15:50 ET). Escaped; never raises on odd values."""
     if key in ("close_by", "no_new_buys_after"):
         return esc(f"{value} ET")
-    if key == "flatten_lead_min":
+    if key in ("flatten_lead_min", "sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min"):
         return esc(f"{value} min")
     if key == "max_quote_age_s":
         return esc(f"{value} s")
@@ -311,7 +351,7 @@ def page_brain(cfg=None):
              + " what to buy, how much, and when to sell, and learns from every finished trade. This page is read-only.")
     body = ('<div class="top2"><div class="hero"><div class="lab">Autopilot</div><h1>What Milton has learned.</h1>'
             f'<p>{intro}</p></div>'
-            f'{practice}</div><div class="bgrid">{learned_card}{journal_card}</div>{log_card}{plans_card}{guard}')
+            f'{practice}</div>{sprint_card()}<div class="bgrid">{learned_card}{journal_card}</div>{log_card}{plans_card}{guard}')
     return shell("Milton's Brain", "brain", body)
 
 
