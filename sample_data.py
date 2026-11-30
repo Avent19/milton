@@ -39,6 +39,22 @@ SCOREBOARD = {"available": True, "since": "2026-11-24 14:37:00", "milton_line": 
               "trades": 3, "beat": 1, "edge": -0.3, "unc": 1.9, "verdict": "Too early to tell"}
 SCOREBOARD["diff_pts"] = SCOREBOARD["milton_pct"] - SCOREBOARD["spy_pct"]
 
+# Made-up plan and window evidence (Milton's Brain page) until real plans and reviews exist.
+PLAN = {"date": "2026-11-26", "window": "midday", "label": "Midday (11:35)", "start": "2026-11-26 16:35:00",
+        "end": "2026-11-26 18:35:00", "rule": "starting rule",
+        "why": "urgent news for NVDA: waiting for Midday so the first reaction can settle (a starting rule, not proven yet)",
+        "news_ok": True, "focus_note": "",
+        "focus": [{"symbol": "NVDA", "reason": "4 headlines since the last close, tone +2, 2 urgent", "count": 4, "tone": 2,
+                   "urgent": 2, "fresh": 1, "headlines": ["Example: chipmaker raises outlook", "Example: analyst upgrade"]},
+                  {"symbol": "AMD", "reason": "1 headline since the last close, tone +0", "count": 1, "tone": 0, "urgent": 0,
+                   "fresh": 0, "headlines": ["Example: company to present at conference"]}],
+        "avoid": [{"symbol": "TSLA", "count": 2, "tone": -2, "headlines": ["Example: recall announced"]}],
+        "news": {"NVDA": {"count": 4, "tone": 2, "urgent": 2}, "AMD": {"count": 1, "tone": 0, "urgent": 0},
+                 "TSLA": {"count": 2, "tone": -2, "urgent": 1}, "KO": {"count": 0, "tone": 0, "urgent": 0}},
+        "inputs": {"headlines_considered": 7, "news_since": "2026-11-25 21:00:00", "observations": 117}}
+WINDOW_STATS = {"open": {"mean": 0.12, "unc": 0.31, "days": 3, "n": 41}, "midday": {"mean": -0.05, "unc": 0.22, "days": 3, "n": 37},
+                "close": {"mean": 0.02, "unc": 0.40, "days": 3, "n": 39}}
+
 # ---- Milton's Brain page (all made-up until the real paper trader and learner exist) ----
 IS_TRADING = False      # Milton does not trade yet. Pages say "Not trading yet" until the real paper trader sets this to True.
 IS_SAMPLE = True        # while True, the Brain page marks its cards "Sample data". Flip to False when the data is real.

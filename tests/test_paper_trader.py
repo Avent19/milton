@@ -4,6 +4,7 @@ After every scenario the money invariants are checked:
   - the ledger and the trade list agree (reconcile)
   - equity - start == realized + unrealized
 """
+import json
 import os
 import tempfile
 import unittest
@@ -258,3 +259,46 @@ class Learning(TraderTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SprintMode(TraderTest):
+    """Trading inside a sprint window (trading/sprint.py drives these calls every 3 minutes)."""
+    WIN = (at(9, 35), at(11, 35))
+
+    def go(self, now, mk, **kw):
+        res = paper_trader.run(now, fetch=mk, confirm=FakeConfirm(), universe=UNI, window=self.WIN, observe=False, **kw)
+        self.check_books()
+        return res
+
+    def test_buys_inside_the_window(self):
+        self.assertEqual(self.go(at(10, 30), market())["bought"], ["AAA"])
+
+    def test_no_new_buys_in_the_last_15_minutes(self):
+        self.assertEqual(self.go(at(11, 25), market("11:25", aaa=path_from(100.0, "11:25", 0.02)))["bought"], [])
+
+    def test_no_buys_outside_the_window(self):
+        self.assertEqual(self.go(at(12, 30), market("12:30", aaa=path_from(100.0, "12:30", 0.015)))["bought"], [])
+
+    def test_the_final_check_closes_everything(self):
+        self.go(at(10, 30), market())
+        self.go(at(11, 35), market("11:35", aaa=path_from(100.0, "10:30") + [103.0] * 65), flatten=True)
+        t = self.trades().iloc[0]
+        self.assertEqual(t["status"], "closed")
+        self.assertIn(t["reason"], {"end of the sprint", "time limit"})
+
+    def test_sprints_do_not_write_observations(self):
+        self.go(at(10, 30), market())
+        self.assertFalse(Path("data/observations").exists())
+
+    def test_only_focus_stocks_are_bought_when_the_plan_has_some(self):
+        both = market(bbb=path_from(60.0, "10:30", 0.02))                   # AAA and BBB are both strong setups
+        both.daily["BBB"] = daily_bars(DAY, 60.0, volume=390000.0)          # BBB twice as busy as usual today
+        self.assertEqual(self.go(at(10, 30), both, focus=["BBB"])["bought"], ["BBB"])
+
+    def test_a_focus_stock_without_a_setup_means_no_trade(self):
+        self.assertEqual(self.go(at(10, 30), market(), focus=["BBB"])["bought"], [])       # BBB is flat: no setup
+
+    def test_news_from_the_scout_is_recorded_with_the_trade(self):
+        self.go(at(10, 30), market(), news={"AAA": 3})
+        flags = json.loads(self.trades().iloc[0]["flags"])
+        self.assertTrue(flags["in_news"])

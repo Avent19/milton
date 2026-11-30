@@ -32,6 +32,13 @@ DEFAULTS = {
     "learn_min_days": 5,             # a lesson needs evidence from at least this many different market days
     "explore_every": 5,              # in learning mode, every 5th trade still tries a different exit plan
     "max_observations_per_run": 10,  # stocks Milton watches "on paper" each run, to learn without trading
+    # ---- sprints: one 2-hour trading window a day, chosen by Milton; learning the rest of the time ----
+    "sprint_minutes": 120,           # how long a sprint lasts
+    "check_every_min": 3,            # a check every 3 minutes during a sprint
+    "stop_buying_before_end_min": 15,  # no new buys in the last 15 minutes of a sprint
+    "review_every_min": 3,           # the after-close review replays the day at this step
+    "review_top_n": 5,               # stocks recorded per replay step (best scores, never Avoid)
+    "plan_focus_max": 5,             # at most this many focus stocks in the morning plan
 }
 RENAMED = {"max_token_exposure_usd": "max_stock_exposure_usd"}   # old names from the memecoin bot still work
 

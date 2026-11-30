@@ -8,26 +8,33 @@
   Don't invent numbers. Warn before anything uses a free allowance (GitHub Actions minutes, API limits).
 - Website is PRIVATE (owner + a few trusted evaluators): keep noindex, no analytics, no external fonts/scripts, strict CSP.
 
-## What exists (Nov 27, 2026)
-- `main.py` -> `trading/paper_trader.py`: one run = download bars (yfinance, 1 request each for 1-min and daily bars),
-  scan 33 stocks (`trading/scanner.py`), manage exits, value the account, circuit breaker, maybe buy, observe, learn.
-- Buys only "Strong setup" stocks, price <= 120 s old, confirmed within 0.5% by a second source (`trading/quotes.py`:
-  Finnhub / Twelve Data if keys are set, else Stooq). Sizes from `trading/risk.py`. Fills from `trading/execution.py`.
-- Exits: stops/targets checked minute by minute between runs (cautious: stop wins a tie, gaps fill worse);
-  time limits and "close before the bell" happen at a run (so with hourly runs a 30-min time limit acts like ~1 h).
-  `trading/clock.py` starts flattening 60 min before 15:50 ET (12:50 on early-close days), so the 15:37 run
-  (12:37 on early-close days) closes everything. Last buying run is 14:37.
-- Brain (`trading/brain.py`): 5 exit plans; observations of the top 10 stocks each run, replayed with real bars;
-  factor effects compared within the same day, uncertainty across days, verdict only after 5 market days.
-  Practice mode for the first 20 closed trades (rotate plans), then learning mode (best cautious plan, explore every
-  5th trade, skip proven-harmful factors).
-- Data files in `data/`: milton_ledger.csv, milton_trades.csv, equity_log.csv, journal.csv, watchlist.csv,
-  observations/YYYY-MM.csv, quote_age_log.csv. Site (`build_site.py` + `site_data.py`) uses real files once the ledger exists.
-- Workflow `.github/workflows/bot.yml`: ONCE AN HOUR at :37, 13-20 UTC on weekdays (= 9:37-15:37 New York time all
-  year). The trader runs inside the "trade" window (open+2 min until close+45 min); the probe runs every open run.
-  `.github/workflows/tests.yml` runs the full test suite on every code push.
-- Results page: "Milton vs. just holding SPY" scoreboard (`trading/benchmark.py`): account vs. SPY bought at the same
-  moment (with buying costs), and per-trade edge vs. SPY. "Too early to tell" under 30 trades.
+## What exists (Dec 1, 2026): Collect -> Plan -> Sprint -> Review   (repo is PUBLIC since Dec 1)
+- `main.py` works out the phase each GitHub run (`trading/sprint.py: phase`):
+  - collect (evenings, overnight, weekends; `trading/news.py`): every Finnhub headline for the 33 stocks stored once in
+    data/news/YYYY-MM.csv with simple labels: tone (word count, whole words) and urgent (FDA/earnings/merger/halt...).
+    Error texts are never stored (could contain the key).
+  - plan (from 6:45 a.m.; a missed plan is written by the next run and goes straight into the sprint;
+    `trading/planner.py`): news since the last close -> focus stocks (news, tone >= 0, ranked urgent > count > tone,
+    max plan_focus_max = 5), "avoid today" (negative tone), window: evidence for news stocks > STARTING RULE (urgent
+    news -> wait for Midday; labelled "not proven") > normal window evidence > default Open. Every input recorded.
+    Saved to data/plans/YYYY-MM-DD.json (kept) and data/day_plan.json (today).
+  - sprint (`sprint.run_sprint`): one long job, a check every 3 min in the planned 2-hour window (open 9:35,
+    midday 11:35, close 13:45; cut before 12:50 on early-close days), focus stocks only (whole watchlist if none),
+    no new buys in the last 15 min, everything closed at the end on the job's own clock. No trade on a focus day ->
+    journal "Waited for X; their setups never appeared" (allowed).
+  - review (after close+10 min; `trading/review.py`): replays each unreviewed day every 3 min using ONLY bars known
+    at that moment (tested), top 5 per step, no repeat within 15 min, with that day's plan news; then evening collect.
+- Factors now include in_news, news_positive, news_negative, news_urgent (Milton must learn if they mean anything).
+- Window choice evidence: Strong-setup observations (Balanced plan, after costs), daily averages, after learn_min_days.
+- Trader: Strong setups only, fresh price confirmed by Finnhub (<= 120 s, within 0.5%); stops/targets minute by minute;
+  no sales after the close (sell at next open). Practice mode (20 closed trades) -> learning mode.
+- Workflow `.github/workflows/bot.yml`: 8 cron lines (collect x4, plan, sprint launches, review), each a winter/summer
+  pair; site rebuilt+published only after plan/sprint/review/crash/manual; data saved after every non-idle run.
+  timeout 210 min. MUST STAY PUBLIC (private: ~2,600+ min/month). `tests.yml`: full suite on every push.
+- Website: Brain page "Today's plan" card (focus stocks, headlines, avoid list, rule tag, window evidence);
+  Results page "Milton vs. just holding SPY".
+- Data files: milton_ledger.csv, milton_trades.csv, equity_log.csv, journal.csv, watchlist.csv, day_plan.json,
+  plans/YYYY-MM-DD.json, news/YYYY-MM.csv, reviews.csv, observations/YYYY-MM.csv, quote_age_log.csv.
 
 ## First real day (Fri Nov 27, early close) and the honesty audit (Nov 30)
 - 4 runs, 6 practice trades, books balanced (+$0.55). Milton +0.11% vs. SPY +0.40% (behind; too early to tell).
@@ -44,14 +51,17 @@
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).
-- The repo is PRIVATE and shares the free 2,000 Actions minutes/month with Gerbert (also private, also on Actions).
-  Gerbert also runs hourly. Milton: hourly runs, 12-day simulation only on code pushes (scheduled runs use
-  MILTON_QUICK_TESTS=1). Estimate ~650-800 min/month for Milton: NOT yet measured. Biggest remaining cost is the
-  data probe (~2 min a run); next cut if needed: 1 probe round instead of 3, or probe every other run.
+- Minutes: all private repos together used 254 min in Nov (billed $0). Milton goes public for the 2-hour sprint.
 - Honest outlook told to the owner: Milton is very unlikely to beat just holding SPY after costs, and $25 bets mean
   tiny dollars either way. Treat him as a paper experiment and learning project, not a money maker.
 - Calendar covers 2026-2027 only; add 2028 from NYSE's official list before the end of 2027.
 
+## Security check before going public (Dec 1)
+- Whole git history scanned: no keys/tokens of any kind; Milton never uses Claude/Anthropic; workflows only run on
+  schedule, manual click or pushes by people with write access (no pull_request/issue triggers). The owner's Gmail
+  is in 7 commit authors; owner chose to accept that (option A) and to turn on GitHub's private-email settings.
+
 ## Next step
-Watch this week's runs, especially whether the 15:37 closing run starts late; if late starts are common, consider
-flatten_lead_min = 120 (the 14:37 run closes everything, 15:37 is the backup). Check minute usage in Billing.
+Watch the first full day: data/news/ filling overnight, data/plans/<date>.json at ~7 a.m., the sprint's
+"Milton (collect / plan / sprint / review)" step log (a line every 3 minutes), and the evening review in the journal.
+NOT yet tested live: Finnhub company-news, 3-minute Yahoo downloads, a 2-hour job on GitHub.

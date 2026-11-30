@@ -113,6 +113,29 @@ class Scan(unittest.TestCase):
         self.assertEqual(set(flags), set(scanner.FACTORS))
 
 
+class News(unittest.TestCase):
+    def test_in_news_flag_comes_from_the_scouts_counts(self):
+        md = {"bars": {"AAA": minute_bars(DAY, rising(60), volume=2000.0), "BBB": minute_bars(DAY, rising(60), volume=2000.0)},
+              "daily": {"AAA": daily_bars(DAY), "BBB": daily_bars(DAY)}}
+        rows = scanner.scan(md, at(10, 30), CFG, universe={"AAA": ("A", "Tech"), "BBB": ("B", "Tech")}, news={"AAA": 2})
+        by = {r["symbol"]: r["flags"]["in_news"] for r in rows}
+        self.assertEqual(by, {"AAA": True, "BBB": False})
+
+
+class NewsLabels(unittest.TestCase):
+    def test_plan_news_with_tone_and_urgency_becomes_four_factors(self):
+        md = {"bars": {s: minute_bars(DAY, rising(60), volume=2000.0) for s in ("AAA", "BBB", "CCC")},
+              "daily": {s: daily_bars(DAY) for s in ("AAA", "BBB", "CCC")}}
+        news = {"AAA": {"count": 2, "tone": 2, "urgent": 1}, "BBB": {"count": 1, "tone": -1, "urgent": 0},
+                "CCC": {"count": 0, "tone": 0, "urgent": 0}}
+        rows = scanner.scan(md, at(10, 30), CFG, universe={s: (s, "Tech") for s in ("AAA", "BBB", "CCC")}, news=news)
+        f = {r["symbol"]: r["flags"] for r in rows}
+        pick = lambda s: (f[s]["in_news"], f[s]["news_positive"], f[s]["news_negative"], f[s]["news_urgent"])
+        self.assertEqual(pick("AAA"), (True, True, False, True))
+        self.assertEqual(pick("BBB"), (True, False, True, False))
+        self.assertEqual(pick("CCC"), (False, False, False, False))
+
+
 class ParseYfinance(unittest.TestCase):
     def test_multi_ticker_frame_is_split_per_symbol_and_converted_to_utc(self):
         idx = pd.DatetimeIndex([datetime(2026, 11, 25, 9, 30, tzinfo=ET), datetime(2026, 11, 25, 9, 31, tzinfo=ET)])

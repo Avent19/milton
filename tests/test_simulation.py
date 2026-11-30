@@ -77,3 +77,60 @@ class LongRun(TraderTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(os.environ.get("MILTON_QUICK_TESTS") == "1", "long simulation: runs on every code change (tests.yml)")
+class SprintDays(TraderTest):
+    """6 market days of the new routine: plan -> 2-hour sprint (a check every 3 minutes) -> review.
+    Checks the books after EVERY check, that nothing is held after a sprint, and that the review keeps learning."""
+
+    def test_six_sprint_days(self):
+        from trading import planner, review, sprint
+        rng = np.random.default_rng(11)
+        days = market_days(date(2026, 11, 30), 6)
+        cfg = dict(settings.DEFAULTS, learn_min_days=3)
+        price = {s: 40.0 + 10 * i for i, s in enumerate(list(UNI) + ["SPY"])}
+        history = {s: [] for s in price}
+        intraday = {s: [] for s in price}
+        checks = 0
+        for day in days:
+            for s in price:
+                closes = list(price[s] * np.cumprod(1 + rng.normal(0.0001, 0.0012, 390)))
+                busy = rng.uniform(0.6, 1.8)                     # some days a stock trades much more than usual
+                vols = list(rng.uniform(1500, 6000, 390) * busy)
+                intraday[s] = (intraday[s] + [minute_bars(day, [round(c, 4) for c in closes], volume=vols)])[-5:]
+                history[s].append((day, closes[-1], sum(vols)))
+                price[s] = closes[-1]
+            daily = {s: pd.DataFrame({"open": [c for _, c, _ in history[s]], "high": [c for _, c, _ in history[s]],
+                                      "low": [c for _, c, _ in history[s]], "close": [c for _, c, _ in history[s]],
+                                      "volume": [v for _, _, v in history[s]]},
+                                     index=pd.DatetimeIndex([pd.Timestamp(d) for d, _, _ in history[s]])) for s in price}
+            mk = FakeMarket({s: pd.concat(intraday[s]) for s in price}, daily)
+            et = lambda hh, mm: datetime(day.year, day.month, day.day, hh, mm, tzinfo=ET).astimezone(timezone.utc)
+            plan = planner.run(et(7, 0), cfg=cfg, universe=UNI, news_ok=False)
+            start, end = sprint.bounds(plan["window"], day, cfg)
+            clock_now = [et(9, 5)]
+
+            def run(at, flatten=False):
+                nonlocal checks
+                paper_trader.run(at, fetch=mk, confirm=FakeConfirm(), universe=UNI, cfg=cfg, window=(start, end),
+                                 flatten=flatten, observe=False)
+                self.check_books()
+                checks += 1
+                clock_now[0] += timedelta(seconds=15)
+
+            sprint.run_sprint(start, end, now=lambda: clock_now[0],
+                              sleep=lambda s: clock_now.__setitem__(0, clock_now[0] + timedelta(seconds=s)),
+                              run=run, save=lambda: None, every_min=3, save_every_min=30)
+            t = self.trades()
+            if len(t):
+                self.assertFalse((t["status"] == "open").any(), f"position still open after the sprint on {day}")
+            review.run(et(16, 20), fetch=mk, universe=UNI, cfg=cfg)
+        self.assertGreaterEqual(checks, 6 * 40)
+        obs = pd.concat(pd.read_csv(p) for p in Path("data/observations").glob("*.csv"))
+        self.assertEqual(set(obs["kind"]), {"replay"})
+        self.assertTrue((obs["status"] == "done").all())
+        stats = sprint.window_stats(obs)
+        self.assertTrue(all(stats[w]["days"] >= 3 for w in sprint.WINDOWS), stats)
+        self.assertEqual(len(pd.read_csv("data/reviews.csv")), 6)
+        self.assertGreater(len(self.trades()), 0, "Milton never traded in 6 sprints")

@@ -40,8 +40,9 @@ def _obs_path(day):
 
 
 class Run:
-    def __init__(self, now, cfg, fetch, confirm, universe):
+    def __init__(self, now, cfg, fetch, confirm, universe, window=None, flatten=False, observe=True, news=None, focus=None):
         self.now, self.cfg, self.fetch, self.confirm, self.universe = now, cfg, fetch, confirm, universe
+        self.window, self.flatten, self.observe, self.news, self.focus = window, flatten, observe, news, focus
         self.trades = _read(DATA / "milton_trades.csv", TRADE_COLS).astype(object)   # mixed text and numbers
         self.journal_rows = []
         self.bought = []
@@ -67,6 +68,24 @@ class Run:
             return None, None
         return float(b["close"].iloc[-1]), (self.now - b.index[-1]).total_seconds()
 
+    def can_buy(self):
+        """(allowed, reason). In a sprint: only inside the window and not in its last minutes."""
+        if self.window is None:
+            return clock.can_buy(self.now, self.cfg)
+        if self.flatten:
+            return False, "the sprint is ending"
+        s = clock.session(self.now)
+        if s is None:
+            return False, "the market is closed today"
+        start, end = self.window
+        stop = timedelta(minutes=float(self.cfg["stop_buying_before_end_min"]))
+        dl = clock.deadline(self.now, self.cfg)
+        if self.now < max(start, s[0] + clock.AFTER_OPEN):
+            return False, "the sprint has not started"
+        if self.now >= min(end, dl) - stop:
+            return False, "no new buys in the last minutes of the sprint"
+        return True, ""
+
     def market_open_now(self):
         s = clock.session(self.now)
         return s is not None and s[0] <= self.now < s[1]
@@ -90,7 +109,7 @@ class Run:
             self.save()
             return {"status": "no_data", "mode": brain.mode(self.closed_count(), cfg), "bought": []}
 
-        rows = scanner.scan(self.md, now, cfg, self.universe)
+        rows = scanner.scan(self.md, now, cfg, self.universe, news=self.news)
         write_csv(scanner.watchlist_frame(rows, now), DATA / "watchlist.csv")
         obs = self.load_obs()
         stats = brain.factor_stats(obs)
@@ -98,15 +117,16 @@ class Run:
         equity = self.value()
         halted, why = self.check_breaker(equity)
         mode = brain.mode(self.closed_count(), cfg)
-        buy_ok, buy_why = clock.can_buy(now, cfg)
+        buy_ok, buy_why = self.can_buy()
         if halted:
             self.say_once("alert", f"No new buys: {why}.")
         elif buy_ok:
             self.buy(rows, stats, brain.plan_stats(obs), mode)
-        if buy_ok:
-            obs = pd.concat([obs, pd.DataFrame(brain.observe(rows, now, cfg))], ignore_index=True)
-        obs = brain.resolve(obs, self.md["bars"], now, cfg)
-        self.save_obs(obs)
+        if self.observe:                                     # sprints skip this: the after-close review observes
+            if buy_ok:
+                obs = pd.concat([obs, pd.DataFrame(brain.observe(rows, now, cfg))], ignore_index=True)
+            obs = brain.resolve(obs, self.md["bars"], now, cfg)
+            self.save_obs(obs)
         self.log_equity(self.value(), mode, halted)          # after the buys, so the log matches what is really held
         self.save()
         return {"status": "ran", "mode": mode, "bought": self.bought, "halted": halted, "buy_window": buy_why or "open"}
@@ -130,7 +150,9 @@ class Run:
                 reason = "held overnight (a run was missed), closed at the first chance"
             elif p["limit_min"] is not None and now >= opened + timedelta(minutes=p["limit_min"]):
                 reason = "time limit"
-            elif clock.must_flatten(now, cfg):
+            elif self.window is not None and (self.flatten or now >= self.window[1]):
+                reason = "end of the sprint"
+            elif clock.must_flatten(now, cfg) and (self.window is None or now >= clock.deadline(now, cfg)):
                 reason = "closed before the bell"
             if reason is None:
                 continue
@@ -198,7 +220,8 @@ class Run:
     def buy(self, rows, stats, plan_summary, mode):
         cfg = self.cfg
         held = set(self.open_trades()["symbol"])
-        cands = [r for r in rows if r["bucket"] == "STRONGER" and r["symbol"] not in held]
+        cands = [r for r in rows if r["bucket"] == "STRONGER" and r["symbol"] not in held
+                 and (not self.focus or r["symbol"] in self.focus)]          # the plan's focus stocks only, if any
         cands.sort(key=lambda r: r["score"] + brain.bonus(r["flags"], stats, cfg), reverse=True)
         for r in cands:
             if len(self.bought) >= int(cfg["max_new_buys_per_run"]):
@@ -282,7 +305,10 @@ class Run:
             write_csv(pd.concat([old, pd.DataFrame(self.journal_rows)], ignore_index=True)[JOURNAL_COLS], DATA / "journal.csv")
 
 
-def run(now, fetch=None, confirm=None, universe=None, cfg=None):
-    """One run. `fetch` and `confirm` are swapped for fakes in tests."""
-    r = Run(now, cfg or settings.load(), fetch or market_data.fetch, confirm or quotes.confirm, universe or market_data.UNIVERSE)
+def run(now, fetch=None, confirm=None, universe=None, cfg=None, window=None, flatten=False, observe=True, news=None,
+        focus=None):
+    """One run. `fetch` and `confirm` are swapped for fakes in tests. In a sprint, `window` = (start, end),
+    `flatten=True` on the final check, `observe=False`, and `news` = the plan's news labels, and `focus` = the plan's focus stocks."""
+    r = Run(now, cfg or settings.load(), fetch or market_data.fetch, confirm or quotes.confirm,
+            universe or market_data.UNIVERSE, window, flatten, observe, news, focus)
     return r.go()

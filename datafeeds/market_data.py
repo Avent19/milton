@@ -59,3 +59,11 @@ def fetch(symbols, now):
     bars = split_download(yf.download(symbols, period="5d", interval="1m", **common), symbols)
     daily = split_download(yf.download(symbols, period="3mo", interval="1d", **common), symbols, intraday=False)
     return {"bars": bars, "daily": daily}
+
+
+def fetch_intraday(symbols):
+    """Just today's 1-minute bars (one request): used for every sprint check after the first."""
+    import yfinance as yf
+    symbols = list(symbols)
+    return split_download(yf.download(symbols, period="1d", interval="1m", group_by="ticker", auto_adjust=False,
+                                      progress=False, threads=False, prepost=False), symbols)

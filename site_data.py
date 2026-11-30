@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pandas as pd
 
 from datafeeds import market_data
-from trading import benchmark, brain, paper_trader, scanner, settings
+from trading import benchmark, brain, paper_trader, scanner, settings, sprint
 from ui.fmt import span
 
 
@@ -29,6 +29,13 @@ def _when(ts):
 def _num(x, default=0.0):
     v = pd.to_numeric(x, errors="coerce")
     return default if pd.isna(v) else float(v)
+
+
+def _plan(data):
+    try:
+        return json.loads((Path(data) / "day_plan.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
 
 
 def load(data_dir, now=None, cfg=None):
@@ -124,4 +131,5 @@ def load(data_dir, now=None, cfg=None):
              "days": int(resolved["date"].nunique()) if len(resolved) else 0},
         HALTED=bool(eq["halted"].iloc[-1]) if len(eq) and "halted" in eq else False,
         SCOREBOARD=benchmark.scoreboard(eq, trades, cfg),
+        PLAN=_plan(data), WINDOW_STATS=sprint.window_stats(obs),
     )
