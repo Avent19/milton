@@ -50,8 +50,8 @@ def urgent(headline):
 
 def finnhub(key):
     def get(symbol, start, end):
-        url = f"https://finnhub.io/api/v1/company-news?symbol={symbol}&from={start}&to={end}&token={key}"
-        return json.loads(probe.http_get(url, timeout=15))
+        url = f"https://finnhub.io/api/v1/company-news?symbol={symbol}&from={start}&to={end}"
+        return json.loads(probe.http_get(url, timeout=15, headers={"X-Finnhub-Token": key}))   # key never in the URL
     return get
 
 

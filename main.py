@@ -48,11 +48,7 @@ def real_sprint(start, end, plan, cfg):
                                observe=False, news=news, focus=focus)
         print(datetime.now(timezone.utc).strftime("%H:%M:%S"), res, flush=True)
 
-    def save():
-        if os.environ.get("MILTON_SAVE") == "1":
-            subprocess.run(["bash", "cloud_save.sh"], check=False)
-
-    n = sprint.run_sprint(start, end, now=lambda: datetime.now(timezone.utc), sleep=time.sleep, run=run, save=save,
+    n = sprint.run_sprint(start, end, now=lambda: datetime.now(timezone.utc), sleep=time.sleep, run=run, save=save_progress,
                           every_min=float(cfg["check_every_min"]), save_every_min=30,
                           on_error=lambda e: (traceback.print_exc(), _alert(
                               f"One sprint check failed ({type(e).__name__}: {str(e)[:120]}); the sprint carried on.",
@@ -65,8 +61,25 @@ def real_sprint(start, end, plan, cfg):
     return n
 
 
-def run_day(now, cfg, collect, plan, sprint, review, trade_once, output=None, manual=False):
-    """Decide the phase, do it, and write `phase=...` for the workflow. Returns the phase."""
+def save_progress(run=subprocess.run, alert=None, environ=None):
+    """Save the data files to GitHub mid-sprint. A failure is written to the journal instead of being ignored
+    (the workflow also saves once more at the end). Returns True when saved."""
+    environ = os.environ if environ is None else environ
+    if environ.get("MILTON_SAVE") != "1":
+        return True
+    res = run(["bash", "cloud_save.sh"], check=False)
+    if res.returncode != 0:
+        (alert or _alert)(f"Milton could not save his progress to GitHub during the sprint (cloud_save.sh exit code "
+                          f"{res.returncode}). He keeps going; the end-of-run save will try again.",
+                          datetime.now(timezone.utc))
+        return False
+    return True
+
+
+def run_day(now, cfg, collect, plan, sprint, review, trade_once, output=None, manual=False, time_now=None):
+    """Decide the phase, do it, and write `phase=...` for the workflow. Returns the phase.
+    `time_now` gives the current time AFTER slow steps (collecting news and planning take about a minute)."""
+    time_now = time_now or (lambda: datetime.now(timezone.utc))
     from trading import clock, planner
     from trading import sprint as sprint_mod
     from trading.review import reviewed_days
@@ -77,6 +90,7 @@ def run_day(now, cfg, collect, plan, sprint, review, trade_once, output=None, ma
     elif ph == "plan":
         res = collect(now, cfg=cfg)
         today_plan = plan(now, news_ok=res.get("status") == "ok", cfg=cfg)
+        now = time_now()                                      # planning took a while: decide with the time NOW
         if sprint_mod.phase(now, today_plan, reviewed_days(), cfg) == "sprint":
             ph = "sprint"
     elif ph == "review":

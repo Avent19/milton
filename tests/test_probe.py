@@ -263,3 +263,26 @@ class ScrubTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FinnhubKeyInHeader(unittest.TestCase):
+    def test_quote_requests_send_the_key_in_a_header_not_the_address(self):
+        import os
+        from unittest import mock
+        from datafeeds import probe as pr
+        seen = {}
+
+        def fake_get(url, timeout=10, headers=None):
+            seen.update(url=url, headers=headers or {})
+            return '{"c": 101.5, "t": 1800000000}'
+        with mock.patch.object(pr, "http_get", fake_get), mock.patch.dict(os.environ, {"FINNHUB_KEY": "sekrit-key-2"}):
+            self.assertEqual(pr.src_finnhub("AAA"), (101.5, 1800000000.0))
+        self.assertNotIn("sekrit-key-2", seen["url"])
+        self.assertEqual(seen["headers"].get("X-Finnhub-Token"), "sekrit-key-2")
+
+
+class GitIgnore(unittest.TestCase):
+    def test_env_files_are_never_committed(self):
+        from pathlib import Path
+        lines = (Path(__file__).resolve().parent.parent / ".gitignore").read_text().split()
+        self.assertIn(".env", lines)

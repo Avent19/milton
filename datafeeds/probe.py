@@ -33,8 +33,8 @@ class RateLimited(Exception):
     pass
 
 
-def http_get(url, timeout=10):
-    req = urllib.request.Request(url, headers={"User-Agent": "milton-data-probe/1.0"})
+def http_get(url, timeout=10, headers=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "milton-data-probe/1.0", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
 
@@ -53,7 +53,8 @@ def src_yfinance(symbol):
 
 def src_finnhub(symbol):
     key = os.environ["FINNHUB_KEY"]
-    d = json.loads(http_get(f"https://finnhub.io/api/v1/quote?symbol={symbol}&token={key}"))
+    # The key goes in a header, never in the address, so it cannot show up in an error message about the URL.
+    d = json.loads(http_get(f"https://finnhub.io/api/v1/quote?symbol={symbol}", headers={"X-Finnhub-Token": key}))
     if not d.get("c"):
         raise ValueError(f"empty quote: {str(d)[:80]}")
     return float(d["c"]), (float(d["t"]) if d.get("t") else None)

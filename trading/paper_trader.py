@@ -237,6 +237,8 @@ class Run:
             cash = float(ledger.read()["cash_after"].iloc[-1])
             size, cut = risk.allowed_size(float(cfg["max_trade_usd"]), sym, r["sector"], open_df, cash, 0.0, self.base, cfg)
             if size < float(cfg["min_trade_usd"]):
+                if cut in ("single stock limit", "same-sector limit"):
+                    continue                                 # only THIS stock or sector is full: try the next one
                 self.say_once("alert", f"No room for new trades ({cut or 'size too small'}).")
                 break
             src2, p2, age2 = None, None, None
@@ -257,7 +259,8 @@ class Run:
                                       f"(yfinance ${f['price']:,.2f}, {src2} ${p2:,.2f}). No trade on conflicting data.", sym)
                     continue
             p, why = brain.choose_plan(len(self.trades), self.closed_count(), plan_summary, cfg)
-            b = execution.sim_buy(size, f["price"], cfg)
+            # Cautious: pay the WORSE (higher) of the two confirmed prices, never the friendlier one.
+            b = execution.sim_buy(size, max(f["price"], p2) if p2 else f["price"], cfg)
             tid = int(pd.to_numeric(self.trades["id"]).max()) + 1 if len(self.trades) else 1
             ledger.add("buy", -size, b["shares"], trade_id=tid, symbol=sym, price=b["fill_price"], fee_usd=b["fee_usd"],
                        impact_pct=b["cost_pct"], note=p["name"], ts=clock.utc_text(self.now))
@@ -276,10 +279,9 @@ class Run:
 
     # ---------- files ----------
     def load_obs(self):
-        day = clock.market_date(self.now)
-        prev = (day.replace(day=1) - timedelta(days=1))
-        frames = [pd.read_csv(p) for p in {_obs_path(prev), _obs_path(day)} if p.exists()]
-        return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+        """Every month of observations, exactly like the planner and the website use (they must never disagree)."""
+        files = sorted((DATA / "observations").glob("*.csv")) if (DATA / "observations").exists() else []
+        return pd.concat([pd.read_csv(p) for p in files], ignore_index=True) if files else pd.DataFrame()
 
     def save_obs(self, obs):
         if obs is None or obs.empty:
