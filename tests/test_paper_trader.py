@@ -302,3 +302,46 @@ class SprintMode(TraderTest):
         self.go(at(10, 30), market(), news={"AAA": 3})
         flags = json.loads(self.trades().iloc[0]["flags"])
         self.assertTrue(flags["in_news"])
+
+
+class GeminiReview(TraderTest):
+    """Bugs found by an outside review (Gemini), checked and confirmed before fixing."""
+
+    def test_a_full_sector_does_not_stop_buying_in_other_sectors(self):
+        uni = {"AAA": ("Aaa", "Tech"), "CCC": ("Ccc", "Tech"), "BBB": ("Bbb", "Health")}
+        cfg = dict(settings.DEFAULTS, max_group_exposure_pct=5.5)          # $27.50 per sector: room for one $25 bet
+        flat_then_up = lambda step: [100.0] * 60 + [round(100.0 + i * step, 4) for i in range(1, 31)]
+        def mk(until, ccc, bbb):
+            n = len(path_from(100.0, until))
+            aaa = (path_from(100.0, "10:30") + [102.95] * 60)[:n]           # AAA goes sideways after the buy: stays open
+            bars = {"AAA": minute_bars(DAY, aaa, volume=3000.0),
+                    "CCC": minute_bars(DAY, ccc[:n], volume=3000.0), "BBB": minute_bars(DAY, bbb[:n], volume=3000.0),
+                    "SPY": minute_bars(DAY, path_from(600.0, until, 0.01), volume=9000.0)}
+            return FakeMarket(bars, {s: daily_bars(DAY, 600.0 if s == "SPY" else 100.0) for s in bars})
+        paper_trader.run(at(10, 30), fetch=mk("10:30", [100.0] * 60, [100.0] * 60), confirm=FakeConfirm(), universe=uni, cfg=cfg)
+        self.assertEqual(list(self.trades()["symbol"]), ["AAA"])
+        # 10:55: CCC (Tech, the higher score) no longer fits next to AAA; BBB (Health) must still be bought
+        res = paper_trader.run(at(10, 55), fetch=mk("10:55", flat_then_up(0.12), flat_then_up(0.08)), confirm=FakeConfirm(),
+                               universe=uni, cfg=cfg)
+        self.check_books()
+        self.assertEqual(res["bought"], ["BBB"])
+
+    def test_the_trader_learns_from_every_month_like_the_planner_and_site_do(self):
+        Path("data/observations").mkdir(parents=True)
+        for m in ("2026-08", "2026-09", "2026-10", "2026-11"):
+            pd.DataFrame([{"id": f"{m}|X", "date": f"{m}-10", "symbol": "X", "r_balanced": 0.1}]).to_csv(
+                f"data/observations/{m}.csv", index=False)
+        r = paper_trader.Run(at(10, 30), dict(settings.DEFAULTS), market(), FakeConfirm(), UNI)
+        self.assertEqual(len(r.load_obs()), 4)
+
+    def test_buys_at_the_worse_of_the_two_confirmed_prices(self):
+        self.run_at(at(10, 30), market(), confirm=FakeConfirm(default_gap=0.3))       # Finnhub 0.3% higher
+        t = self.trades().iloc[0]
+        cost = 1 + (settings.DEFAULTS["half_spread_pct"] + settings.DEFAULTS["slippage_pct"]) / 100
+        self.assertAlmostEqual(t["entry_fill"], t["quote2"] * cost, places=6)
+
+    def test_a_lower_second_price_does_not_make_the_entry_cheaper(self):
+        self.run_at(at(10, 30), market(), confirm=FakeConfirm(default_gap=-0.3))      # Finnhub 0.3% lower
+        t = self.trades().iloc[0]
+        cost = 1 + (settings.DEFAULTS["half_spread_pct"] + settings.DEFAULTS["slippage_pct"]) / 100
+        self.assertAlmostEqual(t["entry_fill"], t["quote"] * cost, places=6)

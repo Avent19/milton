@@ -61,6 +61,21 @@
   schedule, manual click or pushes by people with write access (no pull_request/issue triggers). The owner's Gmail
   is in 7 commit authors; owner chose to accept that (option A) and to turn on GitHub's private-email settings.
 
+## Outside review by Gemini (Dec 1) - checked against the code
+- Fixed (tests first): a full sector/stock no longer stops buying in other sectors (continue vs break); the trader
+  loads ALL months of observations like the planner and site; main re-reads the clock after planning before
+  deciding to sprint; a failed mid-sprint save is written to the journal; Finnhub key sent in the X-Finnhub-Token
+  header (never in URLs); .env in .gitignore; buys pay the WORSE (higher) of the yfinance and Finnhub prices.
+- Not a bug: headline-id 12345 vs 12345.0 (pandas unifies the column type before the text keys; a test guards it).
+- STATISTICS PROBLEM CONFIRMED BY SIMULATION (16 factors, pure noise): with the current 2 x SE and 5 days, 86% chance
+  of at least one false "Helps/Hurts" on day 5 and ~100% within 60 days of daily looks. 3.0 x SE / 15 days: 14% / 45%.
+  3.5 x SE / 15 days: 5% / 18%. Recommendation given to the owner: 3.5 x SE and 15 market days (pending approval).
+- Ideas for after 2-3 weeks of live data: (1) a daily "why no trade" summary per focus stock (which filter blocked:
+  bucket/volume/VWAP, stale price, Finnhub gap, limits): worth doing SOON, it is cheap and the first live days may
+  show zero trades; (2) a focus-stock baseline (buy the plan's focus stocks at 9:35, sell at 15:50) to separate
+  news selection from 3-minute timing, computed in the review from bars; (3) headline ATTENTION (count vs. the stock's
+  normal count) instead of word-count tone, once a few weeks of data/news exist to know what "normal" is.
+
 ## Next step
 Watch the first full day: data/news/ filling overnight, data/plans/<date>.json at ~7 a.m., the sprint's
 "Milton (collect / plan / sprint / review)" step log (a line every 3 minutes), and the evening review in the journal.

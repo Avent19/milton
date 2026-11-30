@@ -69,6 +69,19 @@ class Collect(unittest.TestCase):
         self.assertEqual((row["symbol"], row["tone"], bool(row["urgent"])), ("AAA", 1, False))
         self.assertEqual(row["published_utc"], "2026-12-02 01:00:00")
 
+    def test_ids_stored_as_decimals_still_match_new_whole_number_ids(self):
+        # A blank id anywhere makes pandas read the whole column as decimals (1.0). The same headline must not be
+        # stored a second time because 1 != "1.0".
+        Path("data/news").mkdir(parents=True)
+        pd.DataFrame([{"id": 1, "symbol": "AAA", "published_utc": "2026-12-02 01:00:00", "headline": "Aaa wins a new contract",
+                       "source": "Reuters", "url": "", "tone": 1, "urgent": False, "collected_utc": ""},
+                      {"id": None, "symbol": "AAA", "published_utc": "2026-12-02 01:30:00", "headline": "No id here",
+                       "source": "x", "url": "", "tone": 0, "urgent": False, "collected_utc": ""}]).to_csv(
+            "data/news/2026-12.csv", index=False)
+        getter = FakeNews({"AAA": [item(1, et(1, 20, 0), "Aaa wins a new contract")]})
+        self.assertEqual(news.collect(et(1, 22, 0), getter, UNI, pause=0)["new"], 0)
+        self.assertEqual(len(pd.read_csv("data/news/2026-12.csv")), 2)
+
     def test_headlines_from_the_future_are_ignored(self):
         getter = FakeNews({"AAA": [item(9, et(2, 9, 0), "Aaa news")]})
         self.assertEqual(news.collect(et(1, 22, 0), getter, UNI, pause=0)["new"], 0)
@@ -89,6 +102,20 @@ class Collect(unittest.TestCase):
         for p in Path("data").rglob("*"):
             if p.is_file():
                 self.assertNotIn(secret, p.read_text())
+
+
+class KeyInHeader(unittest.TestCase):
+    def test_news_requests_send_the_key_in_a_header_not_the_address(self):
+        from unittest import mock
+        seen = {}
+
+        def fake_get(url, timeout=10, headers=None):
+            seen.update(url=url, headers=headers or {})
+            return "[]"
+        with mock.patch.object(news.probe, "http_get", fake_get):
+            news.finnhub("sekrit-key-1")("AAA", "2026-12-01", "2026-12-02")
+        self.assertNotIn("sekrit-key-1", seen["url"])
+        self.assertEqual(seen["headers"].get("X-Finnhub-Token"), "sekrit-key-1")
 
 
 class Summary(unittest.TestCase):
