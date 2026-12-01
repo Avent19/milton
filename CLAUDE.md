@@ -66,6 +66,19 @@
   (sprint end -> review at close+20 min -> next market day's 7:02 plan; weekends/holidays skipped); the header shows
   "next update expected by ..." and "update is late" only after that time + 90 minutes (LATE_GRACE).
 
+## Trade charts on the Results page (Dec 1)
+- Runner: trading/charts.py writes data/trades/trade_<id>.json per trade (schema 1): 1-minute candles (BAR_INTERVAL in
+  datafeeds/market_data.py, the same bars all of Milton's logic uses) from 30 min before entry to 5 min after exit
+  (or the latest bar), entry/exit (time, price, reason), stop and target (entry_fill x (1 -/+ sl/tp %), exactly as
+  simulate_exit), no trailing stops, signal (plan, mode, why, flags), size, P&L (realized/unrealized), "complete".
+  Open trades refreshed every check; closed trades final once complete (5 min after exit had passed); the paper
+  trader writes after every run, the review fills in missing/incomplete files (5 days of bars). Errors never stop trading.
+- Website: build_site copies data/trades/*.json to site/data/trades/; rows in Open positions, Closed trades and Trade
+  history carry data-trade=<id> (click/Enter opens the chart); site_kit/trades.js fetches only that file and draws it with
+  TradingView Lightweight Charts v5.2.1 BUNDLED in site_kit/vendor/ (Apache-2.0, license copied, attribution logo kept),
+  SHA-256 pinned in build_site.CHART_LIB_SHA256 (build refuses a changed file; test checks it). CSP now:
+  script-src 'self' + inline hash, connect-src 'self'. Times shown in New York time. Sample data: no chart links.
+
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).

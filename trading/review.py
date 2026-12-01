@@ -123,4 +123,10 @@ def run(now, fetch=None, universe=None, cfg=None):
                  + (f" Today's best window on paper: {sprint.LABELS[best[1]]} ({best[0]:+.2f}% a Strong-setup trade). "
                     "One day proves little." if best else ""), now)
         out.append(str(day))
+    try:                                                     # fill in chart files for any trade that lacks one
+        from trading import charts
+        from trading.paper_trader import TRADE_COLS, _read
+        charts.write_all(_read(DATA / "milton_trades.csv", TRADE_COLS), md["bars"], now)
+    except Exception as e:
+        print(f"chart files not written: {type(e).__name__}: {e}")
     return {"days": out}

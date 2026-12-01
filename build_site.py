@@ -92,14 +92,40 @@ def page_results():
     body += scoreboard_card(getattr(d, "SCOREBOARD", None))
     body += (f'<div class="r2"><div class="card">{account_card(a)}</div><div class="card"><h3>Account value over time</h3>'
              f'{equity_line(d.EQUITY, a["start"], w=900, h=230)}<p class="cap">The dashed line is the starting amount.</p></div></div>')
-    pos = [[f"<b>{esc(p[0])}</b>{tag_pill(p[1])}", vpill(p[2]), f"{p[3]:.3f}", f"${p[4]:,.2f}", f"${p[5]:,.2f}",
-            signed((p[5] / p[4] - 1) * 100) if p[4] else "-", esc(p[6]), esc(p[7] if len(p) > 7 else "-")] for p in d.POSITIONS]
-    closed = [[f"<b>{esc(s)}</b>", vpill(v), f"${st:,.2f}", esc(why), signed(r), esc(w)] for s, v, st, r, why, w in d.CLOSED]
-    hist = [[esc(t), f"<b>{esc(s)}</b>", pill(k, "g" if k == "buy" else "a"), f"{c:+,.2f}", f"{i:.1f}%", f"{f:,.3f}", f"{ca:,.2f}"] for t, s, k, c, i, f, ca in d.HISTORY]
+    tid = lambda row, k: row[k] if len(row) > k else None          # real trades carry their id; sample rows do not
+    pos = [trade_row([f"<b>{esc(p[0])}</b>{tag_pill(p[1])}", vpill(p[2]), f"{p[3]:.3f}", f"${p[4]:,.2f}", f"${p[5]:,.2f}",
+                      signed((p[5] / p[4] - 1) * 100) if p[4] else "-", esc(p[6]), esc(p[7] if len(p) > 7 else "-")],
+                     {2, 3, 4, 5, 6, 7}, tid(p, 8), p[0]) for p in d.POSITIONS]
+    closed = [trade_row([f"<b>{esc(c[0])}</b>", vpill(c[1]), f"${c[2]:,.2f}", esc(c[4]), signed(c[3]), esc(c[5])],
+                        {2, 4, 5}, tid(c, 6), c[0]) for c in d.CLOSED]
+    hist = [trade_row([esc(h[0]), f"<b>{esc(h[1])}</b>", pill(h[2], "g" if h[2] == "buy" else "a"), f"{h[3]:+,.2f}",
+                       f"{h[4]:.1f}%", f"{h[5]:,.3f}", f"{h[6]:,.2f}"], {3, 4, 5, 6}, tid(h, 7), h[1]) for h in d.HISTORY]
     body += tabbed([("open", "Open positions", (dtable(["Stock", "Signal", "Shares", "Entry", "Last", "Return", "Held", "Price age"], pos, num={2, 3, 4, 5, 6, 7}), len(pos))),
                     ("closed", "Closed trades", (dtable(["Stock", "Signal", "Stake", "Why it sold", "Return", "Sold"], closed, num={2, 4, 5}), len(closed))),
                     ("hist", "Trade history", (dtable(["Time", "Stock", "Type", "Cash change ($)", "Cost %", "Fee ($)", "Cash after ($)"], hist, num={3, 4, 5, 6}), len(hist)))])
-    return shell("Results", "results", body)
+    charts_on = any(tid(r, k) is not None for rows, k in ((d.POSITIONS, 8), (d.CLOSED, 6), (d.HISTORY, 7)) for r in rows)
+    if not charts_on:
+        return shell("Results", "results", body)
+    body += ('<div class="card tchart" id="tchart" hidden><div class="tc-top"><div id="tchart-head"></div>'
+             '<button type="button" class="tc-x" id="tchart-close" aria-label="Close the chart">Close ✕</button></div>'
+             '<div class="tchart-box" id="tchart-box"></div><p class="cap" id="tchart-note"></p></div>'
+             '<p class="note">Click any trade above to see its candlestick chart.</p>')
+    return shell("Results", "results", body, scripts=CHART_SCRIPTS)
+
+
+CHART_LIB = "lightweight-charts.standalone.production.js"
+CHART_LIB_SHA256 = "e21cc5caa0226ef30bd8549c50b9ef926615f2a4ee6b4e486353477a55f598cf"   # v5.2.1, reviewed Dec 1
+CHART_SCRIPTS = (f"/assets/{CHART_LIB}", "/assets/trades.js")
+KIT_DIR = Path(__file__).resolve().parent / "site_kit"
+
+
+def trade_row(cells, num, trade_id, symbol):
+    """A table row; with a trade id it opens that trade's chart (click, Enter or Space)."""
+    if trade_id is None:
+        return cells
+    tds = "".join(f'<td class="{"num" if i in num else ""}">{c}</td>' for i, c in enumerate(cells))
+    return (f'<tr data-trade="{int(trade_id)}" tabindex="0" role="button" '
+            f'aria-label="Show the chart for trade {int(trade_id)} ({esc(str(symbol))})">{tds}</tr>')
 
 
 def sprint_card():
@@ -476,13 +502,27 @@ def build(out=OUT, data_dir=DATA, now=None):
              "data.html": page_data(stats.per_source(rows), stats.overview(rows), now)}
     for name, html in pages.items():
         (out / name).write_text(html, encoding="utf-8")
+    assets = out / "assets"
+    assets.mkdir()
+    lib = (KIT_DIR / "vendor" / CHART_LIB).read_bytes()
+    if hashlib.sha256(lib).hexdigest() != CHART_LIB_SHA256:          # never publish a library nobody reviewed
+        raise RuntimeError("site_kit/vendor/" + CHART_LIB + " does not match its recorded fingerprint")
+    (assets / CHART_LIB).write_bytes(lib)
+    shutil.copy(KIT_DIR / "vendor" / "LICENSE-lightweight-charts.txt", assets / "LICENSE-lightweight-charts.txt")
+    shutil.copy(KIT_DIR / "trades.js", assets / "trades.js")
+    charts_dir = Path(data_dir) / "trades"
+    if charts_dir.exists():
+        (out / "data" / "trades").mkdir(parents=True)
+        for f in charts_dir.glob("trade_*.json"):
+            shutil.copy(f, out / "data" / "trades" / f.name)
     (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     digest = base64.b64encode(hashlib.sha256(JS.encode("utf-8")).digest()).decode()
     (out / "_headers").write_text(
         "/*\n  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet\n  Cache-Control: no-store\n  Referrer-Policy: no-referrer\n"
         "  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n"
         f"  Content-Security-Policy: default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; "
-        f"script-src 'sha256-{digest}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n", encoding="utf-8")
+        f"script-src 'self' 'sha256-{digest}'; connect-src 'self'; base-uri 'none'; form-action 'none'; "
+        f"frame-ancestors 'none'\n", encoding="utf-8")
     print(f"Built {len(pages)} pages in {out}")
 
 
