@@ -1,0 +1,356 @@
+{
+ "date": "2026-12-01",
+ "made_at": "2026-12-01 12:51:19",
+ "window": "midday",
+ "label": "Midday (11:35)",
+ "start": "2026-12-01 16:35:00",
+ "end": "2026-12-01 18:35:00",
+ "why": "urgent news for NVDA, GOOGL, TSLA, MU, AAPL: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "rule": "starting rule",
+ "focus": [
+  {
+   "symbol": "NVDA",
+   "count": 93,
+   "tone": 11,
+   "urgent": 6,
+   "fresh": 20,
+   "headlines": [
+    "Nvidia debuts Nemotron 4 family of open AI models at first GTC since CEO saga",
+    "Trump Reportedly \u2018Serious\u2019 About US Stake In Nvidia Ahead Of Jensen Huang\u2019s Capitol Hill Appearance",
+    "Tech Recovery Extends on Wall Street Pre-Bell; Asia, Europe Up"
+   ],
+   "reason": "93 headlines since the last close, tone +11, 6 urgent, 20 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 31,
+   "tone": 5,
+   "urgent": 4,
+   "fresh": 11,
+   "headlines": [
+    "Social Buzz: Wallstreetbets Stocks Mostly Advancing Premarket Tuesday; Bloom Energy, Nvidia to Open Higher",
+    "Jefferies Doubles Down on Google Stock After Major AI Win",
+    "Who Signed Google's $561 Billion Of Cloud Contracts?"
+   ],
+   "reason": "31 headlines since the last close, tone +5, 4 urgent, 11 in the last 3 hours"
+  },
+  {
+   "symbol": "TSLA",
+   "count": 22,
+   "tone": 4,
+   "urgent": 5,
+   "fresh": 6,
+   "headlines": [
+    "This Week In Energy Transition - Innovative Shifts Driving the Future of Clean Energy",
+    "Social Buzz: Wallstreetbets Stocks Mostly Advancing Premarket Tuesday; Bloom Energy, Nvidia to Open Higher",
+    "Can Tesla's Robots Save The AI Trade In 2027?"
+   ],
+   "reason": "22 headlines since the last close, tone +4, 5 urgent, 6 in the last 3 hours"
+  },
+  {
+   "symbol": "MU",
+   "count": 17,
+   "tone": 1,
+   "urgent": 1,
+   "fresh": 4,
+   "headlines": [
+    "Social Buzz: Wallstreetbets Stocks Mostly Advancing Premarket Tuesday; Bloom Energy, Nvidia to Open Higher",
+    "Traders Made \u201cGargantuan Purchases\u201d of Micron Puts. I\u2019d Rather Own the Stock",
+    "Memory Selloff Gives Investors a Shot at Market\u2019s High Flyers"
+   ],
+   "reason": "17 headlines since the last close, tone +1, 1 urgent, 4 in the last 3 hours"
+  },
+  {
+   "symbol": "AAPL",
+   "count": 15,
+   "tone": 1,
+   "urgent": 1,
+   "fresh": 6,
+   "headlines": [
+    "Apple Stock Faces Fresh Scrutiny After Major Insider Sale",
+    "Who Signed Google's $561 Billion Of Cloud Contracts?",
+    "Wall Street is wrestling with the ghosts of two Decembers past: Chart of the Day"
+   ],
+   "reason": "15 headlines since the last close, tone +1, 1 urgent, 6 in the last 3 hours"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "MSFT",
+   "count": 16,
+   "tone": -1,
+   "headlines": [
+    "Nvidia debuts Nemotron 4 family of open AI models at first GTC since CEO saga",
+    "Anthropic CEO Drops Bold Proposal That Could Reshape AI"
+   ]
+  },
+  {
+   "symbol": "CRM",
+   "count": 2,
+   "tone": -1,
+   "headlines": [
+    "Sell Adobe Stock For The Tax Loss Now?",
+    "Anthropic Will \u201cReplace as Many Third-Party Dependencies as We Can.\u201d That\u2019s a Big Problem for Salesforce and ServiceNow"
+   ]
+  },
+  {
+   "symbol": "META",
+   "count": 9,
+   "tone": -1,
+   "headlines": [
+    "Nvidia Stock At $153: Can Congress Sink It?",
+    "Own Nvidia by Dec. 2 to Qualify for Its Dec. 23 Dividend. Here's How Many Shares You'd Need for $1,000 in Yearly Dividends."
+   ]
+  },
+  {
+   "symbol": "AMZN",
+   "count": 16,
+   "tone": -1,
+   "headlines": [
+    "Who Signed Google's $561 Billion Of Cloud Contracts?",
+    "Amazon drones take off in Mt. Juliet, Hermitage and Lebanon"
+   ]
+  },
+  {
+   "symbol": "NKE",
+   "count": 3,
+   "tone": -1,
+   "headlines": [
+    "Should You Avoid Nike Stock, Even at a 4.4% Yield?",
+    "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass"
+   ]
+  },
+  {
+   "symbol": "COST",
+   "count": 5,
+   "tone": -1,
+   "headlines": [
+    "Own Costco Stock? Its Pricey Report Days Lean Down",
+    "Rejected by banks, she built the fund that she\u2019d been looking for"
+   ]
+  },
+  {
+   "symbol": "KO",
+   "count": 4,
+   "tone": -1,
+   "headlines": [
+    "This 3 Stock Combination Pays Dividends Nearly Every Month",
+    "Keurig Dr Pepper Drops on Split Update. 2 Concerns Weighing on the Stock."
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 15,
+   "tone": 1,
+   "urgent": 1
+  },
+  "MSFT": {
+   "count": 16,
+   "tone": -1,
+   "urgent": 4
+  },
+  "NVDA": {
+   "count": 93,
+   "tone": 11,
+   "urgent": 6
+  },
+  "AMD": {
+   "count": 5,
+   "tone": 0,
+   "urgent": 2
+  },
+  "AVGO": {
+   "count": 13,
+   "tone": 2,
+   "urgent": 2
+  },
+  "ORCL": {
+   "count": 5,
+   "tone": 1,
+   "urgent": 0
+  },
+  "CRM": {
+   "count": 2,
+   "tone": -1,
+   "urgent": 0
+  },
+  "INTC": {
+   "count": 11,
+   "tone": 1,
+   "urgent": 2
+  },
+  "MU": {
+   "count": 17,
+   "tone": 1,
+   "urgent": 1
+  },
+  "PLTR": {
+   "count": 8,
+   "tone": 2,
+   "urgent": 0
+  },
+  "META": {
+   "count": 9,
+   "tone": -1,
+   "urgent": 2
+  },
+  "GOOGL": {
+   "count": 31,
+   "tone": 5,
+   "urgent": 4
+  },
+  "NFLX": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "AMZN": {
+   "count": 16,
+   "tone": -1,
+   "urgent": 0
+  },
+  "TSLA": {
+   "count": 22,
+   "tone": 4,
+   "urgent": 5
+  },
+  "HD": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 2
+  },
+  "NKE": {
+   "count": 3,
+   "tone": -1,
+   "urgent": 0
+  },
+  "MCD": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 4,
+   "tone": 4,
+   "urgent": 0
+  },
+  "COST": {
+   "count": 5,
+   "tone": -1,
+   "urgent": 0
+  },
+  "KO": {
+   "count": 4,
+   "tone": -1,
+   "urgent": 2
+  },
+  "JPM": {
+   "count": 9,
+   "tone": 0,
+   "urgent": 2
+  },
+  "BAC": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 2,
+   "tone": 2,
+   "urgent": 1
+  },
+  "V": {
+   "count": 3,
+   "tone": 1,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "PFE": {
+   "count": 3,
+   "tone": 1,
+   "urgent": 1
+  },
+  "JNJ": {
+   "count": 6,
+   "tone": 1,
+   "urgent": 2
+  },
+  "XOM": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "CVX": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "CAT": {
+   "count": 4,
+   "tone": 3,
+   "urgent": 0
+  },
+  "BA": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  }
+ },
+ "inputs": {
+  "news_since": "2026-11-30 21:00:00",
+  "headlines_considered": 329,
+  "windows": {
+   "open": {
+    "mean": -0.046497243431855496,
+    "unc": 0.2960376399891057,
+    "days": 5,
+    "n": 153
+   },
+   "midday": {
+    "mean": -0.2662559259259259,
+    "unc": 0.5730416350388937,
+    "days": 5,
+    "n": 67
+   },
+   "close": {
+    "mean": -0.14022996031746032,
+    "unc": 0.17754653539402152,
+    "days": 4,
+    "n": 31
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": null,
+    "unc": null,
+    "days": 0,
+    "n": 0
+   },
+   "midday": {
+    "mean": null,
+    "unc": null,
+    "days": 0,
+    "n": 0
+   },
+   "close": {
+    "mean": null,
+    "unc": null,
+    "days": 0,
+    "n": 0
+   }
+  },
+  "observations": 2630
+ }
+}
