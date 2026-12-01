@@ -3,6 +3,7 @@ import hashlib
 import html
 import math
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -21,6 +22,17 @@ def text(v, default=""):
     return default if s.lower() in ("", "nan", "none") else s
 
 esc = html.escape
+
+CT = ZoneInfo("America/Chicago")      # every time on the website is shown in Central Time (CST/CDT automatically)
+
+
+def ct(value, pattern="%b %d, %H:%M"):
+    """A UTC time (datetime or "YYYY-MM-DD HH:MM:SS" text) as Central Time text, e.g. "Nov 25, 09:30 CT"."""
+    if value is None or (isinstance(value, float) and value != value) or str(value).strip() in ("", "nan", "None", "NaT"):
+        return ""
+    t = pd.Timestamp(value)
+    t = t.tz_localize("UTC") if t.tzinfo is None else t
+    return t.tz_convert(CT).strftime(pattern) + " CT"
 
 
 def fmt_price(p):

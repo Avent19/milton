@@ -40,7 +40,7 @@ SCOREBOARD = {"available": True, "since": "2026-11-24 14:37:00", "milton_line": 
 SCOREBOARD["diff_pts"] = SCOREBOARD["milton_pct"] - SCOREBOARD["spy_pct"]
 
 # Made-up plan and window evidence (Milton's Brain page) until real plans and reviews exist.
-PLAN = {"date": "2026-11-26", "window": "midday", "label": "Midday (11:35)", "start": "2026-11-26 16:35:00",
+PLAN = {"date": "2026-11-26", "window": "midday", "label": "Midday (10:35 CT)", "start": "2026-11-26 16:35:00",
         "end": "2026-11-26 18:35:00", "rule": "starting rule",
         "why": "urgent news for NVDA: waiting for Midday so the first reaction can settle (a starting rule, not proven yet)",
         "news_ok": True, "focus_note": "",

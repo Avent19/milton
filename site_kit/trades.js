@@ -1,6 +1,6 @@
 /* Milton's trade charts (Results page). Click a trade row: its own small file /data/trades/trade_<id>.json is fetched
    (only then), and drawn with TradingView Lightweight Charts (bundled locally, never loaded from another website).
-   Times are shown in New York market time. Text from the data file is inserted as plain text, never as HTML. */
+   Times are shown in Central Time (CT). Text from the data file is inserted as plain text, never as HTML. */
 (function () {
   var panel = document.getElementById('tchart');
   var LC = window.LightweightCharts;
@@ -12,7 +12,7 @@
   var MONO = 'ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace';
 
   function ny(t, withDate) {
-    var o = { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false };
+    var o = { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', hour12: false };
     if (withDate) { o.month = 'short'; o.day = 'numeric'; }
     return new Date(t * 1000).toLocaleString('en-US', o);
   }
@@ -46,8 +46,8 @@
       (d.status === 'open' ? 'still open' : (d.exit.reason || 'closed')) + ' · ' + (d.signal.mode || '') + ' trade';
     title.appendChild(sym); title.appendChild(meta); head.appendChild(title);
     var grid = document.createElement('div'); grid.className = 'tc-grid';
-    grid.appendChild(item('Entry', usd(d.entry.price) + ' · ' + ny(tIn, true)));
-    grid.appendChild(item('Exit', d.exit ? usd(d.exit.price) + ' · ' + ny(tOut, true) : 'open'));
+    grid.appendChild(item('Entry', usd(d.entry.price) + ' · ' + ny(tIn, true) + ' CT'));
+    grid.appendChild(item('Exit', d.exit ? usd(d.exit.price) + ' · ' + ny(tOut, true) + ' CT' : 'open'));
     grid.appendChild(item('Stop loss', usd(d.stop)));
     grid.appendChild(item('Target', usd(d.target)));
     grid.appendChild(item('Held', dur(tOut - tIn)));
@@ -56,11 +56,11 @@
                           signed(d.pnl.usd, 2, '') .replace(/^([+-])/, '$1$') + ' · ' + signed(d.pnl.pct, 2, '%'), pnlCls));
     head.appendChild(grid);
     document.getElementById('tchart-delay').textContent = 'Delayed up to 15 min · Data as of ' +
-      ny(candles[candles.length - 1].t, false) + ' NY';
+      ny(candles[candles.length - 1].t, false) + ' CT';
     note.textContent = 'The website updates every 15 minutes while Milton trades, so this chart can be up to 15 minutes behind. ' +
       'Candles: the same ' + d.timeframe + ' bars Milton used, from ' + d.window.minutes_before_entry +
       ' min before the entry' + (d.exit ? ' to ' + d.window.minutes_after_exit + ' min after the exit.' : ' to the latest bar.') +
-      ' Times: New York.' + (d.entry.confirmed_by ? ' Entry price confirmed by ' + d.entry.confirmed_by + '.' : '');
+      ' Times: Central (CT).' + (d.entry.confirmed_by ? ' Entry price confirmed by ' + d.entry.confirmed_by + '.' : '');
 
     chart = LC.createChart(box, {
       autoSize: true,

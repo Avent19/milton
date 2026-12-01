@@ -23,7 +23,7 @@ from trading import clock
 
 ET = clock.ET
 WINDOWS = {"open": "09:35", "midday": "11:35", "close": "13:45"}       # start times, New York time
-LABELS = {"open": "Open (9:35)", "midday": "Midday (11:35)", "close": "Close (13:45)"}
+LABELS = {"open": "Open (8:35 CT)", "midday": "Midday (10:35 CT)", "close": "Close (12:45 CT)"}   # shown in Central Time
 DEFAULT = "open"
 MIN_LEFT = timedelta(minutes=30)          # a window cut shorter than this by an early close does not exist that day
 PLAN_FROM = (6, 45)                       # the day's plan is written from 6:45 a.m. New York time

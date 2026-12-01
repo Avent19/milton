@@ -10,7 +10,7 @@ import pandas as pd
 
 from datafeeds import market_data
 from trading import benchmark, brain, paper_trader, scanner, settings, sprint
-from ui.fmt import span
+from ui.fmt import ct, span
 
 
 def _csv(path, cols=None):
@@ -23,7 +23,7 @@ def _csv(path, cols=None):
 
 def _when(ts):
     t = pd.to_datetime(ts, utc=True, errors="coerce")
-    return "" if pd.isna(t) else t.strftime("%b %d, %H:%M")
+    return "" if pd.isna(t) else ct(t)                            # Central Time, e.g. "Nov 25, 09:30 CT"
 
 
 def _num(x, default=0.0):
@@ -31,11 +31,25 @@ def _num(x, default=0.0):
     return default if pd.isna(v) else float(v)
 
 
+OLD_LABELS = {"Open (9:35)": "Open (8:35 CT)", "Midday (11:35)": "Midday (10:35 CT)", "Close (13:45)": "Close (12:45 CT)"}
+
+
+def ct_labels(text):
+    """Window names written before Dec 1 were in New York time; show them in CT. The files themselves never change."""
+    text = "" if text is None else str(text)
+    for old, new in OLD_LABELS.items():
+        text = text.replace(old, new)
+    return text
+
+
 def _plan(data):
     try:
-        return json.loads((Path(data) / "day_plan.json").read_text(encoding="utf-8"))
+        plan = json.loads((Path(data) / "day_plan.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    plan["label"] = sprint.LABELS.get(plan.get("window"), ct_labels(plan.get("label")))
+    plan["why"] = ct_labels(plan.get("why"))
+    return plan
 
 
 def _recent_trades(trades):
@@ -51,7 +65,7 @@ def _recent_trades(trades):
     day = max(t["_d"])
     t = t[t["_d"] == day]
     t = t.assign(_open=(t["status"] == "open")).sort_values(["_open", "_t"], ascending=[False, False])
-    ny = lambda x: "" if pd.isna(x) else pd.Timestamp(x, tz="UTC").tz_convert("America/New_York").strftime("%H:%M")
+    ny = lambda x: "" if pd.isna(x) else pd.Timestamp(x, tz="UTC").tz_convert("America/Chicago").strftime("%H:%M")   # CT
     rows = [{"id": int(_num(r["id"])), "symbol": str(r["symbol"]), "status": str(r["status"]), "plan": str(r["plan"]),
              "opened": ny(r["opened_at"]), "closed": ny(r["closed_at"]) if r["status"] == "closed" else "",
              "entry": _num(r["entry_fill"]), "ret": _num(r["return_pct"], None) if r["status"] == "closed" else None,
@@ -116,7 +130,7 @@ def load(data_dir, now=None, cfg=None):
             continue
         cost = _num(r.get("impact_pct"))
         tid = _num(r.get("trade_id"), None)
-        history.append((_when(r["ts"]) + " UTC", r["symbol"], r["kind"], _num(r["cash_delta"]), cost, _num(r.get("fee_usd")),
+        history.append((_when(r["ts"]), r["symbol"], r["kind"], _num(r["cash_delta"]), cost, _num(r.get("fee_usd")),
                         _num(r["cash_after"]), None if tid is None else int(tid)))
 
     live_trades, live_date = _recent_trades(trades)
@@ -140,8 +154,8 @@ def load(data_dir, now=None, cfg=None):
         extra = j.get("extra")
         if j["kind"] == "sell":
             extra = _num(extra)
-        journal.append((_when(j["ts"]), j["kind"], "" if pd.isna(j.get("symbol")) else str(j["symbol"]), str(j["text"]),
-                        None if pd.isna(extra) else extra, "" if pd.isna(j.get("sub")) else str(j["sub"])))
+        journal.append((_when(j["ts"]), j["kind"], "" if pd.isna(j.get("symbol")) else str(j["symbol"]), ct_labels(j["text"]),
+                        None if pd.isna(extra) else extra, "" if pd.isna(j.get("sub")) else ct_labels(j["sub"])))
     resolved = obs[obs["status"] == "done"] if len(obs) and "status" in obs else obs
     n_closed = len(closed)
     return SimpleNamespace(

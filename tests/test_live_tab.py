@@ -16,7 +16,7 @@ from trading import paper_trader
 
 ET = ZoneInfo("America/New_York")
 DAY = date(2026, 12, 1)
-PLAN = {"date": "2026-12-01", "window": "open", "label": "Open (9:35)", "start": "2026-12-01 14:35:00",
+PLAN = {"date": "2026-12-01", "window": "open", "label": "Open (8:35 CT)", "start": "2026-12-01 14:35:00",
         "end": "2026-12-01 16:35:00", "why": "test", "focus": [], "avoid": [], "news_ok": False}
 
 
@@ -57,7 +57,7 @@ class LiveTab(unittest.TestCase):
         self.assertIn(f'data-live-until="{PLAN["end"].replace(" ", "T")}Z"', pages["index.html"])
         live = pages["live.html"]
         self.assertIn("Milton is trading", live)
-        self.assertIn("Open (9:35)", live)
+        self.assertIn("Open (8:35 CT)", live)
         self.assertIn("up to 15 min", live)
 
     def test_gray_dot_when_he_is_not_trading(self):
