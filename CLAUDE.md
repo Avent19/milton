@@ -58,6 +58,14 @@
   focus NVDA AMZN GOOGL TSLA MSFT, avoid UNH CVX, 956 headlines.
 - Lesson: test with OLD data shapes too (files written by earlier versions of Milton).
 
+## Tue Dec 1: first real sprint day + website alarm fix
+- Plan at 7:51 a.m. NY: Midday window (starting rule, urgent news), focus NVDA GOOGL TSLA MU AAPL, avoid 7, 329 headlines.
+  GitHub started the sprint job 46 min late (11:51); it traded anyway (TSLA, GOOGL; TSLA time limit -0.49%).
+- The site said "data is old" during the sprint: the old fixed 4-hour alarm did not fit the plan/sprint/review schedule
+  (the site is only republished after those). Fixed: build_site.next_update() gives the expected next republish
+  (sprint end -> review at close+20 min -> next market day's 7:02 plan; weekends/holidays skipped); the header shows
+  "next update expected by ..." and "update is late" only after that time + 90 minutes (LATE_GRACE).
+
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).
