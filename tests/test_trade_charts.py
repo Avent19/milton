@@ -161,6 +161,14 @@ class TheWebsite(unittest.TestCase):
             self.assertTrue(Path("site" + src).exists(), src)
         self.assertTrue(Path("site/assets/LICENSE-lightweight-charts.txt").exists())
 
+    def test_the_chart_says_it_can_be_up_to_15_minutes_behind(self):
+        page = self.build()
+        self.assertIn('id="tchart-delay"', page)
+        self.assertIn("Delayed up to 15 min", page)
+        js = Path("site/assets/trades.js").read_text()
+        self.assertIn("Data as of", js)
+        self.assertIn("up to 15 minutes behind", js)
+
     def test_every_table_links_the_same_trade(self):
         page = self.build()
         self.assertGreaterEqual(page.count('data-trade="1"'), 2)          # open positions + trade history (the buy)

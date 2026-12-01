@@ -38,6 +38,27 @@ def _plan(data):
         return None
 
 
+def _recent_trades(trades):
+    """Trades opened on the most recent trading day (open ones first, then newest first) for the Live tab."""
+    if trades is None or not len(trades):
+        return [], None
+    t = trades.copy()
+    t["_t"] = pd.to_datetime(t["opened_at"], utc=True, errors="coerce")
+    t = t.dropna(subset=["_t"])
+    if not len(t):
+        return [], None
+    t["_d"] = t["_t"].dt.tz_convert("America/New_York").dt.date
+    day = max(t["_d"])
+    t = t[t["_d"] == day]
+    t = t.assign(_open=(t["status"] == "open")).sort_values(["_open", "_t"], ascending=[False, False])
+    ny = lambda x: "" if pd.isna(x) else pd.Timestamp(x, tz="UTC").tz_convert("America/New_York").strftime("%H:%M")
+    rows = [{"id": int(_num(r["id"])), "symbol": str(r["symbol"]), "status": str(r["status"]), "plan": str(r["plan"]),
+             "opened": ny(r["opened_at"]), "closed": ny(r["closed_at"]) if r["status"] == "closed" else "",
+             "entry": _num(r["entry_fill"]), "ret": _num(r["return_pct"], None) if r["status"] == "closed" else None,
+             "reason": "" if pd.isna(r["reason"]) else str(r["reason"])} for _, r in t.iterrows()]
+    return rows, day
+
+
 def load(data_dir, now=None, cfg=None):
     data = Path(data_dir)
     if not (data / "milton_ledger.csv").exists():
@@ -98,6 +119,7 @@ def load(data_dir, now=None, cfg=None):
         history.append((_when(r["ts"]) + " UTC", r["symbol"], r["kind"], _num(r["cash_delta"]), cost, _num(r.get("fee_usd")),
                         _num(r["cash_after"]), None if tid is None else int(tid)))
 
+    live_trades, live_date = _recent_trades(trades)
     stats = brain.factor_stats(obs, cfg)
     factors = []
     for group, keys in scanner.FACTOR_GROUPS:
@@ -132,5 +154,6 @@ def load(data_dir, now=None, cfg=None):
              "days": int(resolved["date"].nunique()) if len(resolved) else 0},
         HALTED=bool(eq["halted"].iloc[-1]) if len(eq) and "halted" in eq else False,
         SCOREBOARD=benchmark.scoreboard(eq, trades, cfg),
+        LIVE_TRADES=live_trades, LIVE_DATE=live_date,
         PLAN=_plan(data), WINDOW_STATS=sprint.window_stats(obs, cfg),
     )

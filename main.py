@@ -48,8 +48,11 @@ def real_sprint(start, end, plan, cfg):
                                observe=False, news=news, focus=focus)
         print(datetime.now(timezone.utc).strftime("%H:%M:%S"), res, flush=True)
 
+    live_state = {}
     n = sprint.run_sprint(start, end, now=lambda: datetime.now(timezone.utc), sleep=time.sleep, run=run, save=save_progress,
                           every_min=float(cfg["check_every_min"]), save_every_min=30,
+                          publish=lambda: publish_live(state=live_state),
+                          publish_every_min=float(cfg["live_publish_every_min"]),
                           on_error=lambda e: (traceback.print_exc(), _alert(
                               f"One sprint check failed ({type(e).__name__}: {str(e)[:120]}); the sprint carried on.",
                               datetime.now(timezone.utc))))
@@ -73,6 +76,36 @@ def save_progress(run=subprocess.run, alert=None, environ=None):
                           f"{res.returncode}). He keeps going; the end-of-run save will try again.",
                           datetime.now(timezone.utc))
         return False
+    return True
+
+
+WRANGLER = "wrangler@4.163.0"    # Cloudflare's official publishing tool, pinned (released Nov 16 2026)
+
+
+def publish_live(run=subprocess.run, build=None, environ=None, alert=None, state=None):
+    """Rebuild the website and publish it to Cloudflare Pages in the middle of a sprint (the live view).
+    The keys travel only in the environment of the publishing tool, never on its command line or in a file.
+    A failure is written to the journal once per sprint; it never stops trading. Returns True when published."""
+    env = os.environ if environ is None else environ
+    token, account, project = env.get("CF_TOKEN"), env.get("CF_ACCOUNT"), env.get("CF_PROJECT")
+    if not (token and account and project):
+        return False
+    if build is None:
+        import build_site
+        build = build_site.build
+    build()
+    res = run(["npx", "--yes", WRANGLER, "pages", "deploy", "site", f"--project-name={project}", "--branch=main",
+               "--commit-dirty=true"], env={**env, "CLOUDFLARE_API_TOKEN": token, "CLOUDFLARE_ACCOUNT_ID": account},
+              capture_output=True, text=True, check=False, timeout=300)
+    if res.returncode != 0:
+        print(f"live website update failed (exit code {res.returncode})", flush=True)
+        if state is not None and not state.get("alerted"):
+            state["alerted"] = True
+            (alert or _alert)(f"The live website update failed during the sprint (exit code {res.returncode}). Milton "
+                              "keeps trading; the website is updated again at the end of the sprint.",
+                              datetime.now(timezone.utc))
+        return False
+    print(datetime.now(timezone.utc).strftime("%H:%M:%S"), "live website published", flush=True)
     return True
 
 

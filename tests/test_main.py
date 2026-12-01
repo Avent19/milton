@@ -119,6 +119,47 @@ class GeminiReview(Phases):
         self.assertEqual(alerts, [])
 
 
+class LivePublish(unittest.TestCase):
+    ENV = {"CF_TOKEN": "tok-secret", "CF_ACCOUNT": "acct-1", "CF_PROJECT": "milton-trading", "PATH": "/usr/bin"}
+
+    def setUp(self):
+        self.calls, self.alerts, self.built = [], [], []
+
+    def fake_run(self, code):
+        class Done:
+            returncode = code
+            stdout, stderr = "Deployment complete", ""
+        def run(cmd, **kw):
+            self.calls.append((cmd, kw))
+            return Done()
+        return run
+
+    def go(self, code=0, env=None, state=None):
+        return main.publish_live(run=self.fake_run(code), build=lambda: self.built.append(1), environ=env or self.ENV,
+                                 alert=lambda text, now: self.alerts.append(text), state=state if state is not None else {})
+
+    def test_builds_then_deploys_with_the_pinned_wrangler_and_the_keys_only_in_the_environment(self):
+        self.assertTrue(self.go())
+        self.assertEqual(self.built, [1])
+        cmd, kw = self.calls[0]
+        self.assertEqual(cmd, ["npx", "--yes", "wrangler@4.163.0", "pages", "deploy", "site",
+                               "--project-name=milton-trading", "--branch=main", "--commit-dirty=true"])
+        self.assertNotIn("tok-secret", " ".join(cmd))                      # never on the command line
+        self.assertEqual((kw["env"]["CLOUDFLARE_API_TOKEN"], kw["env"]["CLOUDFLARE_ACCOUNT_ID"]), ("tok-secret", "acct-1"))
+
+    def test_no_cloudflare_secrets_means_no_live_publish(self):
+        self.assertFalse(self.go(env={"PATH": "/usr/bin"}))
+        self.assertEqual((self.calls, self.built, self.alerts), ([], [], []))
+
+    def test_a_failed_publish_is_reported_once_per_sprint(self):
+        state = {}
+        self.assertFalse(self.go(code=1, state=state))
+        self.assertFalse(self.go(code=1, state=state))
+        self.assertEqual(len(self.alerts), 1)
+        self.assertIn("live website update failed", self.alerts[0])
+        self.assertNotIn("tok-secret", self.alerts[0])
+
+
 class PlanCrashSafetyNet(Phases):
     def test_a_crashing_plan_falls_back_to_a_simple_plan_and_still_sprints(self):
         def broken_plan(now, news_ok, **kw):

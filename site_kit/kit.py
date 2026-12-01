@@ -13,6 +13,7 @@ LOGO = ('<svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 BRAND = f'{LOGO}<span class="wm">MILTON</span><span class="dv"></span><span class="sub">TRADING</span>'
 NOW = datetime.now(timezone.utc)
 NEXT_DUE = None       # when the next update is expected (set by build_site.build)
+LIVE_UNTIL = None     # end of the sprint Milton is trading in right now (None = not trading)
 LATE_AT = None        # when the page should start saying the update is late (NEXT_DUE + a grace period)
 
 SANS = '-apple-system,BlinkMacSystemFont,"Inter","Geist","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'
@@ -309,7 +310,21 @@ code.chip{font-family:var(--mono);font-size:.78rem;background:#121313;border:1px
 .guard{border-top:2px solid #4FA83B}
 .gsec+.gsec{border-top:1px solid #242626;margin-top:18px;padding-top:16px}
 .gh{margin:0 0 10px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#A0A5A5;font-weight:600}
-/* trade charts (Results page) */
+/* live status: red dot while Milton trades, gray otherwise */
+.ldot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle;background:#6E7373;flex:none}
+.ldot.on{background:#E05252;animation:lpulse 1.6s infinite}
+@keyframes lpulse{0%{box-shadow:0 0 0 0 rgba(224,82,82,.6)}70%{box-shadow:0 0 0 7px rgba(224,82,82,0)}100%{box-shadow:0 0 0 0 rgba(224,82,82,0)}}
+@media (prefers-reduced-motion:reduce){.ldot.on{animation:none}}
+.livebadge{color:#fff;background:#E05252;border-radius:999px;padding:1px 9px;font-size:.7rem;font-weight:700;letter-spacing:.03em;display:inline-block;margin-bottom:3px}
+.hdr-in{height:auto;min-height:56px;padding-top:6px;padding-bottom:6px}.hdr .lab{line-height:1.45;max-width:360px}
+.hdr .nav a{white-space:nowrap}
+@media(max-width:640px){.livebadge .lb-long{display:none}.hdr .lab{max-width:190px;font-size:.68rem}}
+.lstat{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:.92rem;color:#A0A5A5;margin:4px 0 14px}.lstat b{color:#fff}
+.lstat.on b{color:#E05252}
+/* trade charts (Results and Live Trading pages) */
+.tchart-wrap{position:relative}
+.tc-delay{position:absolute;top:8px;left:8px;z-index:3;background:rgba(13,14,14,.88);border:1px solid #D99B26;color:#D99B26;
+font-family:var(--mono);font-size:.7rem;border-radius:6px;padding:2px 8px;pointer-events:none}
 tr[data-trade]{cursor:pointer}tr[data-trade]:hover td{background:#1D1F1F}tr[data-trade].sel td{background:#162914}
 tr[data-trade]:focus-visible{outline:2px solid #4FA83B;outline-offset:-2px}
 .tchart{margin-top:14px}.tchart .tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -372,14 +387,18 @@ if($('#grid')){
 [].slice.call(document.querySelectorAll('tr.pos')).forEach(function(r){
  function t(){var d=r.nextElementSibling;if(d){d.hidden=!d.hidden;r.classList.toggle('open',!d.hidden)}}
  r.addEventListener('click',t);r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
-fmt();stale();
+function live(){[].slice.call(document.querySelectorAll('[data-live-until]')).forEach(function(x){var u=new Date(x.getAttribute('data-live-until'));if(!isNaN(u)&&Date.now()>u){if(x.id==='livebadge'){x.style.display='none'}else{x.className='ldot off'}}})}
+fmt();stale();live();
 })();
 """
 
 
 def shell(title, active, body, with_js=True, legend=False, scripts=()):
+    dot = (f'<i class="ldot on" data-live-until="{_iso(LIVE_UNTIL)}" aria-label="live"></i>' if LIVE_UNTIL
+           else '<i class="ldot off" aria-label="not trading"></i>')
     nav = "".join(f'<a href="{href}"{" class=on" if key == active else ""}>{label}</a>'
-                  for key, href, label in (("home", "/", "Watchlist"), ("results", "/results.html", "Results"),
+                  for key, href, label in (("home", "/", "Watchlist"), ("live", "/live.html", dot + "Live Trading"),
+                                           ("results", "/results.html", "Results"),
                                            ("brain", "/brain.html", "Milton's Brain"), ("data", "/data.html", "Data sources")))
     page_css = css() .replace("@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');", "")
     page_css = re.sub(r"([^{}<>]+)\{([^{}]*)\}",
@@ -405,7 +424,9 @@ def header(nav, legend=False):
            f'</time></span>' if NEXT_DUE else "")
     late = f' data-next="{_iso(LATE_AT)}"' if LATE_AT else ""
     return (f'<header class="hdr"><div class="hdr-in"><div class="brand">{BRAND}</div><nav class="nav">{nav}</nav>'
-            f'<div class="lab">Updated {stamp}{nxt} <span class="stale" id="stale"{late}>· update is late, check the runner</span>'
+            + (f'<div class="lab"><span class="livebadge" id="livebadge" data-live-until="{_iso(LIVE_UNTIL)}">● LIVE<span class="lb-long"> · '
+               f'Milton is trading · updates every 15 min</span></span> ' if LIVE_UNTIL else '<div class="lab">')
+            + f'Updated {stamp}{nxt} <span class="stale" id="stale"{late}>· update is late, check the runner</span>'
             f'{legend_tip() if legend else ""}</div></div></header>')
 
 
