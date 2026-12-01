@@ -3,7 +3,7 @@ Same look as the memecoin bot. The pages below read sample_data.py; swap in your
 import base64
 import hashlib
 import shutil
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import sample_data
@@ -11,7 +11,7 @@ import site_data
 from datafeeds import probe, stats
 from site_kit import kit
 from site_kit.kit import (JS, KPI, NOW, account_card, dtable, money, pill, shell, signed, tabbed, tag_pill, vpill)
-from trading import brain, settings
+from trading import brain, clock, settings
 from ui.charts import compare_lines, equity_line
 from ui.fmt import ago, esc, logo_html
 from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, icon, verdict_icon
@@ -430,10 +430,43 @@ def page_data(summary, over, now):
     return shell("Data sources", "data", body)
 
 
+LATE_GRACE = timedelta(minutes=90)     # GitHub often starts jobs 45+ minutes late; a sprint or review then takes a while
+PLAN_AT = (7, 2)                       # the plan run (New York time)
+REVIEW_AFTER = timedelta(minutes=20)   # the review run starts ~20 minutes after the close
+
+
+def _plan_time(day):
+    return datetime(day.year, day.month, day.day, *PLAN_AT, tzinfo=clock.ET).astimezone(timezone.utc)
+
+
+def next_update(now, plan, cfg):
+    """When the website will next be republished: after the plan (end of the sprint), after the sprint (the review),
+    after the review (the next market day's plan; weekends and holidays skipped)."""
+    s = clock.session(now)
+    today = clock.market_date(now)
+    if s is not None:
+        has_plan = bool(plan) and plan.get("date") == str(today)
+        if has_plan and plan.get("end"):
+            end = datetime.strptime(plan["end"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+            if now < end:
+                return end
+        if not has_plan and now < _plan_time(today):
+            return _plan_time(today)
+        if now < s[1] + REVIEW_AFTER:
+            return s[1] + REVIEW_AFTER
+    for k in range(1, 15):
+        day = today + timedelta(days=k)
+        if clock.session(datetime(day.year, day.month, day.day, 12, 0, tzinfo=clock.ET)):
+            return _plan_time(day)
+    return now + timedelta(days=1)
+
+
 def build(out=OUT, data_dir=DATA, now=None):
     global d
     now = now or datetime.now(timezone.utc)
     d = site_data.load(data_dir, now) or sample_data          # real files once Milton has run, else labelled samples
+    due = next_update(now, getattr(d, "PLAN", None), settings.load())
+    kit.NOW, kit.NEXT_DUE, kit.LATE_AT = now, due, due + LATE_GRACE
     rows = stats.load_log(Path(data_dir) / "quote_age_log.csv")
     out = Path(out)
     if out.exists():

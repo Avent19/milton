@@ -12,6 +12,8 @@ LOGO = ('<svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0
         f'stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{PATHS["mark"]}</svg>')
 BRAND = f'{LOGO}<span class="wm">MILTON</span><span class="dv"></span><span class="sub">TRADING</span>'
 NOW = datetime.now(timezone.utc)
+NEXT_DUE = None       # when the next update is expected (set by build_site.build)
+LATE_AT = None        # when the page should start saying the update is late (NEXT_DUE + a grace period)
 
 SANS = '-apple-system,BlinkMacSystemFont,"Inter","Geist","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'
 MONO = 'ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace'
@@ -333,7 +335,7 @@ JS = r"""
 (function(){
 var $=function(s){return document.querySelector(s)},tiles=[].slice.call(document.querySelectorAll('.tile')),sel='all';
 function fmt(){document.querySelectorAll('time[data-t]').forEach(function(e){var d=new Date(e.getAttribute('data-t'));if(!isNaN(d))e.textContent=d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})})}
-function stale(){var e=$('#updated');if(!e)return;var d=new Date(e.getAttribute('data-t'));if(!isNaN(d)&&(Date.now()-d)>4*3600*1000){var s=$('#stale');if(s)s.style.display='inline'}}
+function stale(){var s=$('#stale');if(!s||!s.getAttribute('data-next'))return;var n=new Date(s.getAttribute('data-next'));if(!isNaN(n)&&Date.now()>n){s.style.display='inline'}}
 function apply(){
  var c=$('#f-c').value,ms=+$('#f-s').value,ma=+$('#f-a').value,so=$('#f-o').value;
  $('#f-s-out').textContent=ms;$('#f-s').style.setProperty('--p',ms+'%');
@@ -378,10 +380,17 @@ def shell(title, active, body, with_js=True, legend=False):
             f'{"<script>" + JS + "</script>" if with_js else ""}</body></html>')
 
 
+def _iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def header(nav, legend=False):
-    stamp = f'<time id="updated" data-t="{NOW.strftime("%Y-%m-%dT%H:%M:%SZ")}">{NOW.strftime("%b %d, %H:%M")} UTC</time>'
+    stamp = f'<time id="updated" data-t="{_iso(NOW)}">{NOW.strftime("%b %d, %H:%M")} UTC</time>'
+    nxt = (f' <span class="nx">· next update expected by <time data-t="{_iso(NEXT_DUE)}">{NEXT_DUE.strftime("%b %d, %H:%M")} UTC'
+           f'</time></span>' if NEXT_DUE else "")
+    late = f' data-next="{_iso(LATE_AT)}"' if LATE_AT else ""
     return (f'<header class="hdr"><div class="hdr-in"><div class="brand">{BRAND}</div><nav class="nav">{nav}</nav>'
-            f'<div class="lab">Updated {stamp} <span class="stale" id="stale">· data is old, check the runner</span>'
+            f'<div class="lab">Updated {stamp}{nxt} <span class="stale" id="stale"{late}>· update is late, check the runner</span>'
             f'{legend_tip() if legend else ""}</div></div></header>')
 
 
