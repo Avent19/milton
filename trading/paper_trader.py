@@ -13,7 +13,7 @@ import pandas as pd
 
 from core.io import write_csv
 from datafeeds import market_data
-from trading import brain, clock, execution, ledger, quotes, risk, scanner, settings
+from trading import brain, charts, clock, execution, ledger, quotes, risk, scanner, settings
 
 DATA = Path("data")
 TRADE_COLS = ["id", "symbol", "sector", "status", "mode", "plan_key", "plan", "tp", "sl", "limit_min", "why_plan",
@@ -129,6 +129,10 @@ class Run:
             self.save_obs(obs)
         self.log_equity(self.value(), mode, halted)          # after the buys, so the log matches what is really held
         self.save()
+        try:                                                 # candlestick chart files for the Results page
+            charts.write_all(self.trades, self.md["bars"], now)
+        except Exception as e:                               # a chart problem must never stop trading
+            print(f"chart files not written: {type(e).__name__}: {e}")
         return {"status": "ran", "mode": mode, "bought": self.bought, "halted": halted, "buy_window": buy_why or "open"}
 
     # ---------- exits ----------

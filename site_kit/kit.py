@@ -309,6 +309,20 @@ code.chip{font-family:var(--mono);font-size:.78rem;background:#121313;border:1px
 .guard{border-top:2px solid #4FA83B}
 .gsec+.gsec{border-top:1px solid #242626;margin-top:18px;padding-top:16px}
 .gh{margin:0 0 10px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#A0A5A5;font-weight:600}
+/* trade charts (Results page) */
+tr[data-trade]{cursor:pointer}tr[data-trade]:hover td{background:#1D1F1F}tr[data-trade].sel td{background:#162914}
+tr[data-trade]:focus-visible{outline:2px solid #4FA83B;outline-offset:-2px}
+.tchart{margin-top:14px}.tchart .tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#tchart-head{flex:1;min-width:0}
+.tc-title{font-size:.95rem;color:#A0A5A5;margin-bottom:10px}.tc-title b{color:#fff;font-size:1.1rem;margin-right:4px}
+.tc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px}
+.tc-grid div{background:#111212;border:1px solid #242626;border-radius:8px;padding:7px 10px}
+.tc-grid span{display:block;font-size:.68rem;color:#A0A5A5}.tc-grid b{font-family:var(--mono);font-size:.84rem;font-weight:500;color:#fff}
+.tc-grid b.pos-c{color:#4FA83B}.tc-grid b.neg-c{color:#E05252}
+.tchart-box{height:380px;width:100%;border:1px solid #242626;border-radius:8px;overflow:hidden}
+.tc-x{font:inherit;font-size:.8rem;background:#111212;color:#A0A5A5;border:1px solid #333636;border-radius:6px;padding:4px 10px;cursor:pointer}
+.tc-x:hover{color:#fff;border-color:#4FA83B}
+@media(max-width:640px){.tchart-box{height:300px}}
 .ph{margin:16px 0 8px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#A0A5A5;font-weight:600}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#111212;border:1px solid #242626;border-radius:8px;padding:10px 12px}
@@ -363,7 +377,7 @@ fmt();stale();
 """
 
 
-def shell(title, active, body, with_js=True, legend=False):
+def shell(title, active, body, with_js=True, legend=False, scripts=()):
     nav = "".join(f'<a href="{href}"{" class=on" if key == active else ""}>{label}</a>'
                   for key, href, label in (("home", "/", "Watchlist"), ("results", "/results.html", "Results"),
                                            ("brain", "/brain.html", "Milton's Brain"), ("data", "/data.html", "Data sources")))
@@ -377,7 +391,8 @@ def shell(title, active, body, with_js=True, legend=False):
             f'<link rel="icon" href="data:,">'
             f'{page_css}<style>{PAGE_CSS.replace("__FONT__", SANS)}{UI_CSS.replace("__SANS__", SANS).replace("__MONO__", MONO)}{THEME_CSS}</style></head>'
             f'<body>{header(nav, legend)}<div class="wrap">{body}</div>'
-            f'{"<script>" + JS + "</script>" if with_js else ""}</body></html>')
+            f'{"<script>" + JS + "</script>" if with_js else ""}'
+            + "".join(f'<script src="{esc(s)}"></script>' for s in scripts) + '</body></html>')
 
 
 def _iso(dt):

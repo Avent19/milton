@@ -86,16 +86,17 @@ def load(data_dir, now=None, cfg=None):
         held = span(pd.to_datetime(t["opened_at"], utc=True).to_pydatetime(), now)
         age_txt = "-" if age is None or pd.isna(age) else f"{_num(age):.0f} s"
         positions.append((t["symbol"], t["sector"], buckets.get(t["symbol"], "WEAK"), _num(t["qty_open"]),
-                          _num(t["entry_fill"]), last, held, age_txt))
+                          _num(t["entry_fill"]), last, held, age_txt, int(_num(t["id"]))))
     closed_rows = [(t["symbol"], buckets.get(t["symbol"], "WEAK"), _num(t["stake"]), _num(t["return_pct"]),
-                    str(t["reason"]), _when(t["closed_at"])) for _, t in closed.iterrows()]
+                    str(t["reason"]), _when(t["closed_at"]), int(_num(t["id"]))) for _, t in closed.iterrows()]
     history = []
     for _, r in led.iloc[::-1].iterrows():
         if r["kind"] == "deposit":
             continue
         cost = _num(r.get("impact_pct"))
+        tid = _num(r.get("trade_id"), None)
         history.append((_when(r["ts"]) + " UTC", r["symbol"], r["kind"], _num(r["cash_delta"]), cost, _num(r.get("fee_usd")),
-                        _num(r["cash_after"])))
+                        _num(r["cash_after"]), None if tid is None else int(tid)))
 
     stats = brain.factor_stats(obs, cfg)
     factors = []

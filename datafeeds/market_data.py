@@ -20,6 +20,7 @@ UNIVERSE = {
     "XOM": ("Exxon Mobil", "Energy"), "CVX": ("Chevron", "Energy"), "CAT": ("Caterpillar", "Industrial"), "BA": ("Boeing", "Industrial"),
 }
 MARKET = "SPY"
+BAR_INTERVAL = "1m"     # the bars ALL of Milton's logic uses (scanner, stops, targets, review) and the trade charts show
 FIELDS = {"Open": "open", "High": "high", "Low": "low", "Close": "close", "Volume": "volume"}
 
 
@@ -56,7 +57,7 @@ def fetch(symbols, now):
     import yfinance as yf
     symbols = list(symbols)
     common = dict(group_by="ticker", auto_adjust=False, progress=False, threads=False, prepost=False)
-    bars = split_download(yf.download(symbols, period="5d", interval="1m", **common), symbols)
+    bars = split_download(yf.download(symbols, period="5d", interval=BAR_INTERVAL, **common), symbols)
     daily = split_download(yf.download(symbols, period="3mo", interval="1d", **common), symbols, intraday=False)
     return {"bars": bars, "daily": daily}
 
@@ -65,5 +66,5 @@ def fetch_intraday(symbols):
     """Just today's 1-minute bars (one request): used for every sprint check after the first."""
     import yfinance as yf
     symbols = list(symbols)
-    return split_download(yf.download(symbols, period="1d", interval="1m", group_by="ticker", auto_adjust=False,
+    return split_download(yf.download(symbols, period="1d", interval=BAR_INTERVAL, group_by="ticker", auto_adjust=False,
                                       progress=False, threads=False, prepost=False), symbols)
