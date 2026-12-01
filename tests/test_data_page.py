@@ -40,9 +40,9 @@ class DataPageTests(unittest.TestCase):
         html = self.build(SAMPLE)
         # columns: Source, Status, Requests, Succeeded, Rate-limited, Failed, Avg age, Worst age, Gap vs yfinance, Last ran
         self.assertEqual(cells(html, "yfinance"),
-                         ["yfinance", "Unreliable", "5", "3", "1", "1", "4.0 s", "6.0 s", "-", "Nov 25, 15:00 UTC · 10 min ago"])
+                         ["yfinance", "Unreliable", "5", "3", "1", "1", "4.0 s", "6.0 s", "-", "Nov 25, 09:00 CT · 10 min ago"])
         self.assertEqual(cells(html, "Stooq"),
-                         ["Stooq", "Delayed", "2", "2", "0", "0", "3m 20s", "5m 00s", "0.50%", "Nov 25, 15:00 UTC · 10 min ago"])
+                         ["Stooq", "Delayed", "2", "2", "0", "0", "3m 20s", "5m 00s", "0.50%", "Nov 25, 09:00 CT · 10 min ago"])
         self.assertEqual(cells(html, "Finnhub")[:2], ["Finnhub", "Not set up"])
         self.assertEqual(cells(html, "Twelve Data")[:2], ["Twelve Data", "No data yet"])
         self.assertEqual(cells(html, "Twelve Data")[2:], ["0", "0", "0", "0", "-", "-", "-", "never"])

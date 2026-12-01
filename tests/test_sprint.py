@@ -115,7 +115,7 @@ class Phase(unittest.TestCase):
 
 
 class Waited(unittest.TestCase):
-    PLAN = {"date": "2026-12-01", "label": "Open (9:35)", "focus": [{"symbol": "AAA"}, {"symbol": "BBB"}]}
+    PLAN = {"date": "2026-12-01", "label": "Open (8:35 CT)", "focus": [{"symbol": "AAA"}, {"symbol": "BBB"}]}
 
     def trades(self, opened):
         return pd.DataFrame({"opened_at": opened})

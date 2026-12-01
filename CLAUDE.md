@@ -91,6 +91,15 @@
   and auto-opens the open (or latest) trade's chart. Every chart says "Delayed up to 15 min · Data as of HH:MM NY".
 - next_update() during a sprint = now + 15 min (never after the sprint's end).
 
+## Website times in Central Time (Dec 1)
+- Owner asked for CT everywhere on the site. Everything SHOWN is CT (America/Chicago, CST/CDT automatic):
+  ui.fmt.ct() for server-built text, timeZone 'America/Chicago' + ' CT' in kit.JS and site_kit/trades.js.
+- Milton's own schedule stays on the market's clock (New York): sprint windows, plan time, close_by etc. are unchanged.
+  Window names are CT: "Open (8:35 CT)", "Midday (10:35 CT)", "Close (12:45 CT)". Clock settings display as
+  "14:50 CT (15:50 ET)" (the ET value is what you type in bot_settings.json).
+- Older journal entries/plans say "Open (9:35)" etc. (NY time); files are NOT edited, site_data.ct_labels() shows them in CT.
+- Test: tests/test_central_time.py checks no page shows " UTC", "New York" or "(NY)".
+
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).

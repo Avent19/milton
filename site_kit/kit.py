@@ -4,7 +4,7 @@ Change BRAND below to rename the site."""
 import re
 from datetime import datetime, timezone
 
-from ui.fmt import esc
+from ui.fmt import ct, esc
 from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, PATHS, css, icon, verdict_icon
 
 # Milton mark: a geometric M whose right peak rises higher, like an upward trendline (white on the green bar)
@@ -363,7 +363,7 @@ tr[data-trade]:focus-visible{outline:2px solid #4FA83B;outline-offset:-2px}
 JS = r"""
 (function(){
 var $=function(s){return document.querySelector(s)},tiles=[].slice.call(document.querySelectorAll('.tile')),sel='all';
-function fmt(){document.querySelectorAll('time[data-t]').forEach(function(e){var d=new Date(e.getAttribute('data-t'));if(!isNaN(d))e.textContent=d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})})}
+function fmt(){document.querySelectorAll('time[data-t]').forEach(function(e){var d=new Date(e.getAttribute('data-t'));if(!isNaN(d))e.textContent=d.toLocaleString('en-US', {dateStyle:'medium',timeStyle:'short',timeZone:'America/Chicago'})+' CT'})}
 function stale(){var s=$('#stale');if(!s||!s.getAttribute('data-next'))return;var n=new Date(s.getAttribute('data-next'));if(!isNaN(n)&&Date.now()>n){s.style.display='inline'}}
 function apply(){
  var c=$('#f-c').value,ms=+$('#f-s').value,ma=+$('#f-a').value,so=$('#f-o').value;
@@ -419,8 +419,8 @@ def _iso(dt):
 
 
 def header(nav, legend=False):
-    stamp = f'<time id="updated" data-t="{_iso(NOW)}">{NOW.strftime("%b %d, %H:%M")} UTC</time>'
-    nxt = (f' <span class="nx">· next update expected by <time data-t="{_iso(NEXT_DUE)}">{NEXT_DUE.strftime("%b %d, %H:%M")} UTC'
+    stamp = f'<time id="updated" data-t="{_iso(NOW)}">{ct(NOW)}</time>'
+    nxt = (f' <span class="nx">· next update expected by <time data-t="{_iso(NEXT_DUE)}">{ct(NEXT_DUE)}'
            f'</time></span>' if NEXT_DUE else "")
     late = f' data-next="{_iso(LATE_AT)}"' if LATE_AT else ""
     return (f'<header class="hdr"><div class="hdr-in"><div class="brand">{BRAND}</div><nav class="nav">{nav}</nav>'

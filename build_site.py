@@ -13,7 +13,7 @@ from site_kit import kit
 from site_kit.kit import (JS, KPI, NOW, account_card, dtable, money, pill, shell, signed, tabbed, tag_pill, vpill)
 from trading import brain, clock, settings
 from ui.charts import compare_lines, equity_line
-from ui.fmt import ago, esc, logo_html
+from ui.fmt import CT, ago, ct, esc, logo_html
 from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, icon, verdict_icon
 
 OUT = Path(__file__).resolve().parent / "site"
@@ -70,7 +70,7 @@ def page_home():
     fresh = ""
     if getattr(d, "SCANNED", ""):
         ages = getattr(d, "AGES", None)
-        fresh = (f" Prices from yfinance, scanned {esc(d.SCANNED)} UTC"
+        fresh = (f" Prices from yfinance, scanned {esc(d.SCANNED)}"
                  + (f"; the newest was {ages[0]:.0f} s old, the oldest {ages[1]:.0f} s." if ages else ".")
                  + " Stocks with old prices are marked Avoid.")
     body = ('<div class="hero"><div class="lab">Watchlist</div><h1>Here is what is moving.</h1>'
@@ -136,17 +136,17 @@ def page_live(now):
     """Live Trading: is Milton trading right now, his sprint's trades, and the chart of the open (or latest) trade."""
     plan, trades, day = getattr(d, "PLAN", None), getattr(d, "LIVE_TRADES", []), getattr(d, "LIVE_DATE", None)
     every = int(settings.load()["live_publish_every_min"])
-    nyt = lambda dt: dt.astimezone(clock.ET).strftime("%H:%M")
+    nyt = lambda dt: dt.astimezone(CT).strftime("%H:%M")          # shown in Central Time
     win = live_window(now, plan)
     if win:
         status = (f'<p class="lstat on"><i class="ldot on"></i><b>LIVE</b>&nbsp;· Milton is trading in the '
-                  f'{esc(plan.get("label") or plan.get("window", ""))} window ({nyt(win[0])} to {nyt(win[1])} New York time). '
+                  f'{esc(plan.get("label") or plan.get("window", ""))} window ({nyt(win[0])} to {nyt(win[1])} CT). '
                   f'This page updates every {every} min, so it can be up to {every} min behind.</p>')
     else:
         upcoming = (plan and plan.get("date") == str(clock.market_date(now)) and plan.get("start")
                     and now < _utc(plan["start"]))
-        nxt = (f'next sprint: today, {esc(plan.get("label") or plan["window"])} window from {nyt(_utc(plan["start"]))} New York time'
-               if upcoming else "the next sprint is chosen in the next market day's plan (about 7:02 a.m. New York time)")
+        nxt = (f'next sprint: today, {esc(plan.get("label") or plan["window"])} window from {nyt(_utc(plan["start"]))} CT'
+               if upcoming else "the next sprint is chosen in the next market day's plan (about 6:02 a.m. CT)")
         status = f'<p class="lstat"><i class="ldot off"></i><b>Not trading right now</b>&nbsp;· {nxt}.</p>'
     body = ('<div class="hero"><div class="lab">Live Trading</div><h1>Watch Milton trade.</h1>'
             f'<p>Pretend money only. During a sprint this page is republished every {every} minutes, so everything here '
@@ -162,7 +162,7 @@ def page_live(now):
                       {4, 5}, t["id"], t["symbol"]) for t in trades]
     auto = next((t["id"] for t in trades if t["status"] == "open"), trades[0]["id"])
     body += (f'<div class="card"><h3>{esc(label)}: {len(trades)} trade{"" if len(trades) == 1 else "s"}</h3>'
-             + dtable(["Stock", "Status", "Exit plan", "Bought (NY)", "Entry", "Result", "Sold (NY) · why"], rows, num={4, 5})
+             + dtable(["Stock", "Status", "Exit plan", "Bought (CT)", "Entry", "Result", "Sold (CT) · why"], rows, num={4, 5})
              + '<p class="cap">Click a trade to see its chart. Results are after costs.</p></div>' + chart_panel(auto))
     return shell("Live Trading", "live", body, scripts=CHART_SCRIPTS)
 
@@ -193,8 +193,8 @@ def sprint_card():
     if plan:
         when = ""
         if plan.get("start") and plan.get("end"):
-            fmt = lambda t: datetime.strptime(t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(sprint.ET).strftime("%H:%M")
-            when = f' ({fmt(plan["start"])} to {fmt(plan["end"])} New York time)'
+            fmt = lambda t: datetime.strptime(t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(CT).strftime("%H:%M")
+            when = f' ({fmt(plan["start"])} to {fmt(plan["end"])} CT)'
         rule = {"evidence": pill("From evidence", "g"), "starting rule": pill("Starting rule, not proven", "a"),
                 "default": pill("Default", "n")}.get(plan.get("rule"), "")
         inp = plan.get("inputs") or {}
@@ -215,7 +215,7 @@ def sprint_card():
             top += ('<p class="note">Avoid today (news sounds negative): '
                     + ", ".join(f'<b>{esc(a["symbol"])}</b> ({a.get("tone", 0):+d})' for a in avoid) + '</p>')
     else:
-        top = '<p class="note">No plan yet. Milton writes one from about 6:45 a.m. New York time.</p>'
+        top = '<p class="note">No plan yet. Milton writes one from about 5:45 a.m. CT.</p>'
     rows = []
     for w, label in sprint.LABELS.items():
         s = (stats or {}).get(w) or {}
@@ -244,7 +244,7 @@ def scoreboard_card(sb):
     kp = lambda label, n, sub: (f'<div class="kpi"><span class="lab">{label}</span><div class="n">{n}</div>'
                                 f'<div class="s">{sub}</div></div>')
     if sb.get("available"):
-        since = esc(str(sb["since"])[:16]) + " UTC"
+        since = esc(ct(sb["since"]))
         cards = (kp("Milton", signed(sb["milton_pct"], "{:+.2f}%"), f"since {since}")
                  + kp("Just holding SPY", signed(sb["spy_pct"], "{:+.2f}%"), "same money, same moment, after buying costs")
                  + kp("Difference", signed(sb["diff_pts"], "{:+.2f}"), "percentage points (Milton minus SPY)"))
@@ -298,9 +298,15 @@ USD_KEYS = {"start_cash", "sizing_capital", "min_price", "min_avg_dollar_volume"
 
 
 def fmt_setting(key, value):
-    """A setting as text with its unit ($500.00, 60.0%, 15:50 ET). Escaped; never raises on odd values."""
+    """A setting as text with its unit ($500.00, 60.0%, 14:50 CT (15:50 ET)). Escaped; never raises on odd values.
+    Clock settings are kept in New York time (the market's clock); they are SHOWN in CT, with the ET value you type."""
     if key in ("close_by", "no_new_buys_after"):
-        return esc(f"{value} ET")
+        try:
+            h, m = (int(x) for x in str(value).split(":"))
+            t = datetime(2026, 1, 5, h, m, tzinfo=clock.ET).astimezone(CT)
+            return esc(f"{t:%H:%M} CT ({value} ET)")
+        except (ValueError, TypeError):
+            return esc(f"{value} ET")
     if key in ("flatten_lead_min", "sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min",
                "live_publish_every_min"):
         return esc(f"{value} min")
@@ -469,7 +475,7 @@ STATUS_COLOR = {"usable": "#4FA83B", "delayed": "#D99B26", "unreliable": "#E0525
 
 def page_data(summary, over, now):
     """The 'Data sources' page: how old each price feed's quotes are and how often each one works."""
-    when = lambda dt: f"{dt.strftime('%b %d, %H:%M')} UTC"
+    when = lambda dt: ct(dt)
     if over["runs"]:
         intro = (f"{over['runs']} measurement run{'' if over['runs'] == 1 else 's'} between {when(over['first'])} and {when(over['last'])}, "
                  "taken from GitHub's servers while the US market was open.")

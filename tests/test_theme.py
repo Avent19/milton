@@ -167,7 +167,7 @@ class GuardrailsTests(Short):
         self.assertEqual(build_site.fmt_setting("max_total_exposure_pct", 60.0), "60.0%")
         self.assertEqual(build_site.fmt_setting("half_spread_pct", 0.05), "0.05%")
         self.assertEqual(build_site.fmt_setting("commission_usd", 0.0), "$0.00")
-        self.assertEqual(build_site.fmt_setting("close_by", "15:50"), "15:50 ET")
+        self.assertEqual(build_site.fmt_setting("close_by", "15:50"), "14:50 CT (15:50 ET)")
 
     def test_odd_values_never_crash_or_inject_html(self):
         self.assertEqual(build_site.fmt_setting("stop_loss_pct", "<b>x</b>"), "&lt;b&gt;x&lt;/b&gt;")
