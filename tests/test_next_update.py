@@ -45,6 +45,41 @@ class ExpectedNext(unittest.TestCase):
         self.assertEqual(hm(build_site.next_update(et(12, 1, 5, 0), None, CFG)), "Tue 12-01 07:02")
 
 
+class DuringTheSprint(unittest.TestCase):
+    PLAN = {"date": "2026-12-01", "window": "midday", "start": "2026-12-01 16:35:00", "end": "2026-12-01 18:35:00"}
+
+    def test_while_milton_trades_the_next_update_is_15_minutes_away(self):
+        self.assertEqual(hm(build_site.next_update(et(12, 1, 12, 0), self.PLAN, CFG)), "Tue 12-01 12:15")
+
+    def test_never_later_than_the_end_of_the_sprint(self):
+        self.assertEqual(hm(build_site.next_update(et(12, 1, 13, 30), self.PLAN, CFG)), "Tue 12-01 13:35")
+
+    def test_the_header_says_live_only_during_the_sprint(self):
+        import json, os
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            data.mkdir()
+            from tests.fakes import FakeConfirm
+            from tests.test_paper_trader import UNI, market
+            from trading import paper_trader
+            old = os.getcwd()
+            os.chdir(tmp)
+            try:
+                paper_trader.run(et(12, 1, 10, 30), fetch=market(day=datetime(2026, 12, 1).date()), confirm=FakeConfirm(), universe=UNI)
+                Path("data/day_plan.json").write_text(json.dumps(self.PLAN))
+                build_site.build(out=Path("site"), data_dir=Path("data"), now=et(12, 1, 12, 0))
+                live = Path("site/results.html").read_text()
+                build_site.build(out=Path("site"), data_dir=Path("data"), now=et(12, 1, 14, 0))
+                after = Path("site/results.html").read_text()
+            finally:
+                build_site.d = sample_data
+                os.chdir(old)
+        self.assertIn("LIVE", live)
+        self.assertIn("Milton is trading", live)
+        self.assertIn("updates every 15 min", live)
+        self.assertNotIn("Milton is trading", after)
+
+
 class OnThePage(unittest.TestCase):
     def test_every_page_carries_the_expected_time_and_the_alarm_uses_it(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -106,11 +106,65 @@ def page_results():
     charts_on = any(tid(r, k) is not None for rows, k in ((d.POSITIONS, 8), (d.CLOSED, 6), (d.HISTORY, 7)) for r in rows)
     if not charts_on:
         return shell("Results", "results", body)
-    body += ('<div class="card tchart" id="tchart" hidden><div class="tc-top"><div id="tchart-head"></div>'
-             '<button type="button" class="tc-x" id="tchart-close" aria-label="Close the chart">Close ✕</button></div>'
-             '<div class="tchart-box" id="tchart-box"></div><p class="cap" id="tchart-note"></p></div>'
-             '<p class="note">Click any trade above to see its candlestick chart.</p>')
+    body += chart_panel() + '<p class="note">Click any trade above to see its candlestick chart.</p>'
     return shell("Results", "results", body, scripts=CHART_SCRIPTS)
+
+
+def chart_panel(autoload=None):
+    """The chart panel (Results and Live Trading). It always says it can be up to 15 minutes behind."""
+    auto = f' data-autoload="{int(autoload)}"' if autoload is not None else ""
+    return (f'<div class="card tchart" id="tchart" hidden{auto}><div class="tc-top"><div id="tchart-head"></div>'
+            '<button type="button" class="tc-x" id="tchart-close" aria-label="Close the chart">Close ✕</button></div>'
+            '<div class="tchart-wrap"><div class="tchart-box" id="tchart-box"></div>'
+            '<div class="tc-delay" id="tchart-delay">Delayed up to 15 min</div></div>'
+            '<p class="cap" id="tchart-note"></p></div>')
+
+
+def _utc(text):
+    return datetime.strptime(text, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+
+
+def live_window(now, plan):
+    """(start, end) of the sprint Milton is trading in at `now`, or None."""
+    if not plan or not plan.get("start") or not plan.get("end") or plan.get("date") != str(clock.market_date(now)):
+        return None
+    start, end = _utc(plan["start"]), _utc(plan["end"])
+    return (start, end) if start <= now < end else None
+
+
+def page_live(now):
+    """Live Trading: is Milton trading right now, his sprint's trades, and the chart of the open (or latest) trade."""
+    plan, trades, day = getattr(d, "PLAN", None), getattr(d, "LIVE_TRADES", []), getattr(d, "LIVE_DATE", None)
+    every = int(settings.load()["live_publish_every_min"])
+    nyt = lambda dt: dt.astimezone(clock.ET).strftime("%H:%M")
+    win = live_window(now, plan)
+    if win:
+        status = (f'<p class="lstat on"><i class="ldot on"></i><b>LIVE</b>&nbsp;· Milton is trading in the '
+                  f'{esc(plan.get("label") or plan.get("window", ""))} window ({nyt(win[0])} to {nyt(win[1])} New York time). '
+                  f'This page updates every {every} min, so it can be up to {every} min behind.</p>')
+    else:
+        upcoming = (plan and plan.get("date") == str(clock.market_date(now)) and plan.get("start")
+                    and now < _utc(plan["start"]))
+        nxt = (f'next sprint: today, {esc(plan.get("label") or plan["window"])} window from {nyt(_utc(plan["start"]))} New York time'
+               if upcoming else "the next sprint is chosen in the next market day's plan (about 7:02 a.m. New York time)")
+        status = f'<p class="lstat"><i class="ldot off"></i><b>Not trading right now</b>&nbsp;· {nxt}.</p>'
+    body = ('<div class="hero"><div class="lab">Live Trading</div><h1>Watch Milton trade.</h1>'
+            f'<p>Pretend money only. During a sprint this page is republished every {every} minutes, so everything here '
+            f'is up to {every} minutes behind.</p></div>' + status)
+    if not trades:
+        body += '<div class="card"><p class="note">No trades yet. When Milton buys during a sprint, the trade and its chart appear here.</p></div>'
+        return shell("Live Trading", "live", body)
+    label = "Today's sprint" if day == clock.market_date(now) else f"Last sprint ({day:%b %d})"
+    rows = [trade_row([f"<b>{esc(t['symbol'])}</b>", pill("Open", "g") if t["status"] == "open" else pill("Closed", "n"),
+                       esc(t["plan"]), esc(t["opened"]), f"${t['entry']:,.2f}",
+                       "open" if t["ret"] is None else signed(t["ret"], "{:+.2f}%"),
+                       esc(t["closed"] + (" · " + t["reason"] if t["reason"] else ""))],
+                      {4, 5}, t["id"], t["symbol"]) for t in trades]
+    auto = next((t["id"] for t in trades if t["status"] == "open"), trades[0]["id"])
+    body += (f'<div class="card"><h3>{esc(label)}: {len(trades)} trade{"" if len(trades) == 1 else "s"}</h3>'
+             + dtable(["Stock", "Status", "Exit plan", "Bought (NY)", "Entry", "Result", "Sold (NY) · why"], rows, num={4, 5})
+             + '<p class="cap">Click a trade to see its chart. Results are after costs.</p></div>' + chart_panel(auto))
+    return shell("Live Trading", "live", body, scripts=CHART_SCRIPTS)
 
 
 CHART_LIB = "lightweight-charts.standalone.production.js"
@@ -218,7 +272,7 @@ SETTING_GROUPS = [
                                "max_price_gap_pct", "require_second_source", "min_price", "min_avg_dollar_volume"]),
     ("Learning", ["practice_goal", "learn_min_days", "proof_se", "explore_every", "max_observations_per_run"]),
     ("Sprints", ["sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min", "review_top_n",
-                 "plan_focus_max"]),
+                 "plan_focus_max", "live_publish_every_min"]),
 ]
 SETTING_TITLES = {
     "enabled": "Trading Enabled", "start_cash": "Starting Cash", "sizing_capital": "Sizing Capital",
@@ -236,6 +290,7 @@ SETTING_TITLES = {
     "max_observations_per_run": "Stocks Watched Per Run",
     "sprint_minutes": "Sprint Length", "check_every_min": "Check Every", "stop_buying_before_end_min": "Stop Buying Before Sprint End",
     "review_every_min": "Review Replays Every", "review_top_n": "Stocks Recorded Per Replay Step",
+    "live_publish_every_min": "Live Website Update Every",
     "plan_focus_max": "Most Focus Stocks In a Plan",
 }
 LOSS_LIMITS = {"stop_loss_pct", "daily_loss_limit_pct", "max_drawdown_pct"}     # shown in muted red
@@ -246,7 +301,8 @@ def fmt_setting(key, value):
     """A setting as text with its unit ($500.00, 60.0%, 15:50 ET). Escaped; never raises on odd values."""
     if key in ("close_by", "no_new_buys_after"):
         return esc(f"{value} ET")
-    if key in ("flatten_lead_min", "sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min"):
+    if key in ("flatten_lead_min", "sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min",
+               "live_publish_every_min"):
         return esc(f"{value} min")
     if key == "max_quote_age_s":
         return esc(f"{value} s")
@@ -470,6 +526,9 @@ def next_update(now, plan, cfg):
     after the review (the next market day's plan; weekends and holidays skipped)."""
     s = clock.session(now)
     today = clock.market_date(now)
+    win = live_window(now, plan)
+    if win:                                                      # mid-sprint: republished every 15 minutes
+        return min(now + timedelta(minutes=float(cfg["live_publish_every_min"])), win[1])
     if s is not None:
         has_plan = bool(plan) and plan.get("date") == str(today)
         if has_plan and plan.get("end"):
@@ -493,12 +552,14 @@ def build(out=OUT, data_dir=DATA, now=None):
     d = site_data.load(data_dir, now) or sample_data          # real files once Milton has run, else labelled samples
     due = next_update(now, getattr(d, "PLAN", None), settings.load())
     kit.NOW, kit.NEXT_DUE, kit.LATE_AT = now, due, due + LATE_GRACE
+    win = live_window(now, getattr(d, "PLAN", None))
+    kit.LIVE_UNTIL = win[1] if win else None
     rows = stats.load_log(Path(data_dir) / "quote_age_log.csv")
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    pages = {"index.html": page_home(), "results.html": page_results(), "brain.html": page_brain(),
+    pages = {"index.html": page_home(), "live.html": page_live(now), "results.html": page_results(), "brain.html": page_brain(),
              "data.html": page_data(stats.per_source(rows), stats.overview(rows), now)}
     for name, html in pages.items():
         (out / name).write_text(html, encoding="utf-8")

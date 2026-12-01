@@ -55,7 +55,10 @@
     grid.appendChild(item(d.pnl.kind === 'realized' ? 'P&L (after costs)' : 'P&L so far',
                           signed(d.pnl.usd, 2, '') .replace(/^([+-])/, '$1$') + ' · ' + signed(d.pnl.pct, 2, '%'), pnlCls));
     head.appendChild(grid);
-    note.textContent = 'Candles: the same ' + d.timeframe + ' bars Milton used, from ' + d.window.minutes_before_entry +
+    document.getElementById('tchart-delay').textContent = 'Delayed up to 15 min · Data as of ' +
+      ny(candles[candles.length - 1].t, false) + ' NY';
+    note.textContent = 'The website updates every 15 minutes while Milton trades, so this chart can be up to 15 minutes behind. ' +
+      'Candles: the same ' + d.timeframe + ' bars Milton used, from ' + d.window.minutes_before_entry +
       ' min before the entry' + (d.exit ? ' to ' + d.window.minutes_after_exit + ' min after the exit.' : ' to the latest bar.') +
       ' Times: New York.' + (d.entry.confirmed_by ? ' Entry price confirmed by ' + d.entry.confirmed_by + '.' : '');
 
@@ -101,12 +104,12 @@
     chart.timeScale().fitContent();
   }
 
-  function open(id, row) {
+  function open(id, row, quiet) {
     if (current) current.classList.remove('sel');
     current = row; if (row) row.classList.add('sel');
     panel.hidden = false;
     head.textContent = ''; note.textContent = 'Loading trade ' + id + '…';
-    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!quiet) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     fetch('/data/trades/trade_' + encodeURIComponent(id) + '.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(render)
@@ -122,5 +125,7 @@
     r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(r.getAttribute('data-trade'), r); } });
   });
   document.getElementById('tchart-close').addEventListener('click', close);
+  var auto = panel.getAttribute('data-autoload');                 // Live Trading opens the current trade by itself
+  if (auto) open(auto, document.querySelector('tr[data-trade="' + auto + '"]'), true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
 })();

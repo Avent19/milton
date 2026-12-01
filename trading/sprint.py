@@ -122,9 +122,13 @@ def waited_note(trades, plan):
             "so no trade today. That is allowed: not buying is a decision too.")
 
 
-def run_sprint(start, end, now, sleep, run, save, every_min=3, save_every_min=30, on_error=None):
+def run_sprint(start, end, now, sleep, run, save, every_min=3, save_every_min=30, on_error=None, publish=None,
+               publish_every_min=15):
     """Wait for `start`, call run(at) every `every_min` minutes until `end`, then run(at, flatten=True) once.
-    Progress is saved every `save_every_min` minutes and at the end. Returns the number of checks."""
+    Progress is saved every `save_every_min` minutes and at the end. If `publish` is given, the website is
+    republished after the first check and then every `publish_every_min` minutes (the workflow publishes the final
+    state after the sprint). A failing publish never stops the sprint. Returns the number of checks."""
+    last_pub = None
     step = timedelta(minutes=every_min)
     if now() < start:
         sleep((start - now()).total_seconds())
@@ -140,6 +144,13 @@ def run_sprint(start, end, now, sleep, run, save, every_min=3, save_every_min=30
         if now() - last_save >= timedelta(minutes=save_every_min):
             save()
             last_save = now()
+        if publish and (last_pub is None or now() - last_pub >= timedelta(minutes=publish_every_min)):
+            last_pub = now()
+            try:
+                publish()
+            except Exception as e:                # the live website is a nice-to-have; trading comes first
+                if on_error:
+                    on_error(e)
         k = int((now() - start) / step) + 1      # next 3-minute mark after start
         nxt = min(start + k * step, end)
         if nxt > now():

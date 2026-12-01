@@ -160,6 +160,25 @@ class Loop(unittest.TestCase):
         self.assertEqual(n, 41)                                              # 40 checks + the final one
         self.assertEqual(len(saves), 4)                                      # progress saved every 30 minutes
 
+    def test_the_website_is_republished_after_the_first_check_and_then_every_15_minutes(self):
+        s, e = et(2026, 12, 1, 9, 35), et(2026, 12, 1, 11, 35)
+        now, sleep, run, save, calls, saves = self.fake(et(2026, 12, 1, 9, 30))
+        published = []
+        sprint.run_sprint(s, e, now=now, sleep=sleep, run=run, save=save, every_min=3, save_every_min=30,
+                          publish=lambda: published.append(hm(now())), publish_every_min=15)
+        self.assertEqual(published, ["09:35", "09:50", "10:05", "10:20", "10:35", "10:50", "11:05", "11:20"])
+
+    def test_a_failing_publish_never_stops_the_sprint(self):
+        s, e = et(2026, 12, 1, 9, 35), et(2026, 12, 1, 9, 50)
+        now, sleep, run, save, calls, _ = self.fake(s)
+        def boom():
+            raise RuntimeError("cloudflare down")
+        errors = []
+        sprint.run_sprint(s, e, now=now, sleep=sleep, run=run, save=save, every_min=3, save_every_min=30,
+                          publish=boom, publish_every_min=15, on_error=errors.append)
+        self.assertTrue(calls[-1][1])                                     # the final check still closed everything
+        self.assertEqual(len(errors), 1)
+
     def test_a_late_start_sprints_for_what_is_left(self):
         s, e = et(2026, 12, 1, 9, 35), et(2026, 12, 1, 11, 35)
         now, sleep, run, save, calls, _ = self.fake(et(2026, 12, 1, 11, 20))

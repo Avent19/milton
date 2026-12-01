@@ -6,6 +6,8 @@ name: Bot update
 #   sprint  ~ 30 min before each possible window (9:35 / 11:35 / 13:45 NY): only the planned window sprints; the
 #           others stop after a minute. A sprint job waits for its window, checks every 3 minutes, and closes
 #           everything at the end on its own clock, so a late GitHub start cannot strand a position.
+#           While it trades it also republishes the website every 15 minutes (main.publish_live: the pinned Cloudflare
+#           tool "wrangler", run with npx, using the job's CF_* secrets), so the Live Trading tab is up to 15 min behind.
 #   review  ~ 4:20 p.m. NY        replay the day to learn, without trading
 # GitHub's scheduler often starts jobs late and sometimes skips one: a missed plan is written by the next run, and a
 # missed review is caught up the next evening.

@@ -79,6 +79,18 @@
   SHA-256 pinned in build_site.CHART_LIB_SHA256 (build refuses a changed file; test checks it). CSP now:
   script-src 'self' + inline hash, connect-src 'self'. Times shown in New York time. Sample data: no chart links.
 
+## Live Trading tab + 15-minute live updates (Dec 1)
+- During a sprint, sprint.run_sprint(publish=...) republishes the website after the first check and then every
+  live_publish_every_min (15) minutes: main.publish_live() runs build_site then `npx --yes wrangler@4.163.0 pages deploy
+  site` (keys only in the tool's environment, never on its command line). Failure: journal note once per sprint,
+  trading continues; the workflow still publishes at the end. ~8 extra deploys per sprint day (Cloudflare free-plan
+  deployment limit NOT verified; owner asked to glance at the dashboard).
+- New page live.html ("Live Trading" in the nav, between Watchlist and Results): red pulsing dot while a sprint is on
+  (build_site.live_window(now, plan)), gray otherwise; the dot and the header "LIVE" badge turn gray/hidden by
+  themselves after the sprint's planned end (data-live-until). Shows the status, the last sprint's trades (open first)
+  and auto-opens the open (or latest) trade's chart. Every chart says "Delayed up to 15 min · Data as of HH:MM NY".
+- next_update() during a sprint = now + 15 min (never after the sprint's end).
+
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).
