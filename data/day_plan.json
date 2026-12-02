@@ -1,141 +1,105 @@
 {
- "date": "2026-12-01",
- "made_at": "2026-12-01 12:51:19",
+ "date": "2026-12-02",
+ "made_at": "2026-12-02 12:44:34",
  "window": "midday",
- "label": "Midday (11:35)",
- "start": "2026-12-01 16:35:00",
- "end": "2026-12-01 18:35:00",
- "why": "urgent news for NVDA, GOOGL, TSLA, MU, AAPL: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "label": "Midday (10:35 CT)",
+ "start": "2026-12-02 16:35:00",
+ "end": "2026-12-02 18:35:00",
+ "why": "urgent news for NVDA, MSFT, AAPL, GOOGL, META: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
  "rule": "starting rule",
  "focus": [
   {
    "symbol": "NVDA",
-   "count": 93,
-   "tone": 11,
-   "urgent": 6,
-   "fresh": 20,
+   "count": 102,
+   "tone": 9,
+   "urgent": 16,
+   "fresh": 19,
    "headlines": [
-    "Nvidia debuts Nemotron 4 family of open AI models at first GTC since CEO saga",
-    "Trump Reportedly \u2018Serious\u2019 About US Stake In Nvidia Ahead Of Jensen Huang\u2019s Capitol Hill Appearance",
-    "Tech Recovery Extends on Wall Street Pre-Bell; Asia, Europe Up"
+    "Dow Jones Futures Rise, Techs Fall As Lawmakers Rip Nvidia CEO Jensen Huang; Warren Buffett Dies At 96",
+    "AI Chips Today - AI-Driven Market Boom Expected in Data Center Growth",
+    "Palantir Just Got $15 Million Vote of Confidence From Billionaire Stanley Druckenmiller"
    ],
-   "reason": "93 headlines since the last close, tone +11, 6 urgent, 20 in the last 3 hours"
+   "reason": "102 headlines since the last close, tone +9, 16 urgent, 19 in the last 3 hours"
   },
   {
-   "symbol": "GOOGL",
-   "count": 31,
-   "tone": 5,
-   "urgent": 4,
-   "fresh": 11,
-   "headlines": [
-    "Social Buzz: Wallstreetbets Stocks Mostly Advancing Premarket Tuesday; Bloom Energy, Nvidia to Open Higher",
-    "Jefferies Doubles Down on Google Stock After Major AI Win",
-    "Who Signed Google's $561 Billion Of Cloud Contracts?"
-   ],
-   "reason": "31 headlines since the last close, tone +5, 4 urgent, 11 in the last 3 hours"
-  },
-  {
-   "symbol": "TSLA",
-   "count": 22,
+   "symbol": "MSFT",
+   "count": 28,
    "tone": 4,
-   "urgent": 5,
-   "fresh": 6,
+   "urgent": 6,
+   "fresh": 2,
    "headlines": [
-    "This Week In Energy Transition - Innovative Shifts Driving the Future of Clean Energy",
-    "Social Buzz: Wallstreetbets Stocks Mostly Advancing Premarket Tuesday; Bloom Energy, Nvidia to Open Higher",
-    "Can Tesla's Robots Save The AI Trade In 2027?"
+    "Warren Buffett Expected Berkshire to Rise After His Death. History Shows What Usually Happens When a Legend Leaves.",
+    "Microsoft executive delivers a $500 million warning",
+    "Is TD SYNNEX (SNX) Undervalued After Its Microsoft AI Push?"
    ],
-   "reason": "22 headlines since the last close, tone +4, 5 urgent, 6 in the last 3 hours"
-  },
-  {
-   "symbol": "MU",
-   "count": 17,
-   "tone": 1,
-   "urgent": 1,
-   "fresh": 4,
-   "headlines": [
-    "Social Buzz: Wallstreetbets Stocks Mostly Advancing Premarket Tuesday; Bloom Energy, Nvidia to Open Higher",
-    "Traders Made \u201cGargantuan Purchases\u201d of Micron Puts. I\u2019d Rather Own the Stock",
-    "Memory Selloff Gives Investors a Shot at Market\u2019s High Flyers"
-   ],
-   "reason": "17 headlines since the last close, tone +1, 1 urgent, 4 in the last 3 hours"
+   "reason": "28 headlines since the last close, tone +4, 6 urgent, 2 in the last 3 hours"
   },
   {
    "symbol": "AAPL",
-   "count": 15,
-   "tone": 1,
-   "urgent": 1,
-   "fresh": 6,
+   "count": 28,
+   "tone": 0,
+   "urgent": 3,
+   "fresh": 4,
    "headlines": [
-    "Apple Stock Faces Fresh Scrutiny After Major Insider Sale",
-    "Who Signed Google's $561 Billion Of Cloud Contracts?",
-    "Wall Street is wrestling with the ghosts of two Decembers past: Chart of the Day"
+    "Michael Burry calls shorting 'a nasty habit' like gambling and cigarettes \u2014 and opens shorts on Apple and 'safe' stocks",
+    "Warren Buffett Expected Berkshire to Rise After His Death. History Shows What Usually Happens When a Legend Leaves.",
+    "Apple Wins Appeal Against $502 Million Patent Fee in Optis Dispute"
    ],
-   "reason": "15 headlines since the last close, tone +1, 1 urgent, 6 in the last 3 hours"
+   "reason": "28 headlines since the last close, tone +0, 3 urgent, 4 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 26,
+   "tone": 1,
+   "urgent": 3,
+   "fresh": 3,
+   "headlines": [
+    "Apple Wins Appeal Against $502 Million Patent Fee in Optis Dispute",
+    "The Equinix CEO checks 282 data centers before checking her email",
+    "Nvidia, Alphabet, Oracle, and Meta Platforms Are Rattling Wall Street With This $20 Billion Warning"
+   ],
+   "reason": "26 headlines since the last close, tone +1, 3 urgent, 3 in the last 3 hours"
+  },
+  {
+   "symbol": "META",
+   "count": 24,
+   "tone": 11,
+   "urgent": 4,
+   "fresh": 2,
+   "headlines": [
+    "Nvidia, Alphabet, Oracle, and Meta Platforms Are Rattling Wall Street With This $20 Billion Warning",
+    "Market Chatter: India Gives WhatsApp Deadline to Comply With SIM-Binding Rules",
+    "Reddit (RDDT) vs. META and PINS: Can Reddit Turn Its Loyal User Base Into a Sustainable Growth Engine?"
+   ],
+   "reason": "24 headlines since the last close, tone +11, 4 urgent, 2 in the last 3 hours"
   }
  ],
  "avoid": [
   {
-   "symbol": "MSFT",
-   "count": 16,
-   "tone": -1,
-   "headlines": [
-    "Nvidia debuts Nemotron 4 family of open AI models at first GTC since CEO saga",
-    "Anthropic CEO Drops Bold Proposal That Could Reshape AI"
-   ]
-  },
-  {
-   "symbol": "CRM",
-   "count": 2,
-   "tone": -1,
-   "headlines": [
-    "Sell Adobe Stock For The Tax Loss Now?",
-    "Anthropic Will \u201cReplace as Many Third-Party Dependencies as We Can.\u201d That\u2019s a Big Problem for Salesforce and ServiceNow"
-   ]
-  },
-  {
-   "symbol": "META",
-   "count": 9,
-   "tone": -1,
-   "headlines": [
-    "Nvidia Stock At $153: Can Congress Sink It?",
-    "Own Nvidia by Dec. 2 to Qualify for Its Dec. 23 Dividend. Here's How Many Shares You'd Need for $1,000 in Yearly Dividends."
-   ]
-  },
-  {
    "symbol": "AMZN",
-   "count": 16,
+   "count": 34,
    "tone": -1,
    "headlines": [
-    "Who Signed Google's $561 Billion Of Cloud Contracts?",
-    "Amazon drones take off in Mt. Juliet, Hermitage and Lebanon"
+    "Prediction: This Move in 2027 Will Represent Amazon\u2019s Next Big Thing",
+    "Amazon Commits Up to $100 Million to AI-Powered Discovery Labs Research Initiative"
+   ]
+  },
+  {
+   "symbol": "TSLA",
+   "count": 15,
+   "tone": -2,
+   "headlines": [
+    "Ford CEO Says Its $30,000 EV Will Be \u201cFully Competitive With BYD.\u201d Congress Just Moved to Ban BYD\u2019s Cars",
+    "Tesla and SpaceX Are Reportedly in Merger Talks. Here's Which Stock I'd Rather Own Ahead of a Deal."
    ]
   },
   {
    "symbol": "NKE",
-   "count": 3,
+   "count": 2,
    "tone": -1,
    "headlines": [
-    "Should You Avoid Nike Stock, Even at a 4.4% Yield?",
-    "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass"
-   ]
-  },
-  {
-   "symbol": "COST",
-   "count": 5,
-   "tone": -1,
-   "headlines": [
-    "Own Costco Stock? Its Pricey Report Days Lean Down",
-    "Rejected by banks, she built the fund that she\u2019d been looking for"
-   ]
-  },
-  {
-   "symbol": "KO",
-   "count": 4,
-   "tone": -1,
-   "headlines": [
-    "This 3 Stock Combination Pays Dividends Nearly Every Month",
-    "Keurig Dr Pepper Drops on Split Update. 2 Concerns Weighing on the Stock."
+    "Caught Out By NIKE's Fall? Here's What Bears Saw",
+    "Is Jensen Huang Nvidia's biggest risk?"
    ]
   }
  ],
@@ -143,214 +107,214 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 15,
-   "tone": 1,
-   "urgent": 1
+   "count": 28,
+   "tone": 0,
+   "urgent": 3
   },
   "MSFT": {
-   "count": 16,
-   "tone": -1,
-   "urgent": 4
-  },
-  "NVDA": {
-   "count": 93,
-   "tone": 11,
+   "count": 28,
+   "tone": 4,
    "urgent": 6
   },
+  "NVDA": {
+   "count": 102,
+   "tone": 9,
+   "urgent": 16
+  },
   "AMD": {
-   "count": 5,
-   "tone": 0,
-   "urgent": 2
+   "count": 19,
+   "tone": 7,
+   "urgent": 1
   },
   "AVGO": {
-   "count": 13,
-   "tone": 2,
+   "count": 15,
+   "tone": 4,
    "urgent": 2
   },
   "ORCL": {
-   "count": 5,
-   "tone": 1,
-   "urgent": 0
-  },
-  "CRM": {
-   "count": 2,
-   "tone": -1,
-   "urgent": 0
-  },
-  "INTC": {
-   "count": 11,
+   "count": 9,
    "tone": 1,
    "urgent": 2
   },
-  "MU": {
-   "count": 17,
+  "CRM": {
+   "count": 7,
+   "tone": 3,
+   "urgent": 2
+  },
+  "INTC": {
+   "count": 9,
    "tone": 1,
    "urgent": 1
   },
+  "MU": {
+   "count": 16,
+   "tone": 7,
+   "urgent": 4
+  },
   "PLTR": {
-   "count": 8,
-   "tone": 2,
+   "count": 9,
+   "tone": 0,
    "urgent": 0
   },
   "META": {
-   "count": 9,
-   "tone": -1,
-   "urgent": 2
-  },
-  "GOOGL": {
-   "count": 31,
-   "tone": 5,
+   "count": 24,
+   "tone": 11,
    "urgent": 4
   },
+  "GOOGL": {
+   "count": 26,
+   "tone": 1,
+   "urgent": 3
+  },
   "NFLX": {
-   "count": 2,
+   "count": 0,
    "tone": 0,
    "urgent": 0
   },
   "AMZN": {
-   "count": 16,
+   "count": 34,
    "tone": -1,
-   "urgent": 0
+   "urgent": 3
   },
   "TSLA": {
-   "count": 22,
-   "tone": 4,
-   "urgent": 5
+   "count": 15,
+   "tone": -2,
+   "urgent": 4
   },
   "HD": {
-   "count": 4,
-   "tone": 0,
-   "urgent": 2
-  },
-  "NKE": {
-   "count": 3,
-   "tone": -1,
-   "urgent": 0
-  },
-  "MCD": {
    "count": 1,
    "tone": 0,
    "urgent": 0
   },
-  "WMT": {
-   "count": 4,
-   "tone": 4,
+  "NKE": {
+   "count": 2,
+   "tone": -1,
    "urgent": 0
+  },
+  "MCD": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 2
   },
   "COST": {
-   "count": 5,
-   "tone": -1,
-   "urgent": 0
-  },
-  "KO": {
-   "count": 4,
-   "tone": -1,
-   "urgent": 2
-  },
-  "JPM": {
-   "count": 9,
-   "tone": 0,
-   "urgent": 2
-  },
-  "BAC": {
-   "count": 3,
-   "tone": 0,
-   "urgent": 0
-  },
-  "GS": {
-   "count": 2,
-   "tone": 2,
-   "urgent": 1
-  },
-  "V": {
    "count": 3,
    "tone": 1,
    "urgent": 0
   },
-  "UNH": {
+  "KO": {
+   "count": 23,
+   "tone": 0,
+   "urgent": 2
+  },
+  "JPM": {
+   "count": 8,
+   "tone": 1,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 7,
+   "tone": 1,
+   "urgent": 0
+  },
+  "GS": {
    "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "V": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 0,
    "tone": 0,
    "urgent": 0
   },
   "LLY": {
-   "count": 2,
-   "tone": 0,
+   "count": 3,
+   "tone": 1,
    "urgent": 0
   },
   "PFE": {
-   "count": 3,
-   "tone": 1,
-   "urgent": 1
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
   },
   "JNJ": {
-   "count": 6,
-   "tone": 1,
-   "urgent": 2
-  },
-  "XOM": {
-   "count": 3,
+   "count": 4,
    "tone": 0,
    "urgent": 1
   },
+  "XOM": {
+   "count": 2,
+   "tone": 1,
+   "urgent": 1
+  },
   "CVX": {
-   "count": 3,
+   "count": 5,
    "tone": 0,
    "urgent": 0
   },
   "CAT": {
-   "count": 4,
-   "tone": 3,
+   "count": 2,
+   "tone": 0,
    "urgent": 0
   },
   "BA": {
-   "count": 2,
+   "count": 0,
    "tone": 0,
    "urgent": 0
   }
  },
  "inputs": {
-  "news_since": "2026-11-30 21:00:00",
-  "headlines_considered": 329,
+  "news_since": "2026-12-01 21:00:00",
+  "headlines_considered": 414,
   "windows": {
    "open": {
-    "mean": -0.046497243431855496,
-    "unc": 0.2960376399891057,
-    "days": 5,
-    "n": 153
+    "mean": -0.04355827196557063,
+    "unc": 0.24193249655201027,
+    "days": 6,
+    "n": 194
    },
    "midday": {
-    "mean": -0.2662559259259259,
-    "unc": 0.5730416350388937,
-    "days": 5,
-    "n": 67
+    "mean": -0.2699699382716049,
+    "unc": 0.4680670736654503,
+    "days": 6,
+    "n": 77
    },
    "close": {
-    "mean": -0.14022996031746032,
-    "unc": 0.17754653539402152,
-    "days": 4,
-    "n": 31
+    "mean": -0.054817301587301595,
+    "unc": 0.3290613334354945,
+    "days": 5,
+    "n": 34
    }
   },
   "news_windows": {
    "open": {
-    "mean": null,
+    "mean": -0.028863414634146326,
     "unc": null,
-    "days": 0,
-    "n": 0
+    "days": 1,
+    "n": 41
    },
    "midday": {
-    "mean": null,
+    "mean": -0.28853999999999996,
     "unc": null,
-    "days": 0,
-    "n": 0
+    "days": 1,
+    "n": 10
    },
    "close": {
-    "mean": null,
+    "mean": 0.28683333333333333,
     "unc": null,
-    "days": 0,
-    "n": 0
+    "days": 1,
+    "n": 3
    }
   },
-  "observations": 2630
+  "observations": 3210
  }
 }

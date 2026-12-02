@@ -1,0 +1,320 @@
+{
+ "date": "2026-12-02",
+ "made_at": "2026-12-02 12:44:34",
+ "window": "midday",
+ "label": "Midday (10:35 CT)",
+ "start": "2026-12-02 16:35:00",
+ "end": "2026-12-02 18:35:00",
+ "why": "urgent news for NVDA, MSFT, AAPL, GOOGL, META: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "rule": "starting rule",
+ "focus": [
+  {
+   "symbol": "NVDA",
+   "count": 102,
+   "tone": 9,
+   "urgent": 16,
+   "fresh": 19,
+   "headlines": [
+    "Dow Jones Futures Rise, Techs Fall As Lawmakers Rip Nvidia CEO Jensen Huang; Warren Buffett Dies At 96",
+    "AI Chips Today - AI-Driven Market Boom Expected in Data Center Growth",
+    "Palantir Just Got $15 Million Vote of Confidence From Billionaire Stanley Druckenmiller"
+   ],
+   "reason": "102 headlines since the last close, tone +9, 16 urgent, 19 in the last 3 hours"
+  },
+  {
+   "symbol": "MSFT",
+   "count": 28,
+   "tone": 4,
+   "urgent": 6,
+   "fresh": 2,
+   "headlines": [
+    "Warren Buffett Expected Berkshire to Rise After His Death. History Shows What Usually Happens When a Legend Leaves.",
+    "Microsoft executive delivers a $500 million warning",
+    "Is TD SYNNEX (SNX) Undervalued After Its Microsoft AI Push?"
+   ],
+   "reason": "28 headlines since the last close, tone +4, 6 urgent, 2 in the last 3 hours"
+  },
+  {
+   "symbol": "AAPL",
+   "count": 28,
+   "tone": 0,
+   "urgent": 3,
+   "fresh": 4,
+   "headlines": [
+    "Michael Burry calls shorting 'a nasty habit' like gambling and cigarettes \u2014 and opens shorts on Apple and 'safe' stocks",
+    "Warren Buffett Expected Berkshire to Rise After His Death. History Shows What Usually Happens When a Legend Leaves.",
+    "Apple Wins Appeal Against $502 Million Patent Fee in Optis Dispute"
+   ],
+   "reason": "28 headlines since the last close, tone +0, 3 urgent, 4 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 26,
+   "tone": 1,
+   "urgent": 3,
+   "fresh": 3,
+   "headlines": [
+    "Apple Wins Appeal Against $502 Million Patent Fee in Optis Dispute",
+    "The Equinix CEO checks 282 data centers before checking her email",
+    "Nvidia, Alphabet, Oracle, and Meta Platforms Are Rattling Wall Street With This $20 Billion Warning"
+   ],
+   "reason": "26 headlines since the last close, tone +1, 3 urgent, 3 in the last 3 hours"
+  },
+  {
+   "symbol": "META",
+   "count": 24,
+   "tone": 11,
+   "urgent": 4,
+   "fresh": 2,
+   "headlines": [
+    "Nvidia, Alphabet, Oracle, and Meta Platforms Are Rattling Wall Street With This $20 Billion Warning",
+    "Market Chatter: India Gives WhatsApp Deadline to Comply With SIM-Binding Rules",
+    "Reddit (RDDT) vs. META and PINS: Can Reddit Turn Its Loyal User Base Into a Sustainable Growth Engine?"
+   ],
+   "reason": "24 headlines since the last close, tone +11, 4 urgent, 2 in the last 3 hours"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "AMZN",
+   "count": 34,
+   "tone": -1,
+   "headlines": [
+    "Prediction: This Move in 2027 Will Represent Amazon\u2019s Next Big Thing",
+    "Amazon Commits Up to $100 Million to AI-Powered Discovery Labs Research Initiative"
+   ]
+  },
+  {
+   "symbol": "TSLA",
+   "count": 15,
+   "tone": -2,
+   "headlines": [
+    "Ford CEO Says Its $30,000 EV Will Be \u201cFully Competitive With BYD.\u201d Congress Just Moved to Ban BYD\u2019s Cars",
+    "Tesla and SpaceX Are Reportedly in Merger Talks. Here's Which Stock I'd Rather Own Ahead of a Deal."
+   ]
+  },
+  {
+   "symbol": "NKE",
+   "count": 2,
+   "tone": -1,
+   "headlines": [
+    "Caught Out By NIKE's Fall? Here's What Bears Saw",
+    "Is Jensen Huang Nvidia's biggest risk?"
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 28,
+   "tone": 0,
+   "urgent": 3
+  },
+  "MSFT": {
+   "count": 28,
+   "tone": 4,
+   "urgent": 6
+  },
+  "NVDA": {
+   "count": 102,
+   "tone": 9,
+   "urgent": 16
+  },
+  "AMD": {
+   "count": 19,
+   "tone": 7,
+   "urgent": 1
+  },
+  "AVGO": {
+   "count": 15,
+   "tone": 4,
+   "urgent": 2
+  },
+  "ORCL": {
+   "count": 9,
+   "tone": 1,
+   "urgent": 2
+  },
+  "CRM": {
+   "count": 7,
+   "tone": 3,
+   "urgent": 2
+  },
+  "INTC": {
+   "count": 9,
+   "tone": 1,
+   "urgent": 1
+  },
+  "MU": {
+   "count": 16,
+   "tone": 7,
+   "urgent": 4
+  },
+  "PLTR": {
+   "count": 9,
+   "tone": 0,
+   "urgent": 0
+  },
+  "META": {
+   "count": 24,
+   "tone": 11,
+   "urgent": 4
+  },
+  "GOOGL": {
+   "count": 26,
+   "tone": 1,
+   "urgent": 3
+  },
+  "NFLX": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "AMZN": {
+   "count": 34,
+   "tone": -1,
+   "urgent": 3
+  },
+  "TSLA": {
+   "count": 15,
+   "tone": -2,
+   "urgent": 4
+  },
+  "HD": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "NKE": {
+   "count": 2,
+   "tone": -1,
+   "urgent": 0
+  },
+  "MCD": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 2
+  },
+  "COST": {
+   "count": 3,
+   "tone": 1,
+   "urgent": 0
+  },
+  "KO": {
+   "count": 23,
+   "tone": 0,
+   "urgent": 2
+  },
+  "JPM": {
+   "count": 8,
+   "tone": 1,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 7,
+   "tone": 1,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "V": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 3,
+   "tone": 1,
+   "urgent": 0
+  },
+  "PFE": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "JNJ": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 1
+  },
+  "XOM": {
+   "count": 2,
+   "tone": 1,
+   "urgent": 1
+  },
+  "CVX": {
+   "count": 5,
+   "tone": 0,
+   "urgent": 0
+  },
+  "CAT": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "BA": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  }
+ },
+ "inputs": {
+  "news_since": "2026-12-01 21:00:00",
+  "headlines_considered": 414,
+  "windows": {
+   "open": {
+    "mean": -0.04355827196557063,
+    "unc": 0.24193249655201027,
+    "days": 6,
+    "n": 194
+   },
+   "midday": {
+    "mean": -0.2699699382716049,
+    "unc": 0.4680670736654503,
+    "days": 6,
+    "n": 77
+   },
+   "close": {
+    "mean": -0.054817301587301595,
+    "unc": 0.3290613334354945,
+    "days": 5,
+    "n": 34
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": -0.028863414634146326,
+    "unc": null,
+    "days": 1,
+    "n": 41
+   },
+   "midday": {
+    "mean": -0.28853999999999996,
+    "unc": null,
+    "days": 1,
+    "n": 10
+   },
+   "close": {
+    "mean": 0.28683333333333333,
+    "unc": null,
+    "days": 1,
+    "n": 3
+   }
+  },
+  "observations": 3210
+ }
+}
