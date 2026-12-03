@@ -1,0 +1,337 @@
+{
+ "date": "2026-12-03",
+ "made_at": "2026-12-03 12:55:13",
+ "window": "midday",
+ "label": "Midday (10:35 CT)",
+ "start": "2026-12-03 16:35:00",
+ "end": "2026-12-03 18:35:00",
+ "why": "urgent news for CRM, GOOGL, MSFT, AMZN, AAPL: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "rule": "starting rule",
+ "focus": [
+  {
+   "symbol": "CRM",
+   "count": 43,
+   "tone": 2,
+   "urgent": 25,
+   "fresh": 12,
+   "headlines": [
+    "Every Office Runs on Workday\u2014Yet AI Fears Knocked Shares Down 13%",
+    "Main Street Businesses Run on HubSpot\u2014Yet Shares Fell 14% This Month",
+    "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Snowflake to Rise, Strategy to Fall"
+   ],
+   "reason": "43 headlines since the last close, tone +2, 25 urgent, 12 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 41,
+   "tone": 4,
+   "urgent": 5,
+   "fresh": 11,
+   "headlines": [
+    "Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
+    "Bitcoin Dives, Cryptocurrency Stocks Jump: Tech Giants, U.S. Government Urge 'Post Quantum' Shift Amid AI Gains",
+    "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats"
+   ],
+   "reason": "41 headlines since the last close, tone +4, 5 urgent, 11 in the last 3 hours"
+  },
+  {
+   "symbol": "MSFT",
+   "count": 34,
+   "tone": 2,
+   "urgent": 4,
+   "fresh": 9,
+   "headlines": [
+    "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Snowflake to Rise, Strategy to Fall",
+    "Bitcoin Dives, Cryptocurrency Stocks Jump: Tech Giants, U.S. Government Urge 'Post Quantum' Shift Amid AI Gains",
+    "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats"
+   ],
+   "reason": "34 headlines since the last close, tone +2, 4 urgent, 9 in the last 3 hours"
+  },
+  {
+   "symbol": "AMZN",
+   "count": 34,
+   "tone": 0,
+   "urgent": 2,
+   "fresh": 12,
+   "headlines": [
+    "NIQ Launches Beauty Channel, Advancing The Full View\u2122 of Beauty",
+    "Bitcoin Dives, Cryptocurrency Stocks Jump: Tech Giants, U.S. Government Urge 'Post Quantum' Shift Amid AI Gains",
+    "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats"
+   ],
+   "reason": "34 headlines since the last close, tone +0, 2 urgent, 12 in the last 3 hours"
+  },
+  {
+   "symbol": "AAPL",
+   "count": 24,
+   "tone": 3,
+   "urgent": 2,
+   "fresh": 12,
+   "headlines": [
+    "Prediction: This Will Be Taiwan Semiconductor's Stock Price by the End of 2027",
+    "Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
+    "5 Of Buffett's 14 Famous Buys Beat The Market"
+   ],
+   "reason": "24 headlines since the last close, tone +3, 2 urgent, 12 in the last 3 hours"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "NVDA",
+   "count": 89,
+   "tone": -2,
+   "headlines": [
+    "Tencent Stocks Slip 1.43% as It Weighs Moving Half Its Nvidia Budget Home",
+    "Why Wealthy Investors Own 500 Individual Stocks Instead of an S&P 500 Fund: The Losers Erase the Tax Bill on the Winners"
+   ]
+  },
+  {
+   "symbol": "INTC",
+   "count": 9,
+   "tone": -3,
+   "headlines": [
+    "Why Wealthy Investors Own 500 Individual Stocks Instead of an S&P 500 Fund: The Losers Erase the Tax Bill on the Winners",
+    "Intel Stocks Fall 3.02% Despite Report of Tesla Chipmaking Talks"
+   ]
+  },
+  {
+   "symbol": "MU",
+   "count": 13,
+   "tone": -4,
+   "headlines": [
+    "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Snowflake to Rise, Strategy to Fall",
+    "Does SanDisk Stock's Fall Since June Change Anything?"
+   ]
+  },
+  {
+   "symbol": "TSLA",
+   "count": 21,
+   "tone": -2,
+   "headlines": [
+    "Energy Transition Update - Noon Energy Unveils Breakthrough 100-Hour Storage System",
+    "Tesla Stocks Slip 1.15% as Terafab Chip Plant Faces Delays"
+   ]
+  },
+  {
+   "symbol": "CAT",
+   "count": 1,
+   "tone": -1,
+   "headlines": [
+    "From Highways to AI Data Centers: Why Caterpillar Made the Dec. 1 Cut"
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 24,
+   "tone": 3,
+   "urgent": 2
+  },
+  "MSFT": {
+   "count": 34,
+   "tone": 2,
+   "urgent": 4
+  },
+  "NVDA": {
+   "count": 89,
+   "tone": -2,
+   "urgent": 19
+  },
+  "AMD": {
+   "count": 10,
+   "tone": 1,
+   "urgent": 0
+  },
+  "AVGO": {
+   "count": 9,
+   "tone": 3,
+   "urgent": 1
+  },
+  "ORCL": {
+   "count": 14,
+   "tone": 1,
+   "urgent": 2
+  },
+  "CRM": {
+   "count": 43,
+   "tone": 2,
+   "urgent": 25
+  },
+  "INTC": {
+   "count": 9,
+   "tone": -3,
+   "urgent": 0
+  },
+  "MU": {
+   "count": 13,
+   "tone": -4,
+   "urgent": 0
+  },
+  "PLTR": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "META": {
+   "count": 11,
+   "tone": 0,
+   "urgent": 1
+  },
+  "GOOGL": {
+   "count": 41,
+   "tone": 4,
+   "urgent": 5
+  },
+  "NFLX": {
+   "count": 3,
+   "tone": 1,
+   "urgent": 0
+  },
+  "AMZN": {
+   "count": 34,
+   "tone": 0,
+   "urgent": 2
+  },
+  "TSLA": {
+   "count": 21,
+   "tone": -2,
+   "urgent": 3
+  },
+  "HD": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "NKE": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MCD": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 5,
+   "tone": 0,
+   "urgent": 0
+  },
+  "COST": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 0
+  },
+  "KO": {
+   "count": 9,
+   "tone": 1,
+   "urgent": 0
+  },
+  "JPM": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 5,
+   "tone": 2,
+   "urgent": 1
+  },
+  "V": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 1
+  },
+  "LLY": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 1
+  },
+  "PFE": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "JNJ": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "XOM": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "CVX": {
+   "count": 5,
+   "tone": 2,
+   "urgent": 0
+  },
+  "CAT": {
+   "count": 1,
+   "tone": -1,
+   "urgent": 0
+  },
+  "BA": {
+   "count": 5,
+   "tone": 0,
+   "urgent": 0
+  }
+ },
+ "inputs": {
+  "news_since": "2026-12-02 21:00:00",
+  "headlines_considered": 421,
+  "windows": {
+   "open": {
+    "mean": -0.10870494739906054,
+    "unc": 0.30626490019322683,
+    "days": 7,
+    "n": 234
+   },
+   "midday": {
+    "mean": -0.26093137566137564,
+    "unc": 0.39685177624366297,
+    "days": 7,
+    "n": 83
+   },
+   "close": {
+    "mean": -0.061124834656084655,
+    "unc": 0.2695829001115416,
+    "days": 6,
+    "n": 42
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": -0.2284107395751377,
+    "unc": 0.6984156372934697,
+    "days": 2,
+    "n": 72
+   },
+   "midday": {
+    "mean": -0.24762,
+    "unc": 0.14321999999999988,
+    "days": 2,
+    "n": 16
+   },
+   "close": {
+    "mean": 0.09708541666666667,
+    "unc": 0.6641177083333333,
+    "days": 2,
+    "n": 11
+   }
+  },
+  "observations": 3790
+ }
+}
