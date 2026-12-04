@@ -119,6 +119,29 @@ def bucket(f, cfg):
     return "WEAK", "no clear setup"
 
 
+def blockers(f, bucket_, why):
+    """In plain words, what keeps this stock from being a Strong setup right now ([] if it is one).
+    The five rules are the same as in bucket(); each one that fails is named."""
+    if bucket_ == "STRONGER":
+        return []
+    if bucket_ == "AVOID":
+        return [f"Avoid: {why}"]
+    if bucket_ == "VOLATILE":
+        return ["moving too much today (Volatile)"]
+    out = []
+    if not (f["day_pct"] > 0):
+        out.append("not up on the day")
+    if not f["above_vwap"]:
+        out.append("below today's average price (VWAP)")
+    if not (f["range_pos"] >= 0.6):
+        out.append("not near the top of today's range")
+    if not (f["mom_30"] > 0):
+        out.append("not rising in the last 30 minutes")
+    if not (f["rvol"] >= 1.2):
+        out.append("trading less than usual")
+    return out
+
+
 def _clip(x, lo, hi):
     return max(lo, min(hi, x))
 
@@ -142,7 +165,7 @@ def scan(md, now, cfg, universe=None, news=None):
     for sym, (name, sector) in universe.items():
         f = features(md["bars"].get(sym), md["daily"].get(sym), now, sector)
         b, why = bucket(f, cfg)
-        rows.append({"symbol": sym, "name": name, "sector": sector, "bucket": b, "why": why,
+        rows.append({"symbol": sym, "name": name, "sector": sector, "bucket": b, "why": why, "blockers": blockers(f, b, why),
                      "score": score(f) if f else 0, "f": f, "spy_price": spy["price"] if spy else None})
     sector_moves = {}
     for r in rows:
@@ -172,5 +195,6 @@ def watchlist_frame(rows, now):
         f = r["f"] or {}
         out.append({"scanned_at": clock.utc_text(now), "symbol": r["symbol"], "name": r["name"], "sector": r["sector"],
                     "price": f.get("price"), "day_pct": f.get("day_pct"), "rvol": f.get("rvol"), "score": r["score"],
-                    "bucket": r["bucket"], "why": r["why"], "quote_age_s": f.get("quote_age_s")})
+                    "bucket": r["bucket"], "why": r["why"], "quote_age_s": f.get("quote_age_s"),
+                    "blockers": "; ".join(r.get("blockers") or [])})
     return pd.DataFrame(out)

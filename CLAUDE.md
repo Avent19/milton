@@ -100,6 +100,19 @@
 - Older journal entries/plans say "Open (9:35)" etc. (NY time); files are NOT edited, site_data.ct_labels() shows them in CT.
 - Test: tests/test_central_time.py checks no page shows " UTC", "New York" or "(NY)".
 
+## Fri Dec 4: no trade, and the "why no trade" summary (built)
+- Plan: Midday (starting rule, urgent news), focus GOOGL AMZN AAPL META CRM, 284 headlines. The sprint ran the whole
+  window; all five drifted DOWN (GOOGL/AMZN down on the day, AAPL/CRM/META sliding, META volume below normal), so none
+  was ever a Strong setup; across all 33 stocks only PFE (not focus) qualified once (11:05 CT). Correct "no trade".
+  A "cancelled" run that day was a queued spare launch replaced by a newer one (concurrency group): harmless.
+- Built: scanner.blockers() names each failed buying rule (not up on the day / below VWAP / not near the top of the
+  range / not rising in the last 30 min / trading less than usual; Volatile; Avoid: why). paper_trader records buy-time
+  reasons (second price not confirmed/too old, prices disagree, risk limit, learned factor hurts, no new buys right
+  now, circuit breaker). trading/whynot.py tallies per sprint in data/sprints/YYYY-MM-DD.json (checks, reasons, closest
+  moment, bought) for the focus stocks (all stocks if no focus); the final check journals the "Sprint summary ... Why
+  no trade: ..." line (replaces the old "Waited for ..." note); Live Trading tab shows a "Why no trade" card;
+  watchlist.csv has a "blockers" column. Explains only; never changes trading.
+
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).
@@ -130,9 +143,7 @@
   of at least one false "Helps/Hurts" on day 5 and ~100% within 60 days of daily looks. 3.0 x SE / 15 days: 14% / 45%.
   3.5 x SE / 15 days: 5% / 18%. APPROVED and done (Dec 1): settings proof_se = 3.5, learn_min_days = 15, used by
   brain.uncertainty() for factors, exit plans, sprint windows AND the SPY scoreboard (one shared function).
-- Ideas for after 2-3 weeks of live data: (1) a daily "why no trade" summary per focus stock (which filter blocked:
-  bucket/volume/VWAP, stale price, Finnhub gap, limits): worth doing SOON, it is cheap and the first live days may
-  show zero trades; (2) a focus-stock baseline (buy the plan's focus stocks at 9:35, sell at 15:50) to separate
+- Ideas for after 2-3 weeks of live data: (1) DONE Dec 4: the "why no trade" summary (see above); (2) a focus-stock baseline (buy the plan's focus stocks at 9:35, sell at 15:50) to separate
   news selection from 3-minute timing, computed in the review from bars; (3) headline ATTENTION (count vs. the stock's
   normal count) instead of word-count tone, once a few weeks of data/news exist to know what "normal" is.
 

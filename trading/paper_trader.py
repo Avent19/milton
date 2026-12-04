@@ -13,7 +13,7 @@ import pandas as pd
 
 from core.io import write_csv
 from datafeeds import market_data
-from trading import brain, charts, clock, execution, ledger, quotes, risk, scanner, settings
+from trading import brain, charts, clock, execution, ledger, quotes, risk, scanner, settings, sprint, whynot
 
 DATA = Path("data")
 TRADE_COLS = ["id", "symbol", "sector", "status", "mode", "plan_key", "plan", "tp", "sl", "limit_min", "why_plan",
@@ -46,6 +46,7 @@ class Run:
         self.trades = _read(DATA / "milton_trades.csv", TRADE_COLS).astype(object)   # mixed text and numbers
         self.journal_rows = []
         self.bought = []
+        self.blocks = {}                 # symbol -> what stopped the buy at buying time (for "why no trade")
 
     # ---------- small helpers ----------
     def say(self, kind, text, symbol="", extra="", sub=""):
@@ -86,6 +87,30 @@ class Run:
             return False, "no new buys in the last minutes of the sprint"
         return True, ""
 
+    def block(self, sym, reason):
+        self.blocks.setdefault(sym, []).append(reason)
+
+    def explain(self, rows, halted, why, buy_ok, buy_why):
+        """Sprint only: tally what stopped each tracked stock this check; at the final check, journal the summary."""
+        held = set(self.open_trades()["symbol"])
+        for r in rows:
+            if r["bucket"] == "STRONGER" and r["symbol"] not in held and r["symbol"] not in self.bought \
+                    and not self.blocks.get(r["symbol"]):
+                if halted:
+                    self.block(r["symbol"], f"circuit breaker: {why}")
+                elif not buy_ok:
+                    self.block(r["symbol"], f"no new buys right now ({buy_why})")
+                else:
+                    self.block(r["symbol"], "Strong setup, but not bought this check (others ranked higher)")
+        bought_today = held | set(self.bought) | set(
+            self.trades[self.trades["opened_at"].astype(str) >= clock.utc_text(self.window[0])]["symbol"])
+        key = sprint.window_of(self.window[0], self.cfg)
+        label = sprint.LABELS.get(key, "sprint")
+        state = whynot.record(clock.market_date(self.now), self.now, label, rows, set(self.focus or []), bought_today,
+                              self.blocks)
+        if self.flatten:
+            self.say("system", whynot.summary(state))
+
     def market_open_now(self):
         s = clock.session(self.now)
         return s is not None and s[0] <= self.now < s[1]
@@ -122,6 +147,8 @@ class Run:
             self.say_once("alert", f"No new buys: {why}.")
         elif buy_ok:
             self.buy(rows, stats, brain.plan_stats(obs, cfg), mode)
+        if self.window is not None:
+            self.explain(rows, halted, why, buy_ok, buy_why)
         if self.observe:                                     # sprints skip this: the after-close review observes
             if buy_ok:
                 obs = pd.concat([obs, pd.DataFrame(brain.observe(rows, now, cfg))], ignore_index=True)
@@ -233,14 +260,17 @@ class Run:
             sym, f = r["symbol"], r["f"]
             bad = brain.veto(r["flags"], stats, mode, cfg)
             if bad:
+                self.block(sym, "learned: " + ", ".join(scanner.FACTORS[k].lower() for k in bad) + " hurts")
                 self.say("alert", f"Skipped {sym}: what Milton has learned says {', '.join(scanner.FACTORS[k].lower() for k in bad)} hurts.", sym)
                 continue
             if f["quote_age_s"] > cfg["max_quote_age_s"]:
+                self.block(sym, "price too old")
                 continue
             open_df = self.open_trades()[["symbol", "sector", "stake", "qty", "qty_open"]]
             cash = float(ledger.read()["cash_after"].iloc[-1])
             size, cut = risk.allowed_size(float(cfg["max_trade_usd"]), sym, r["sector"], open_df, cash, 0.0, self.base, cfg)
             if size < float(cfg["min_trade_usd"]):
+                self.block(sym, f"risk limit: {cut or 'size too small'}")
                 if cut in ("single stock limit", "same-sector limit"):
                     continue                                 # only THIS stock or sector is full: try the next one
                 self.say_once("alert", f"No room for new trades ({cut or 'size too small'}).")
@@ -251,16 +281,19 @@ class Run:
                     src2, p2, age2 = self.confirm(sym, f["price"])
                 except Exception as e:
                     self.say("alert", f"Skipped {sym}: could not confirm the price with a second source ({str(e)[:100]}).", sym)
+                    self.block(sym, "second price not confirmed")
                     continue
                 if age2 is None or age2 > cfg["max_quote_age_s"]:
                     old = "has no timestamp" if age2 is None else f"was {age2:.0f} s old"
                     self.say("alert", f"Skipped {sym}: the second price ({src2}) {old}, too old to confirm. "
                                       "No trade on an unconfirmed price.", sym)
+                    self.block(sym, "second price too old")
                     continue
                 gap = quotes.gap_pct(f["price"], p2)
                 if gap > cfg["max_price_gap_pct"]:
                     self.say("alert", f"Skipped {sym}: the price sources disagree by {gap:.2f}% "
                                       f"(yfinance ${f['price']:,.2f}, {src2} ${p2:,.2f}). No trade on conflicting data.", sym)
+                    self.block(sym, "the two prices disagree")
                     continue
             p, why = brain.choose_plan(len(self.trades), self.closed_count(), plan_summary, cfg)
             # Cautious: pay the WORSE (higher) of the two confirmed prices, never the friendlier one.

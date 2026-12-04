@@ -11,7 +11,7 @@ import site_data
 from datafeeds import probe, stats
 from site_kit import kit
 from site_kit.kit import (JS, KPI, NOW, account_card, dtable, money, pill, shell, signed, tabbed, tag_pill, vpill)
-from trading import brain, clock, settings
+from trading import brain, clock, settings, whynot
 from ui.charts import compare_lines, equity_line
 from ui.fmt import CT, ago, ct, esc, logo_html
 from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, icon, verdict_icon
@@ -132,6 +132,29 @@ def live_window(now, plan):
     return (start, end) if start <= now < end else None
 
 
+def why_card():
+    """'Why no trade': for each stock Milton watched in the latest sprint, what stopped him and its closest moment."""
+    w = getattr(d, "WHY", None)
+    if not w or not w.get("stocks"):
+        return ""
+    rows = []
+    for sym, s in sorted(w["stocks"].items(), key=lambda kv: (kv[1]["bought"], kv[0])):
+        reasons = "<br>".join(f"{esc(r)} <span class=\"c2\">{n} of {s['checks']}</span>"
+                              for r, n in sorted(s["reasons"].items(), key=lambda kv: -kv[1])[:3]) or "-"
+        close = s.get("closest") or {}
+        closest = (f"{esc(ct(close['time'], '%H:%M'))} · {esc(whynot.missed_text(close['missed']))}"
+                   if close.get("missed") else "-")
+        rows.append([f"<b>{esc(sym)}</b>", pill("Bought", "g") if s["bought"] else pill("Not bought", "n"),
+                     reasons, closest])
+    date = datetime.strptime(w["date"], "%Y-%m-%d").strftime("%b %d")
+    return (f'<div class="card below"><h3>Why no trade: {esc(date)}, {esc(w.get("label", "sprint"))}, '
+            f'{int(w.get("checks", 0))} checks</h3>'
+            + dtable(["Stock", "Result", "What stopped him (how many checks)", "Closest moment (CT)"], rows)
+            + '<p class="cap">At every check (every 3 minutes) Milton records which buying rule each stock he was watching '
+              'failed, or what stopped the buy at the last moment. "Closest moment" is the check where it missed the fewest '
+              'things. This only explains his decisions; it never changes them.</p></div>')
+
+
 def page_live(now):
     """Live Trading: is Milton trading right now, his sprint's trades, and the chart of the open (or latest) trade."""
     plan, trades, day = getattr(d, "PLAN", None), getattr(d, "LIVE_TRADES", []), getattr(d, "LIVE_DATE", None)
@@ -152,7 +175,8 @@ def page_live(now):
             f'<p>Pretend money only. During a sprint this page is republished every {every} minutes, so everything here '
             f'is up to {every} minutes behind.</p></div>' + status)
     if not trades:
-        body += '<div class="card"><p class="note">No trades yet. When Milton buys during a sprint, the trade and its chart appear here.</p></div>'
+        body += ('<div class="card"><p class="note">No trades yet. When Milton buys during a sprint, the trade and its chart '
+                 'appear here.</p></div>' + why_card())
         return shell("Live Trading", "live", body)
     label = "Today's sprint" if day == clock.market_date(now) else f"Last sprint ({day:%b %d})"
     rows = [trade_row([f"<b>{esc(t['symbol'])}</b>", pill("Open", "g") if t["status"] == "open" else pill("Closed", "n"),
@@ -163,7 +187,7 @@ def page_live(now):
     auto = next((t["id"] for t in trades if t["status"] == "open"), trades[0]["id"])
     body += (f'<div class="card"><h3>{esc(label)}: {len(trades)} trade{"" if len(trades) == 1 else "s"}</h3>'
              + dtable(["Stock", "Status", "Exit plan", "Bought (CT)", "Entry", "Result", "Sold (CT) · why"], rows, num={4, 5})
-             + '<p class="cap">Click a trade to see its chart. Results are after costs.</p></div>' + chart_panel(auto))
+             + '<p class="cap">Click a trade to see its chart. Results are after costs.</p></div>' + chart_panel(auto) + why_card())
     return shell("Live Trading", "live", body, scripts=CHART_SCRIPTS)
 
 
