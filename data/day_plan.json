@@ -1,122 +1,132 @@
 {
- "date": "2026-12-03",
- "made_at": "2026-12-03 12:55:13",
+ "date": "2026-12-04",
+ "made_at": "2026-12-04 11:53:59",
  "window": "midday",
  "label": "Midday (10:35 CT)",
- "start": "2026-12-03 16:35:00",
- "end": "2026-12-03 18:35:00",
- "why": "urgent news for CRM, GOOGL, MSFT, AMZN, AAPL: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "start": "2026-12-04 16:35:00",
+ "end": "2026-12-04 18:35:00",
+ "why": "urgent news for GOOGL, AMZN, AAPL, META, CRM: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
  "rule": "starting rule",
  "focus": [
   {
-   "symbol": "CRM",
-   "count": 43,
-   "tone": 2,
-   "urgent": 25,
-   "fresh": 12,
-   "headlines": [
-    "Every Office Runs on Workday\u2014Yet AI Fears Knocked Shares Down 13%",
-    "Main Street Businesses Run on HubSpot\u2014Yet Shares Fell 14% This Month",
-    "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Snowflake to Rise, Strategy to Fall"
-   ],
-   "reason": "43 headlines since the last close, tone +2, 25 urgent, 12 in the last 3 hours"
-  },
-  {
    "symbol": "GOOGL",
-   "count": 41,
-   "tone": 4,
-   "urgent": 5,
-   "fresh": 11,
+   "count": 23,
+   "tone": 3,
+   "urgent": 3,
+   "fresh": 1,
    "headlines": [
-    "Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
-    "Bitcoin Dives, Cryptocurrency Stocks Jump: Tech Giants, U.S. Government Urge 'Post Quantum' Shift Amid AI Gains",
-    "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats"
+    "Market Chatter: Alphabet's Saudi Data Centers Secure Political Violence Insurance Ahead of Refinancing",
+    "Elon Musk Just Delivered Some Very Good News for SpaceX Stock. But There's a Catch.",
+    "WULF Stock Slumps 4% Overnight: Anthropic Partner TeraWulf Reportedly Looks To Raise $5B In Bonds"
    ],
-   "reason": "41 headlines since the last close, tone +4, 5 urgent, 11 in the last 3 hours"
-  },
-  {
-   "symbol": "MSFT",
-   "count": 34,
-   "tone": 2,
-   "urgent": 4,
-   "fresh": 9,
-   "headlines": [
-    "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Snowflake to Rise, Strategy to Fall",
-    "Bitcoin Dives, Cryptocurrency Stocks Jump: Tech Giants, U.S. Government Urge 'Post Quantum' Shift Amid AI Gains",
-    "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats"
-   ],
-   "reason": "34 headlines since the last close, tone +2, 4 urgent, 9 in the last 3 hours"
+   "reason": "23 headlines since the last close, tone +3, 3 urgent, 1 in the last 3 hours"
   },
   {
    "symbol": "AMZN",
-   "count": 34,
-   "tone": 0,
+   "count": 20,
+   "tone": 2,
    "urgent": 2,
-   "fresh": 12,
+   "fresh": 0,
    "headlines": [
-    "NIQ Launches Beauty Channel, Advancing The Full View\u2122 of Beauty",
-    "Bitcoin Dives, Cryptocurrency Stocks Jump: Tech Giants, U.S. Government Urge 'Post Quantum' Shift Amid AI Gains",
-    "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats"
+    "Amazon Reportedly Eyes Samsung And SKHY For Trainium4 \u2014 Analyst Sees TSMC Moment In Memory\u2019s Next Downturn",
+    "NVDA, CRWV, ORCL, AMD, AVGO Stocks Plunge After Report Says OpenAI Trails Internal Sales Target",
+    "01 Quantum Says Its Quantum-Safe Products Are Ready as NSA Urges Faster Encryption Upgrades"
    ],
-   "reason": "34 headlines since the last close, tone +0, 2 urgent, 12 in the last 3 hours"
+   "reason": "20 headlines since the last close, tone +2, 2 urgent"
   },
   {
    "symbol": "AAPL",
-   "count": 24,
-   "tone": 3,
-   "urgent": 2,
-   "fresh": 12,
+   "count": 15,
+   "tone": 1,
+   "urgent": 1,
+   "fresh": 5,
    "headlines": [
-    "Prediction: This Will Be Taiwan Semiconductor's Stock Price by the End of 2027",
-    "Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
-    "5 Of Buffett's 14 Famous Buys Beat The Market"
+    "Palo Alto Up 31% In 6 Days. Too Late?",
+    "Can Apple Turn $10,000 Into $11 Million Again?",
+    "Mark Cuban still owns millions in crypto. His brutal warning should worry bitcoin bulls"
    ],
-   "reason": "24 headlines since the last close, tone +3, 2 urgent, 12 in the last 3 hours"
+   "reason": "15 headlines since the last close, tone +1, 1 urgent, 5 in the last 3 hours"
+  },
+  {
+   "symbol": "META",
+   "count": 13,
+   "tone": 0,
+   "urgent": 3,
+   "fresh": 0,
+   "headlines": [
+    "Zelestra secures $754m financing for three Texas solar projects",
+    "Michael Burry Can\u2019t Find A Price To Buy Oracle, Calls It A Potential \u2018WorldCom\u2019 \u2014 MSFT Tops His Cloud Picks Ahead Of AMZN, META, GOOG",
+    "Google Is Planning Its Next Big Move for Search in 2027: A Personal AI Agent That Knows You and Acts on Your Behalf: Report"
+   ],
+   "reason": "13 headlines since the last close, tone +0, 3 urgent"
+  },
+  {
+   "symbol": "CRM",
+   "count": 12,
+   "tone": 0,
+   "urgent": 2,
+   "fresh": 1,
+   "headlines": [
+    "Jensen Huang\u2019s Grilling By Congress, AI Encryption Warning And Salesforce Results Kept Investors Busy",
+    "The Zacks Analyst Blog Highlights Salesforce, Cisco, CrowdStrike, Taiwan Semiconductor, MongoDB and Zscaler",
+    "3 US Industrial Stocks Built for the AI Infrastructure Shift"
+   ],
+   "reason": "12 headlines since the last close, tone +0, 2 urgent, 1 in the last 3 hours"
   }
  ],
  "avoid": [
   {
    "symbol": "NVDA",
-   "count": 89,
-   "tone": -2,
+   "count": 87,
+   "tone": -7,
    "headlines": [
-    "Tencent Stocks Slip 1.43% as It Weighs Moving Half Its Nvidia Budget Home",
-    "Why Wealthy Investors Own 500 Individual Stocks Instead of an S&P 500 Fund: The Losers Erase the Tax Bill on the Winners"
+    "Jensen Huang\u2019s Grilling By Congress, AI Encryption Warning And Salesforce Results Kept Investors Busy",
+    "OpenAI Revenue Report Revives Artificial Intelligence Fears; AI Stocks Fall"
    ]
   },
   {
-   "symbol": "INTC",
-   "count": 9,
-   "tone": -3,
+   "symbol": "AMD",
+   "count": 5,
+   "tone": -1,
    "headlines": [
-    "Why Wealthy Investors Own 500 Individual Stocks Instead of an S&P 500 Fund: The Losers Erase the Tax Bill on the Winners",
-    "Intel Stocks Fall 3.02% Despite Report of Tesla Chipmaking Talks"
+    "Stock market today: Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck",
+    "NVDA, CRWV, ORCL, AMD, AVGO Stocks Plunge After Report Says OpenAI Trails Internal Sales Target"
+   ]
+  },
+  {
+   "symbol": "ORCL",
+   "count": 10,
+   "tone": -1,
+   "headlines": [
+    "NVDA, CRWV, ORCL, AMD, AVGO Stocks Plunge After Report Says OpenAI Trails Internal Sales Target",
+    "01 Quantum Says Its Quantum-Safe Products Are Ready as NSA Urges Faster Encryption Upgrades"
    ]
   },
   {
    "symbol": "MU",
-   "count": 13,
-   "tone": -4,
+   "count": 6,
+   "tone": -1,
    "headlines": [
-    "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Snowflake to Rise, Strategy to Fall",
-    "Does SanDisk Stock's Fall Since June Change Anything?"
+    "Stock market today: Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck",
+    "This 1 Projection Could Be Why Micron Is the Best-Performing S&P 500 Stock of 2027"
    ]
   },
   {
    "symbol": "TSLA",
-   "count": 21,
-   "tone": -2,
+   "count": 25,
+   "tone": -3,
    "headlines": [
-    "Energy Transition Update - Noon Energy Unveils Breakthrough 100-Hour Storage System",
-    "Tesla Stocks Slip 1.15% as Terafab Chip Plant Faces Delays"
+    "Zacks Investment Ideas feature highlights: Bloom Energy, Tesla and SpaceX",
+    "SpaceX\u2019s Week Brings An Nvidia Orbital Computer And Tesla Merger Talks \u2014 But RKLB, FLY And ASTS Leave It In The Dust"
    ]
   },
   {
-   "symbol": "CAT",
-   "count": 1,
+   "symbol": "JNJ",
+   "count": 3,
    "tone": -1,
    "headlines": [
-    "From Highways to AI Data Centers: Why Caterpillar Made the Dec. 1 Cut"
+    "Cooper Cos. CEO Search Continues as Revenue Outlook Falls Short",
+    "What Makes Johnson & Johnson (JNJ) One of the Top Dow Jones Stocks in 2026?"
    ]
   }
  ],
@@ -124,82 +134,82 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 24,
-   "tone": 3,
-   "urgent": 2
-  },
-  "MSFT": {
-   "count": 34,
-   "tone": 2,
-   "urgent": 4
-  },
-  "NVDA": {
-   "count": 89,
-   "tone": -2,
-   "urgent": 19
-  },
-  "AMD": {
-   "count": 10,
+   "count": 15,
    "tone": 1,
-   "urgent": 0
-  },
-  "AVGO": {
-   "count": 9,
-   "tone": 3,
    "urgent": 1
   },
-  "ORCL": {
-   "count": 14,
-   "tone": 1,
-   "urgent": 2
-  },
-  "CRM": {
-   "count": 43,
-   "tone": 2,
-   "urgent": 25
-  },
-  "INTC": {
-   "count": 9,
-   "tone": -3,
+  "MSFT": {
+   "count": 16,
+   "tone": 0,
    "urgent": 0
   },
+  "NVDA": {
+   "count": 87,
+   "tone": -7,
+   "urgent": 17
+  },
+  "AMD": {
+   "count": 5,
+   "tone": -1,
+   "urgent": 1
+  },
+  "AVGO": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 2
+  },
+  "ORCL": {
+   "count": 10,
+   "tone": -1,
+   "urgent": 0
+  },
+  "CRM": {
+   "count": 12,
+   "tone": 0,
+   "urgent": 2
+  },
+  "INTC": {
+   "count": 3,
+   "tone": 2,
+   "urgent": 1
+  },
   "MU": {
-   "count": 13,
-   "tone": -4,
+   "count": 6,
+   "tone": -1,
    "urgent": 0
   },
   "PLTR": {
-   "count": 1,
+   "count": 3,
    "tone": 0,
    "urgent": 0
   },
   "META": {
-   "count": 11,
+   "count": 13,
    "tone": 0,
-   "urgent": 1
+   "urgent": 3
   },
   "GOOGL": {
-   "count": 41,
-   "tone": 4,
-   "urgent": 5
+   "count": 23,
+   "tone": 3,
+   "urgent": 3
   },
   "NFLX": {
-   "count": 3,
-   "tone": 1,
+   "count": 1,
+   "tone": 0,
    "urgent": 0
   },
   "AMZN": {
-   "count": 34,
-   "tone": 0,
+   "count": 20,
+   "tone": 2,
    "urgent": 2
   },
   "TSLA": {
-   "count": 21,
-   "tone": -2,
-   "urgent": 3
+   "count": 25,
+   "tone": -3,
+   "urgent": 8
   },
   "HD": {
-   "count": 0,
+   "count": 1,
    "tone": 0,
    "urgent": 0
   },
@@ -209,53 +219,53 @@
    "urgent": 0
   },
   "MCD": {
-   "count": 2,
+   "count": 0,
    "tone": 0,
    "urgent": 0
   },
   "WMT": {
-   "count": 5,
+   "count": 4,
    "tone": 0,
-   "urgent": 0
+   "urgent": 1
   },
   "COST": {
    "count": 4,
-   "tone": 1,
+   "tone": 0,
    "urgent": 0
   },
   "KO": {
-   "count": 9,
-   "tone": 1,
-   "urgent": 0
-  },
-  "JPM": {
    "count": 2,
    "tone": 0,
    "urgent": 0
   },
-  "BAC": {
+  "JPM": {
    "count": 6,
-   "tone": 2,
+   "tone": 1,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 2,
+   "tone": 0,
    "urgent": 0
   },
   "GS": {
-   "count": 5,
-   "tone": 2,
-   "urgent": 1
-  },
-  "V": {
    "count": 1,
    "tone": 0,
    "urgent": 0
   },
-  "UNH": {
-   "count": 6,
-   "tone": 2,
+  "V": {
+   "count": 3,
+   "tone": 0,
    "urgent": 1
   },
-  "LLY": {
-   "count": 4,
+  "UNH": {
+   "count": 1,
    "tone": 1,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 5,
+   "tone": 0,
    "urgent": 1
   },
   "PFE": {
@@ -265,45 +275,45 @@
   },
   "JNJ": {
    "count": 3,
-   "tone": 0,
+   "tone": -1,
    "urgent": 1
   },
   "XOM": {
-   "count": 3,
+   "count": 1,
    "tone": 0,
    "urgent": 0
   },
   "CVX": {
-   "count": 5,
-   "tone": 2,
+   "count": 1,
+   "tone": 0,
    "urgent": 0
   },
   "CAT": {
    "count": 1,
-   "tone": -1,
+   "tone": 0,
    "urgent": 0
   },
   "BA": {
-   "count": 5,
+   "count": 0,
    "tone": 0,
    "urgent": 0
   }
  },
  "inputs": {
-  "news_since": "2026-12-02 21:00:00",
-  "headlines_considered": 421,
+  "news_since": "2026-12-03 21:00:00",
+  "headlines_considered": 284,
   "windows": {
    "open": {
-    "mean": -0.10870494739906054,
-    "unc": 0.30626490019322683,
-    "days": 7,
-    "n": 234
+    "mean": -0.06719755814084465,
+    "unc": 0.302413157807213,
+    "days": 8,
+    "n": 258
    },
    "midday": {
-    "mean": -0.26093137566137564,
-    "unc": 0.39685177624366297,
-    "days": 7,
-    "n": 83
+    "mean": -0.32771078703703704,
+    "unc": 0.4156287394789856,
+    "days": 8,
+    "n": 98
    },
    "close": {
     "mean": -0.061124834656084655,
@@ -314,16 +324,16 @@
   },
   "news_windows": {
    "open": {
-    "mean": -0.2284107395751377,
-    "unc": 0.6984156372934697,
-    "days": 2,
-    "n": 72
+    "mean": -0.07782243749453624,
+    "unc": 0.6636158909101328,
+    "days": 3,
+    "n": 96
    },
    "midday": {
-    "mean": -0.24762,
-    "unc": 0.14321999999999988,
-    "days": 2,
-    "n": 16
+    "mean": -0.4301355555555556,
+    "unc": 0.6441338688828399,
+    "days": 3,
+    "n": 31
    },
    "close": {
     "mean": 0.09708541666666667,
@@ -332,6 +342,6 @@
     "n": 11
    }
   },
-  "observations": 3790
+  "observations": 4370
  }
 }
