@@ -56,12 +56,7 @@ def real_sprint(start, end, plan, cfg):
                           on_error=lambda e: (traceback.print_exc(), _alert(
                               f"One sprint check failed ({type(e).__name__}: {str(e)[:120]}); the sprint carried on.",
                               datetime.now(timezone.utc))))
-    import pandas as pd
-    from trading.paper_trader import TRADE_COLS, _read
-    note = sprint.waited_note(_read(Path("data/milton_trades.csv"), TRADE_COLS), plan)
-    if note:
-        _alert(note, datetime.now(timezone.utc))
-    return n
+    return n                     # the final check journals the "why no trade" sprint summary (trading/whynot.py)
 
 
 def save_progress(run=subprocess.run, alert=None, environ=None):

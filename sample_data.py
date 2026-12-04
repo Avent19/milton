@@ -55,7 +55,7 @@ PLAN = {"date": "2026-11-26", "window": "midday", "label": "Midday (10:35 CT)", 
 WINDOW_STATS = {"open": {"mean": 0.12, "unc": 0.31, "days": 3, "n": 41}, "midday": {"mean": -0.05, "unc": 0.22, "days": 3, "n": 37},
                 "close": {"mean": 0.02, "unc": 0.40, "days": 3, "n": 39}}
 
-LIVE_TRADES, LIVE_DATE = [], None      # the Live Trading tab only shows real trades
+LIVE_TRADES, LIVE_DATE, WHY = [], None, None      # the Live Trading tab only shows real trades
 
 # ---- Milton's Brain page (all made-up until the real paper trader and learner exist) ----
 IS_TRADING = False      # Milton does not trade yet. Pages say "Not trading yet" until the real paper trader sets this to True.

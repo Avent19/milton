@@ -73,6 +73,15 @@ def _recent_trades(trades):
     return rows, day
 
 
+def _latest_sprint(data):
+    """The most recent 'why no trade' tally (data/sprints/YYYY-MM-DD.json), or None."""
+    files = sorted((Path(data) / "sprints").glob("*.json")) if (Path(data) / "sprints").exists() else []
+    try:
+        return json.loads(files[-1].read_text(encoding="utf-8")) if files else None
+    except ValueError:
+        return None
+
+
 def load(data_dir, now=None, cfg=None):
     data = Path(data_dir)
     if not (data / "milton_ledger.csv").exists():
@@ -168,6 +177,6 @@ def load(data_dir, now=None, cfg=None):
              "days": int(resolved["date"].nunique()) if len(resolved) else 0},
         HALTED=bool(eq["halted"].iloc[-1]) if len(eq) and "halted" in eq else False,
         SCOREBOARD=benchmark.scoreboard(eq, trades, cfg),
-        LIVE_TRADES=live_trades, LIVE_DATE=live_date,
+        LIVE_TRADES=live_trades, LIVE_DATE=live_date, WHY=_latest_sprint(data),
         PLAN=_plan(data), WINDOW_STATS=sprint.window_stats(obs, cfg),
     )
