@@ -1,16 +1,16 @@
 {
  "date": "2026-12-07",
  "label": "Midday (10:35 CT)",
- "checks": 33,
+ "checks": 41,
  "stocks": {
   "ORCL": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
     "moving too much today (Volatile)": 32,
-    "not up on the day": 1,
-    "below today's average price (VWAP)": 1,
-    "not near the top of today's range": 1
+    "not up on the day": 9,
+    "below today's average price (VWAP)": 3,
+    "not near the top of today's range": 9
    },
    "closest": {
     "time": "2026-12-07 16:35:00",
@@ -20,10 +20,10 @@
    }
   },
   "META": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 32,
+    "moving too much today (Volatile)": 40,
     "below today's average price (VWAP)": 1,
     "not near the top of today's range": 1,
     "not rising in the last 30 minutes": 1
@@ -36,14 +36,14 @@
    }
   },
   "WMT": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 27,
-    "below today's average price (VWAP)": 33,
-    "not near the top of today's range": 33,
-    "not rising in the last 30 minutes": 23,
-    "trading less than usual": 33
+    "not up on the day": 35,
+    "below today's average price (VWAP)": 41,
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 31,
+    "trading less than usual": 41
    },
    "closest": {
     "time": "2026-12-07 16:53:00",
@@ -55,14 +55,14 @@
    }
   },
   "COST": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 32,
-    "not near the top of today's range": 32,
-    "not rising in the last 30 minutes": 18,
-    "trading less than usual": 32,
-    "not up on the day": 2,
+    "below today's average price (VWAP)": 40,
+    "not near the top of today's range": 40,
+    "not rising in the last 30 minutes": 26,
+    "trading less than usual": 40,
+    "not up on the day": 9,
     "Avoid: price is 120 s old": 1
    },
    "closest": {
@@ -73,12 +73,12 @@
    }
   },
   "KO": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
     "below today's average price (VWAP)": 18,
-    "not near the top of today's range": 33,
-    "not rising in the last 30 minutes": 6
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 7
    },
    "closest": {
     "time": "2026-12-07 17:08:00",
