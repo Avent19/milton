@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-07",
+ "label": "Midday (10:35 CT)",
+ "checks": 11,
+ "stocks": {
+  "ORCL": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 11
+   },
+   "closest": {
+    "time": "2026-12-07 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "META": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 11
+   },
+   "closest": {
+    "time": "2026-12-07 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "WMT": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 6,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 4,
+    "trading less than usual": 11
+   },
+   "closest": {
+    "time": "2026-12-07 16:53:00",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "COST": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 6,
+    "trading less than usual": 11,
+    "not up on the day": 1
+   },
+   "closest": {
+    "time": "2026-12-07 16:53:00",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "KO": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 5
+   },
+   "closest": {
+    "time": "2026-12-07 16:35:00",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  }
+ }
+}
