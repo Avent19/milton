@@ -1,0 +1,356 @@
+{
+ "date": "2026-12-08",
+ "made_at": "2026-12-08 11:52:29",
+ "window": "midday",
+ "label": "Midday (10:35 CT)",
+ "start": "2026-12-08 16:35:00",
+ "end": "2026-12-08 18:35:00",
+ "why": "urgent news for AMZN, LLY: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "rule": "starting rule",
+ "focus": [
+  {
+   "symbol": "AMZN",
+   "count": 18,
+   "tone": 1,
+   "urgent": 3,
+   "fresh": 2,
+   "headlines": [
+    "Update: Amazon.com, Microsoft Cloud Services Placed Under European Commission 'Big Tech' Rules",
+    "Amazon.com, Microsoft Cloud Services Placed Under European Commission \"Big Tech\" Rules",
+    "Anthropic Is Public Now. Here's the 1 Stock With a Big Stake in It Worth Buying Before 2027."
+   ],
+   "reason": "18 headlines since the last close, tone +1, 3 urgent, 2 in the last 3 hours"
+  },
+  {
+   "symbol": "LLY",
+   "count": 9,
+   "tone": 7,
+   "urgent": 2,
+   "fresh": 0,
+   "headlines": [
+    "Eli Lilly Stock Barely Moves on $30 Billion Buyback After 33% Rally",
+    "Harbour BioMed Appoints Dr. Philip Just Larsen as Scientific Advisor for Obesity and Metabolic Diseases",
+    "Mounjaro tops India drug sales as market grows 10.5%"
+   ],
+   "reason": "9 headlines since the last close, tone +7, 2 urgent"
+  },
+  {
+   "symbol": "CRM",
+   "count": 7,
+   "tone": 1,
+   "urgent": 1,
+   "fresh": 2,
+   "headlines": [
+    "Appficiency Expands UK Presence with Renewable Energy and AI Focus",
+    "Your Local Property Taxes Run on Tyler Software\u2014Now at 51x Earnings",
+    "The Zacks Analyst Blog Highlights SpaceX, Salesforce, Eaton and Koil Energy"
+   ],
+   "reason": "7 headlines since the last close, tone +1, 1 urgent, 2 in the last 3 hours"
+  },
+  {
+   "symbol": "ORCL",
+   "count": 6,
+   "tone": 0,
+   "urgent": 1,
+   "fresh": 0,
+   "headlines": [
+    "Jensen Huang\u2019s Nvidia Stake Has Lost $81 Billion Since October. He Hasn\u2019t Sold a Share on the Market Since March",
+    "Oracle Has Lost 62% Since Its June High. Bank of America Still Sees $240",
+    "Oracle Stock Is Down 55% in a Year, Pushing Its Dividend Yield to 2%"
+   ],
+   "reason": "6 headlines since the last close, tone +0, 1 urgent"
+  },
+  {
+   "symbol": "NFLX",
+   "count": 5,
+   "tone": 2,
+   "urgent": 1,
+   "fresh": 0,
+   "headlines": [
+    "The Best 3 Subscription Stocks to Buy and Hold Through 2030",
+    "3 Undervalued Stocks To Watch In December 2026",
+    "Netflix CEO Reaffirms TV-First Strategy Even As It Prepares For Narnia, Charlie Vs. The Chocolate Factory Theatrical Releases"
+   ],
+   "reason": "5 headlines since the last close, tone +2, 1 urgent"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "AAPL",
+   "count": 5,
+   "tone": -1,
+   "headlines": [
+    "Why Did Bitcoin Fall Harder Than Ethereum on Quantum Fears? Tom Lee Explains",
+    "Silicon Labs launches Find Ecosystem solutions with certification for Apple Find My and planned support for Google's Find Hub"
+   ]
+  },
+  {
+   "symbol": "NVDA",
+   "count": 82,
+   "tone": -11,
+   "headlines": [
+    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
+    "Prediction: This Will Be Nvidia's Stock Price by Year-End 2027 (Hint: It Implies a Big Move)"
+   ]
+  },
+  {
+   "symbol": "AMD",
+   "count": 11,
+   "tone": -2,
+   "headlines": [
+    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
+    "Is AMD Stock Facing a China Problem Like Nvidia? Analysts Say No"
+   ]
+  },
+  {
+   "symbol": "AVGO",
+   "count": 9,
+   "tone": -1,
+   "headlines": [
+    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
+    "Broadcom Q4 Preview: Analysts Expect Nearly Double Sales And Profit \u2014 But Will The Stock Shake Off AI Industry Weakness?"
+   ]
+  },
+  {
+   "symbol": "META",
+   "count": 15,
+   "tone": -1,
+   "headlines": [
+    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
+    "RayNeo Completes Series C Funding, Surpasses One Million Smart Glasses Shipped Worldwide"
+   ]
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 16,
+   "tone": -1,
+   "headlines": [
+    "Broadcom Q4 Preview: Analysts Expect Nearly Double Sales And Profit \u2014 But Will The Stock Shake Off AI Industry Weakness?",
+    "Why Did Bitcoin Fall Harder Than Ethereum on Quantum Fears? Tom Lee Explains"
+   ]
+  },
+  {
+   "symbol": "TSLA",
+   "count": 36,
+   "tone": -4,
+   "headlines": [
+    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
+    "Cathie Wood Goes Bargain Hunting: 2 Growth Stocks Ark Bought Last Quarter"
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 5,
+   "tone": -1,
+   "urgent": 0
+  },
+  "MSFT": {
+   "count": 23,
+   "tone": 1,
+   "urgent": 0
+  },
+  "NVDA": {
+   "count": 82,
+   "tone": -11,
+   "urgent": 7
+  },
+  "AMD": {
+   "count": 11,
+   "tone": -2,
+   "urgent": 0
+  },
+  "AVGO": {
+   "count": 9,
+   "tone": -1,
+   "urgent": 1
+  },
+  "ORCL": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 1
+  },
+  "CRM": {
+   "count": 7,
+   "tone": 1,
+   "urgent": 1
+  },
+  "INTC": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MU": {
+   "count": 20,
+   "tone": 0,
+   "urgent": 0
+  },
+  "PLTR": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 0
+  },
+  "META": {
+   "count": 15,
+   "tone": -1,
+   "urgent": 2
+  },
+  "GOOGL": {
+   "count": 16,
+   "tone": -1,
+   "urgent": 1
+  },
+  "NFLX": {
+   "count": 5,
+   "tone": 2,
+   "urgent": 1
+  },
+  "AMZN": {
+   "count": 18,
+   "tone": 1,
+   "urgent": 3
+  },
+  "TSLA": {
+   "count": 36,
+   "tone": -4,
+   "urgent": 10
+  },
+  "HD": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "NKE": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MCD": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 1
+  },
+  "COST": {
+   "count": 5,
+   "tone": 0,
+   "urgent": 2
+  },
+  "KO": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "JPM": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 3,
+   "tone": 1,
+   "urgent": 1
+  },
+  "GS": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "V": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 9,
+   "tone": 7,
+   "urgent": 2
+  },
+  "PFE": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "JNJ": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "XOM": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "CVX": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "CAT": {
+   "count": 2,
+   "tone": 1,
+   "urgent": 1
+  },
+  "BA": {
+   "count": 5,
+   "tone": 0,
+   "urgent": 2
+  }
+ },
+ "inputs": {
+  "news_since": "2026-12-07 21:00:00",
+  "headlines_considered": 299,
+  "windows": {
+   "open": {
+    "mean": -0.21745741470439686,
+    "unc": 0.42411676581646585,
+    "days": 10,
+    "n": 302
+   },
+   "midday": {
+    "mean": -0.3749429218106996,
+    "unc": 0.4021034503824951,
+    "days": 9,
+    "n": 103
+   },
+   "close": {
+    "mean": -0.061124834656084655,
+    "unc": 0.2695829001115416,
+    "days": 6,
+    "n": 42
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": -0.37616866611663125,
+    "unc": 0.7355824440000054,
+    "days": 5,
+    "n": 139
+   },
+   "midday": {
+    "mean": -0.5108016666666667,
+    "unc": 0.5358780026021938,
+    "days": 4,
+    "n": 36
+   },
+   "close": {
+    "mean": 0.09708541666666667,
+    "unc": 0.6641177083333333,
+    "days": 2,
+    "n": 11
+   }
+  },
+  "observations": 5530
+ }
+}
