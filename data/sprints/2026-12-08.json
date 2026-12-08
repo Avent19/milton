@@ -1,34 +1,33 @@
 {
  "date": "2026-12-08",
  "label": "Midday (10:35 CT)",
- "checks": 33,
+ "checks": 41,
  "stocks": {
   "ORCL": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
     "not up on the day": 18,
-    "below today's average price (VWAP)": 32,
-    "not near the top of today's range": 33,
-    "not rising in the last 30 minutes": 4,
-    "trading less than usual": 30
+    "below today's average price (VWAP)": 34,
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 5,
+    "trading less than usual": 32
    },
    "closest": {
-    "time": "2026-12-08 18:11:00",
+    "time": "2026-12-08 18:23:00",
     "missed": [
-     "not near the top of today's range",
-     "trading less than usual"
+     "not near the top of today's range"
     ]
    }
   },
   "CRM": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 33,
-    "not near the top of today's range": 33,
-    "not rising in the last 30 minutes": 18,
-    "trading less than usual": 33
+    "below today's average price (VWAP)": 41,
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 25,
+    "trading less than usual": 41
    },
    "closest": {
     "time": "2026-12-08 16:53:00",
@@ -40,14 +39,14 @@
    }
   },
   "NFLX": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
     "not up on the day": 10,
-    "below today's average price (VWAP)": 33,
-    "not near the top of today's range": 33,
-    "not rising in the last 30 minutes": 12,
-    "trading less than usual": 33
+    "below today's average price (VWAP)": 41,
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 15,
+    "trading less than usual": 41
    },
    "closest": {
     "time": "2026-12-08 17:08:00",
@@ -59,7 +58,7 @@
    }
   },
   "AMZN": {
-   "checks": 33,
+   "checks": 41,
    "bought": true,
    "reasons": {
     "not near the top of today's range": 7
@@ -72,13 +71,13 @@
    }
   },
   "LLY": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 31,
-    "not near the top of today's range": 33,
-    "not rising in the last 30 minutes": 25,
-    "trading less than usual": 18,
+    "below today's average price (VWAP)": 39,
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 27,
+    "trading less than usual": 26,
     "not up on the day": 1
    },
    "closest": {
