@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-08",
+ "label": "Midday (10:35 CT)",
+ "checks": 11,
+ "stocks": {
+  "ORCL": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 2,
+    "trading less than usual": 8
+   },
+   "closest": {
+    "time": "2026-12-08 16:41:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "CRM": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 8,
+    "trading less than usual": 11
+   },
+   "closest": {
+    "time": "2026-12-08 16:53:00",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "NFLX": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 10,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 10,
+    "trading less than usual": 11
+   },
+   "closest": {
+    "time": "2026-12-08 16:41:00",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes",
+     "trading less than usual"
+    ]
+   }
+  },
+  "AMZN": {
+   "checks": 11,
+   "bought": true,
+   "reasons": {
+    "not near the top of today's range": 7
+   },
+   "closest": {
+    "time": "2026-12-08 16:35:00",
+    "missed": [
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "LLY": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 10,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 9,
+    "trading less than usual": 10
+   },
+   "closest": {
+    "time": "2026-12-08 17:05:00",
+    "missed": [
+     "not near the top of today's range"
+    ]
+   }
+  }
+ }
+}
