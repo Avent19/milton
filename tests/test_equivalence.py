@@ -20,6 +20,8 @@ class SameDecisions(unittest.TestCase):
     def setUpClass(cls):
         with tempfile.TemporaryDirectory() as tmp:
             cls.now = json.loads(json.dumps(sc.run(tmp), sort_keys=True, default=str))
+            import pandas as pd
+            cls.shadow = pd.read_csv(Path(tmp) / "data" / "shadows" / "trades.csv")
         cls.golden = json.loads(GOLDEN.read_text())
 
     def test_the_scenario_is_rich_enough_to_mean_something(self):
@@ -27,6 +29,13 @@ class SameDecisions(unittest.TestCase):
         self.assertGreaterEqual(len(t), 10)
         self.assertGreater(sum(x["mode"] == "learning" for x in t), 3)
         self.assertGreater(" ".join(j["text"] for j in self.golden["journal"]).count("learned says"), 10)
+
+    def test_shadow_a_replays_exactly_what_milton_really_did(self):
+        """Shadow A (the evening replay of Milton's rules) must open the same stocks at the same minutes as the real
+        sprints did, or comparing other shadows with A would be meaningless."""
+        a = self.shadow[self.shadow["shadow"] == "A"]
+        real = sorted((t["symbol"], t["opened_at"], t["plan_key"]) for t in self.golden["trades"])
+        self.assertEqual(sorted(zip(a["symbol"], a["entry_time"], a["plan_key"])), real)
 
     def test_identical_trades(self):
         self.assertEqual(self.now["trades"], self.golden["trades"])
