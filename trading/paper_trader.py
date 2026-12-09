@@ -13,7 +13,7 @@ import pandas as pd
 
 from core.io import write_csv
 from datafeeds import market_data
-from trading import brain, charts, clock, execution, ledger, quotes, risk, scanner, settings, sprint, whynot
+from trading import analyst, brain, charts, clock, execution, ledger, quotes, risk, rules, scanner, settings, sprint, whynot
 
 DATA = Path("data")
 TRADE_COLS = ["id", "symbol", "sector", "status", "mode", "plan_key", "plan", "tp", "sl", "limit_min", "why_plan",
@@ -134,7 +134,7 @@ class Run:
             self.save()
             return {"status": "no_data", "mode": brain.mode(self.closed_count(), cfg), "bought": []}
 
-        rows = scanner.scan(self.md, now, cfg, self.universe, news=self.news)
+        rows = analyst.fact_sheets(self.md, now, cfg, self.universe, news=self.news)   # the analyst's fact sheets
         write_csv(scanner.watchlist_frame(rows, now), DATA / "watchlist.csv")
         obs = self.load_obs()
         stats = brain.factor_stats(obs, cfg)
@@ -251,9 +251,7 @@ class Run:
     def buy(self, rows, stats, plan_summary, mode):
         cfg = self.cfg
         held = set(self.open_trades()["symbol"])
-        cands = [r for r in rows if r["bucket"] == "STRONGER" and r["symbol"] not in held
-                 and (not self.focus or r["symbol"] in self.focus)]          # the plan's focus stocks only, if any
-        cands.sort(key=lambda r: r["score"] + brain.bonus(r["flags"], stats, cfg), reverse=True)
+        cands = rules.candidates(rows, rules.MILTON, held, self.focus, stats, cfg)   # Milton's rule weighs the sheets
         for r in cands:
             if len(self.bought) >= int(cfg["max_new_buys_per_run"]):
                 break
