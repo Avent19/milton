@@ -113,6 +113,26 @@
   no trade: ..." line (replaces the old "Waited for ..." note); Live Trading tab shows a "Why no trade" card;
   watchlist.csv has a "blockers" column. Explains only; never changes trading.
 
+## Analyst + shadow tests (Dec 9, owner-approved)
+- Analyst (`trading/analyst.py`): free, deterministic, rule-based (NO paid LLM). fact_sheets() = the scanner rows + a
+  "facts" dict per stock. Rules (`trading/rules.py`) only WEIGH sheets: MILTON (live rule, unchanged) and DIP.
+  EQUIVALENCE TEST (`tests/test_equivalence.py`, full mode only): 8-day synthetic scenario; trades, ledger, journal,
+  plans and observations must equal tests/golden/milton_before_analyst.json (recorded BEFORE the refactor). Proven to
+  have teeth (flipping the sort fails it). Also checks shadow A opens the same stocks at the same minutes with the same
+  exit plans as the real sprints (13/13).
+- Shadows (`trading/shadow.py`, run inside review.run for each finished day WITH a plan, once, in date order; never
+  writes journal/observations; errors only printed): A Milton now, B no news focus, C always Open window, D dip-buyer,
+  E random entries (shadow_random_seeds = 20 coin-flippers buy k random stocks from A's pool when A buys k, with A's
+  exit plans; seeded by version/day/seed so repeatable), F cash. Same costs, risk caps, exits; one fact sheet per check
+  shared by all. Stats/plans use observations from EARLIER days only. VERSION = 1 frozen: changing a rule -> raise it.
+  Files: data/shadows/trades.csv, daily.csv. ~15 s per day for 33 stocks. Limits: no Finnhub check, no late starts,
+  no circuit breaker ("Milton on a perfect day", same for every shadow).
+- Graduation (`trading/graduation.py`): >= 30 market days AND >= 25 closed trades AND beats A AND beats E (E averaged
+  over seeds) by > 2.0 SE of paired daily $ differences, THEN the owner approves by hand ("ready" changes nothing).
+  Lessons/windows still use proof_se 3.5; only graduation uses 2.0. Simulated false "ready" (3 no-edge candidates):
+  ~2% at day 30, ~8-9% with daily checks to day 90 (told to the owner, shown on the page).
+- Website: "Shadow tests" page (shadows.html, in the nav after Milton's Brain). Settings in the Learning group.
+
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
 - Stooq's time zone is an unverified assumption (only its price is used for confirming).
@@ -167,6 +187,6 @@
   and the report lists it. The basket is now called "Equal-weight basket" (it may hold fewer than 33).
 
 ## Next step
-Watch the first full day: data/news/ filling overnight, data/plans/<date>.json at ~7 a.m., the sprint's
-"Milton (collect / plan / sprint / review)" step log (a line every 3 minutes), and the evening review in the journal.
-NOT yet tested live: Finnhub company-news, 3-minute Yahoo downloads, a 2-hour job on GitHub.
+Tonight's review is the first shadow run: it should catch up the last ~5 days Yahoo still has (those with a plan file).
+Check data/shadows/daily.csv exists after the evening review and the Shadow tests page shows days > 0. No verdict
+before 30 market days (about mid-January 2027).

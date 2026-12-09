@@ -1,0 +1,2129 @@
+{
+ "journal": [
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Plan for 2026-11-30: sprint in the Midday (10:35 CT) window (urgent news for S4, S3, S0: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)). Focus: S4, S3, S0, S5, S1. Avoid today (negative-sounding news): S7. Based on 12 headlines since the last close.",
+   "ts": "2026-11-30 12:02:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Milton opened a practice account with $500 of pretend money.",
+   "ts": "2026-11-30 16:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Sprint summary, Midday (10:35 CT), 41 checks. Bought: none. Why no trade: S0: Avoid: missing daily history (41 of 41 checks); closest at 10:35 CT (missed only: Avoid: missing daily history); S1: Avoid: missing daily history (41 of 41 checks); closest at 10:35 CT (missed only: Avoid: missing daily history); S3: Avoid: missing daily history (41 of 41 checks); closest at 10:35 CT (missed only: Avoid: missing daily history); S4: Avoid: missing daily history (41 of 41 checks); closest at 10:35 CT (missed only: Avoid: missing daily history); S5: Avoid: missing daily history (41 of 41 checks); closest at 10:35 CT (missed only: Avoid: missing daily history). Not buying is allowed: the moment never came.",
+   "ts": "2026-11-30 18:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Review of 2026-11-30: replayed the day every 3 minutes and wrote down 0 observations (watched, not traded).",
+   "ts": "2026-11-30 21:30:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Plan for 2026-12-01: sprint in the Midday (10:35 CT) window (urgent news for S6, S1, S7, S5: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)). Focus: S6, S1, S7, S5, S4. Avoid today (negative-sounding news): S0. Based on 15 headlines since the last close.",
+   "ts": "2026-12-01 12:02:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Sprint summary, Midday (10:35 CT), 41 checks. Bought: none. Why no trade: S1: moving too much today (Volatile) (35 of 41 checks), not up on the day (6 of 41 checks); closest at 10:53 CT (missed only: moving too much today (Volatile)); S4: moving too much today (Volatile) (38 of 41 checks), not up on the day (3 of 41 checks); closest at 10:44 CT (missed only: moving too much today (Volatile)); S5: moving too much today (Volatile) (41 of 41 checks); closest at 10:35 CT (missed only: moving too much today (Volatile)); S6: Avoid: moving 10% or more today (41 of 41 checks); closest at 10:35 CT (missed only: Avoid: moving 10% or more today); S7: Avoid: moving 10% or more today (41 of 41 checks); closest at 10:35 CT (missed only: Avoid: moving 10% or more today). Not buying is allowed: the moment never came.",
+   "ts": "2026-12-01 18:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Review of 2026-12-01: replayed the day every 3 minutes and wrote down 117 observations (watched, not traded). Today's best window on paper: Open (8:35 CT) (+1.90% a Strong-setup trade). One day proves little.",
+   "ts": "2026-12-01 21:30:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Plan for 2026-12-02: sprint in the Midday (10:35 CT) window (urgent news for S5: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)). Focus: S5, S1. Avoid today (negative-sounding news): S3, S6, S7. Based on 14 headlines since the last close.",
+   "ts": "2026-12-02 12:02:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Sprint summary, Midday (10:35 CT), 41 checks. Bought: none. Why no trade: S1: Avoid: moving 10% or more today (23 of 41 checks), moving too much today (Volatile) (18 of 41 checks); closest at 10:35 CT (missed only: moving too much today (Volatile)); S5: Avoid: moving 10% or more today (41 of 41 checks); closest at 10:35 CT (missed only: Avoid: moving 10% or more today). Not buying is allowed: the moment never came.",
+   "ts": "2026-12-02 18:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Review of 2026-12-02: replayed the day every 3 minutes and wrote down 113 observations (watched, not traded). Today's best window on paper: Open (8:35 CT) (+1.90% a Strong-setup trade). One day proves little.",
+   "ts": "2026-12-02 21:30:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Plan for 2026-12-03: sprint in the Open (8:35 CT) window (for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)). Focus: S6, S0, S4, S2, S5. Avoid today (negative-sounding news): S3. Based on 11 headlines since the last close.",
+   "ts": "2026-12-03 12:02:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S5",
+   "text": "bought $25.00 at $133.53",
+   "ts": "2026-12-03 14:35:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S0",
+   "text": "bought $25.00 at $51.06",
+   "ts": "2026-12-03 14:35:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S4",
+   "text": "bought $25.00 at $123.06",
+   "ts": "2026-12-03 14:38:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S2",
+   "text": "bought $25.00 at $117.48",
+   "ts": "2026-12-03 14:38:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S5",
+   "text": "take profit",
+   "ts": "2026-12-03 14:50:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S0",
+   "text": "take profit",
+   "ts": "2026-12-03 14:50:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S5",
+   "text": "bought $25.00 at $135.33",
+   "ts": "2026-12-03 14:50:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S0",
+   "text": "bought $25.00 at $51.95",
+   "ts": "2026-12-03 14:50:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S4",
+   "text": "take profit",
+   "ts": "2026-12-03 14:56:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S4",
+   "text": "Skipped S4: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 14:56:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S4",
+   "text": "Skipped S4: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 14:59:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S0",
+   "text": "take profit",
+   "ts": "2026-12-03 15:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S0",
+   "text": "Skipped S0: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S4",
+   "text": "Skipped S4: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S0",
+   "text": "Skipped S0: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:05:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S4",
+   "text": "Skipped S4: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:05:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S4",
+   "text": "Skipped S4: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:08:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S0",
+   "text": "Skipped S0: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:08:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S0",
+   "text": "Skipped S0: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:11:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S0",
+   "text": "Skipped S0: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:17:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S4",
+   "text": "Skipped S4: what Milton has learned says its sector is up today hurts.",
+   "ts": "2026-12-03 15:29:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S5",
+   "text": "take profit",
+   "ts": "2026-12-03 15:50:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S2",
+   "text": "take profit",
+   "ts": "2026-12-03 16:11:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S2",
+   "text": "bought $25.00 at $121.08",
+   "ts": "2026-12-03 16:11:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S2",
+   "text": "end of the sprint",
+   "ts": "2026-12-03 16:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Sprint summary, Open (8:35 CT), 41 checks. Bought: S0, S2, S4, S5. Why no trade: S6: not up on the day (39 of 41 checks), below today's average price (VWAP) (39 of 41 checks); closest at 10:23 CT (missed only: moving too much today (Volatile)).",
+   "ts": "2026-12-03 16:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Review of 2026-12-03: replayed the day every 3 minutes and wrote down 131 observations (watched, not traded). Today's best window on paper: Open (8:35 CT) (+1.90% a Strong-setup trade). One day proves little.",
+   "ts": "2026-12-03 21:30:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Plan for 2026-12-04: sprint in the Open (8:35 CT) window (for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)). Focus: S4, S2, S0, S3, S1. Avoid today (negative-sounding news): S6. Based on 13 headlines since the last close.",
+   "ts": "2026-12-04 12:02:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S2",
+   "text": "bought $25.00 at $139.57",
+   "ts": "2026-12-04 14:35:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S3",
+   "text": "bought $25.00 at $84.88",
+   "ts": "2026-12-04 14:35:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S3",
+   "text": "take profit",
+   "ts": "2026-12-04 14:59:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S3",
+   "text": "bought $25.00 at $86.70",
+   "ts": "2026-12-04 14:59:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S2",
+   "text": "take profit",
+   "ts": "2026-12-04 15:59:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S3",
+   "text": "take profit",
+   "ts": "2026-12-04 15:59:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Sprint summary, Open (8:35 CT), 41 checks. Bought: S2, S3. Why no trade: S0: moving too much today (Volatile) (26 of 41 checks), trading less than usual (11 of 41 checks); closest at 08:35 CT (missed only: trading less than usual); S1: not up on the day (37 of 41 checks), trading less than usual (37 of 41 checks); closest at 10:14 CT (missed only: moving too much today (Volatile)); S4: moving too much today (Volatile) (27 of 41 checks), trading less than usual (14 of 41 checks); closest at 08:35 CT (missed only: trading less than usual).",
+   "ts": "2026-12-04 16:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Review of 2026-12-04: replayed the day every 3 minutes and wrote down 122 observations (watched, not traded). Today's best window on paper: Open (8:35 CT) (+1.90% a Strong-setup trade). One day proves little.",
+   "ts": "2026-12-04 21:30:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Plan for 2026-12-07: sprint in the Open (8:35 CT) window (for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)). Focus: S2, S4. Based on 3 headlines since the last close.",
+   "ts": "2026-12-07 12:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:35:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:38:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:41:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:44:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:47:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:50:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:53:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:56:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 14:59:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:05:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:08:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:11:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:14:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:17:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:20:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:23:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:26:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:29:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:32:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:35:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:38:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:41:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:44:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:47:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:50:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:53:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:56:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 15:59:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 16:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S2",
+   "text": "Skipped S2: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-07 16:05:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Sprint summary, Open (8:35 CT), 41 checks. Bought: none. Why no trade: S2: learned: in the news since the last close hurts (31 of 41 checks), moving too much today (Volatile) (10 of 41 checks); closest at 08:35 CT (missed only: learned: in the news since the last close hurts); S4: moving too much today (Volatile) (27 of 41 checks), trading less than usual (14 of 41 checks); closest at 08:35 CT (missed only: trading less than usual). Not buying is allowed: the moment never came.",
+   "ts": "2026-12-07 16:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Review of 2026-12-07: replayed the day every 3 minutes and wrote down 146 observations (watched, not traded). Today's best window on paper: Open (8:35 CT) (+1.90% a Strong-setup trade). One day proves little.",
+   "ts": "2026-12-07 21:30:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Plan for 2026-12-08: sprint in the Open (8:35 CT) window (for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)). Focus: S4, S7, S3, S2. Avoid today (negative-sounding news): S1, S5, S6. Based on 13 headlines since the last close.",
+   "ts": "2026-12-08 12:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:35:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:35:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S4",
+   "text": "Skipped S4: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:35:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:38:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:38:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S4",
+   "text": "Skipped S4: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:38:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:41:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:41:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:44:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:44:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:47:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:47:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:50:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:50:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:53:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:53:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:56:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:56:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:59:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 14:59:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 15:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 15:02:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 15:05:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 15:05:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S7",
+   "text": "Skipped S7: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 15:08:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 15:08:00"
+  },
+  {
+   "kind": "alert",
+   "symbol": "S3",
+   "text": "Skipped S3: what Milton has learned says in the news since the last close hurts.",
+   "ts": "2026-12-08 15:11:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Sprint summary, Open (8:35 CT), 41 checks. Bought: none. Why no trade: S2: moving too much today (Volatile) (22 of 41 checks), trading less than usual (19 of 41 checks); closest at 08:35 CT (missed only: trading less than usual); S3: moving too much today (Volatile) (28 of 41 checks), learned: in the news since the last close hurts (13 of 41 checks); closest at 08:35 CT (missed only: learned: in the news since the last close hurts); S4: moving too much today (Volatile) (21 of 41 checks), trading less than usual (12 of 41 checks); closest at 08:35 CT (missed only: learned: in the news since the last close hurts); S7: moving too much today (Volatile) (22 of 41 checks), learned: in the news since the last close hurts (12 of 41 checks); closest at 08:35 CT (missed only: learned: in the news since the last close hurts). Not buying is allowed: the moment never came.",
+   "ts": "2026-12-08 16:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Review of 2026-12-08: replayed the day every 3 minutes and wrote down 106 observations (watched, not traded). Today's best window on paper: Open (8:35 CT) (+1.90% a Strong-setup trade). One day proves little.",
+   "ts": "2026-12-08 21:30:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Plan for 2026-12-09: sprint in the Open (8:35 CT) window (for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)). Focus: S4, S7, S2, S0, S6. Based on 11 headlines since the last close.",
+   "ts": "2026-12-09 12:02:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S7",
+   "text": "bought $25.00 at $484.90",
+   "ts": "2026-12-09 14:35:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S0",
+   "text": "bought $25.00 at $72.32",
+   "ts": "2026-12-09 14:38:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S0",
+   "text": "take profit",
+   "ts": "2026-12-09 15:14:00"
+  },
+  {
+   "kind": "buy",
+   "symbol": "S0",
+   "text": "bought $25.00 at $74.65",
+   "ts": "2026-12-09 15:14:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S7",
+   "text": "take profit",
+   "ts": "2026-12-09 15:32:00"
+  },
+  {
+   "kind": "sell",
+   "symbol": "S0",
+   "text": "end of the sprint",
+   "ts": "2026-12-09 16:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Sprint summary, Open (8:35 CT), 41 checks. Bought: S0, S7. Why no trade: S2: moving too much today (Volatile) (27 of 41 checks), trading less than usual (14 of 41 checks); closest at 08:35 CT (missed only: trading less than usual); S4: moving too much today (Volatile) (27 of 41 checks), trading less than usual (14 of 41 checks); closest at 08:35 CT (missed only: trading less than usual); S6: trading less than usual (41 of 41 checks), not near the top of today's range (40 of 41 checks); closest at 08:35 CT (missed only: trading less than usual).",
+   "ts": "2026-12-09 16:35:00"
+  },
+  {
+   "kind": "system",
+   "symbol": "",
+   "text": "Review of 2026-12-09: replayed the day every 3 minutes and wrote down 166 observations (watched, not traded). Today's best window on paper: Open (8:35 CT) (+1.90% a Strong-setup trade). One day proves little.",
+   "ts": "2026-12-09 21:30:00"
+  }
+ ],
+ "ledger": [
+  {
+   "cash_after": 500.0,
+   "cash_delta": 500.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.0,
+   "kind": "deposit",
+   "note": "practice account opened",
+   "price": 0.0,
+   "seq": 1,
+   "share_delta": 0.0,
+   "symbol": NaN,
+   "trade_id": NaN,
+   "ts": "2026-11-30 16:35:00"
+  },
+  {
+   "cash_after": 475.0,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Tight and fast",
+   "price": 133.531398,
+   "seq": 2,
+   "share_delta": 0.187221885,
+   "symbol": "S5",
+   "trade_id": 1.0,
+   "ts": "2026-12-03 14:35:00"
+  },
+  {
+   "cash_after": 450.0,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Quick scalp",
+   "price": 51.0596086,
+   "seq": 3,
+   "share_delta": 0.489623808,
+   "symbol": "S0",
+   "trade_id": 2.0,
+   "ts": "2026-12-03 14:35:00"
+  },
+  {
+   "cash_after": 425.0,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Balanced",
+   "price": 123.0554325,
+   "seq": 4,
+   "share_delta": 0.203160474,
+   "symbol": "S4",
+   "trade_id": 3.0,
+   "ts": "2026-12-03 14:38:00"
+  },
+  {
+   "cash_after": 400.0,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Patient",
+   "price": 117.4750577,
+   "seq": 5,
+   "share_delta": 0.212811132,
+   "symbol": "S2",
+   "trade_id": 4.0,
+   "ts": "2026-12-03 14:38:00"
+  },
+  {
+   "cash_after": 425.22475,
+   "cash_delta": 25.22475,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 134.731845268,
+   "seq": 6,
+   "share_delta": -0.187221885,
+   "symbol": "S5",
+   "trade_id": 1.0,
+   "ts": "2026-12-03 14:50:00"
+  },
+  {
+   "cash_after": 450.574375,
+   "cash_delta": 25.349625,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 51.773677226,
+   "seq": 7,
+   "share_delta": -0.489623808,
+   "symbol": "S0",
+   "trade_id": 2.0,
+   "ts": "2026-12-03 14:50:00"
+  },
+  {
+   "cash_after": 425.574375,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Wide swing",
+   "price": 135.3275924,
+   "seq": 8,
+   "share_delta": 0.184736901,
+   "symbol": "S5",
+   "trade_id": 5.0,
+   "ts": "2026-12-03 14:50:00"
+  },
+  {
+   "cash_after": 400.574375,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Tight and fast",
+   "price": 51.9504986,
+   "seq": 9,
+   "share_delta": 0.481227335,
+   "symbol": "S0",
+   "trade_id": 6.0,
+   "ts": "2026-12-03 14:50:00"
+  },
+  {
+   "cash_after": 426.048875,
+   "cash_delta": 25.4745,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 125.391024609,
+   "seq": 10,
+   "share_delta": -0.203160474,
+   "symbol": "S4",
+   "trade_id": 3.0,
+   "ts": "2026-12-03 14:56:00"
+  },
+  {
+   "cash_after": 451.273625,
+   "cash_delta": 25.22475,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 52.417533582,
+   "seq": 11,
+   "share_delta": -0.481227335,
+   "symbol": "S0",
+   "trade_id": 6.0,
+   "ts": "2026-12-03 15:02:00"
+  },
+  {
+   "cash_after": 477.497375,
+   "cash_delta": 26.22375,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 141.951878048,
+   "seq": 12,
+   "share_delta": -0.184736901,
+   "symbol": "S5",
+   "trade_id": 5.0,
+   "ts": "2026-12-03 15:50:00"
+  },
+  {
+   "cash_after": 503.221625,
+   "cash_delta": 25.72425,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 120.878310122,
+   "seq": 13,
+   "share_delta": -0.212811132,
+   "symbol": "S2",
+   "trade_id": 4.0,
+   "ts": "2026-12-03 16:11:00"
+  },
+  {
+   "cash_after": 478.221625,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Wide swing",
+   "price": 121.0761552,
+   "seq": 14,
+   "share_delta": 0.206481614,
+   "symbol": "S2",
+   "trade_id": 7.0,
+   "ts": "2026-12-03 16:11:00"
+  },
+  {
+   "cash_after": 503.550726,
+   "cash_delta": 25.329101,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "end of the sprint",
+   "price": 122.6700072,
+   "seq": 15,
+   "share_delta": -0.206481614,
+   "symbol": "S2",
+   "trade_id": 7.0,
+   "ts": "2026-12-03 16:35:00"
+  },
+  {
+   "cash_after": 478.550726,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Wide swing",
+   "price": 139.5741347,
+   "seq": 16,
+   "share_delta": 0.179116281,
+   "symbol": "S2",
+   "trade_id": 8.0,
+   "ts": "2026-12-04 14:35:00"
+  },
+  {
+   "cash_after": 453.550726,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Balanced",
+   "price": 84.8762915,
+   "seq": 17,
+   "share_delta": 0.294546328,
+   "symbol": "S3",
+   "trade_id": 9.0,
+   "ts": "2026-12-04 14:35:00"
+  },
+  {
+   "cash_after": 479.025226,
+   "cash_delta": 25.4745,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 86.487243513,
+   "seq": 18,
+   "share_delta": -0.294546328,
+   "symbol": "S3",
+   "trade_id": 9.0,
+   "ts": "2026-12-04 14:59:00"
+  },
+  {
+   "cash_after": 454.025226,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Wide swing",
+   "price": 86.7030164,
+   "seq": 19,
+   "share_delta": 0.288340603,
+   "symbol": "S3",
+   "trade_id": 10.0,
+   "ts": "2026-12-04 14:59:00"
+  },
+  {
+   "cash_after": 480.248976,
+   "cash_delta": 26.22375,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 146.406288594,
+   "seq": 20,
+   "share_delta": -0.179116281,
+   "symbol": "S2",
+   "trade_id": 8.0,
+   "ts": "2026-12-04 15:59:00"
+  },
+  {
+   "cash_after": 506.472726,
+   "cash_delta": 26.22375,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 90.947129053,
+   "seq": 21,
+   "share_delta": -0.288340603,
+   "symbol": "S3",
+   "trade_id": 10.0,
+   "ts": "2026-12-04 15:59:00"
+  },
+  {
+   "cash_after": 481.472726,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Wide swing",
+   "price": 484.8958114,
+   "seq": 22,
+   "share_delta": 0.051557467,
+   "symbol": "S7",
+   "trade_id": 11.0,
+   "ts": "2026-12-09 14:35:00"
+  },
+  {
+   "cash_after": 456.472726,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Patient",
+   "price": 72.3206484,
+   "seq": 23,
+   "share_delta": 0.345682741,
+   "symbol": "S0",
+   "trade_id": 12.0,
+   "ts": "2026-12-09 14:38:00"
+  },
+  {
+   "cash_after": 482.196976,
+   "cash_delta": 25.72425,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 74.415777584,
+   "seq": 24,
+   "share_delta": -0.345682741,
+   "symbol": "S0",
+   "trade_id": 12.0,
+   "ts": "2026-12-09 15:14:00"
+  },
+  {
+   "cash_after": 457.196976,
+   "cash_delta": -25.0,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "buy",
+   "note": "Wide swing",
+   "price": 74.6491746,
+   "seq": 25,
+   "share_delta": 0.334899885,
+   "symbol": "S0",
+   "trade_id": 13.0,
+   "ts": "2026-12-09 15:14:00"
+  },
+  {
+   "cash_after": 483.420726,
+   "cash_delta": 26.22375,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "take profit",
+   "price": 508.631461368,
+   "seq": 26,
+   "share_delta": -0.051557467,
+   "symbol": "S7",
+   "trade_id": 11.0,
+   "ts": "2026-12-09 15:32:00"
+  },
+  {
+   "cash_after": 508.79661,
+   "cash_delta": 25.375884,
+   "fee_usd": 0.0,
+   "impact_pct": 0.1,
+   "kind": "sell",
+   "note": "end of the sprint",
+   "price": 75.7715526,
+   "seq": 27,
+   "share_delta": -0.334899885,
+   "symbol": "S0",
+   "trade_id": 13.0,
+   "ts": "2026-12-09 16:35:00"
+  }
+ ],
+ "observations": {
+  "rows": 901,
+  "sums": {
+   "f_above_vwap": 740.0,
+   "f_first_hour": 224.0,
+   "f_gap_up": 0.0,
+   "f_high_score": 604.0,
+   "f_high_volume": 36.0,
+   "f_in_news": 600.0,
+   "f_near_high": 407.0,
+   "f_news_negative": 131.0,
+   "f_news_positive": 307.0,
+   "f_news_urgent": 569.0,
+   "f_rising_30m": 438.0,
+   "f_sector_up": 817.0,
+   "f_spy_up": 356.0,
+   "f_strong": 82.0,
+   "f_up_3pct": 595.0,
+   "f_volatile": 649.0,
+   "r_balanced": 475.364,
+   "r_patient": 718.6818,
+   "r_quick_scalp": 341.919,
+   "r_tight_fast": 167.3154,
+   "r_wide_swing": 1226.3684
+  },
+  "symbols": {
+   "S0": 100,
+   "S1": 98,
+   "S2": 101,
+   "S3": 138,
+   "S4": 118,
+   "S5": 136,
+   "S6": 107,
+   "S7": 103
+  }
+ },
+ "plans": {
+  "2026-11-30.json": {
+   "avoid": [
+    {
+     "count": 1,
+     "headlines": [
+      "S7 downgrade"
+     ],
+     "symbol": "S7",
+     "tone": -1
+    }
+   ],
+   "focus": [
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S4 record sales",
+      "S4 raises guidance",
+      "S4 raises guidance"
+     ],
+     "reason": "3 headlines since the last close, tone +3, 2 urgent, 3 in the last 3 hours",
+     "symbol": "S4",
+     "tone": 3,
+     "urgent": 2
+    },
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S3 beats estimates",
+      "S3 analyst upgrade",
+      "S3 raises guidance"
+     ],
+     "reason": "3 headlines since the last close, tone +3, 3 urgent, 3 in the last 3 hours",
+     "symbol": "S3",
+     "tone": 3,
+     "urgent": 3
+    },
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S0 record sales",
+      "S0 conference talk",
+      "S0 analyst upgrade"
+     ],
+     "reason": "3 headlines since the last close, tone +2, 1 urgent, 3 in the last 3 hours",
+     "symbol": "S0",
+     "tone": 2,
+     "urgent": 1
+    },
+    {
+     "count": 1,
+     "fresh": 1,
+     "headlines": [
+      "S5 analyst upgrade"
+     ],
+     "reason": "1 headline since the last close, tone +1, 1 urgent, 1 in the last 3 hours",
+     "symbol": "S5",
+     "tone": 1,
+     "urgent": 1
+    },
+    {
+     "count": 1,
+     "fresh": 1,
+     "headlines": [
+      "S1 raises guidance"
+     ],
+     "reason": "1 headline since the last close, tone +1, 1 urgent, 1 in the last 3 hours",
+     "symbol": "S1",
+     "tone": 1,
+     "urgent": 1
+    }
+   ],
+   "rule": "starting rule",
+   "why": "urgent news for S4, S3, S0: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+   "window": "midday"
+  },
+  "2026-12-01.json": {
+   "avoid": [
+    {
+     "count": 1,
+     "headlines": [
+      "S0 misses estimates"
+     ],
+     "symbol": "S0",
+     "tone": -1
+    }
+   ],
+   "focus": [
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S6 raises guidance",
+      "S6 analyst upgrade",
+      "S6 raises guidance"
+     ],
+     "reason": "3 headlines since the last close, tone +3, 3 urgent, 3 in the last 3 hours",
+     "symbol": "S6",
+     "tone": 3,
+     "urgent": 3
+    },
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S1 conference talk",
+      "S1 new partnership",
+      "S1 misses estimates"
+     ],
+     "reason": "3 headlines since the last close, tone +0, 1 urgent, 3 in the last 3 hours",
+     "symbol": "S1",
+     "tone": 0,
+     "urgent": 1
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S7 downgrade",
+      "S7 beats estimates"
+     ],
+     "reason": "2 headlines since the last close, tone +0, 2 urgent, 2 in the last 3 hours",
+     "symbol": "S7",
+     "tone": 0,
+     "urgent": 2
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S5 misses estimates",
+      "S5 FDA approval"
+     ],
+     "reason": "2 headlines since the last close, tone +0, 2 urgent, 2 in the last 3 hours",
+     "symbol": "S5",
+     "tone": 0,
+     "urgent": 2
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S4 misses estimates",
+      "S4 new partnership"
+     ],
+     "reason": "2 headlines since the last close, tone +0, 1 urgent, 2 in the last 3 hours",
+     "symbol": "S4",
+     "tone": 0,
+     "urgent": 1
+    }
+   ],
+   "rule": "starting rule",
+   "why": "urgent news for S6, S1, S7, S5: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+   "window": "midday"
+  },
+  "2026-12-02.json": {
+   "avoid": [
+    {
+     "count": 3,
+     "headlines": [
+      "S3 misses estimates",
+      "S3 downgrade"
+     ],
+     "symbol": "S3",
+     "tone": -1
+    },
+    {
+     "count": 3,
+     "headlines": [
+      "S6 misses estimates",
+      "S6 misses estimates"
+     ],
+     "symbol": "S6",
+     "tone": -3
+    },
+    {
+     "count": 3,
+     "headlines": [
+      "S7 record sales",
+      "S7 lawsuit filed"
+     ],
+     "symbol": "S7",
+     "tone": -1
+    }
+   ],
+   "focus": [
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S5 new partnership",
+      "S5 conference talk",
+      "S5 lawsuit filed"
+     ],
+     "reason": "3 headlines since the last close, tone +0, 1 urgent, 3 in the last 3 hours",
+     "symbol": "S5",
+     "tone": 0,
+     "urgent": 1
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S1 record sales",
+      "S1 conference talk"
+     ],
+     "reason": "2 headlines since the last close, tone +1, 2 in the last 3 hours",
+     "symbol": "S1",
+     "tone": 1,
+     "urgent": 0
+    }
+   ],
+   "rule": "starting rule",
+   "why": "urgent news for S5: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+   "window": "midday"
+  },
+  "2026-12-03.json": {
+   "avoid": [
+    {
+     "count": 1,
+     "headlines": [
+      "S3 lawsuit filed"
+     ],
+     "symbol": "S3",
+     "tone": -1
+    }
+   ],
+   "focus": [
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S6 FDA approval",
+      "S6 raises guidance",
+      "S6 new partnership"
+     ],
+     "reason": "3 headlines since the last close, tone +3, 2 urgent, 3 in the last 3 hours",
+     "symbol": "S6",
+     "tone": 3,
+     "urgent": 2
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S0 raises guidance",
+      "S0 record sales"
+     ],
+     "reason": "2 headlines since the last close, tone +2, 1 urgent, 2 in the last 3 hours",
+     "symbol": "S0",
+     "tone": 2,
+     "urgent": 1
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S4 misses estimates",
+      "S4 beats estimates"
+     ],
+     "reason": "2 headlines since the last close, tone +0, 2 urgent, 2 in the last 3 hours",
+     "symbol": "S4",
+     "tone": 0,
+     "urgent": 2
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S2 misses estimates",
+      "S2 beats estimates"
+     ],
+     "reason": "2 headlines since the last close, tone +0, 2 urgent, 2 in the last 3 hours",
+     "symbol": "S2",
+     "tone": 0,
+     "urgent": 2
+    },
+    {
+     "count": 1,
+     "fresh": 1,
+     "headlines": [
+      "S5 raises guidance"
+     ],
+     "reason": "1 headline since the last close, tone +1, 1 urgent, 1 in the last 3 hours",
+     "symbol": "S5",
+     "tone": 1,
+     "urgent": 1
+    }
+   ],
+   "rule": "evidence",
+   "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)",
+   "window": "open"
+  },
+  "2026-12-04.json": {
+   "avoid": [
+    {
+     "count": 2,
+     "headlines": [
+      "S6 conference talk",
+      "S6 downgrade"
+     ],
+     "symbol": "S6",
+     "tone": -1
+    }
+   ],
+   "focus": [
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S4 misses estimates",
+      "S4 raises guidance",
+      "S4 raises guidance"
+     ],
+     "reason": "3 headlines since the last close, tone +1, 3 urgent, 3 in the last 3 hours",
+     "symbol": "S4",
+     "tone": 1,
+     "urgent": 3
+    },
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S2 beats estimates",
+      "S2 misses estimates",
+      "S2 FDA approval"
+     ],
+     "reason": "3 headlines since the last close, tone +1, 3 urgent, 3 in the last 3 hours",
+     "symbol": "S2",
+     "tone": 1,
+     "urgent": 3
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S0 beats estimates",
+      "S0 raises guidance"
+     ],
+     "reason": "2 headlines since the last close, tone +2, 2 urgent, 2 in the last 3 hours",
+     "symbol": "S0",
+     "tone": 2,
+     "urgent": 2
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S3 downgrade",
+      "S3 record sales"
+     ],
+     "reason": "2 headlines since the last close, tone +0, 1 urgent, 2 in the last 3 hours",
+     "symbol": "S3",
+     "tone": 0,
+     "urgent": 1
+    },
+    {
+     "count": 1,
+     "fresh": 1,
+     "headlines": [
+      "S1 record sales"
+     ],
+     "reason": "1 headline since the last close, tone +1, 1 in the last 3 hours",
+     "symbol": "S1",
+     "tone": 1,
+     "urgent": 0
+    }
+   ],
+   "rule": "evidence",
+   "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)",
+   "window": "open"
+  },
+  "2026-12-07.json": {
+   "avoid": [],
+   "focus": [
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S2 analyst upgrade",
+      "S2 analyst upgrade"
+     ],
+     "reason": "2 headlines since the last close, tone +2, 2 urgent, 2 in the last 3 hours",
+     "symbol": "S2",
+     "tone": 2,
+     "urgent": 2
+    },
+    {
+     "count": 1,
+     "fresh": 1,
+     "headlines": [
+      "S4 FDA approval"
+     ],
+     "reason": "1 headline since the last close, tone +1, 1 urgent, 1 in the last 3 hours",
+     "symbol": "S4",
+     "tone": 1,
+     "urgent": 1
+    }
+   ],
+   "rule": "evidence",
+   "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)",
+   "window": "open"
+  },
+  "2026-12-08.json": {
+   "avoid": [
+    {
+     "count": 3,
+     "headlines": [
+      "S1 analyst upgrade",
+      "S1 downgrade"
+     ],
+     "symbol": "S1",
+     "tone": -1
+    },
+    {
+     "count": 1,
+     "headlines": [
+      "S5 lawsuit filed"
+     ],
+     "symbol": "S5",
+     "tone": -1
+    },
+    {
+     "count": 1,
+     "headlines": [
+      "S6 lawsuit filed"
+     ],
+     "symbol": "S6",
+     "tone": -1
+    }
+   ],
+   "focus": [
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S4 raises guidance",
+      "S4 conference talk",
+      "S4 analyst upgrade"
+     ],
+     "reason": "3 headlines since the last close, tone +2, 2 urgent, 3 in the last 3 hours",
+     "symbol": "S4",
+     "tone": 2,
+     "urgent": 2
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S7 record sales",
+      "S7 FDA approval"
+     ],
+     "reason": "2 headlines since the last close, tone +2, 1 urgent, 2 in the last 3 hours",
+     "symbol": "S7",
+     "tone": 2,
+     "urgent": 1
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S3 FDA approval",
+      "S3 raises guidance"
+     ],
+     "reason": "2 headlines since the last close, tone +2, 2 urgent, 2 in the last 3 hours",
+     "symbol": "S3",
+     "tone": 2,
+     "urgent": 2
+    },
+    {
+     "count": 1,
+     "fresh": 1,
+     "headlines": [
+      "S2 FDA approval"
+     ],
+     "reason": "1 headline since the last close, tone +1, 1 urgent, 1 in the last 3 hours",
+     "symbol": "S2",
+     "tone": 1,
+     "urgent": 1
+    }
+   ],
+   "rule": "evidence",
+   "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)",
+   "window": "open"
+  },
+  "2026-12-09.json": {
+   "avoid": [],
+   "focus": [
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S4 raises guidance",
+      "S4 analyst upgrade",
+      "S4 beats estimates"
+     ],
+     "reason": "3 headlines since the last close, tone +3, 3 urgent, 3 in the last 3 hours",
+     "symbol": "S4",
+     "tone": 3,
+     "urgent": 3
+    },
+    {
+     "count": 3,
+     "fresh": 3,
+     "headlines": [
+      "S7 conference talk",
+      "S7 beats estimates",
+      "S7 beats estimates"
+     ],
+     "reason": "3 headlines since the last close, tone +2, 2 urgent, 3 in the last 3 hours",
+     "symbol": "S7",
+     "tone": 2,
+     "urgent": 2
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S2 FDA approval",
+      "S2 beats estimates"
+     ],
+     "reason": "2 headlines since the last close, tone +2, 2 urgent, 2 in the last 3 hours",
+     "symbol": "S2",
+     "tone": 2,
+     "urgent": 2
+    },
+    {
+     "count": 2,
+     "fresh": 2,
+     "headlines": [
+      "S0 record sales",
+      "S0 lawsuit filed"
+     ],
+     "reason": "2 headlines since the last close, tone +0, 1 urgent, 2 in the last 3 hours",
+     "symbol": "S0",
+     "tone": 0,
+     "urgent": 1
+    },
+    {
+     "count": 1,
+     "fresh": 1,
+     "headlines": [
+      "S6 FDA approval"
+     ],
+     "reason": "1 headline since the last close, tone +1, 1 urgent, 1 in the last 3 hours",
+     "symbol": "S6",
+     "tone": 1,
+     "urgent": 1
+    }
+   ],
+   "rule": "evidence",
+   "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate +1.90% a trade)",
+   "window": "open"
+  }
+ },
+ "trades": [
+  {
+   "closed_at": "2026-12-03 14:47:00",
+   "entry_fill": 133.531398,
+   "exit_fill": 134.731845268,
+   "exit_level": 134.86671198,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": true, \"in_news\": true, \"news_positive\": true, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 12.0,
+   "id": 1,
+   "lesson": "Take profit after 12 min with the Tight and fast plan (+0.90% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved -0.75% meanwhile, so this trade beat it by 1.65 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to hurt; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; in the news since the last close tends to help; news sounds positive (simple word count) tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little; he is still in practice mode.",
+   "limit_min": 30.0,
+   "mode": "practice",
+   "opened_at": "2026-12-03 14:35:00",
+   "plan": "Tight and fast",
+   "plan_key": "tight_fast",
+   "proceeds": 25.22475,
+   "qty": 0.187221885,
+   "qty_open": 0.0,
+   "quote": 133.398,
+   "quote2": 133.398,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 0.899,
+   "sector": "Health",
+   "sl": 0.5,
+   "spy_entry": 142.3235,
+   "spy_exit": 141.2599,
+   "spy_return_pct": -0.7473,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S5",
+   "tp": 1.0,
+   "why_plan": "practice: trying every exit plan in turn (Tight and fast)"
+  },
+  {
+   "closed_at": "2026-12-03 14:48:00",
+   "entry_fill": 51.0596086,
+   "exit_fill": 51.773677226,
+   "exit_level": 51.825502729,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": false, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": true, \"in_news\": true, \"news_positive\": true, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 13.0,
+   "id": 2,
+   "lesson": "Take profit after 13 min with the Quick scalp plan (+1.40% after costs). True when bought: rated a strong setup; its sector is up today; bought in the first hour; near the high of the day, and more. The market (SPY) moved -0.48% meanwhile, so this trade beat it by 1.88 points. Fits what he has learned so far: rated a strong setup tends to help; its sector is up today tends to hurt; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; in the news since the last close tends to help; news sounds positive (simple word count) tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little; he is still in practice mode.",
+   "limit_min": 60.0,
+   "mode": "practice",
+   "opened_at": "2026-12-03 14:35:00",
+   "plan": "Quick scalp",
+   "plan_key": "quick_scalp",
+   "proceeds": 25.349625,
+   "qty": 0.489623808,
+   "qty_open": 0.0,
+   "quote": 51.0086,
+   "quote2": 51.0086,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 1.3985,
+   "sector": "Tech",
+   "sl": 0.75,
+   "spy_entry": 142.3235,
+   "spy_exit": 141.6442,
+   "spy_return_pct": -0.4773,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S0",
+   "tp": 1.5,
+   "why_plan": "practice: trying every exit plan in turn (Quick scalp)"
+  },
+  {
+   "closed_at": "2026-12-03 14:54:00",
+   "entry_fill": 123.0554325,
+   "exit_fill": 125.391024609,
+   "exit_level": 125.51654115,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": false, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": true, \"in_news\": true, \"news_positive\": false, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 16.0,
+   "id": 3,
+   "lesson": "Take profit after 16 min with the Balanced plan (+1.90% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved -0.67% meanwhile, so this trade beat it by 2.57 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to hurt; bought in the first hour tends to help; rising in the last 30 minutes tends to help; in the news since the last close tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": 120.0,
+   "mode": "practice",
+   "opened_at": "2026-12-03 14:38:00",
+   "plan": "Balanced",
+   "plan_key": "balanced",
+   "proceeds": 25.4745,
+   "qty": 0.203160474,
+   "qty_open": 0.0,
+   "quote": 122.9325,
+   "quote2": 122.9325,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 1.898,
+   "sector": "Tech",
+   "sl": 1.0,
+   "spy_entry": 142.2341,
+   "spy_exit": 141.2804,
+   "spy_return_pct": -0.6705,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S4",
+   "tp": 2.0,
+   "why_plan": "practice: trying every exit plan in turn (Balanced)"
+  },
+  {
+   "closed_at": "2026-12-03 16:09:00",
+   "entry_fill": 117.4750577,
+   "exit_fill": 120.878310122,
+   "exit_level": 120.999309431,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": false, \"sector_up\": false, \"gap_up\": false, \"first_hour\": true, \"near_high\": false, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": true, \"in_news\": true, \"news_positive\": false, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 91.0,
+   "id": 4,
+   "lesson": "Take profit after 91 min with the Patient plan (+2.90% after costs). True when bought: rated a strong setup; bought in the first hour; rising in the last 30 minutes; above today's average price (vwap), and more. The market (SPY) moved -3.72% meanwhile, so this trade beat it by 6.62 points. Fits what he has learned so far: rated a strong setup tends to help; bought in the first hour tends to help; rising in the last 30 minutes tends to help; in the news since the last close tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": 240.0,
+   "mode": "practice",
+   "opened_at": "2026-12-03 14:38:00",
+   "plan": "Patient",
+   "plan_key": "patient",
+   "proceeds": 25.72425,
+   "qty": 0.212811132,
+   "qty_open": 0.0,
+   "quote": 117.3577,
+   "quote2": 117.3577,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 2.897,
+   "sector": "Energy",
+   "sl": 1.5,
+   "spy_entry": 142.2341,
+   "spy_exit": 136.9426,
+   "spy_return_pct": -3.7203,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S2",
+   "tp": 3.0,
+   "why_plan": "practice: trying every exit plan in turn (Patient)"
+  },
+  {
+   "closed_at": "2026-12-03 15:47:00",
+   "entry_fill": 135.3275924,
+   "exit_fill": 141.951878048,
+   "exit_level": 142.09397202,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": false, \"in_news\": true, \"news_positive\": true, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 57.0,
+   "id": 5,
+   "lesson": "Take profit after 57 min with the Wide swing plan (+4.90% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved -2.65% meanwhile, so this trade beat it by 7.55 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to hurt; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; in the news since the last close tends to help; news sounds positive (simple word count) tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": NaN,
+   "mode": "practice",
+   "opened_at": "2026-12-03 14:50:00",
+   "plan": "Wide swing",
+   "plan_key": "wide_swing",
+   "proceeds": 26.22375,
+   "qty": 0.184736901,
+   "qty_open": 0.0,
+   "quote": 135.1924,
+   "quote2": 135.1924,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 4.895,
+   "sector": "Health",
+   "sl": 2.5,
+   "spy_entry": 141.5493,
+   "spy_exit": 137.7957,
+   "spy_return_pct": -2.6518,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S5",
+   "tp": 5.0,
+   "why_plan": "practice: trying every exit plan in turn (Wide swing)"
+  },
+  {
+   "closed_at": "2026-12-03 15:01:00",
+   "entry_fill": 51.9504986,
+   "exit_fill": 52.417533582,
+   "exit_level": 52.470003586,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": false, \"in_news\": true, \"news_positive\": true, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 11.0,
+   "id": 6,
+   "lesson": "Take profit after 11 min with the Tight and fast plan (+0.90% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved +0.36% meanwhile, so this trade beat it by 0.54 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to hurt; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; in the news since the last close tends to help; news sounds positive (simple word count) tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": 30.0,
+   "mode": "practice",
+   "opened_at": "2026-12-03 14:50:00",
+   "plan": "Tight and fast",
+   "plan_key": "tight_fast",
+   "proceeds": 25.22475,
+   "qty": 0.481227335,
+   "qty_open": 0.0,
+   "quote": 51.8986,
+   "quote2": 51.8986,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 0.899,
+   "sector": "Tech",
+   "sl": 0.5,
+   "spy_entry": 141.5493,
+   "spy_exit": 142.054,
+   "spy_return_pct": 0.3566,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S0",
+   "tp": 1.0,
+   "why_plan": "practice: trying every exit plan in turn (Tight and fast)"
+  },
+  {
+   "closed_at": "2026-12-03 16:35:00",
+   "entry_fill": 121.0761552,
+   "exit_fill": 122.6700072,
+   "exit_level": 122.7928,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": false, \"gap_up\": false, \"first_hour\": false, \"near_high\": true, \"up_3pct\": true, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": false, \"in_news\": true, \"news_positive\": false, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 24.0,
+   "id": 7,
+   "lesson": "End of the sprint after 24 min with the Wide swing plan (+1.32% after costs). True when bought: rated a strong setup; score of 70 or more; near the high of the day; already up 3% or more today, and more. The market (SPY) moved -0.34% meanwhile, so this trade beat it by 1.66 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; near the high of the day tends to help; already up 3% or more today tends to help; rising in the last 30 minutes tends to help; in the news since the last close tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": NaN,
+   "mode": "learning",
+   "opened_at": "2026-12-03 16:11:00",
+   "plan": "Wide swing",
+   "plan_key": "wide_swing",
+   "proceeds": 25.329101134,
+   "qty": 0.206481614,
+   "qty_open": 0.0,
+   "quote": 120.9552,
+   "quote2": 120.9552,
+   "quote_source2": "fake",
+   "reason": "end of the sprint",
+   "return_pct": 1.3164,
+   "sector": "Energy",
+   "sl": 2.5,
+   "spy_entry": 136.7173,
+   "spy_exit": 136.2522,
+   "spy_return_pct": -0.3402,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S2",
+   "tp": 5.0,
+   "why_plan": "best so far: Wide swing (cautious estimate +1.75% a trade)"
+  },
+  {
+   "closed_at": "2026-12-04 15:58:00",
+   "entry_fill": 139.5741347,
+   "exit_fill": 146.406288594,
+   "exit_level": 146.552841435,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": false, \"in_news\": true, \"news_positive\": true, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 83.0,
+   "id": 8,
+   "lesson": "Take profit after 83 min with the Wide swing plan (+4.90% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved -0.82% meanwhile, so this trade beat it by 5.72 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to help; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; above today's average price (vwap) tends to help; in the news since the last close tends to help; news sounds positive (simple word count) tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": NaN,
+   "mode": "learning",
+   "opened_at": "2026-12-04 14:35:00",
+   "plan": "Wide swing",
+   "plan_key": "wide_swing",
+   "proceeds": 26.22375,
+   "qty": 0.179116281,
+   "qty_open": 0.0,
+   "quote": 139.4347,
+   "quote2": 139.4347,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 4.895,
+   "sector": "Energy",
+   "sl": 2.5,
+   "spy_entry": 119.8518,
+   "spy_exit": 118.8676,
+   "spy_return_pct": -0.8212,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S2",
+   "tp": 5.0,
+   "why_plan": "best so far: Wide swing (cautious estimate +1.86% a trade)"
+  },
+  {
+   "closed_at": "2026-12-04 14:58:00",
+   "entry_fill": 84.8762915,
+   "exit_fill": 86.487243513,
+   "exit_level": 86.57381733,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": false, \"in_news\": true, \"news_positive\": false, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 23.0,
+   "id": 9,
+   "lesson": "Take profit after 23 min with the Balanced plan (+1.90% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved +0.09% meanwhile, so this trade beat it by 1.81 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to help; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; above today's average price (vwap) tends to help; in the news since the last close tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": 120.0,
+   "mode": "learning",
+   "opened_at": "2026-12-04 14:35:00",
+   "plan": "Balanced",
+   "plan_key": "balanced",
+   "proceeds": 25.4745,
+   "qty": 0.294546328,
+   "qty_open": 0.0,
+   "quote": 84.7915,
+   "quote2": 84.7915,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 1.898,
+   "sector": "Finance",
+   "sl": 1.0,
+   "spy_entry": 119.8518,
+   "spy_exit": 119.9585,
+   "spy_return_pct": 0.089,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S3",
+   "tp": 2.0,
+   "why_plan": "trying Balanced again to keep learning"
+  },
+  {
+   "closed_at": "2026-12-04 15:57:00",
+   "entry_fill": 86.7030164,
+   "exit_fill": 90.947129053,
+   "exit_level": 91.03816722,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": false, \"in_news\": true, \"news_positive\": false, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 58.0,
+   "id": 10,
+   "lesson": "Take profit after 58 min with the Wide swing plan (+4.90% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved -0.71% meanwhile, so this trade beat it by 5.60 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to help; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; above today's average price (vwap) tends to help; in the news since the last close tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": NaN,
+   "mode": "learning",
+   "opened_at": "2026-12-04 14:59:00",
+   "plan": "Wide swing",
+   "plan_key": "wide_swing",
+   "proceeds": 26.22375,
+   "qty": 0.288340603,
+   "qty_open": 0.0,
+   "quote": 86.6164,
+   "quote2": 86.6164,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 4.895,
+   "sector": "Finance",
+   "sl": 2.5,
+   "spy_entry": 119.9585,
+   "spy_exit": 119.1102,
+   "spy_return_pct": -0.7072,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S3",
+   "tp": 5.0,
+   "why_plan": "best so far: Wide swing (cautious estimate +1.86% a trade)"
+  },
+  {
+   "closed_at": "2026-12-09 15:31:00",
+   "entry_fill": 484.8958114,
+   "exit_fill": 508.631461368,
+   "exit_level": 509.14060197,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": true, \"in_news\": true, \"news_positive\": true, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 56.0,
+   "id": 11,
+   "lesson": "Take profit after 56 min with the Wide swing plan (+4.89% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved -3.49% meanwhile, so this trade beat it by 8.39 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to help; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; above today's average price (vwap) tends to help; market (spy) is up today tends to help; in the news since the last close tends to help; news sounds positive (simple word count) tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": NaN,
+   "mode": "learning",
+   "opened_at": "2026-12-09 14:35:00",
+   "plan": "Wide swing",
+   "plan_key": "wide_swing",
+   "proceeds": 26.22375,
+   "qty": 0.051557467,
+   "qty_open": 0.0,
+   "quote": 484.4114,
+   "quote2": 484.4114,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 4.895,
+   "sector": "Finance",
+   "sl": 2.5,
+   "spy_entry": 119.3828,
+   "spy_exit": 115.214,
+   "spy_return_pct": -3.492,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S7",
+   "tp": 5.0,
+   "why_plan": "best so far: Wide swing (cautious estimate +1.70% a trade)"
+  },
+  {
+   "closed_at": "2026-12-09 15:12:00",
+   "entry_fill": 72.3206484,
+   "exit_fill": 74.415777584,
+   "exit_level": 74.490267852,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": false, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": false, \"in_news\": true, \"news_positive\": false, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 34.0,
+   "id": 12,
+   "lesson": "Take profit after 34 min with the Patient plan (+2.90% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved -2.77% meanwhile, so this trade beat it by 5.67 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to help; bought in the first hour tends to help; near the high of the day tends to help; rising in the last 30 minutes tends to help; above today's average price (vwap) tends to help; in the news since the last close tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": 240.0,
+   "mode": "learning",
+   "opened_at": "2026-12-09 14:38:00",
+   "plan": "Patient",
+   "plan_key": "patient",
+   "proceeds": 25.72425,
+   "qty": 0.345682741,
+   "qty_open": 0.0,
+   "quote": 72.2484,
+   "quote2": 72.2484,
+   "quote_source2": "fake",
+   "reason": "take profit",
+   "return_pct": 2.897,
+   "sector": "Tech",
+   "sl": 1.5,
+   "spy_entry": 119.2357,
+   "spy_exit": 115.9275,
+   "spy_return_pct": -2.7745,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S0",
+   "tp": 3.0,
+   "why_plan": "trying Patient again to keep learning"
+  },
+  {
+   "closed_at": "2026-12-09 16:35:00",
+   "entry_fill": 74.6491746,
+   "exit_fill": 75.7715526,
+   "exit_level": 75.8474,
+   "flags": "{\"strong\": true, \"volatile\": false, \"high_volume\": false, \"high_score\": true, \"sector_up\": true, \"gap_up\": false, \"first_hour\": true, \"near_high\": true, \"up_3pct\": true, \"rising_30m\": true, \"above_vwap\": true, \"spy_up\": false, \"in_news\": true, \"news_positive\": false, \"news_negative\": false, \"news_urgent\": true}",
+   "held_min": 81.0,
+   "id": 13,
+   "lesson": "End of the sprint after 81 min with the Wide swing plan (+1.50% after costs). True when bought: rated a strong setup; score of 70 or more; its sector is up today; bought in the first hour, and more. The market (SPY) moved -3.40% meanwhile, so this trade beat it by 4.90 points. Fits what he has learned so far: rated a strong setup tends to help; score of 70 or more tends to help; its sector is up today tends to help; bought in the first hour tends to help; near the high of the day tends to help; already up 3% or more today tends to help; rising in the last 30 minutes tends to help; above today's average price (vwap) tends to help; in the news since the last close tends to help; urgent news (fda, earnings, merger, halt...) tends to help. One trade proves little.",
+   "limit_min": NaN,
+   "mode": "learning",
+   "opened_at": "2026-12-09 15:14:00",
+   "plan": "Wide swing",
+   "plan_key": "wide_swing",
+   "proceeds": 25.375884263,
+   "qty": 0.334899885,
+   "qty_open": 0.0,
+   "quote": 74.5746,
+   "quote2": 74.5746,
+   "quote_source2": "fake",
+   "reason": "end of the sprint",
+   "return_pct": 1.5035,
+   "sector": "Tech",
+   "sl": 2.5,
+   "spy_entry": 115.8532,
+   "spy_exit": 111.9128,
+   "spy_return_pct": -3.4012,
+   "stake": 25.0,
+   "status": "closed",
+   "symbol": "S0",
+   "tp": 5.0,
+   "why_plan": "best so far: Wide swing (cautious estimate +1.70% a trade)"
+  }
+ ]
+}

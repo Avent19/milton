@@ -16,7 +16,7 @@ import pandas as pd
 
 from core.io import write_csv
 from datafeeds import market_data
-from trading import brain, clock, scanner, settings, sprint
+from trading import brain, clock, scanner, settings, shadow, sprint
 
 DATA = Path("data")
 REVIEWS = DATA / "reviews.csv"
@@ -101,7 +101,7 @@ def run(now, fetch=None, universe=None, cfg=None):
     """Review every finished market day in Yahoo's recent bars that has not been reviewed yet."""
     cfg, universe = cfg or settings.load(), universe or market_data.UNIVERSE
     md = (fetch or market_data.fetch)(sorted(set(universe) | {market_data.MARKET}), now)
-    done, out = reviewed_days(), []
+    done, out, out_shadow = reviewed_days(), [], []
     for day in _days_in(md):
         s = clock.session(datetime(day.year, day.month, day.day, 12, 0, tzinfo=clock.ET))
         if str(day) in done or s is None or now < s[1] + sprint.REVIEW_AFTER_CLOSE:
@@ -123,10 +123,19 @@ def run(now, fetch=None, universe=None, cfg=None):
                  + (f" Today's best window on paper: {sprint.LABELS[best[1]]} ({best[0]:+.2f}% a Strong-setup trade). "
                     "One day proves little." if best else ""), now)
         out.append(str(day))
+    for day in _days_in(md):                                 # shadow tests: score each finished day once, in order
+        s = clock.session(datetime(day.year, day.month, day.day, 12, 0, tzinfo=clock.ET))
+        plan = shadow.plan_for(day) if s is not None and now >= s[1] + sprint.REVIEW_AFTER_CLOSE else None
+        if plan:
+            try:
+                if shadow.run_day(day, md, cfg, plan, universe):
+                    out_shadow.append(str(day))
+            except Exception as e:                           # keeping score must never break Milton's own review
+                print(f"shadow tests not run for {day}: {type(e).__name__}: {e}")
     try:                                                     # fill in chart files for any trade that lacks one
         from trading import charts
         from trading.paper_trader import TRADE_COLS, _read
         charts.write_all(_read(DATA / "milton_trades.csv", TRADE_COLS), md["bars"], now)
     except Exception as e:
         print(f"chart files not written: {type(e).__name__}: {e}")
-    return {"days": out}
+    return {"days": out, "shadow_days": out_shadow}

@@ -42,6 +42,11 @@ DEFAULTS = {
     "review_top_n": 5,               # stocks recorded per replay step (best scores, never Avoid)
     "plan_focus_max": 5,             # at most this many focus stocks in the morning plan
     "live_publish_every_min": 15,    # during a sprint the website is republished this often (so it is up to 15 min behind)
+    # ---- shadow tests (trading/shadow.py, trading/graduation.py): approved by the owner Dec 9 ----
+    "shadow_random_seeds": 20,       # random-entry shadow E is run this many times a day; its average is the luck baseline
+    "graduation_min_days": 30,       # a shadow needs this many market days before it can graduate
+    "graduation_min_trades": 25,     # ...and this many closed trades
+    "graduation_se": 2.0,            # ...and must beat Milton AND random entries by this many standard errors (then: owner approves)
 }
 RENAMED = {"max_token_exposure_usd": "max_stock_exposure_usd"}   # old names from the memecoin bot still work
 

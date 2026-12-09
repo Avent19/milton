@@ -6,12 +6,14 @@ import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pandas as pd
+
 import sample_data
 import site_data
 from datafeeds import probe, stats
 from site_kit import kit
 from site_kit.kit import (JS, KPI, NOW, account_card, dtable, money, pill, shell, signed, tabbed, tag_pill, vpill)
-from trading import brain, clock, settings, whynot
+from trading import brain, clock, graduation, settings, shadow, whynot
 from ui.charts import compare_lines, equity_line
 from ui.fmt import CT, ago, ct, esc, logo_html
 from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, icon, verdict_icon
@@ -294,7 +296,8 @@ SETTING_GROUPS = [
     ("Execution & Exits", ["half_spread_pct", "slippage_pct", "commission_usd", "stop_loss_pct", "take_profit_pct", "close_by"]),
     ("Timing & Data Quality", ["flatten_lead_min", "no_new_buys_after", "max_new_buys_per_run", "min_trade_usd", "max_quote_age_s",
                                "max_price_gap_pct", "require_second_source", "min_price", "min_avg_dollar_volume"]),
-    ("Learning", ["practice_goal", "learn_min_days", "proof_se", "explore_every", "max_observations_per_run"]),
+    ("Learning", ["practice_goal", "learn_min_days", "proof_se", "explore_every", "max_observations_per_run",
+                  "shadow_random_seeds", "graduation_min_days", "graduation_min_trades", "graduation_se"]),
     ("Sprints", ["sprint_minutes", "check_every_min", "stop_buying_before_end_min", "review_every_min", "review_top_n",
                  "plan_focus_max", "live_publish_every_min"]),
 ]
@@ -316,6 +319,8 @@ SETTING_TITLES = {
     "review_every_min": "Review Replays Every", "review_top_n": "Stocks Recorded Per Replay Step",
     "live_publish_every_min": "Live Website Update Every",
     "plan_focus_max": "Most Focus Stocks In a Plan",
+    "shadow_random_seeds": "Random-Entry Runs Per Day", "graduation_min_days": "Shadow Days Before Graduation",
+    "graduation_min_trades": "Shadow Trades Before Graduation", "graduation_se": "Graduation Proof (Standard Errors)",
 }
 LOSS_LIMITS = {"stop_loss_pct", "daily_loss_limit_pct", "max_drawdown_pct"}     # shown in muted red
 USD_KEYS = {"start_cash", "sizing_capital", "min_price", "min_avg_dollar_volume"}
@@ -483,6 +488,61 @@ def page_brain(cfg=None):
     return shell("Milton's Brain", "brain", body)
 
 
+SHADOW_TONE = {"ready": "g", "not better": "r", "too early": "a", "control": "c", "baseline": "n"}
+
+
+def page_shadows(data_dir, cfg=None):
+    """Shadow tests: six frozen strategies replayed every evening on the same facts. Every number from data/shadows/."""
+    cfg = cfg or settings.load()
+    old, shadow.DIR = shadow.DIR, Path(data_dir) / "shadows"
+    try:
+        trades, daily = shadow.read()
+    finally:
+        shadow.DIR = old
+    g = graduation.status(daily, trades, cfg)
+    nd, nt, se = int(cfg["graduation_min_days"]), int(cfg["graduation_min_trades"]), float(cfg["graduation_se"])
+    vs = lambda c: "-" if c["mean"] is None else signed(c["mean"], "{:+.2f}") + ("" if c["margin"] is None else f" ±{c['margin']:.2f}")
+    rows = []
+    for key, sh in shadow.SHADOWS.items():
+        v = g.get(key)
+        if v is None:
+            rows.append([f"<b>{key}</b>", f"<div style=\"min-width:190px\"><b>{esc(sh['name'])}</b><br><span class=cap>{esc(sh['about'])}</span></div>",
+                         "0", "0", "-", "-", "-", pill("Too early" if key in graduation.CANDIDATES else "Waiting", "a")])
+            continue
+        rows.append([f"<b>{key}</b>", f"<div style=\"min-width:190px\"><b>{esc(sh['name'])}</b><br><span class=cap>{esc(sh['about'])}</span></div>",
+                     str(v["days"]), str(v["closed"]), signed(v["pnl"], "{:+,.2f}"),
+                     "-" if key == "A" else vs(v["vs_a"]), "-" if key == "E" else vs(v["vs_e"]),
+                     pill(v["status"].capitalize(), SHADOW_TONE.get(v["status"], "n")) + f'<br><span class=cap>{esc(v["text"])}</span>'])
+    e = daily[daily["shadow"] == "E"] if len(daily) else daily
+    spread = ""
+    if len(e):
+        per_seed = e.groupby("seed")["pnl_usd"].apply(lambda x: pd.to_numeric(x).sum())
+        spread = (f'<p class="cap">Random entries ran {e["seed"].nunique()} times a day. Their totals so far range from '
+                  f'{signed(per_seed.min(), "{:+,.2f}")} to {signed(per_seed.max(), "{:+,.2f}")} dollars: '
+                  'that spread is what luck alone can do.</p>')
+    body = ('<div class="hero"><div class="lab">Shadow tests</div><h1>Would another way have done better?</h1>'
+            '<p>Every evening Milton replays the day six ways, on exactly the same facts, with pretend money. '
+            'Nothing here trades or changes Milton.</p></div>'
+            '<div class="card"><h3>The six shadows</h3>'
+            + dtable(["", "Strategy", "Days", "Closed trades", "Total $ after costs", "vs. Milton (A), $ a day",
+                      "vs. random (E), $ a day", "Status"], rows, num={2, 3, 4, 5, 6})
+            + '<p class="cap">"vs." columns: the average daily difference in dollars after spread and slippage, ± '
+              f'{se:g} standard errors. Random entries (E) are averaged over all their runs.</p>{spread}</div>'
+            f'<div class="card below"><h3>How a shadow graduates</h3><p>All of these, at the same time:</p><ol>'
+            f'<li>at least {nd} market days of results,</li><li>at least {nt} closed trades,</li>'
+            f'<li>it beat Milton as he is now (A) by more than {se:g} standard errors, comparing the same days,</li>'
+            f'<li>and it beat random entries (E) by more than {se:g} standard errors,</li>'
+            '<li>and you approve it. "Ready" only means "ask the owner"; nothing changes on its own.</li></ol>'
+            '<p class="cap">Honest warning: with three candidates that have no real edge at all, a lucky "ready" at day 30 '
+            'happens about 2% of the time, and about 8-9% if you check every day from day 30 to day 90 (simulated). '
+            'That is why the last step is your approval.</p></div>'
+            '<div class="card below"><h3>What the replay cannot copy</h3><p class="cap">No second-source (Finnhub) price '
+            'check, no late GitHub starts and no circuit breaker. So A is "Milton on a perfect day", and every shadow gets '
+            'the same perfect day, which keeps the comparison fair. The replay only uses prices known at each moment. '
+            f'Rules are frozen at version {shadow.VERSION}: changing one restarts the scores.</p></div>')
+    return shell("Shadow tests", "shadows", body)
+
+
 def age_text(s):
     """Seconds as '4.0 s' under a minute, '3m 20s' above. None -> '-'."""
     if s is None:
@@ -590,7 +650,8 @@ def build(out=OUT, data_dir=DATA, now=None):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     pages = {"index.html": page_home(), "live.html": page_live(now), "results.html": page_results(), "brain.html": page_brain(),
-             "data.html": page_data(stats.per_source(rows), stats.overview(rows), now)}
+             "data.html": page_data(stats.per_source(rows), stats.overview(rows), now),
+             "shadows.html": page_shadows(data_dir)}
     for name, html in pages.items():
         (out / name).write_text(html, encoding="utf-8")
     assets = out / "assets"

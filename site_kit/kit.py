@@ -399,7 +399,8 @@ def shell(title, active, body, with_js=True, legend=False, scripts=()):
     nav = "".join(f'<a href="{href}"{" class=on" if key == active else ""}>{label}</a>'
                   for key, href, label in (("home", "/", "Watchlist"), ("live", "/live.html", dot + "Live Trading"),
                                            ("results", "/results.html", "Results"),
-                                           ("brain", "/brain.html", "Milton's Brain"), ("data", "/data.html", "Data sources")))
+                                           ("brain", "/brain.html", "Milton's Brain"),
+                                           ("shadows", "/shadows.html", "Shadow tests"), ("data", "/data.html", "Data sources")))
     page_css = css() .replace("@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');", "")
     page_css = re.sub(r"([^{}<>]+)\{([^{}]*)\}",
                       lambda m: "" if re.search(r"stApp|data-testid|block-container", m.group(1)) else m.group(0), page_css)
