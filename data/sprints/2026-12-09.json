@@ -1,18 +1,18 @@
 {
  "date": "2026-12-09",
  "label": "Midday (10:35 CT)",
- "checks": 11,
+ "checks": 22,
  "stocks": {
   "MSFT": {
-   "checks": 11,
+   "checks": 22,
    "bought": false,
    "reasons": {
-    "not up on the day": 9,
-    "below today's average price (VWAP)": 9,
-    "not near the top of today's range": 9,
-    "not rising in the last 30 minutes": 9,
+    "not up on the day": 15,
+    "below today's average price (VWAP)": 15,
+    "not near the top of today's range": 15,
+    "not rising in the last 30 minutes": 11,
     "trading less than usual": 2,
-    "moving too much today (Volatile)": 2
+    "moving too much today (Volatile)": 7
    },
    "closest": {
     "time": "2026-12-09 17:08:00",
@@ -22,12 +22,12 @@
    }
   },
   "NVDA": {
-   "checks": 11,
+   "checks": 22,
    "bought": false,
    "reasons": {
-    "not rising in the last 30 minutes": 11,
-    "below today's average price (VWAP)": 8,
-    "not near the top of today's range": 4
+    "not rising in the last 30 minutes": 16,
+    "below today's average price (VWAP)": 19,
+    "not near the top of today's range": 8
    },
    "closest": {
     "time": "2026-12-09 16:40:39",
@@ -37,13 +37,13 @@
    }
   },
   "GOOGL": {
-   "checks": 11,
+   "checks": 22,
    "bought": false,
    "reasons": {
-    "not up on the day": 11,
-    "below today's average price (VWAP)": 11,
-    "not near the top of today's range": 11,
-    "not rising in the last 30 minutes": 10
+    "not up on the day": 22,
+    "below today's average price (VWAP)": 22,
+    "not near the top of today's range": 22,
+    "not rising in the last 30 minutes": 20
    },
    "closest": {
     "time": "2026-12-09 17:05:00",
@@ -55,14 +55,14 @@
    }
   },
   "AMZN": {
-   "checks": 11,
+   "checks": 22,
    "bought": false,
    "reasons": {
-    "not up on the day": 11,
-    "below today's average price (VWAP)": 11,
-    "not near the top of today's range": 11,
-    "not rising in the last 30 minutes": 8,
-    "trading less than usual": 11
+    "not up on the day": 22,
+    "below today's average price (VWAP)": 22,
+    "not near the top of today's range": 22,
+    "not rising in the last 30 minutes": 13,
+    "trading less than usual": 22
    },
    "closest": {
     "time": "2026-12-09 16:59:00",
@@ -75,22 +75,21 @@
    }
   },
   "JNJ": {
-   "checks": 11,
+   "checks": 22,
    "bought": false,
    "reasons": {
-    "not up on the day": 11,
-    "below today's average price (VWAP)": 11,
-    "not near the top of today's range": 11,
-    "not rising in the last 30 minutes": 11,
-    "trading less than usual": 11
+    "not up on the day": 22,
+    "below today's average price (VWAP)": 22,
+    "not near the top of today's range": 22,
+    "not rising in the last 30 minutes": 12,
+    "trading less than usual": 22
    },
    "closest": {
-    "time": "2026-12-09 16:40:39",
+    "time": "2026-12-09 17:17:00",
     "missed": [
      "not up on the day",
      "below today's average price (VWAP)",
      "not near the top of today's range",
-     "not rising in the last 30 minutes",
      "trading less than usual"
     ]
    }
