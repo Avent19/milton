@@ -1,0 +1,346 @@
+{
+ "date": "2026-12-09",
+ "made_at": "2026-12-09 12:11:23",
+ "window": "midday",
+ "label": "Midday (10:35 CT)",
+ "start": "2026-12-09 16:35:00",
+ "end": "2026-12-09 18:35:00",
+ "why": "urgent news for NVDA, MSFT, AMZN, JNJ: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "rule": "starting rule",
+ "focus": [
+  {
+   "symbol": "NVDA",
+   "count": 93,
+   "tone": 6,
+   "urgent": 14,
+   "fresh": 23,
+   "headlines": [
+    "Super Micro Stock Rises After Firm Says It Blocked Megaspeed",
+    "Stocks diverge, dollar edges up before Fed rate call",
+    "Nvidia Stock Slips as DOJ Expands $2.5 Billion Chip Diversion Case"
+   ],
+   "reason": "93 headlines since the last close, tone +6, 14 urgent, 23 in the last 3 hours"
+  },
+  {
+   "symbol": "MSFT",
+   "count": 30,
+   "tone": 3,
+   "urgent": 3,
+   "fresh": 0,
+   "headlines": [
+    "Schools and Businesses Buy Tech Through CDW\u2014Has It Run Too Far?",
+    "Anthropic CEO Welcomes New State AI Safety Bills, Sees Promising Safeguards But Reserves Position",
+    "Assofranchising with Audiencerate and Prezzo.it to Implement AI Data Software for Franchise Networks"
+   ],
+   "reason": "30 headlines since the last close, tone +3, 3 urgent"
+  },
+  {
+   "symbol": "AMZN",
+   "count": 23,
+   "tone": 0,
+   "urgent": 1,
+   "fresh": 9,
+   "headlines": [
+    "YieldMax\u00ae ETFs Announces Weekly Distributions for Group 2 ETFs",
+    "Meta Up 6%, Chipmakers Down 4%. AI Spending Slowing?",
+    "Is Oracle Stock Worth More Than Its Rivals?"
+   ],
+   "reason": "23 headlines since the last close, tone +0, 1 urgent, 9 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 14,
+   "tone": 2,
+   "urgent": 1,
+   "fresh": 1,
+   "headlines": [
+    "Google releases Nano Banana 3 for enterprise creative workflows",
+    "Neo4j Showcases AI Momentum",
+    "Greg Abel Is Holding On to Warren Buffett's Coca-Cola Stake. New Investors Should Be Patient."
+   ],
+   "reason": "14 headlines since the last close, tone +2, 1 urgent, 1 in the last 3 hours"
+  },
+  {
+   "symbol": "JNJ",
+   "count": 8,
+   "tone": 3,
+   "urgent": 2,
+   "fresh": 1,
+   "headlines": [
+    "Stock Market Today: Wall Street Steadies Before a Make-or-Break Wednesday for the Fed and Nvidia (NVDA)",
+    "Hedge Funds are Bullish on This Robotics and Automation Stock Heading into 2027",
+    "Johnson & Johnson Just Promised Double-Digit Growth. Is the Dividend King a Buy?"
+   ],
+   "reason": "8 headlines since the last close, tone +3, 2 urgent, 1 in the last 3 hours"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "ORCL",
+   "count": 4,
+   "tone": -1,
+   "headlines": [
+    "INTC Stock Slides Overnight: Intel Sees Nvidia Taking AI Server CPU Share \u2014 But Bets AI Agents Could Double Its Opportunity",
+    "RBC Just Cut Its Oracle Target From $165 to $100. Is the Bad News Priced In?"
+   ]
+  },
+  {
+   "symbol": "TSLA",
+   "count": 21,
+   "tone": -3,
+   "headlines": [
+    "Stock Market Today: Wall Street Steadies Before a Make-or-Break Wednesday for the Fed and Nvidia (NVDA)",
+    "TSLA Stock Slips Overnight: Retail Debates A SpaceX Selloff As The Lockup On Tesla\u2019s Stake Ends This Month"
+   ]
+  },
+  {
+   "symbol": "NKE",
+   "count": 9,
+   "tone": -5,
+   "headlines": [
+    "Nike or H&R Block: Only One Gets My Dividend Dollars for the Next 10 Years",
+    "Did Topsports International's 63% Drop Catch You Out? What Investors Missed"
+   ]
+  },
+  {
+   "symbol": "KO",
+   "count": 6,
+   "tone": -1,
+   "headlines": [
+    "Greg Abel Is Holding On to Warren Buffett's Coca-Cola Stake. New Investors Should Be Patient.",
+    "A Banner Year For The Dogs Of The Dow"
+   ]
+  },
+  {
+   "symbol": "CAT",
+   "count": 1,
+   "tone": -1,
+   "headlines": [
+    "Warning for GE Vernova: Power Orders Could \u201cStart to Decline in 2027,\u201d per Julian Mitchell"
+   ]
+  },
+  {
+   "symbol": "BA",
+   "count": 8,
+   "tone": -3,
+   "headlines": [
+    "What Is Going On With Cheap Boeing Stock?",
+    "Boeing Prepares to Cut 2,500 Commercial Aircraft Jobs as 737 Production Challenges Continue"
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 18,
+   "tone": 1,
+   "urgent": 0
+  },
+  "MSFT": {
+   "count": 30,
+   "tone": 3,
+   "urgent": 3
+  },
+  "NVDA": {
+   "count": 93,
+   "tone": 6,
+   "urgent": 14
+  },
+  "AMD": {
+   "count": 5,
+   "tone": 1,
+   "urgent": 0
+  },
+  "AVGO": {
+   "count": 8,
+   "tone": 0,
+   "urgent": 2
+  },
+  "ORCL": {
+   "count": 4,
+   "tone": -1,
+   "urgent": 0
+  },
+  "CRM": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "INTC": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MU": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 0
+  },
+  "PLTR": {
+   "count": 7,
+   "tone": 3,
+   "urgent": 0
+  },
+  "META": {
+   "count": 8,
+   "tone": 2,
+   "urgent": 0
+  },
+  "GOOGL": {
+   "count": 14,
+   "tone": 2,
+   "urgent": 1
+  },
+  "NFLX": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 1
+  },
+  "AMZN": {
+   "count": 23,
+   "tone": 0,
+   "urgent": 1
+  },
+  "TSLA": {
+   "count": 21,
+   "tone": -3,
+   "urgent": 6
+  },
+  "HD": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "NKE": {
+   "count": 9,
+   "tone": -5,
+   "urgent": 5
+  },
+  "MCD": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 3,
+   "tone": 1,
+   "urgent": 0
+  },
+  "COST": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "KO": {
+   "count": 6,
+   "tone": -1,
+   "urgent": 0
+  },
+  "JPM": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 1
+  },
+  "BAC": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "V": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 1
+  },
+  "UNH": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 2,
+   "tone": 1,
+   "urgent": 0
+  },
+  "PFE": {
+   "count": 2,
+   "tone": 1,
+   "urgent": 1
+  },
+  "JNJ": {
+   "count": 8,
+   "tone": 3,
+   "urgent": 2
+  },
+  "XOM": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "CVX": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 0
+  },
+  "CAT": {
+   "count": 1,
+   "tone": -1,
+   "urgent": 0
+  },
+  "BA": {
+   "count": 8,
+   "tone": -3,
+   "urgent": 0
+  }
+ },
+ "inputs": {
+  "news_since": "2026-12-08 21:00:00",
+  "headlines_considered": 308,
+  "windows": {
+   "open": {
+    "mean": -0.2576133839970041,
+    "unc": 0.4085628811488346,
+    "days": 11,
+    "n": 328
+   },
+   "midday": {
+    "mean": -0.33901512962962965,
+    "unc": 0.3810014756171314,
+    "days": 10,
+    "n": 123
+   },
+   "close": {
+    "mean": -0.07558200113378685,
+    "unc": 0.2333903164619945,
+    "days": 7,
+    "n": 58
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": -0.4272032217638594,
+    "unc": 0.6265991247915438,
+    "days": 6,
+    "n": 164
+   },
+   "midday": {
+    "mean": -0.41177433333333335,
+    "unc": 0.5407658424455646,
+    "days": 5,
+    "n": 56
+   },
+   "close": {
+    "mean": 0.010615277777777784,
+    "unc": 0.4884790003375139,
+    "days": 3,
+    "n": 27
+   }
+  },
+  "observations": 6110
+ }
+}

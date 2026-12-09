@@ -1,141 +1,131 @@
 {
- "date": "2026-12-08",
- "made_at": "2026-12-08 11:52:29",
+ "date": "2026-12-09",
+ "made_at": "2026-12-09 12:11:23",
  "window": "midday",
  "label": "Midday (10:35 CT)",
- "start": "2026-12-08 16:35:00",
- "end": "2026-12-08 18:35:00",
- "why": "urgent news for AMZN, LLY: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "start": "2026-12-09 16:35:00",
+ "end": "2026-12-09 18:35:00",
+ "why": "urgent news for NVDA, MSFT, AMZN, JNJ: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
  "rule": "starting rule",
  "focus": [
   {
-   "symbol": "AMZN",
-   "count": 18,
-   "tone": 1,
-   "urgent": 3,
-   "fresh": 2,
+   "symbol": "NVDA",
+   "count": 93,
+   "tone": 6,
+   "urgent": 14,
+   "fresh": 23,
    "headlines": [
-    "Update: Amazon.com, Microsoft Cloud Services Placed Under European Commission 'Big Tech' Rules",
-    "Amazon.com, Microsoft Cloud Services Placed Under European Commission \"Big Tech\" Rules",
-    "Anthropic Is Public Now. Here's the 1 Stock With a Big Stake in It Worth Buying Before 2027."
+    "Super Micro Stock Rises After Firm Says It Blocked Megaspeed",
+    "Stocks diverge, dollar edges up before Fed rate call",
+    "Nvidia Stock Slips as DOJ Expands $2.5 Billion Chip Diversion Case"
    ],
-   "reason": "18 headlines since the last close, tone +1, 3 urgent, 2 in the last 3 hours"
+   "reason": "93 headlines since the last close, tone +6, 14 urgent, 23 in the last 3 hours"
   },
   {
-   "symbol": "LLY",
-   "count": 9,
-   "tone": 7,
-   "urgent": 2,
+   "symbol": "MSFT",
+   "count": 30,
+   "tone": 3,
+   "urgent": 3,
    "fresh": 0,
    "headlines": [
-    "Eli Lilly Stock Barely Moves on $30 Billion Buyback After 33% Rally",
-    "Harbour BioMed Appoints Dr. Philip Just Larsen as Scientific Advisor for Obesity and Metabolic Diseases",
-    "Mounjaro tops India drug sales as market grows 10.5%"
+    "Schools and Businesses Buy Tech Through CDW\u2014Has It Run Too Far?",
+    "Anthropic CEO Welcomes New State AI Safety Bills, Sees Promising Safeguards But Reserves Position",
+    "Assofranchising with Audiencerate and Prezzo.it to Implement AI Data Software for Franchise Networks"
    ],
-   "reason": "9 headlines since the last close, tone +7, 2 urgent"
+   "reason": "30 headlines since the last close, tone +3, 3 urgent"
   },
   {
-   "symbol": "CRM",
-   "count": 7,
-   "tone": 1,
-   "urgent": 1,
-   "fresh": 2,
-   "headlines": [
-    "Appficiency Expands UK Presence with Renewable Energy and AI Focus",
-    "Your Local Property Taxes Run on Tyler Software\u2014Now at 51x Earnings",
-    "The Zacks Analyst Blog Highlights SpaceX, Salesforce, Eaton and Koil Energy"
-   ],
-   "reason": "7 headlines since the last close, tone +1, 1 urgent, 2 in the last 3 hours"
-  },
-  {
-   "symbol": "ORCL",
-   "count": 6,
+   "symbol": "AMZN",
+   "count": 23,
    "tone": 0,
    "urgent": 1,
-   "fresh": 0,
+   "fresh": 9,
    "headlines": [
-    "Jensen Huang\u2019s Nvidia Stake Has Lost $81 Billion Since October. He Hasn\u2019t Sold a Share on the Market Since March",
-    "Oracle Has Lost 62% Since Its June High. Bank of America Still Sees $240",
-    "Oracle Stock Is Down 55% in a Year, Pushing Its Dividend Yield to 2%"
+    "YieldMax\u00ae ETFs Announces Weekly Distributions for Group 2 ETFs",
+    "Meta Up 6%, Chipmakers Down 4%. AI Spending Slowing?",
+    "Is Oracle Stock Worth More Than Its Rivals?"
    ],
-   "reason": "6 headlines since the last close, tone +0, 1 urgent"
+   "reason": "23 headlines since the last close, tone +0, 1 urgent, 9 in the last 3 hours"
   },
   {
-   "symbol": "NFLX",
-   "count": 5,
+   "symbol": "GOOGL",
+   "count": 14,
    "tone": 2,
    "urgent": 1,
-   "fresh": 0,
+   "fresh": 1,
    "headlines": [
-    "The Best 3 Subscription Stocks to Buy and Hold Through 2030",
-    "3 Undervalued Stocks To Watch In December 2026",
-    "Netflix CEO Reaffirms TV-First Strategy Even As It Prepares For Narnia, Charlie Vs. The Chocolate Factory Theatrical Releases"
+    "Google releases Nano Banana 3 for enterprise creative workflows",
+    "Neo4j Showcases AI Momentum",
+    "Greg Abel Is Holding On to Warren Buffett's Coca-Cola Stake. New Investors Should Be Patient."
    ],
-   "reason": "5 headlines since the last close, tone +2, 1 urgent"
+   "reason": "14 headlines since the last close, tone +2, 1 urgent, 1 in the last 3 hours"
+  },
+  {
+   "symbol": "JNJ",
+   "count": 8,
+   "tone": 3,
+   "urgent": 2,
+   "fresh": 1,
+   "headlines": [
+    "Stock Market Today: Wall Street Steadies Before a Make-or-Break Wednesday for the Fed and Nvidia (NVDA)",
+    "Hedge Funds are Bullish on This Robotics and Automation Stock Heading into 2027",
+    "Johnson & Johnson Just Promised Double-Digit Growth. Is the Dividend King a Buy?"
+   ],
+   "reason": "8 headlines since the last close, tone +3, 2 urgent, 1 in the last 3 hours"
   }
  ],
  "avoid": [
   {
-   "symbol": "AAPL",
-   "count": 5,
+   "symbol": "ORCL",
+   "count": 4,
    "tone": -1,
    "headlines": [
-    "Why Did Bitcoin Fall Harder Than Ethereum on Quantum Fears? Tom Lee Explains",
-    "Silicon Labs launches Find Ecosystem solutions with certification for Apple Find My and planned support for Google's Find Hub"
-   ]
-  },
-  {
-   "symbol": "NVDA",
-   "count": 82,
-   "tone": -11,
-   "headlines": [
-    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
-    "Prediction: This Will Be Nvidia's Stock Price by Year-End 2027 (Hint: It Implies a Big Move)"
-   ]
-  },
-  {
-   "symbol": "AMD",
-   "count": 11,
-   "tone": -2,
-   "headlines": [
-    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
-    "Is AMD Stock Facing a China Problem Like Nvidia? Analysts Say No"
-   ]
-  },
-  {
-   "symbol": "AVGO",
-   "count": 9,
-   "tone": -1,
-   "headlines": [
-    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
-    "Broadcom Q4 Preview: Analysts Expect Nearly Double Sales And Profit \u2014 But Will The Stock Shake Off AI Industry Weakness?"
-   ]
-  },
-  {
-   "symbol": "META",
-   "count": 15,
-   "tone": -1,
-   "headlines": [
-    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
-    "RayNeo Completes Series C Funding, Surpasses One Million Smart Glasses Shipped Worldwide"
-   ]
-  },
-  {
-   "symbol": "GOOGL",
-   "count": 16,
-   "tone": -1,
-   "headlines": [
-    "Broadcom Q4 Preview: Analysts Expect Nearly Double Sales And Profit \u2014 But Will The Stock Shake Off AI Industry Weakness?",
-    "Why Did Bitcoin Fall Harder Than Ethereum on Quantum Fears? Tom Lee Explains"
+    "INTC Stock Slides Overnight: Intel Sees Nvidia Taking AI Server CPU Share \u2014 But Bets AI Agents Could Double Its Opportunity",
+    "RBC Just Cut Its Oracle Target From $165 to $100. Is the Bad News Priced In?"
    ]
   },
   {
    "symbol": "TSLA",
-   "count": 36,
-   "tone": -4,
+   "count": 21,
+   "tone": -3,
    "headlines": [
-    "Stock Market Today: Nvidia's (NVDA) Slide Deepens and Tesla (TSLA) Loses Its SpaceX (SPCX) Lifeline as Chips Drag the Nasdaq Lower",
-    "Cathie Wood Goes Bargain Hunting: 2 Growth Stocks Ark Bought Last Quarter"
+    "Stock Market Today: Wall Street Steadies Before a Make-or-Break Wednesday for the Fed and Nvidia (NVDA)",
+    "TSLA Stock Slips Overnight: Retail Debates A SpaceX Selloff As The Lockup On Tesla\u2019s Stake Ends This Month"
+   ]
+  },
+  {
+   "symbol": "NKE",
+   "count": 9,
+   "tone": -5,
+   "headlines": [
+    "Nike or H&R Block: Only One Gets My Dividend Dollars for the Next 10 Years",
+    "Did Topsports International's 63% Drop Catch You Out? What Investors Missed"
+   ]
+  },
+  {
+   "symbol": "KO",
+   "count": 6,
+   "tone": -1,
+   "headlines": [
+    "Greg Abel Is Holding On to Warren Buffett's Coca-Cola Stake. New Investors Should Be Patient.",
+    "A Banner Year For The Dogs Of The Dow"
+   ]
+  },
+  {
+   "symbol": "CAT",
+   "count": 1,
+   "tone": -1,
+   "headlines": [
+    "Warning for GE Vernova: Power Orders Could \u201cStart to Decline in 2027,\u201d per Julian Mitchell"
+   ]
+  },
+  {
+   "symbol": "BA",
+   "count": 8,
+   "tone": -3,
+   "headlines": [
+    "What Is Going On With Cheap Boeing Stock?",
+    "Boeing Prepares to Cut 2,500 Commercial Aircraft Jobs as 737 Production Challenges Continue"
    ]
   }
  ],
@@ -143,149 +133,149 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 5,
-   "tone": -1,
+   "count": 18,
+   "tone": 1,
    "urgent": 0
   },
   "MSFT": {
-   "count": 23,
-   "tone": 1,
-   "urgent": 0
+   "count": 30,
+   "tone": 3,
+   "urgent": 3
   },
   "NVDA": {
-   "count": 82,
-   "tone": -11,
-   "urgent": 7
+   "count": 93,
+   "tone": 6,
+   "urgent": 14
   },
   "AMD": {
-   "count": 11,
-   "tone": -2,
+   "count": 5,
+   "tone": 1,
    "urgent": 0
   },
   "AVGO": {
-   "count": 9,
-   "tone": -1,
-   "urgent": 1
+   "count": 8,
+   "tone": 0,
+   "urgent": 2
   },
   "ORCL": {
-   "count": 6,
+   "count": 4,
+   "tone": -1,
+   "urgent": 0
+  },
+  "CRM": {
+   "count": 3,
    "tone": 0,
    "urgent": 1
   },
-  "CRM": {
-   "count": 7,
-   "tone": 1,
-   "urgent": 1
-  },
   "INTC": {
-   "count": 2,
+   "count": 4,
    "tone": 0,
    "urgent": 0
   },
   "MU": {
-   "count": 20,
-   "tone": 0,
+   "count": 4,
+   "tone": 1,
    "urgent": 0
   },
   "PLTR": {
-   "count": 4,
-   "tone": 0,
+   "count": 7,
+   "tone": 3,
    "urgent": 0
   },
   "META": {
-   "count": 15,
-   "tone": -1,
-   "urgent": 2
+   "count": 8,
+   "tone": 2,
+   "urgent": 0
   },
   "GOOGL": {
-   "count": 16,
-   "tone": -1,
-   "urgent": 1
-  },
-  "NFLX": {
-   "count": 5,
+   "count": 14,
    "tone": 2,
    "urgent": 1
   },
+  "NFLX": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 1
+  },
   "AMZN": {
-   "count": 18,
-   "tone": 1,
-   "urgent": 3
+   "count": 23,
+   "tone": 0,
+   "urgent": 1
   },
   "TSLA": {
-   "count": 36,
-   "tone": -4,
-   "urgent": 10
+   "count": 21,
+   "tone": -3,
+   "urgent": 6
   },
   "HD": {
-   "count": 0,
+   "count": 2,
    "tone": 0,
    "urgent": 0
   },
   "NKE": {
-   "count": 2,
-   "tone": 0,
-   "urgent": 0
+   "count": 9,
+   "tone": -5,
+   "urgent": 5
   },
   "MCD": {
-   "count": 2,
-   "tone": 0,
+   "count": 4,
+   "tone": 1,
    "urgent": 0
   },
   "WMT": {
-   "count": 2,
-   "tone": 0,
-   "urgent": 1
+   "count": 3,
+   "tone": 1,
+   "urgent": 0
   },
   "COST": {
-   "count": 5,
+   "count": 1,
    "tone": 0,
-   "urgent": 2
+   "urgent": 0
   },
   "KO": {
-   "count": 2,
-   "tone": 0,
+   "count": 6,
+   "tone": -1,
    "urgent": 0
   },
   "JPM": {
-   "count": 4,
+   "count": 6,
    "tone": 0,
-   "urgent": 0
+   "urgent": 1
   },
   "BAC": {
    "count": 3,
-   "tone": 1,
-   "urgent": 1
+   "tone": 0,
+   "urgent": 0
   },
   "GS": {
-   "count": 0,
+   "count": 1,
    "tone": 0,
    "urgent": 0
   },
   "V": {
-   "count": 2,
+   "count": 1,
    "tone": 0,
-   "urgent": 0
+   "urgent": 1
   },
   "UNH": {
-   "count": 0,
+   "count": 1,
    "tone": 0,
    "urgent": 0
   },
   "LLY": {
-   "count": 9,
-   "tone": 7,
-   "urgent": 2
+   "count": 2,
+   "tone": 1,
+   "urgent": 0
   },
   "PFE": {
-   "count": 0,
-   "tone": 0,
-   "urgent": 0
+   "count": 2,
+   "tone": 1,
+   "urgent": 1
   },
   "JNJ": {
-   "count": 2,
-   "tone": 0,
-   "urgent": 0
+   "count": 8,
+   "tone": 3,
+   "urgent": 2
   },
   "XOM": {
    "count": 0,
@@ -293,64 +283,64 @@
    "urgent": 0
   },
   "CVX": {
-   "count": 0,
-   "tone": 0,
+   "count": 6,
+   "tone": 2,
    "urgent": 0
   },
   "CAT": {
-   "count": 2,
-   "tone": 1,
-   "urgent": 1
+   "count": 1,
+   "tone": -1,
+   "urgent": 0
   },
   "BA": {
-   "count": 5,
-   "tone": 0,
-   "urgent": 2
+   "count": 8,
+   "tone": -3,
+   "urgent": 0
   }
  },
  "inputs": {
-  "news_since": "2026-12-07 21:00:00",
-  "headlines_considered": 299,
+  "news_since": "2026-12-08 21:00:00",
+  "headlines_considered": 308,
   "windows": {
    "open": {
-    "mean": -0.21745741470439686,
-    "unc": 0.42411676581646585,
-    "days": 10,
-    "n": 302
+    "mean": -0.2576133839970041,
+    "unc": 0.4085628811488346,
+    "days": 11,
+    "n": 328
    },
    "midday": {
-    "mean": -0.3749429218106996,
-    "unc": 0.4021034503824951,
-    "days": 9,
-    "n": 103
+    "mean": -0.33901512962962965,
+    "unc": 0.3810014756171314,
+    "days": 10,
+    "n": 123
    },
    "close": {
-    "mean": -0.061124834656084655,
-    "unc": 0.2695829001115416,
-    "days": 6,
-    "n": 42
+    "mean": -0.07558200113378685,
+    "unc": 0.2333903164619945,
+    "days": 7,
+    "n": 58
    }
   },
   "news_windows": {
    "open": {
-    "mean": -0.37616866611663125,
-    "unc": 0.7355824440000054,
-    "days": 5,
-    "n": 139
+    "mean": -0.4272032217638594,
+    "unc": 0.6265991247915438,
+    "days": 6,
+    "n": 164
    },
    "midday": {
-    "mean": -0.5108016666666667,
-    "unc": 0.5358780026021938,
-    "days": 4,
-    "n": 36
+    "mean": -0.41177433333333335,
+    "unc": 0.5407658424455646,
+    "days": 5,
+    "n": 56
    },
    "close": {
-    "mean": 0.09708541666666667,
-    "unc": 0.6641177083333333,
-    "days": 2,
-    "n": 11
+    "mean": 0.010615277777777784,
+    "unc": 0.4884790003375139,
+    "days": 3,
+    "n": 27
    }
   },
-  "observations": 5530
+  "observations": 6110
  }
 }
