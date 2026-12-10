@@ -1,16 +1,16 @@
 {
  "date": "2026-12-10",
  "label": "Midday (10:35 CT)",
- "checks": 34,
+ "checks": 41,
  "stocks": {
   "AAPL": {
-   "checks": 34,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 34,
-    "below today's average price (VWAP)": 34,
-    "not near the top of today's range": 34,
-    "not rising in the last 30 minutes": 30
+    "not up on the day": 41,
+    "below today's average price (VWAP)": 41,
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 37
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
@@ -22,29 +22,28 @@
    }
   },
   "MSFT": {
-   "checks": 34,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 34,
-    "below today's average price (VWAP)": 34,
-    "not near the top of today's range": 34,
-    "not rising in the last 30 minutes": 34
+    "not up on the day": 41,
+    "below today's average price (VWAP)": 41,
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 39
    },
    "closest": {
-    "time": "2026-12-10 16:35:21",
+    "time": "2026-12-10 18:29:00",
     "missed": [
      "not up on the day",
      "below today's average price (VWAP)",
-     "not near the top of today's range",
-     "not rising in the last 30 minutes"
+     "not near the top of today's range"
     ]
    }
   },
   "AVGO": {
-   "checks": 34,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 34
+    "moving too much today (Volatile)": 41
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
@@ -54,10 +53,10 @@
    }
   },
   "MU": {
-   "checks": 34,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 34
+    "moving too much today (Volatile)": 41
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
@@ -67,13 +66,13 @@
    }
   },
   "GOOGL": {
-   "checks": 34,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 34,
-    "below today's average price (VWAP)": 34,
-    "not near the top of today's range": 34,
-    "not rising in the last 30 minutes": 32
+    "not up on the day": 41,
+    "below today's average price (VWAP)": 41,
+    "not near the top of today's range": 41,
+    "not rising in the last 30 minutes": 39
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
