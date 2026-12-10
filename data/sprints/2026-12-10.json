@@ -1,16 +1,16 @@
 {
  "date": "2026-12-10",
  "label": "Midday (10:35 CT)",
- "checks": 23,
+ "checks": 34,
  "stocks": {
   "AAPL": {
-   "checks": 23,
+   "checks": 34,
    "bought": false,
    "reasons": {
-    "not up on the day": 23,
-    "below today's average price (VWAP)": 23,
-    "not near the top of today's range": 23,
-    "not rising in the last 30 minutes": 20
+    "not up on the day": 34,
+    "below today's average price (VWAP)": 34,
+    "not near the top of today's range": 34,
+    "not rising in the last 30 minutes": 30
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
@@ -22,13 +22,13 @@
    }
   },
   "MSFT": {
-   "checks": 23,
+   "checks": 34,
    "bought": false,
    "reasons": {
-    "not up on the day": 23,
-    "below today's average price (VWAP)": 23,
-    "not near the top of today's range": 23,
-    "not rising in the last 30 minutes": 23
+    "not up on the day": 34,
+    "below today's average price (VWAP)": 34,
+    "not near the top of today's range": 34,
+    "not rising in the last 30 minutes": 34
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
@@ -41,10 +41,10 @@
    }
   },
   "AVGO": {
-   "checks": 23,
+   "checks": 34,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 23
+    "moving too much today (Volatile)": 34
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
@@ -54,10 +54,10 @@
    }
   },
   "MU": {
-   "checks": 23,
+   "checks": 34,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 23
+    "moving too much today (Volatile)": 34
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
@@ -67,13 +67,13 @@
    }
   },
   "GOOGL": {
-   "checks": 23,
+   "checks": 34,
    "bought": false,
    "reasons": {
-    "not up on the day": 23,
-    "below today's average price (VWAP)": 23,
-    "not near the top of today's range": 23,
-    "not rising in the last 30 minutes": 22
+    "not up on the day": 34,
+    "below today's average price (VWAP)": 34,
+    "not near the top of today's range": 34,
+    "not rising in the last 30 minutes": 32
    },
    "closest": {
     "time": "2026-12-10 16:35:21",
