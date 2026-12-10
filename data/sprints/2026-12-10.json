@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-10",
+ "label": "Midday (10:35 CT)",
+ "checks": 12,
+ "stocks": {
+  "AAPL": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 12,
+    "below today's average price (VWAP)": 12,
+    "not near the top of today's range": 12,
+    "not rising in the last 30 minutes": 11
+   },
+   "closest": {
+    "time": "2026-12-10 16:35:21",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "MSFT": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 12,
+    "below today's average price (VWAP)": 12,
+    "not near the top of today's range": 12,
+    "not rising in the last 30 minutes": 12
+   },
+   "closest": {
+    "time": "2026-12-10 16:35:21",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes"
+    ]
+   }
+  },
+  "AVGO": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 12
+   },
+   "closest": {
+    "time": "2026-12-10 16:35:21",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "MU": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 12
+   },
+   "closest": {
+    "time": "2026-12-10 16:35:21",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "GOOGL": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 12,
+    "below today's average price (VWAP)": 12,
+    "not near the top of today's range": 12,
+    "not rising in the last 30 minutes": 11
+   },
+   "closest": {
+    "time": "2026-12-10 16:35:21",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  }
+ }
+}
