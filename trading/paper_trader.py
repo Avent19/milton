@@ -63,11 +63,11 @@ class Run:
         return int((self.trades["status"] == "closed").sum())
 
     def last_price(self, sym, at=None):
-        """(price, age in seconds) of the newest bar that had started by `at` (default: now). The age is measured
-        from the bar's START (cautious; never a time in the future)."""
+        """(price, age in seconds) of the newest bar that had started BEFORE `at` (default: now), the same rule as the
+        scanner: a bar opening exactly at `at` is not used. The age is measured from the bar's START (cautious)."""
         at = at or self.now
         b = self.md["bars"].get(sym)
-        b = b[b.index <= at] if b is not None else None
+        b = b[b.index < at] if b is not None else None
         if b is None or not len(b):
             return None, None
         return float(b["close"].iloc[-1]), (self.now - b.index[-1]).total_seconds()

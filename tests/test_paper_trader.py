@@ -345,3 +345,18 @@ class GeminiReview(TraderTest):
         t = self.trades().iloc[0]
         cost = 1 + (settings.DEFAULTS["half_spread_pct"] + settings.DEFAULTS["slippage_pct"]) / 100
         self.assertAlmostEqual(t["entry_fill"], t["quote"] * cost, places=6)
+
+
+class BarBoundary(unittest.TestCase):
+    """Outside review (Dec 11): a check that lands exactly on a minute mark must not read the bar that opens at that
+    same instant (the scanner never does: idx < now). last_price() follows the same rule."""
+    def test_a_bar_opening_exactly_now_is_not_used(self):
+        day = date(2026, 11, 25)
+        bars = minute_bars(day, [100.0, 101.0, 150.0])                  # 9:30, 9:31, 9:32
+        r = paper_trader.Run(None, dict(settings.DEFAULTS), None, None, {})
+        r.md = {"bars": {"X": bars}}
+        at_932 = datetime(2026, 11, 25, 9, 32, tzinfo=ET).astimezone(timezone.utc)
+        r.now = at_932
+        self.assertEqual(r.last_price("X")[0], 101.0)                    # not 150.0: that bar opens at 9:32:00
+        r.now = at_932 + timedelta(seconds=20)
+        self.assertEqual(r.last_price("X")[0], 150.0)                    # 20 s later the 9:32 bar has started

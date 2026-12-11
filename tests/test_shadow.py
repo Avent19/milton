@@ -93,6 +93,14 @@ class Replay(unittest.TestCase):
         self.assertGreater(e.symbol.nunique(), 1)                               # really random, not a copy of A
         self.assertEqual(len(daily[daily.shadow == "E"]), CFG["shadow_random_seeds"])
 
+    def test_e_never_buys_what_milton_may_not_touch(self):
+        md = market()
+        md["daily"]["CCC"] = daily_bars(DAY, 47.0, volume=800000.0)      # CCC up ~6% on the day: VOLATILE all day
+        md["daily"]["BBB"] = daily_bars(DAY, 50.0, volume=10.0)          # BBB barely trades: AVOID
+        t, _ = self.run_day(md=md)
+        self.assertGreater(len(t[t.shadow == "E"]), 0)
+        self.assertFalse({"CCC", "BBB"} & set(t[t.shadow == "E"].symbol))
+
     def test_e_is_repeatable(self):
         t1, _ = self.run_day()
         Path("data/shadows/trades.csv").unlink()
