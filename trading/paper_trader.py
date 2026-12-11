@@ -13,7 +13,9 @@ import pandas as pd
 
 from core.io import write_csv
 from datafeeds import market_data
-from trading import analyst, brain, charts, clock, execution, ledger, quotes, risk, rules, scanner, settings, sprint, whynot
+from analyst import fact_sheet
+from strategy import decision_weigher as weigher
+from trading import brain, charts, clock, execution, ledger, quotes, risk, scanner, settings, sprint, whynot
 
 DATA = Path("data")
 TRADE_COLS = ["id", "symbol", "sector", "status", "mode", "plan_key", "plan", "tp", "sl", "limit_min", "why_plan",
@@ -134,7 +136,7 @@ class Run:
             self.save()
             return {"status": "no_data", "mode": brain.mode(self.closed_count(), cfg), "bought": []}
 
-        rows = analyst.fact_sheets(self.md, now, cfg, self.universe, news=self.news)   # the analyst's fact sheets
+        rows = fact_sheet.build(self.md, now, cfg, self.universe, news=self.news)   # the analyst's fact sheets
         write_csv(scanner.watchlist_frame(rows, now), DATA / "watchlist.csv")
         obs = self.load_obs()
         stats = brain.factor_stats(obs, cfg)
@@ -251,7 +253,7 @@ class Run:
     def buy(self, rows, stats, plan_summary, mode):
         cfg = self.cfg
         held = set(self.open_trades()["symbol"])
-        cands = rules.candidates(rows, rules.MILTON, held, self.focus, stats, cfg)   # Milton's rule weighs the sheets
+        cands = weigher.candidates(rows, weigher.MILTON, held, self.focus, stats, cfg)   # the weigher decides from the sheets
         for r in cands:
             if len(self.bought) >= int(cfg["max_new_buys_per_run"]):
                 break
@@ -293,7 +295,7 @@ class Run:
                                       f"(yfinance ${f['price']:,.2f}, {src2} ${p2:,.2f}). No trade on conflicting data.", sym)
                     self.block(sym, "the two prices disagree")
                     continue
-            p, why = brain.choose_plan(len(self.trades), self.closed_count(), plan_summary, cfg)
+            p, why = weigher.exit_rules(len(self.trades), self.closed_count(), plan_summary, cfg)
             # Cautious: pay the WORSE (higher) of the two confirmed prices, never the friendlier one.
             b = execution.sim_buy(size, max(f["price"], p2) if p2 else f["price"], cfg)
             tid = int(pd.to_numeric(self.trades["id"]).max()) + 1 if len(self.trades) else 1

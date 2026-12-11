@@ -27,7 +27,9 @@ import numpy as np
 import pandas as pd
 
 from core.io import write_csv
-from trading import analyst, brain, clock, execution, risk, rules, sprint
+from analyst import fact_sheet
+from strategy import decision_weigher as rules
+from trading import brain, clock, execution, risk, sprint
 
 VERSION = 1
 DATA = Path("data")
@@ -178,7 +180,7 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None):
     rngs = {seed: np.random.default_rng([VERSION, day.toordinal(), seed]) for seed in range(seeds)}
 
     for t in sorted(times):
-        sheets = analyst.fact_sheets(md, t, cfg, universe, news=news)      # one set of facts shared by every shadow
+        sheets = fact_sheet.build(md, t, cfg, universe, news=news)      # one set of facts shared by every shadow
         a_buys = []
         for (key, seed), acc in accounts.items():
             b = bounds[key]
@@ -201,7 +203,7 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None):
                 size = acc.size(r["symbol"], r["sector"])
                 if not size:
                     continue
-                p, _ = brain.choose_plan(acc.opened, acc.closed, plans, cfg)
+                p, _ = rules.exit_rules(acc.opened, acc.closed, plans, cfg)
                 acc.buy(r, p, t, size)
                 got += 1
                 if key == "A":
