@@ -13,7 +13,9 @@ import pandas as pd
 
 from core.io import write_csv
 from datafeeds import market_data
-from trading import analyst, brain, charts, clock, execution, ledger, quotes, risk, rules, scanner, settings, sprint, whynot
+from analyst import fact_sheet
+from strategy import decision_weigher as weigher
+from trading import brain, charts, clock, execution, ledger, quotes, risk, scanner, settings, sprint, whynot
 
 DATA = Path("data")
 TRADE_COLS = ["id", "symbol", "sector", "status", "mode", "plan_key", "plan", "tp", "sl", "limit_min", "why_plan",
@@ -47,6 +49,7 @@ class Run:
         self.journal_rows = []
         self.bought = []
         self.blocks = {}                 # symbol -> what stopped the buy at buying time (for "why no trade")
+        self.confirms = {}               # symbol -> second-price check result this run (saved for the shadow replay)
 
     # ---------- small helpers ----------
     def say(self, kind, text, symbol="", extra="", sub=""):
@@ -134,7 +137,7 @@ class Run:
             self.save()
             return {"status": "no_data", "mode": brain.mode(self.closed_count(), cfg), "bought": []}
 
-        rows = analyst.fact_sheets(self.md, now, cfg, self.universe, news=self.news)   # the analyst's fact sheets
+        rows = fact_sheet.build(self.md, now, cfg, self.universe, news=self.news)   # the analyst's fact sheets
         write_csv(scanner.watchlist_frame(rows, now), DATA / "watchlist.csv")
         obs = self.load_obs()
         stats = brain.factor_stats(obs, cfg)
@@ -149,6 +152,7 @@ class Run:
             self.buy(rows, stats, brain.plan_stats(obs, cfg), mode)
         if self.window is not None:
             self.explain(rows, halted, why, buy_ok, buy_why)
+            record_sheets(now, rows, self.confirms, self.flatten)
         if self.observe:                                     # sprints skip this: the after-close review observes
             if buy_ok:
                 obs = pd.concat([obs, pd.DataFrame(brain.observe(rows, now, cfg))], ignore_index=True)
@@ -251,7 +255,7 @@ class Run:
     def buy(self, rows, stats, plan_summary, mode):
         cfg = self.cfg
         held = set(self.open_trades()["symbol"])
-        cands = rules.candidates(rows, rules.MILTON, held, self.focus, stats, cfg)   # Milton's rule weighs the sheets
+        cands = weigher.candidates(rows, weigher.MILTON, held, self.focus, stats, cfg)   # the weigher decides from the sheets
         for r in cands:
             if len(self.bought) >= int(cfg["max_new_buys_per_run"]):
                 break
@@ -278,22 +282,25 @@ class Run:
                 try:
                     src2, p2, age2 = self.confirm(sym, f["price"])
                 except Exception as e:
+                    self.confirms[sym] = {"ok": False, "why": "second price not confirmed"}
                     self.say("alert", f"Skipped {sym}: could not confirm the price with a second source ({str(e)[:100]}).", sym)
                     self.block(sym, "second price not confirmed")
                     continue
                 if age2 is None or age2 > cfg["max_quote_age_s"]:
+                    self.confirms[sym] = {"ok": False, "why": "second price too old"}
                     old = "has no timestamp" if age2 is None else f"was {age2:.0f} s old"
                     self.say("alert", f"Skipped {sym}: the second price ({src2}) {old}, too old to confirm. "
                                       "No trade on an unconfirmed price.", sym)
                     self.block(sym, "second price too old")
                     continue
                 gap = quotes.gap_pct(f["price"], p2)
+                self.confirms[sym] = {"ok": gap <= cfg["max_price_gap_pct"], "p2": p2, "why": "the two prices disagree"}
                 if gap > cfg["max_price_gap_pct"]:
                     self.say("alert", f"Skipped {sym}: the price sources disagree by {gap:.2f}% "
                                       f"(yfinance ${f['price']:,.2f}, {src2} ${p2:,.2f}). No trade on conflicting data.", sym)
                     self.block(sym, "the two prices disagree")
                     continue
-            p, why = brain.choose_plan(len(self.trades), self.closed_count(), plan_summary, cfg)
+            p, why = weigher.exit_rules(len(self.trades), self.closed_count(), plan_summary, cfg)
             # Cautious: pay the WORSE (higher) of the two confirmed prices, never the friendlier one.
             b = execution.sim_buy(size, max(f["price"], p2) if p2 else f["price"], cfg)
             tid = int(pd.to_numeric(self.trades["id"]).max()) + 1 if len(self.trades) else 1
@@ -340,6 +347,22 @@ class Run:
         if self.journal_rows:
             old = _read(DATA / "journal.csv", JOURNAL_COLS)
             write_csv(pd.concat([old, pd.DataFrame(self.journal_rows)], ignore_index=True)[JOURNAL_COLS], DATA / "journal.csv")
+
+
+def record_sheets(now, sheets, confirms, flatten):
+    """Sprint only: save the fact sheets this check used (and the second-price results), so the evening shadow replay
+    decides on EXACTLY what live Milton saw. One gzip line per check: data/sprints/sheets/YYYY-MM-DD.jsonl.gz.
+    A problem here is printed and never stops trading."""
+    import gzip
+    try:
+        path = DATA / "sprints" / "sheets" / f"{clock.market_date(now)}.jsonl.gz"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        line = {"t": now.isoformat(), "flatten": bool(flatten), "confirms": confirms,
+                "sheets": [s.to_dict() for s in sheets]}
+        with gzip.open(path, "at", encoding="utf-8") as fh:
+            fh.write(json.dumps(line, default=str) + "\n")
+    except Exception as e:
+        print(f"fact sheets not saved: {type(e).__name__}: {e}")
 
 
 def run(now, fetch=None, confirm=None, universe=None, cfg=None, window=None, flatten=False, observe=True, news=None,

@@ -1,0 +1,39 @@
+name: Shadow dry run
+
+# Replays the last few real market days (Yahoo keeps ~5 days of 1-minute bars) through all six shadows in a COPY of
+# data/, checks every pretend account is isolated, and builds the website from the copy. Runs only when you click
+# "Run workflow"; needs no secrets; cannot change the repository (read-only). ~3-5 minutes (free: the repo is public).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shadow-dryrun
+  cancel-in-progress: true
+
+jobs:
+  dryrun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-cloud.txt
+
+      - name: Install packages
+        run: pip install -r requirements-cloud.txt
+
+      - name: Shadow tests first
+        run: python -m unittest tests.test_shadow tests.test_shadow_dryrun tests.test_analyst
+
+      - name: Replay recent real days
+        run: python shadow_dryrun.py
+
+      - name: Show the report on this page
+        if: always()
+        run: if [ -f shadow_dryrun_report.md ]; then cat shadow_dryrun_report.md >> "$GITHUB_STEP_SUMMARY"; fi

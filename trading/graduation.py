@@ -47,9 +47,12 @@ def compare(x, base, cfg):
             "better": mean is not None and margin is not None and mean - margin > 0}
 
 
-def status(daily, trades, cfg):
-    """{shadow: {"status", "text", "days", "closed", "vs_a", "vs_e", "pnl"}} for every shadow on file."""
+def status(daily, trades, cfg, spy=None):
+    """{shadow: {"status", "text", "days", "closed", "vs_a", "vs_e", "vs_spy", "pnl"}} for every shadow on file.
+    Status: "too early" (shown as "Too early to tell") until 30 days AND 25 closed trades, for A too."""
     per = _daily(daily) if daily is not None and len(daily) else {}
+    spy_s = (pd.to_numeric(spy["pnl_usd"], errors="coerce").groupby(spy["date"].astype(str)).sum()
+             if spy is not None and len(spy) else None)
     a, e = per.get("A"), per.get("E")
     need_d, need_t = int(cfg["graduation_min_days"]), int(cfg["graduation_min_trades"])
     out = {}
@@ -59,17 +62,19 @@ def status(daily, trades, cfg):
         if key == "E":
             closed = round(closed / max(1, daily[daily["shadow"] == "E"]["seed"].nunique()))
         vs_a, vs_e = compare(series, a, cfg), compare(series, e, cfg)
-        row = {"days": days, "closed": closed, "vs_a": vs_a, "vs_e": vs_e, "pnl": float(series.sum())}
-        if key == "A":
-            row.update(status="control", text="The control. " + (
-                "Better than random entries so far (more than 2 standard errors)." if vs_e["better"] else
-                "Not yet shown to be better than random entries."))
-        elif key in ("E", "F"):
+        row = {"days": days, "closed": closed, "vs_a": vs_a, "vs_e": vs_e, "vs_spy": compare(series, spy_s, cfg),
+               "pnl": float(series.sum()), "need_days": need_d, "need_trades": need_t}
+        early = days < need_d or closed < need_t
+        miss = ([f"day {days} of {need_d}"] if days < need_d else []) + \
+               ([f"{closed} of {need_t} closed trades"] if closed < need_t else [])
+        if key in ("E", "F"):
             row.update(status="baseline", text="A baseline to beat, never a candidate.")
-        elif days < need_d or closed < need_t:
-            miss = ([f"day {days} of {need_d}"] if days < need_d else []) + \
-                   ([f"{closed} of {need_t} closed trades"] if closed < need_t else [])
-            row.update(status="too early", text="Too early: " + "; ".join(miss) + ".")
+        elif early:
+            row.update(status="too early", text="Too early to tell: " + "; ".join(miss) + ".")
+        elif key == "A":
+            row.update(status="control", text="The control. " + (
+                "Better than random entries (more than 2 standard errors)." if vs_e["better"] else
+                "Not shown to be better than random entries."))
         elif vs_a["better"] and vs_e["better"]:
             row.update(status="ready", text="Beat Milton and random entries by more than 2 standard errors. "
                                             "Ready to graduate: needs your approval.")

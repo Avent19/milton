@@ -27,9 +27,11 @@ import numpy as np
 import pandas as pd
 
 from core.io import write_csv
-from trading import analyst, brain, clock, execution, risk, rules, sprint
+from analyst import fact_sheet
+from strategy import decision_weigher as rules
+from trading import brain, clock, execution, risk, sprint
 
-VERSION = 1
+VERSION = 2            # 2 (Dec 11): decisions from live Milton's saved fact sheets when they exist
 DATA = Path("data")
 DIR = DATA / "shadows"
 SHADOWS = {
@@ -46,9 +48,10 @@ SHADOWS = {
     "F": {"name": "Cash", "rule": None, "window": None, "focus": False,
           "about": "Does nothing. Anything that cannot beat cash after costs is worse than not trading."},
 }
-TRADE_COLS = ["version", "date", "shadow", "seed", "symbol", "sector", "plan_key", "entry_time", "entry_fill", "qty",
-              "stake", "exit_time", "exit_fill", "proceeds", "pnl_usd", "return_pct", "reason", "window"]
-DAILY_COLS = ["version", "date", "shadow", "seed", "window", "trades_opened", "trades_closed", "pnl_usd"]
+TRADE_COLS = ["version", "date", "shadow", "seed", "symbol", "sector", "plan_key", "entry_time", "entry_quote",
+              "entry_fill", "qty", "stake", "exit_time", "exit_level", "exit_fill", "proceeds", "pnl_usd", "return_pct", "reason", "window"]
+SPY_COLS = ["version", "date", "window", "basis", "entry_time", "exit_time", "pnl_usd"]
+DAILY_COLS = ["version", "date", "shadow", "seed", "window", "basis", "trades_opened", "trades_closed", "pnl_usd"]
 
 
 def _read(path, cols):
@@ -63,9 +66,10 @@ def _read(path, cols):
 
 
 def read():
-    """(trades, daily) of the current VERSION only."""
-    t, d = _read(DIR / "trades.csv", TRADE_COLS), _read(DIR / "daily.csv", DAILY_COLS)
-    return t[pd.to_numeric(t["version"]) == VERSION], d[pd.to_numeric(d["version"]) == VERSION]
+    """(trades, daily, spy) of the current VERSION only."""
+    t, d, s = _read(DIR / "trades.csv", TRADE_COLS), _read(DIR / "daily.csv", DAILY_COLS), _read(DIR / "spy.csv", SPY_COLS)
+    v = lambda df: df[pd.to_numeric(df["version"]) == VERSION]
+    return v(t), v(d), v(s)
 
 
 class Account:
@@ -86,12 +90,12 @@ class Account:
                                     float(self.cfg["sizing_capital"]), self.cfg)
         return size if size >= float(self.cfg["min_trade_usd"]) else 0.0
 
-    def buy(self, sheet, plan, t, size):
-        b = execution.sim_buy(size, sheet["facts"]["price"], self.cfg)
+    def buy(self, sheet, plan, t, size, quote):
+        b = execution.sim_buy(size, quote, self.cfg)
         self.cash -= size
         self.opened += 1
         self.open.append({"symbol": sheet["symbol"], "sector": sheet["sector"], "plan": plan, "entry_time": t,
-                          "entry_fill": b["fill_price"], "qty": b["shares"], "stake": size})
+                          "entry_quote": quote, "entry_fill": b["fill_price"], "qty": b["shares"], "stake": size})
 
     def sell(self, p, level, when, reason):
         s = execution.sim_sell(p["qty"], level, self.cfg)
@@ -100,9 +104,9 @@ class Account:
         self.open.remove(p)
         self.done.append({"version": VERSION, "shadow": self.key, "seed": self.seed, "symbol": p["symbol"],
                           "sector": p["sector"], "plan_key": p["plan"]["key"], "entry_time": clock.utc_text(p["entry_time"]),
-                          "entry_fill": round(p["entry_fill"], 6), "qty": round(p["qty"], 8), "stake": p["stake"],
+                          "entry_quote": p["entry_quote"], "entry_fill": p["entry_fill"], "qty": round(p["qty"], 8), "stake": p["stake"],
                           "exit_time": clock.utc_text(pd.Timestamp(when).to_pydatetime()),
-                          "exit_fill": round(s["fill_price"], 6), "proceeds": round(s["proceeds"], 6),
+                          "exit_level": level, "exit_fill": s["fill_price"], "proceeds": round(s["proceeds"], 6),
                           "pnl_usd": round(s["proceeds"] - p["stake"], 6),
                           "return_pct": round((s["proceeds"] / p["stake"] - 1) * 100, 4), "reason": reason})
 
@@ -115,7 +119,9 @@ def _last(bars, t):
     return float(b["close"].iloc[-1]) if len(b) else None
 
 
-def _exits(acc, md, t, deadline, flatten):
+def _exits(acc, md, t, deadline, flatten, prices=None):
+    """Stops and targets from the finished 1-minute bars; time limits and the end of the sprint sell at the price on
+    this check's fact sheet (what live Milton would have used), or the newest bar if there is no sheet price."""
     for p in list(acc.open):
         bars = md["bars"].get(p["symbol"])
         ex = brain.simulate_exit(bars, p["entry_time"], p["entry_fill"], p["plan"], deadline, t, resting_only=True)
@@ -126,7 +132,8 @@ def _exits(acc, md, t, deadline, flatten):
         reason = ("time limit" if lim is not None and t >= p["entry_time"] + timedelta(minutes=lim)
                   else "end of the sprint" if flatten else None)
         if reason:
-            price = _last(bars, t)
+            price = (prices or {}).get(p["symbol"])
+            price = price if price is not None else _last(bars, t)
             acc.sell(p, price if price is not None else p["entry_fill"], t, reason)
 
 
@@ -141,51 +148,112 @@ def _obs_before(day):
     return obs[obs["date"].astype(str) < str(day)] if len(obs) and "date" in obs else obs   # no peeking at later days
 
 
-def _counts(trades, key, seed):
+def _counts(trades, key, seed, offset):
     n = int(((trades["shadow"] == key) & (pd.to_numeric(trades["seed"]) == seed)).sum()) if len(trades) else 0
-    return n, n                                 # every shadow trade is closed the same day
+    return n + offset, n + offset              # every shadow trade is closed the same day
 
 
-def replay(day, md, cfg, plan, universe=None, obs=None, history=None):
-    """All shadows for one market day. Returns (trade rows, daily rows). Pure: reads and writes no files."""
+def live_offset(first_day):
+    """Live Milton's trade count before the first shadow day. Every shadow starts its practice/learning count there,
+    so A rotates through the exit plans exactly like live Milton (and everyone starts equal)."""
+    try:
+        t = pd.read_csv(DATA / "milton_trades.csv")
+        return int((pd.to_datetime(t["opened_at"]).dt.tz_localize("UTC").dt.tz_convert(clock.ET).dt.date.astype(str)
+                    < str(first_day)).sum())
+    except (OSError, ValueError, KeyError, pd.errors.EmptyDataError):
+        return 0
+
+
+def load_record(day):
+    """The fact sheets live Milton saved during that day's sprint: [(time, flatten, sheets, confirms)], or []."""
+    import gzip
+    path = DATA / "sprints" / "sheets" / f"{day}.jsonl.gz"
+    out = []
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    r = json.loads(line)
+                    out.append((datetime.fromisoformat(r["t"]), bool(r["flatten"]),
+                                [fact_sheet.FactSheet.from_dict(x) for x in r["sheets"]], r.get("confirms") or {}))
+    except (OSError, ValueError, EOFError):
+        return []
+    return sorted(out, key=lambda x: x[0])
+
+
+def _buy_price(sheet, confirms):
+    """(price, ok). Live Milton pays the WORSE of the two prices; a failed live price check blocks every shadow
+    (it is a data problem at that moment, not a strategy choice). Stocks live Milton did not check: the sheet price."""
+    c = confirms.get(sheet.symbol)
+    if c is None:
+        return sheet.facts["price"], True
+    if not c.get("ok"):
+        return None, False
+    return max(sheet.facts["price"], c["p2"]), True
+
+
+def replay(day, md, cfg, plan, universe=None, obs=None, history=None, record=None, offset=0):
+    """All shadows for one market day. Returns (trade rows, daily rows, spy row). Pure: reads and writes no files.
+    `record` = live Milton's saved fact sheets (load_record). Shadows trading the PLANNED window decide on those, at
+    the same moments as live Milton; a shadow in another window (C on a non-Open day) uses the evening bars."""
     s = clock.session(datetime(day.year, day.month, day.day, 12, 0, tzinfo=clock.ET))
     if s is None:
-        return [], []
+        return [], [], None
     deadline = clock.deadline(s[0], cfg)
     news = plan.get("news") if plan.get("news_ok") else None
     focus = [f["symbol"] if isinstance(f, dict) else f for f in plan.get("focus") or []] or None
     stats, plans = brain.factor_stats(obs, cfg), brain.plan_stats(obs, cfg)
     history = history if history is not None else pd.DataFrame(columns=TRADE_COLS)
     seeds = int(cfg["shadow_random_seeds"])
+    planned = plan.get("window") or sprint.DEFAULT
 
     accounts, windows = {}, {}
     for key, sh in SHADOWS.items():
-        w = sh["window"] or plan.get("window") or sprint.DEFAULT
+        w = sh["window"] or planned
         windows[key] = w
         for seed in (range(seeds) if key == "E" else [-1]):
-            accounts[(key, seed)] = Account(key, seed, cfg, w, *_counts(history, key, seed))
+            accounts[(key, seed)] = Account(key, seed, cfg, w, *_counts(history, key, seed, offset))
     bounds = {k: sprint.bounds(w, day, cfg) for k, w in windows.items()}
+    live = {t: (fl, sh, cf) for t, fl, sh, cf in (record or [])}
+    basis = {k: "live record" if live and windows[k] == planned else "evening bars" for k in SHADOWS}
 
     step = timedelta(minutes=float(cfg["check_every_min"]))
-    times = set()
-    for b in bounds.values():
-        if b:
+    checks = {}                                                 # time -> {shadow: flatten}
+    for k, b in bounds.items():
+        if not b:
+            continue
+        if basis[k] == "live record":
+            for t, (fl, _, _) in live.items():
+                checks.setdefault(t, {})[k] = fl
+        else:
             t = b[0]
             while t < b[1]:
-                times.add(t)
+                checks.setdefault(t, {})[k] = False
                 t += step
-            times.add(b[1])
+            checks.setdefault(b[1], {})[k] = True
     rngs = {seed: np.random.default_rng([VERSION, day.toordinal(), seed]) for seed in range(seeds)}
+    spy_in = spy_out = None
 
-    for t in sorted(times):
-        sheets = analyst.fact_sheets(md, t, cfg, universe, news=news)      # one set of facts shared by every shadow
+    for t in sorted(checks):
+        built = None
         a_buys = []
-        for (key, seed), acc in accounts.items():
-            b = bounds[key]
-            if key == "F" or key == "E" or not b or not (b[0] <= t <= b[1]):
+        for key in SHADOWS:
+            if key not in checks[t] or key in ("E", "F"):
                 continue
-            flatten = t >= b[1]
-            _exits(acc, md, t, deadline, flatten)
+            acc, b, flatten = accounts[(key, -1)], bounds[key], checks[t][key]
+            if basis[key] == "live record":
+                sheets, confirms = live[t][1], live[t][2]
+            else:
+                built = built or fact_sheet.build(md, t, cfg, universe, news=news)
+                sheets, confirms = built, {}
+            prices = {x.symbol: x.facts["price"] for x in sheets}
+            _exits(acc, md, t, deadline, flatten, prices)
+            if key == "A":
+                spy = next((x.spy_price for x in sheets if x.spy_price), None)
+                if spy and spy_in is None and _can_buy(t, b[0], b[1], deadline, s[0], cfg, flatten):
+                    spy_in = (t, spy)
+                if spy and flatten:
+                    spy_out = (t, spy)
             if not _can_buy(t, b[0], b[1], deadline, s[0], cfg, flatten):
                 continue
             mode = brain.mode(acc.closed, cfg)
@@ -194,34 +262,43 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None):
                                       stats, cfg):
                 if got >= int(cfg["max_new_buys_per_run"]):
                     break
-                if SHADOWS[key]["rule"] is rules.MILTON and brain.veto(r["flags"], stats, mode, cfg):
+                if SHADOWS[key]["rule"] is rules.MILTON and brain.veto(r.flags, stats, mode, cfg):
                     continue                                   # Milton skips what he has learned hurts
-                if r["facts"]["quote_age_s"] > cfg["max_quote_age_s"]:
+                if r.facts["quote_age_s"] > cfg["max_quote_age_s"]:
                     continue
-                size = acc.size(r["symbol"], r["sector"])
+                size = acc.size(r.symbol, r.sector)
                 if not size:
                     continue
-                p, _ = brain.choose_plan(acc.opened, acc.closed, plans, cfg)
-                acc.buy(r, p, t, size)
+                price, ok = _buy_price(r, confirms)
+                if not ok:
+                    continue
+                p, _ = rules.exit_rules(acc.opened, acc.closed, plans, cfg)
+                acc.buy(r, p, t, size, price)
                 got += 1
                 if key == "A":
                     a_buys.append(p)
-        b = bounds["E"]
-        if b and b[0] <= t <= b[1]:
-            flatten = t >= b[1]
-            pool = [r for r in sheets if r["bucket"] != "AVOID" and r["facts"]["quote_age_s"] <= cfg["max_quote_age_s"]
-                    and (not focus or r["symbol"] in focus)]
+        if "E" in checks[t]:
+            flatten = checks[t]["E"]
+            if basis["E"] == "live record":
+                sheets, confirms = live[t][1], live[t][2]
+            else:
+                built = built or fact_sheet.build(md, t, cfg, universe, news=news)
+                sheets, confirms = built, {}
+            prices = {x.symbol: x.facts["price"] for x in sheets}
+            pool = [r for r in sheets if r.bucket != "AVOID" and r.facts["quote_age_s"] <= cfg["max_quote_age_s"]
+                    and (not focus or r.symbol in focus)]
             for seed in range(seeds):
                 acc = accounts[("E", seed)]
-                _exits(acc, md, t, deadline, flatten)
+                _exits(acc, md, t, deadline, flatten, prices)
                 for p in a_buys:                               # same moment, same exit plan, random stock
-                    free = [r for r in pool if r["symbol"] not in acc.held()]
+                    free = [r for r in pool if r.symbol not in acc.held()]
                     if not free:
                         break
                     r = free[int(rngs[seed].integers(len(free)))]
-                    size = acc.size(r["symbol"], r["sector"])
-                    if size:
-                        acc.buy(r, p, t, size)
+                    size = acc.size(r.symbol, r.sector)
+                    price, ok = _buy_price(r, confirms)
+                    if size and ok:
+                        acc.buy(r, p, t, size, price)
 
     trades, daily = [], []
     for (key, seed), acc in accounts.items():
@@ -230,9 +307,17 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None):
         for row in acc.done:
             trades.append(dict(row, date=str(day), window=windows[key]))
         daily.append({"version": VERSION, "date": str(day), "shadow": key, "seed": seed, "window": windows[key],
-                      "trades_opened": len(acc.done), "trades_closed": len(acc.done),
+                      "basis": basis[key], "trades_opened": len(acc.done), "trades_closed": len(acc.done),
                       "pnl_usd": round(sum(r["pnl_usd"] for r in acc.done), 6)})
-    return trades, daily
+    spy_row = None
+    if spy_in and spy_out:                                     # benchmark: one bet in SPY held through A's window
+        stake = float(cfg["max_trade_usd"])
+        b = execution.sim_buy(stake, spy_in[1], cfg)
+        out = execution.sim_sell(b["shares"], spy_out[1], cfg)
+        spy_row = {"version": VERSION, "date": str(day), "window": planned, "basis": basis["A"],
+                   "entry_time": clock.utc_text(spy_in[0]), "exit_time": clock.utc_text(spy_out[0]),
+                   "pnl_usd": round(out["proceeds"] - stake, 6)}
+    return trades, daily, spy_row
 
 
 def run_day(day, md, cfg, plan, universe=None):
@@ -243,12 +328,17 @@ def run_day(day, md, cfg, plan, universe=None):
     if len(mine) and str(day) <= str(mine["date"].astype(str).max()):
         return False
     hist = trades[pd.to_numeric(trades["version"]) == VERSION]
-    new_t, new_d = replay(day, md, cfg, plan, universe, obs=_obs_before(day), history=hist)
+    first = str(mine["date"].astype(str).min()) if len(mine) else str(day)
+    new_t, new_d, spy = replay(day, md, cfg, plan, universe, obs=_obs_before(day), history=hist,
+                               record=load_record(day), offset=live_offset(first))
     DIR.mkdir(parents=True, exist_ok=True)
     if new_t or not (DIR / "trades.csv").exists():
         write_csv(pd.concat([trades, pd.DataFrame(new_t, columns=TRADE_COLS)], ignore_index=True)[TRADE_COLS],
                   DIR / "trades.csv")
     write_csv(pd.concat([daily, pd.DataFrame(new_d, columns=DAILY_COLS)], ignore_index=True)[DAILY_COLS], DIR / "daily.csv")
+    if spy:
+        write_csv(pd.concat([_read(DIR / "spy.csv", SPY_COLS), pd.DataFrame([spy])], ignore_index=True)[SPY_COLS],
+                  DIR / "spy.csv")
     return True
 
 
