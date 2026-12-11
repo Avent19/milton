@@ -6,7 +6,7 @@ pretend account. Nothing here trades, writes to the journal or changes Milton's 
   C  Milton always at the Open: same rule and focus, but always the Open window (8:35 CT).
   D  Intraday dip-buyer: a different rule (rules.DIP), planned window, whole watchlist.
   E  Random entries: at every check where A buys k stocks, each of `shadow_random_seeds` coin-flippers buys k RANDOM
-     stocks from the same pool A chose from, with the same exit plan, size limits and costs. Many seeds, so one lucky
+     stocks from the same pool A chose from (Strong or Weak only: never Volatile or Avoid, which Milton may not buy), with the same exit plan, size limits and costs. Many seeds, so one lucky
      coin flip cannot set the bar. Their average is the "luck" baseline.
   F  Cash: does nothing, earns nothing. A strategy that cannot beat F after costs is worse than doing nothing.
 
@@ -285,7 +285,7 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None, record=Non
                 built = built or fact_sheet.build(md, t, cfg, universe, news=news)
                 sheets, confirms = built, {}
             prices = {x.symbol: x.facts["price"] for x in sheets}
-            pool = [r for r in sheets if r.bucket != "AVOID" and r.facts["quote_age_s"] <= cfg["max_quote_age_s"]
+            pool = [r for r in sheets if r.bucket in ("STRONGER", "WEAK") and r.facts["quote_age_s"] <= cfg["max_quote_age_s"]
                     and (not focus or r.symbol in focus)]
             for seed in range(seeds):
                 acc = accounts[("E", seed)]

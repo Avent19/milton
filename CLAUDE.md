@@ -145,6 +145,10 @@
   Also: SPY benchmark (data/shadows/spy.csv: one $25 bet over A's window), "Too early to tell" badge (A-D) until 30
   days AND 25 trades, progress bars, cost-parity and cash tests, `shadow_dryrun.py` + workflow "Shadow dry run"
   (read-only, click to run, replays Yahoo's last ~5 days in a copy of data/). Tests also run under pytest.
+- Outside review fixes (Dec 11, before any v2 day was scored, so VERSION stays 2): shadow E draws only from Strong/Weak
+  stocks (never Volatile/Avoid, which Milton may not buy); paper_trader.last_price() uses bars started BEFORE the check
+  (idx < at, like the scanner). Golden record re-recorded once on purpose (only one sale price, SPY comparison values,
+  lessons and cash balances changed; no decision) - the reason is written in tests/test_equivalence.py.
 - NOT available free: real bid-ask spread (modelled 0.05% + 0.05% slippage for everyone); SEC EDGAR (would need a
   contact email in the User-Agent: ask the owner first).
 

@@ -2,7 +2,13 @@
 the current Milton. tests/golden/milton_before_analyst.json was recorded by running tests/equivalence_scenario.py on
 the code BEFORE the refactor (8 market days: plans with news and focus lists, sprints every 3 minutes, reviews,
 practice -> learning mode, vetoes, exit-plan choices). Every trade, ledger line, journal line, plan and observation
-must come out identical."""
+must come out identical.
+
+RE-RECORDED ONCE, on purpose (Dec 11, outside review): paper_trader.last_price() no longer reads a bar that opens
+exactly at the check time (same rule as the scanner). Checked before re-recording: all 13 trades kept the same stock,
+times, exit plan, entry fill and reason; only one end-of-sprint sale price, the SPY comparison values (one bar earlier),
+the lesson texts that quote them, and the cash balances after that sale changed. Never re-record to make a failing
+test pass without that kind of check."""
 import json
 import os
 import tempfile
