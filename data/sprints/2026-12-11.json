@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-11",
+ "label": "Midday (10:35 CT)",
+ "checks": 11,
+ "stocks": {
+  "MSFT": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "trading less than usual": 11,
+    "not up on the day": 9,
+    "not rising in the last 30 minutes": 9,
+    "not near the top of today's range": 3
+   },
+   "closest": {
+    "time": "2026-12-11 16:35:00",
+    "missed": [
+     "trading less than usual"
+    ]
+   }
+  },
+  "AVGO": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 11
+   },
+   "closest": {
+    "time": "2026-12-11 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "META": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 11
+   },
+   "closest": {
+    "time": "2026-12-11 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "TSLA": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not near the top of today's range": 11,
+    "not up on the day": 10,
+    "below today's average price (VWAP)": 8,
+    "not rising in the last 30 minutes": 6
+   },
+   "closest": {
+    "time": "2026-12-11 16:35:00",
+    "missed": [
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "COST": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "not near the top of today's range": 11,
+    "trading less than usual": 11
+   },
+   "closest": {
+    "time": "2026-12-11 16:35:00",
+    "missed": [
+     "not up on the day",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  }
+ }
+}
