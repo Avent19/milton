@@ -132,6 +132,21 @@
   Lessons/windows still use proof_se 3.5; only graduation uses 2.0. Simulated false "ready" (3 no-edge candidates):
   ~2% at day 30, ~8-9% with daily checks to day 90 (told to the owner, shown on the page).
 - Website: "Shadow tests" page (shadows.html, in the nav after Milton's Brain). Settings in the Learning group.
+- Dec 11 REAL-DATA FINDING + FIX: on real days shadow A (v1, evening bars on an exact 3-min grid) did NOT match live
+  Milton (live AMZN x2 Dec 8; A GOOGL Dec 3, NVDA Dec 9): live decides on still-forming bars, at irregular seconds,
+  after Finnhub. Fix: the analyst moved to `analyst/fact_sheet.py` (frozen FactSheet dataclass, readable like the old
+  dict; ORB 15-min high/low facts) and the rules to `strategy/decision_weigher.py` (decide() ENTER/PASS, exit_rules,
+  stop_and_target); trading/analyst.py and rules.py removed. Every sprint check saves its sheets + second-price results
+  to data/sprints/sheets/YYYY-MM-DD.jsonl.gz (paper_trader.record_sheets; ~100 KB/day). shadow VERSION 2 decides from
+  those saved sheets at the same moments (basis "live record"); a failed live price check blocks the stock for every
+  shadow; buys pay max(sheet, Finnhub) like live; shadows start at live Milton's trade count (live_offset). C on a
+  non-Open day and days without sheets use evening bars (basis "evening bars", shown on the page). Test: a live sprint
+  on still-forming bars, 39 s late -> A identical (symbol, minute, plan, fill, exit). v1 rows (Dec 3-11) kept, hidden.
+  Also: SPY benchmark (data/shadows/spy.csv: one $25 bet over A's window), "Too early to tell" badge (A-D) until 30
+  days AND 25 trades, progress bars, cost-parity and cash tests, `shadow_dryrun.py` + workflow "Shadow dry run"
+  (read-only, click to run, replays Yahoo's last ~5 days in a copy of data/). Tests also run under pytest.
+- NOT available free: real bid-ask spread (modelled 0.05% + 0.05% slippage for everyone); SEC EDGAR (would need a
+  contact email in the User-Agent: ask the owner first).
 
 ## Known limits / open questions
 - The live yfinance/Stooq download could NOT be tested from the build computer (network blocked). First real test is on GitHub.
@@ -187,6 +202,6 @@
   and the report lists it. The basket is now called "Equal-weight basket" (it may hold fewer than 33).
 
 ## Next step
-Tonight's review is the first shadow run: it should catch up the last ~5 days Yahoo still has (those with a plan file).
-Check data/shadows/daily.csv exists after the evening review and the Shadow tests page shows days > 0. No verdict
-before 30 market days (about mid-January 2027).
+Monday Dec 14: the first sprint that saves fact sheets. After the evening review, the Shadow tests page should show
+1 "live record" day (plus Dec 8-11 on evening bars) and the journal/trades should match shadow A for Dec 14.
+No verdict before 30 market days.

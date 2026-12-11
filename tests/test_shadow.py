@@ -145,12 +145,12 @@ def daily_frame(days, pnl):
         for k, f in pnl.items():
             seeds = range(3) if k == "E" else [-1]
             for s in seeds:
-                rows.append({"version": 1, "date": d, "shadow": k, "seed": s, "trades_closed": 1, "pnl_usd": f(i) + 0.01 * s})
+                rows.append({"version": shadow.VERSION, "date": d, "shadow": k, "seed": s, "trades_closed": 1, "pnl_usd": f(i) + 0.01 * s})
     return pd.DataFrame(rows)
 
 
 def trades_frame(counts):
-    return pd.DataFrame([{"version": 1, "shadow": k, "seed": -1} for k, n in counts.items() for _ in range(n)])
+    return pd.DataFrame([{"version": shadow.VERSION, "shadow": k, "seed": -1} for k, n in counts.items() for _ in range(n)])
 
 
 class Graduation(unittest.TestCase):
@@ -209,9 +209,127 @@ class Page(unittest.TestCase):
             self.assertIn(k, page)
         self.assertIn("30 market days", page)
         self.assertIn("25 closed trades", page)
-        self.assertIn("Too early", page)
+        self.assertIn("Too early to tell", page)
+        self.assertIn("Days 5/30", page)                       # progress to graduation
+        self.assertIn("SPY (the market)", page)
+        self.assertNotIn("Ready: needs", page)
         self.assertIn('href="/shadows.html"', nav)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LiveRecord(unittest.TestCase):
+    """The real-world gap found on Dec 11: live Milton decides on bars that are STILL FORMING, at whatever second a check
+    starts, after a Finnhub check; the evening replay sees finished bars. So the sprint saves the fact sheets it used,
+    and the replay decides from those. Then shadow A must copy live Milton exactly."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self._old = os.getcwd()
+        os.chdir(self._tmp.name)
+        Path("data").mkdir()
+
+    def tearDown(self):
+        os.chdir(self._old)
+        self._tmp.cleanup()
+
+    @staticmethod
+    def live_fetch(evening):
+        """What Yahoo returns DURING the day: only bars started by `now`; the newest one only partly formed."""
+        def fetch(symbols, now):
+            bars = {}
+            for s in symbols:
+                b = evening["bars"].get(s)
+                if b is None:
+                    continue
+                b = b[b.index <= now].copy()
+                if len(b):
+                    frac = min(1.0, (now - b.index[-1]).total_seconds() / 60)
+                    o, c = b["open"].iloc[-1], b["close"].iloc[-1]
+                    b.iloc[-1, b.columns.get_loc("close")] = o + (c - o) * frac
+                    b.iloc[-1, b.columns.get_loc("volume")] = b["volume"].iloc[-1] * frac
+                bars[s] = b
+            return {"bars": bars, "daily": {s: d for s, d in evening["daily"].items() if s in symbols}}
+        return fetch
+
+    def run_live_sprint(self, evening, plan, late_s=39, confirm=None):
+        from tests.fakes import FakeConfirm
+        from trading import paper_trader, sprint as sp
+        cfg = dict(CFG)
+        start, end = sp.bounds(plan["window"], DAY, cfg)
+        focus = [f["symbol"] for f in plan.get("focus") or []] or None
+        t = start + timedelta(seconds=late_s)                          # GitHub starts the job a little late
+        while True:
+            flatten = t >= end
+            paper_trader.run(min(t, end) if not flatten else end, fetch=self.live_fetch(evening),
+                             confirm=confirm or FakeConfirm(), universe=UNI, cfg=cfg, window=(start, end),
+                             flatten=flatten, observe=False, news=None, focus=focus)
+            if flatten:
+                break
+            t = min(t + timedelta(minutes=3), end)
+        return pd.read_csv("data/milton_trades.csv")
+
+    def test_shadow_a_copies_live_milton_exactly(self):
+        evening = market()
+        live = self.run_live_sprint(evening, PLAN)
+        self.assertGreater(len(live), 1)
+        self.assertTrue(Path(f"data/sprints/sheets/{DAY}.jsonl.gz").exists())
+        shadow.run_day(DAY, evening, CFG, PLAN, universe=UNI)
+        a = pd.read_csv("data/shadows/trades.csv")
+        a = a[a.shadow == "A"]
+        cols = lambda df, t, f, e: sorted(zip(df.symbol, df[t], df.plan_key, df[f].round(6), df[e]))
+        self.assertEqual(cols(a, "entry_time", "entry_fill", "exit_time"),
+                         cols(live, "opened_at", "entry_fill", "closed_at"))
+        daily = pd.read_csv("data/shadows/daily.csv")
+        self.assertEqual(set(daily[daily.shadow == "A"].basis), {"live record"})
+
+    def test_a_price_check_that_failed_live_blocks_every_shadow(self):
+        from tests.fakes import FakeConfirm
+        evening = market()
+        live = self.run_live_sprint(evening, PLAN, confirm=FakeConfirm({"AAA": ConnectionError("down")}))
+        self.assertNotIn("AAA", set(live.symbol) if len(live) else set())
+        shadow.run_day(DAY, evening, CFG, PLAN, universe=UNI)
+        t = pd.read_csv("data/shadows/trades.csv")
+        self.assertNotIn("AAA", set(t[t.shadow.isin(["A", "B"])].symbol))
+
+    def test_without_a_record_the_day_is_marked_evening_bars(self):
+        shadow.run_day(DAY, market(), CFG, PLAN, universe=UNI)
+        daily = pd.read_csv("data/shadows/daily.csv")
+        self.assertEqual(set(daily.basis), {"evening bars"})
+
+
+class Sanity(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self._old = os.getcwd()
+        os.chdir(self._tmp.name)
+        Path("data").mkdir()
+        shadow.run_day(DAY, market(), CFG, PLAN, universe=UNI)
+        self.t, self.d = pd.read_csv("data/shadows/trades.csv"), pd.read_csv("data/shadows/daily.csv")
+
+    def tearDown(self):
+        os.chdir(self._old)
+        self._tmp.cleanup()
+
+    def test_cash_never_trades_and_never_earns(self):
+        f = self.d[self.d.shadow == "F"]
+        self.assertEqual(len(self.t[self.t.shadow == "F"]), 0)
+        self.assertEqual((int(f.trades_closed.sum()), float(f.pnl_usd.sum())), (0, 0.0))
+
+    def test_every_shadow_pays_exactly_live_miltons_costs(self):
+        from trading import execution
+        self.assertGreater(self.t.shadow.nunique(), 3)
+        buy = execution.sim_buy(25.0, 100.0, CFG)["fill_price"] / 100.0            # what live Milton pays
+        sell = execution.sim_sell(1.0, 100.0, CFG)["fill_price"] / 100.0
+        for k, g in self.t.groupby("shadow"):
+            np.testing.assert_allclose(g.entry_fill / g.entry_quote, buy, rtol=1e-9, err_msg=k)
+            np.testing.assert_allclose(g.exit_fill / g.exit_level, sell, rtol=1e-9, err_msg=k)
+            np.testing.assert_allclose(g.proceeds, g.qty * g.exit_fill, rtol=1e-6, err_msg=k)
+        self.assertTrue((self.t.entry_fill > self.t.entry_quote).all() and (self.t.exit_fill < self.t.exit_level).all())
+
+    def test_spy_benchmark_for_the_same_window(self):
+        spy = pd.read_csv("data/shadows/spy.csv")
+        self.assertEqual(list(spy.date), [str(DAY)])
+        self.assertLess(abs(float(spy.pnl_usd.iloc[0])), 25.0)

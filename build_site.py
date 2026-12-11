@@ -488,6 +488,8 @@ def page_brain(cfg=None):
     return shell("Milton's Brain", "brain", body)
 
 
+SHADOW_LABEL = {"too early": "Too early to tell", "ready": "Ready: needs your approval", "not better": "Not better",
+                "control": "Control", "baseline": "Baseline"}
 SHADOW_TONE = {"ready": "g", "not better": "r", "too early": "a", "control": "c", "baseline": "n"}
 
 
@@ -496,23 +498,34 @@ def page_shadows(data_dir, cfg=None):
     cfg = cfg or settings.load()
     old, shadow.DIR = shadow.DIR, Path(data_dir) / "shadows"
     try:
-        trades, daily = shadow.read()
+        trades, daily, spy = shadow.read()
     finally:
         shadow.DIR = old
-    g = graduation.status(daily, trades, cfg)
+    g = graduation.status(daily, trades, cfg, spy)
     nd, nt, se = int(cfg["graduation_min_days"]), int(cfg["graduation_min_trades"]), float(cfg["graduation_se"])
     vs = lambda c: "-" if c["mean"] is None else signed(c["mean"], "{:+.2f}") + ("" if c["margin"] is None else f" ±{c['margin']:.2f}")
+    bar = lambda n, need: (f'<span class="pb" style="display:block;margin:3px 0 6px;min-width:90px"><i style="width:{min(100, n / need * 100):.0f}%">'
+                           '</i></span>')
+    prog = lambda v: (f'Days {v["days"]}/{nd}{bar(v["days"], nd)}Trades {v["closed"]}/{nt}{bar(v["closed"], nt)}')
+    strat = lambda name, about: (f'<div style="min-width:190px"><b>{esc(name)}</b><br><span class=cap>{esc(about)}</span></div>')
     rows = []
     for key, sh in shadow.SHADOWS.items():
-        v = g.get(key)
-        if v is None:
-            rows.append([f"<b>{key}</b>", f"<div style=\"min-width:190px\"><b>{esc(sh['name'])}</b><br><span class=cap>{esc(sh['about'])}</span></div>",
-                         "0", "0", "-", "-", "-", pill("Too early" if key in graduation.CANDIDATES else "Waiting", "a")])
-            continue
-        rows.append([f"<b>{key}</b>", f"<div style=\"min-width:190px\"><b>{esc(sh['name'])}</b><br><span class=cap>{esc(sh['about'])}</span></div>",
-                     str(v["days"]), str(v["closed"]), signed(v["pnl"], "{:+,.2f}"),
-                     "-" if key == "A" else vs(v["vs_a"]), "-" if key == "E" else vs(v["vs_e"]),
-                     pill(v["status"].capitalize(), SHADOW_TONE.get(v["status"], "n")) + f'<br><span class=cap>{esc(v["text"])}</span>'])
+        v = g.get(key) or {"days": 0, "closed": 0, "pnl": 0.0, "status": "baseline" if key in "EF" else "too early",
+                           "text": "No shadow days scored yet.", "vs_a": {"mean": None}, "vs_e": {"mean": None},
+                           "vs_spy": {"mean": None}}
+        rows.append([f"<b>{key}</b>", strat(sh["name"], sh["about"]), "-" if key in "EF" else prog(v),
+                     signed(v["pnl"], "{:+,.2f}"), "-" if key == "A" else vs(v["vs_a"]), "-" if key == "E" else vs(v["vs_e"]),
+                     vs(v["vs_spy"]), pill(SHADOW_LABEL[v["status"]], SHADOW_TONE.get(v["status"], "n"))
+                     + f'<br><span class=cap>{esc(v["text"])}</span>'])
+    spy_total = float(pd.to_numeric(spy["pnl_usd"], errors="coerce").sum()) if len(spy) else 0.0
+    rows.append(["", strat("SPY (the market)", f"One ${cfg['max_trade_usd']:g} bet in SPY, bought and sold at the same "
+                           "moments as A's window, same costs. Not a strategy, a yardstick."),
+                 f"Days {len(spy)}", signed(spy_total, "{:+,.2f}"), "-", "-", "-", pill("Benchmark", "n")])
+    basis = (daily[daily["shadow"] == "A"].groupby("basis")["date"].nunique().to_dict()
+             if len(daily) and "basis" in daily else {})
+    basis_note = (f'<p class="cap">Days decided on live Milton\'s saved fact sheets: {basis.get("live record", 0)}; '
+                  f'on the evening bars only (no saved sheets that day): {basis.get("evening bars", 0)}. '
+                  'Only saved-sheet days copy live Milton exactly.</p>')
     e = daily[daily["shadow"] == "E"] if len(daily) else daily
     spread = ""
     if len(e):
@@ -524,10 +537,10 @@ def page_shadows(data_dir, cfg=None):
             '<p>Every evening Milton replays the day six ways, on exactly the same facts, with pretend money. '
             'Nothing here trades or changes Milton.</p></div>'
             '<div class="card"><h3>The six shadows</h3>'
-            + dtable(["", "Strategy", "Days", "Closed trades", "Total $ after costs", "vs. Milton (A), $ a day",
-                      "vs. random (E), $ a day", "Status"], rows, num={2, 3, 4, 5, 6})
+            + dtable(["", "Strategy", "Progress to graduation", "Total $ after costs", "vs. Milton (A), $ a day",
+                      "vs. random (E), $ a day", "vs. SPY, $ a day", "Status"], rows, num={3, 4, 5, 6})
             + '<p class="cap">"vs." columns: the average daily difference in dollars after spread and slippage, ± '
-              f'{se:g} standard errors. Random entries (E) are averaged over all their runs.</p>{spread}</div>'
+              f'{se:g} standard errors. Random entries (E) are averaged over all their runs.</p>{spread}{basis_note}</div>'
             f'<div class="card below"><h3>How a shadow graduates</h3><p>All of these, at the same time:</p><ol>'
             f'<li>at least {nd} market days of results,</li><li>at least {nt} closed trades,</li>'
             f'<li>it beat Milton as he is now (A) by more than {se:g} standard errors, comparing the same days,</li>'
@@ -536,9 +549,12 @@ def page_shadows(data_dir, cfg=None):
             '<p class="cap">Honest warning: with three candidates that have no real edge at all, a lucky "ready" at day 30 '
             'happens about 2% of the time, and about 8-9% if you check every day from day 30 to day 90 (simulated). '
             'That is why the last step is your approval.</p></div>'
-            '<div class="card below"><h3>What the replay cannot copy</h3><p class="cap">No second-source (Finnhub) price '
-            'check, no late GitHub starts and no circuit breaker. So A is "Milton on a perfect day", and every shadow gets '
-            'the same perfect day, which keeps the comparison fair. The replay only uses prices known at each moment. '
+            '<div class="card below"><h3>How the replay stays honest</h3><p class="cap">On days with saved fact sheets, '
+            'every shadow decides on exactly what live Milton saw, at the same moments (late starts included), and a '
+            'price check that failed live blocks that stock for every shadow. Shadow C on a non-Open day, and days '
+            'without saved sheets, use the finished evening bars instead. Every shadow pays the same spread and '
+            'slippage as live Milton. Not copied: the circuit breaker (bets are only $25). '
+            'The replay only uses prices known at each moment. '
             f'Rules are frozen at version {shadow.VERSION}: changing one restarts the scores.</p></div>')
     return shell("Shadow tests", "shadows", body)
 
