@@ -1,140 +1,159 @@
 {
- "date": "2026-12-10",
- "made_at": "2026-12-10 12:12:44",
+ "date": "2026-12-11",
+ "made_at": "2026-12-11 12:00:34",
  "window": "midday",
  "label": "Midday (10:35 CT)",
- "start": "2026-12-10 16:35:00",
- "end": "2026-12-10 18:35:00",
- "why": "urgent news for AVGO, GOOGL, MU, AAPL, MSFT: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "start": "2026-12-11 16:35:00",
+ "end": "2026-12-11 18:35:00",
+ "why": "urgent news for AVGO, COST, TSLA, MSFT, META: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
  "rule": "starting rule",
  "focus": [
   {
    "symbol": "AVGO",
-   "count": 36,
-   "tone": 13,
-   "urgent": 17,
-   "fresh": 7,
-   "headlines": [
-    "Social Buzz: Wallstreetbets Stocks Mostly Lower Pre-Bell Thursday; Broadcom to Advance, Adobe to Decline",
-    "Broadcom Doubles Revenue and Expects to Do It Again",
-    "Broadcom stock jumps as AI chip boom doubles sales and lifts guidance"
-   ],
-   "reason": "36 headlines since the last close, tone +13, 17 urgent, 7 in the last 3 hours"
-  },
-  {
-   "symbol": "GOOGL",
-   "count": 22,
-   "tone": 7,
+   "count": 23,
+   "tone": 3,
    "urgent": 5,
-   "fresh": 0,
+   "fresh": 1,
    "headlines": [
-    "Google Backs Upgrade of 16 Hydropower Plants in Japan",
-    "Fervo Energy (FRVO) Could Be 55% Undervalued Following Its Google Power Deal",
-    "Morningstar Sees Value In AVGO, MRVL, AMAT Stocks: \u2018Communication-Services And Technology Most Undervalued\u2019"
+    "Nvidia\u2019s 10-Q Filing With No Retrospective Change, Strong Broadcom Report Soothed AI Investors This Week",
+    "Wall Street Drops 3% on a Hawkish Fed and AI Funding Fears as Birkenstock (BIRK) Loses a Fifth of Its Value",
+    "Zacks Investment Ideas feature highlights: Broadcom"
    ],
-   "reason": "22 headlines since the last close, tone +7, 5 urgent"
+   "reason": "23 headlines since the last close, tone +3, 5 urgent, 1 in the last 3 hours"
   },
   {
-   "symbol": "MU",
-   "count": 22,
-   "tone": 6,
-   "urgent": 8,
-   "fresh": 2,
+   "symbol": "COST",
+   "count": 21,
+   "tone": 1,
+   "urgent": 13,
+   "fresh": 1,
    "headlines": [
-    "Micron Technology (NASDAQ:MU) Clears All Eight Growth and Fundamental Criteria",
-    "More Competition For MU, SNDK, SKHY? Chinese Giant YMTC Reportedly Plans 4 New Factories",
-    "Zacks Earnings Trends Highlights: Nvidia Micron and Alphabet"
+    "These 9 crowded \u2019quality havens\u2019 are exposed to a bond rotation: BofA\u2019s Hartnett",
+    "Mama's Creations (MAMA) Stock Fair Value Falls After Weak Q3 Prompts Analyst Cuts",
+    "Costco (COST) Q1 2027 Earnings Call Transcript"
    ],
-   "reason": "22 headlines since the last close, tone +6, 8 urgent, 2 in the last 3 hours"
+   "reason": "21 headlines since the last close, tone +1, 13 urgent, 1 in the last 3 hours"
   },
   {
-   "symbol": "AAPL",
-   "count": 12,
-   "tone": 2,
-   "urgent": 1,
-   "fresh": 4,
+   "symbol": "TSLA",
+   "count": 18,
+   "tone": 3,
+   "urgent": 9,
+   "fresh": 3,
    "headlines": [
-    "TSMC Sales Jump Nearly 64% as Nvidia and Apple Supplier Rides AI Boom",
-    "How Arc'teryx gets people to buy $1K jackets in this economy: CEO",
-    "Stock Futures Fall After Fed Decision \u2014 AAPL, ADBE, AVGO In Focus"
+    "Rivian and Tesla Are Gaining Ground. Lucid Is Going in the Wrong Direction.",
+    "Market Chatter: Europeans Split on Tesla's Self-Driving Software Ahead of EU Vote",
+    "SpaceX and Tesla Call Off Merger. This is the Stock I'd Want to Own Now (the Answer Might Surprise You)"
    ],
-   "reason": "12 headlines since the last close, tone +2, 1 urgent, 4 in the last 3 hours"
+   "reason": "18 headlines since the last close, tone +3, 9 urgent, 3 in the last 3 hours"
   },
   {
    "symbol": "MSFT",
-   "count": 12,
-   "tone": 0,
-   "urgent": 2,
+   "count": 16,
+   "tone": 2,
+   "urgent": 6,
    "fresh": 0,
    "headlines": [
-    "BearingPoint strengthens Microsoft capabilities with acquisition of UK consultancy Crimson",
-    "Bull of the Day: Take-Two Interactive (TTWO)",
-    "Vaisala welcomes Johannes Rastas as Chief Technology Officer"
+    "Is Google Workspace Backup Altering The Investment Case For N-able (NABL)?",
+    "Tech\u2019s Forward Earnings Estimates Topped 90% Growth, \u201cWhich We Have Just Never Seen Before,\u201d Says Schwab\u2019s Gordon. Can Nvidia Deliver?",
+    "5 Biggest Companies in the World by Market Cap Heading into 2027"
    ],
-   "reason": "12 headlines since the last close, tone +0, 2 urgent"
+   "reason": "16 headlines since the last close, tone +2, 6 urgent"
+  },
+  {
+   "symbol": "META",
+   "count": 15,
+   "tone": 2,
+   "urgent": 4,
+   "fresh": 1,
+   "headlines": [
+    "Meta Platforms (NASDAQ:META): Strong Growth Meets Technical Setup Quality",
+    "Wall Street Drops 3% on a Hawkish Fed and AI Funding Fears as Birkenstock (BIRK) Loses a Fifth of Its Value",
+    "AI agent Instinct rolls out its own app ahead of WhatsApp removal"
+   ],
+   "reason": "15 headlines since the last close, tone +2, 4 urgent, 1 in the last 3 hours"
   }
  ],
  "avoid": [
   {
    "symbol": "NVDA",
-   "count": 64,
-   "tone": -1,
-   "headlines": [
-    "NVIDIA CORP (NASDAQ:NVDA) Offers Affordable Growth at a Reasonable Valuation",
-    "Buy the Nvidia Dip: Jensen Huang Congressional Hearing Noise and Delayed Filing Doesn't Change the AI Bull Case"
-   ]
-  },
-  {
-   "symbol": "ORCL",
-   "count": 10,
+   "count": 77,
    "tone": -3,
    "headlines": [
-    "Neocloud stocks fall after-hours as Nscale delays $45 bln Anthropic project",
-    "Oracle (ORCL) Stock Sees Modest Fair Value Cut As Analysts Weigh AI Demand And Costs"
+    "AI stocks are getting hammered. Data center delays and power grid fears are why",
+    "Amazon Wants to Challenge Nvidia With Its AI Chip. Is This a Winning Strategy?"
    ]
   },
   {
-   "symbol": "META",
+   "symbol": "AMD",
+   "count": 7,
+   "tone": -2,
+   "headlines": [
+    "Schneider Electric (ENXTPA:SU) Deepens AI Infrastructure Push With Two Global Partnerships",
+    "AMD Lost 17% in a Week on AI Spending Fears. Citi Still Sees $720"
+   ]
+  },
+  {
+   "symbol": "INTC",
+   "count": 7,
+   "tone": -1,
+   "headlines": [
+    "Is Intel (INTC) Expensive On Its AI Data Collaboration News?",
+    "Intel Has Not Yet Turned The Corner"
+   ]
+  },
+  {
+   "symbol": "PLTR",
    "count": 12,
    "tone": -1,
    "headlines": [
-    "The Dip Is Here: 2 AI Power Stocks Down More Than 45% That I'd Buy Before 2027",
-    "Elon Musk Issues Grave Warning About Financing After Nscale Pauses A Crucial West Virginia Data Center For Anthropic"
+    "Palantir Technologies (PLTR) Unveils Sovereign AI Tools At AIPCon 12",
+    "Palantir Technologies Showcases New AI Partnerships and Real-World Uses at Conference"
    ]
   },
   {
-   "symbol": "TSLA",
-   "count": 14,
+   "symbol": "GOOGL",
+   "count": 15,
    "tone": -1,
    "headlines": [
-    "Are Tesla, Rivian, and Lucid Chasing an Opportunity Detroit Was Smart to Abandon?",
-    "Morgan Stanley Says SpaceX May Need $1T Lead For Tesla Merger Talks \u2014 Gary Black Sees \u2018No Chance\u2019 Musk Gives Up Shares"
+    "2 Unstoppable AI Stocks to Buy After the Nasdaq Correction",
+    "Is Google Workspace Backup Altering The Investment Case For N-able (NABL)?"
    ]
   },
   {
-   "symbol": "JPM",
+   "symbol": "WMT",
+   "count": 5,
+   "tone": -2,
+   "headlines": [
+    "These 9 crowded \u2019quality havens\u2019 are exposed to a bond rotation: BofA\u2019s Hartnett",
+    "Mama's Creations (MAMA) Stock Fair Value Falls After Weak Q3 Prompts Analyst Cuts"
+   ]
+  },
+  {
+   "symbol": "BAC",
+   "count": 5,
+   "tone": -2,
+   "headlines": [
+    "Bank of America warns Nike stock has 30% more downside",
+    "SOFI Stock On Track To Post 2nd Week Of Decline \u2013 Here\u2019s Why This Analyst Softened Its Bearish Stance"
+   ]
+  },
+  {
+   "symbol": "GS",
+   "count": 4,
+   "tone": -2,
+   "headlines": [
+    "Wall Street Drops 3% on a Hawkish Fed and AI Funding Fears as Birkenstock (BIRK) Loses a Fifth of Its Value",
+    "Goldman Sachs outlines 3 Buy-rated Chinese data center stocks"
+   ]
+  },
+  {
+   "symbol": "CAT",
    "count": 6,
-   "tone": -1,
+   "tone": -4,
    "headlines": [
-    "The wave of cyberattack news may lull the public into a sense of security: BofA",
-    "The Zacks Analyst Blog Highlights Morgan Stanley, JPMorgan and Goldman Sachs"
-   ]
-  },
-  {
-   "symbol": "LLY",
-   "count": 1,
-   "tone": -2,
-   "headlines": [
-    "Oxford Industries Inc (OXM) (Q3 2026) Earnings Call Highlights: Sales Miss, Guidance Cut, and ..."
-   ]
-  },
-  {
-   "symbol": "BA",
-   "count": 3,
-   "tone": -2,
-   "headlines": [
-    "Defense Stocks Jumped 7% in a Week. 2 I'd Still Buy Before the New Congress Is Seated.",
-    "Boeing: A Slow Recovery, But Good Upside As Production And Margins Normalize"
+    "Caterpillar Stock Falls Nearly 8% On An AI Pause. Its Power Line Is Nearly 17% Of Sales.",
+    "Wall Street Drops 3% on a Hawkish Fed and AI Funding Fears as Birkenstock (BIRK) Loses a Fifth of Its Value"
    ]
   }
  ],
@@ -142,180 +161,180 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 12,
-   "tone": 2,
+   "count": 6,
+   "tone": 1,
    "urgent": 1
   },
   "MSFT": {
-   "count": 12,
-   "tone": 0,
-   "urgent": 2
+   "count": 16,
+   "tone": 2,
+   "urgent": 6
   },
   "NVDA": {
-   "count": 64,
-   "tone": -1,
-   "urgent": 12
+   "count": 77,
+   "tone": -3,
+   "urgent": 13
   },
   "AMD": {
-   "count": 4,
-   "tone": 0,
+   "count": 7,
+   "tone": -2,
    "urgent": 0
   },
   "AVGO": {
-   "count": 36,
-   "tone": 13,
-   "urgent": 17
+   "count": 23,
+   "tone": 3,
+   "urgent": 5
   },
   "ORCL": {
-   "count": 10,
-   "tone": -3,
-   "urgent": 1
+   "count": 6,
+   "tone": 0,
+   "urgent": 3
   },
   "CRM": {
-   "count": 7,
+   "count": 1,
    "tone": 0,
-   "urgent": 1
+   "urgent": 0
   },
   "INTC": {
-   "count": 6,
-   "tone": 2,
+   "count": 7,
+   "tone": -1,
    "urgent": 0
   },
   "MU": {
-   "count": 22,
-   "tone": 6,
-   "urgent": 8
-  },
-  "PLTR": {
-   "count": 4,
-   "tone": 1,
-   "urgent": 3
-  },
-  "META": {
-   "count": 12,
-   "tone": -1,
-   "urgent": 1
-  },
-  "GOOGL": {
-   "count": 22,
-   "tone": 7,
-   "urgent": 5
-  },
-  "NFLX": {
-   "count": 2,
-   "tone": 1,
-   "urgent": 1
-  },
-  "AMZN": {
-   "count": 17,
-   "tone": 0,
-   "urgent": 0
-  },
-  "TSLA": {
    "count": 14,
-   "tone": -1,
+   "tone": 3,
    "urgent": 4
   },
-  "HD": {
+  "PLTR": {
+   "count": 12,
+   "tone": -1,
+   "urgent": 5
+  },
+  "META": {
+   "count": 15,
+   "tone": 2,
+   "urgent": 4
+  },
+  "GOOGL": {
+   "count": 15,
+   "tone": -1,
+   "urgent": 0
+  },
+  "NFLX": {
    "count": 0,
    "tone": 0,
    "urgent": 0
   },
-  "NKE": {
-   "count": 4,
-   "tone": 0,
+  "AMZN": {
+   "count": 8,
+   "tone": 3,
    "urgent": 3
   },
+  "TSLA": {
+   "count": 18,
+   "tone": 3,
+   "urgent": 9
+  },
+  "HD": {
+   "count": 2,
+   "tone": 1,
+   "urgent": 1
+  },
+  "NKE": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 2
+  },
   "MCD": {
-   "count": 1,
+   "count": 4,
    "tone": 0,
    "urgent": 0
   },
   "WMT": {
    "count": 5,
-   "tone": 1,
-   "urgent": 0
-  },
-  "COST": {
-   "count": 6,
-   "tone": 2,
-   "urgent": 0
-  },
-  "KO": {
-   "count": 2,
-   "tone": 0,
-   "urgent": 1
-  },
-  "JPM": {
-   "count": 6,
-   "tone": -1,
-   "urgent": 0
-  },
-  "BAC": {
-   "count": 10,
-   "tone": 0,
-   "urgent": 0
-  },
-  "GS": {
-   "count": 5,
-   "tone": 0,
-   "urgent": 1
-  },
-  "V": {
-   "count": 2,
-   "tone": 0,
-   "urgent": 0
-  },
-  "UNH": {
-   "count": 0,
-   "tone": 0,
-   "urgent": 0
-  },
-  "LLY": {
-   "count": 1,
    "tone": -2,
    "urgent": 1
   },
-  "PFE": {
+  "COST": {
+   "count": 21,
+   "tone": 1,
+   "urgent": 13
+  },
+  "KO": {
    "count": 1,
    "tone": 0,
    "urgent": 0
   },
-  "JNJ": {
-   "count": 2,
+  "JPM": {
+   "count": 7,
    "tone": 1,
+   "urgent": 1
+  },
+  "BAC": {
+   "count": 5,
+   "tone": -2,
    "urgent": 0
   },
+  "GS": {
+   "count": 4,
+   "tone": -2,
+   "urgent": 1
+  },
+  "V": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 1
+  },
+  "UNH": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 1
+  },
+  "LLY": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 1
+  },
+  "PFE": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 2
+  },
+  "JNJ": {
+   "count": 4,
+   "tone": 2,
+   "urgent": 1
+  },
   "XOM": {
-   "count": 0,
+   "count": 2,
    "tone": 0,
    "urgent": 0
   },
   "CVX": {
    "count": 3,
    "tone": 0,
-   "urgent": 1
+   "urgent": 0
   },
   "CAT": {
-   "count": 1,
-   "tone": 0,
+   "count": 6,
+   "tone": -4,
    "urgent": 0
   },
   "BA": {
-   "count": 3,
-   "tone": -2,
-   "urgent": 1
+   "count": 2,
+   "tone": 1,
+   "urgent": 0
   }
  },
  "inputs": {
-  "news_since": "2026-12-09 21:00:00",
-  "headlines_considered": 296,
+  "news_since": "2026-12-10 21:00:00",
+  "headlines_considered": 310,
   "windows": {
    "open": {
-    "mean": -0.2762881019972538,
-    "unc": 0.3786491127578328,
-    "days": 12,
-    "n": 378
+    "mean": -0.31681478645900346,
+    "unc": 0.3760810869964996,
+    "days": 13,
+    "n": 398
    },
    "midday": {
     "mean": -0.3825864814814815,
@@ -332,10 +351,10 @@
   },
   "news_windows": {
    "open": {
-    "mean": -0.4388790602131782,
-    "unc": 0.5311473029674677,
-    "days": 7,
-    "n": 208
+    "mean": -0.4844110526865309,
+    "unc": 0.48681036527068816,
+    "days": 8,
+    "n": 228
    },
    "midday": {
     "mean": -0.47952861111111117,
@@ -350,6 +369,6 @@
     "n": 35
    }
   },
-  "observations": 6690
+  "observations": 7270
  }
 }
