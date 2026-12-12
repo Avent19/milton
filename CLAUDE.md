@@ -149,6 +149,11 @@
   stocks (never Volatile/Avoid, which Milton may not buy); paper_trader.last_price() uses bars started BEFORE the check
   (idx < at, like the scanner). Golden record re-recorded once on purpose (only one sale price, SPY comparison values,
   lessons and cash balances changed; no decision) - the reason is written in tests/test_equivalence.py.
+- Dec 12: GitHub "Tests" had failed on every push since Dec 9 (bot unaffected: it runs quick tests, which skip the
+  equivalence test). Cause: one lesson text printed a halfway return (4.895%) as "+4.90%" on GitHub (Python 3.12) and
+  "+4.89%" here (3.13). Reproduced with a local Python 3.12. Fix: the equivalence test compares strictly but allows
+  numbers INSIDE text to differ by <= 0.01 and stored numbers to 9 significant digits (still fails on a flipped
+  ranking). Lesson: verify on Python 3.12 too (GitHub's version).
 - NOT available free: real bid-ask spread (modelled 0.05% + 0.05% slippage for everyone); SEC EDGAR (would need a
   contact email in the User-Agent: ask the owner first).
 
