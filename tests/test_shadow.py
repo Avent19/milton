@@ -108,6 +108,13 @@ class Replay(unittest.TestCase):
         t2, _ = self.run_day()
         pd.testing.assert_frame_equal(t1[t1.shadow == "E"].reset_index(drop=True), t2[t2.shadow == "E"].reset_index(drop=True))
 
+    def test_g_trades_like_a_but_ranks_by_z_score(self):
+        t, daily = self.run_day()
+        self.assertIn("G", set(daily.shadow))
+        self.assertEqual(set(t[t.shadow == "G"].symbol), set(t[t.shadow == "A"].symbol))   # one Strong stock: same picks
+        self.assertIn("G", graduation.CANDIDATES)
+        self.assertEqual(shadow.VERSION, 3)
+
     def test_f_is_cash(self):
         _, daily = self.run_day()
         f = daily[daily.shadow == "F"]
@@ -213,7 +220,7 @@ class Page(unittest.TestCase):
             finally:
                 build_site.d = sample_data
                 os.chdir(old)
-        for k in ("Milton as he is now", "without the news focus", "always at the Open", "dip-buyer", "Random entries", "Cash"):
+        for k in ("Milton with Z-score ranking", "Milton as he is now", "without the news focus", "always at the Open", "dip-buyer", "Random entries", "Cash"):
             self.assertIn(k, page)
         self.assertIn("30 market days", page)
         self.assertIn("25 closed trades", page)

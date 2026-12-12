@@ -6,14 +6,15 @@
   4. AND it beat random entries (E, averaged over every seed) by more than 2.0 standard errors the same way,
   5. AND the owner approves it by hand. Nothing here changes Milton: "ready" only means "ask the owner".
 
-Honest warning (simulated with 3 candidates that have NO real edge): a lucky "ready" at day 30 happens about 2% of
-the time; checking every day from day 30 to day 90 raises that to about 8-9%. That is why approval stays manual.
+Honest warning (simulated Dec 12 with 4 candidates B, C, D, G that have NO real edge): a lucky "ready" at day 30
+happens about 3-4% of the time; checking every day from day 30 to day 90 raises that to about 14%. (3 candidates:
+about 3% / 12% in the same simulation.) That is why approval stays manual.
 """
 import statistics
 
 import pandas as pd
 
-CANDIDATES = ["B", "C", "D"]
+CANDIDATES = ["B", "C", "D", "G"]
 
 
 def _edge(diffs, cfg):
