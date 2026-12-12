@@ -494,7 +494,7 @@ SHADOW_TONE = {"ready": "g", "not better": "r", "too early": "a", "control": "c"
 
 
 def page_shadows(data_dir, cfg=None):
-    """Shadow tests: six frozen strategies replayed every evening on the same facts. Every number from data/shadows/."""
+    """Shadow tests: seven frozen strategies replayed every evening on the same facts. Every number from data/shadows/."""
     cfg = cfg or settings.load()
     old, shadow.DIR = shadow.DIR, Path(data_dir) / "shadows"
     try:
@@ -534,9 +534,9 @@ def page_shadows(data_dir, cfg=None):
                   f'{signed(per_seed.min(), "{:+,.2f}")} to {signed(per_seed.max(), "{:+,.2f}")} dollars: '
                   'that spread is what luck alone can do.</p>')
     body = ('<div class="hero"><div class="lab">Shadow tests</div><h1>Would another way have done better?</h1>'
-            '<p>Every evening Milton replays the day six ways, on exactly the same facts, with pretend money. '
+            '<p>Every evening Milton replays the day seven ways, on exactly the same facts, with pretend money. '
             'Nothing here trades or changes Milton.</p></div>'
-            '<div class="card"><h3>The six shadows</h3>'
+            '<div class="card"><h3>The seven shadows</h3>'
             + dtable(["", "Strategy", "Progress to graduation", "Total $ after costs", "vs. Milton (A), $ a day",
                       "vs. random (E), $ a day", "vs. SPY, $ a day", "Status"], rows, num={3, 4, 5, 6})
             + '<p class="cap">"vs." columns: the average daily difference in dollars after spread and slippage, ± '
@@ -546,8 +546,9 @@ def page_shadows(data_dir, cfg=None):
             f'<li>it beat Milton as he is now (A) by more than {se:g} standard errors, comparing the same days,</li>'
             f'<li>and it beat random entries (E) by more than {se:g} standard errors,</li>'
             '<li>and you approve it. "Ready" only means "ask the owner"; nothing changes on its own.</li></ol>'
-            '<p class="cap">Honest warning: with three candidates that have no real edge at all, a lucky "ready" at day 30 '
-            'happens about 2% of the time, and about 8-9% if you check every day from day 30 to day 90 (simulated). '
+            '<p class="cap">Honest warning: with four candidates (B, C, D, G) that have no real edge at all, a lucky "ready" '
+            'at day 30 happens about 3-4% of the time, and about 14% if you check every day from day 30 to day 90 '
+            '(simulated). '
             'That is why the last step is your approval.</p></div>'
             '<div class="card below"><h3>How the replay stays honest</h3><p class="cap">On days with saved fact sheets, '
             'every shadow decides on exactly what live Milton saw, at the same moments (late starts included), and a '

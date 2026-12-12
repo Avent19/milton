@@ -120,7 +120,7 @@
   plans and observations must equal tests/golden/milton_before_analyst.json (recorded BEFORE the refactor). Proven to
   have teeth (flipping the sort fails it). Also checks shadow A opens the same stocks at the same minutes with the same
   exit plans as the real sprints (13/13).
-- Shadows (`trading/shadow.py`, run inside review.run for each finished day WITH a plan, once, in date order; never
+- Shadows (`trading/shadow.py`, A-G since Dec 12, run inside review.run for each finished day WITH a plan, once, in date order; never
   writes journal/observations; errors only printed): A Milton now, B no news focus, C always Open window, D dip-buyer,
   E random entries (shadow_random_seeds = 20 coin-flippers buy k random stocks from A's pool when A buys k, with A's
   exit plans; seeded by version/day/seed so repeatable), F cash. Same costs, risk caps, exits; one fact sheet per check
@@ -154,6 +154,13 @@
   "+4.89%" here (3.13). Reproduced with a local Python 3.12. Fix: the equivalence test compares strictly but allows
   numbers INSIDE text to differ by <= 0.01 and stored numbers to 9 significant digits (still fails on a flipped
   ranking). Lesson: verify on Python 3.12 too (GitHub's version).
+- Dec 12 (owner request, lifts the 6-shadow cap): shadow G "Milton with Z-score ranking" = rules.ZSCORE
+  (strategy/decision_weigher.py: same eligibility as MILTON, candidates ranked by composite_z = mean of cross-sectional
+  z-scores of day_pct, rvol, range_pos, mom_30 over all non-Avoid sheets of that check; missing value or no spread ->
+  0; ties keep scanner order). Veto applies to G like A. graduation.CANDIDATES = B, C, D, G. shadow VERSION = 3 (no v2
+  day had been scored). Re-simulated false "ready" with 4 no-edge candidates: ~3-4% at day 30, ~14% with daily checks
+  to day 90 (page updated; the earlier 2% / 8-9% came from a slightly different model). Expect G to equal A on most
+  days: ranking only matters when 3+ Strong focus stocks appear at one check (max 2 buys per check).
 - NOT available free: real bid-ask spread (modelled 0.05% + 0.05% slippage for everyone); SEC EDGAR (would need a
   contact email in the User-Agent: ask the owner first).
 

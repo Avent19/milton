@@ -105,3 +105,39 @@ class Decide(unittest.TestCase):
         stop, target = rules.stop_and_target(100.0, {"sl": 1.0, "tp": 2.0})
         self.assertAlmostEqual(stop, 99.0)
         self.assertAlmostEqual(target, 102.0)
+
+
+def sheet(sym, score, day_pct, rvol, range_pos, mom_30, bucket="STRONGER"):
+    return fact_sheet.FactSheet(symbol=sym, name=sym, sector="Tech", bucket=bucket, why="", blockers=[], score=score,
+                                flags={}, facts={"day_pct": day_pct, "rvol": rvol, "range_pos": range_pos, "mom_30": mom_30,
+                                                 "price": 100.0, "quote_age_s": 5.0})
+
+
+class ZScore(unittest.TestCase):
+    def test_zero_spread_and_missing_values_give_zero_not_a_crash(self):
+        same = [sheet(s, 60, 1.0, 2.0, 0.8, 0.5) for s in "ABC"]
+        self.assertEqual(rules.composite_z(same), {"A": 0.0, "B": 0.0, "C": 0.0})
+        gaps = [sheet("A", 60, None, 2.0, 0.8, None), sheet("B", 60, 1.0, None, 0.6, 0.2), sheet("C", 60, 3.0, 1.0, None, 0.4)]
+        z = rules.composite_z(gaps)
+        self.assertEqual(set(z), {"A", "B", "C"})
+        self.assertTrue(all(isinstance(v, float) for v in z.values()))
+
+    def test_ranks_the_true_outlier_first_where_raw_score_does_not(self):
+        # X has the higher raw score (the scanner caps each part), Y is far ahead of the crowd on every measure.
+        crowd = [sheet(f"W{i}", 40, 0.5 + 0.01 * i, 1.0, 0.5, 0.1, bucket="WEAK") for i in range(8)]
+        x = sheet("X", 80, 2.0, 1.3, 0.70, 0.2)
+        y = sheet("Y", 75, 6.0, 4.0, 0.99, 1.5)
+        sheets = crowd + [x, y]
+        self.assertEqual([s.symbol for s in rules.candidates(sheets, rules.MILTON, set(), None, {}, CFG)], ["X", "Y"])
+        self.assertEqual([s.symbol for s in rules.candidates(sheets, rules.ZSCORE, set(), None, {}, CFG)], ["Y", "X"])
+
+    def test_same_eligibility_as_milton(self):
+        sheets = [sheet("S", 70, 1.0, 2.0, 0.9, 0.5), sheet("W", 90, 3.0, 3.0, 0.9, 0.9, bucket="WEAK"),
+                  sheet("V", 95, 5.0, 3.0, 0.9, 0.9, bucket="VOLATILE"), sheet("X", 0, None, None, None, None, bucket="AVOID")]
+        self.assertEqual([s.symbol for s in rules.candidates(sheets, rules.ZSCORE, set(), None, {}, CFG)], ["S"])
+        self.assertEqual(rules.candidates(sheets, rules.ZSCORE, {"S"}, None, {}, CFG), [])
+        self.assertEqual(rules.candidates(sheets, rules.ZSCORE, set(), ["W"], {}, CFG), [])
+
+    def test_ties_keep_the_scanner_order(self):
+        sheets = [sheet(s, 60, 1.0, 2.0, 0.8, 0.5) for s in "PQR"]
+        self.assertEqual([s.symbol for s in rules.candidates(sheets, rules.ZSCORE, set(), None, {}, CFG)], ["P", "Q", "R"])

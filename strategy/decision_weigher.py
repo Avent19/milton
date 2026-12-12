@@ -44,7 +44,40 @@ class DipBuyer(Rule):
         return -(sheet.facts["range_pos"] or 0)
 
 
-MILTON, DIP = Milton(), DipBuyer()
+ZMETRICS = ["day_pct", "rvol", "range_pos", "mom_30"]
+
+
+def composite_z(sheets):
+    """{symbol: equal-weighted average of the cross-sectional z-scores of ZMETRICS}, computed across every non-Avoid
+    sheet of THIS check (population std). A missing value, or a metric with no spread (std == 0), counts as 0.0."""
+    pool = [s for s in sheets if s.bucket != "AVOID"]
+    z = {s.symbol: 0.0 for s in pool}
+    for m in ZMETRICS:
+        vals = [float(s.facts[m]) for s in pool if s.facts.get(m) is not None]
+        if len(vals) < 2:
+            continue
+        mean = sum(vals) / len(vals)
+        std = (sum((v - mean) ** 2 for v in vals) / len(vals)) ** 0.5
+        if std <= 1e-12 * max(1.0, abs(mean)):       # no real spread (rounding noise counts as zero)
+            continue
+        for s in pool:
+            v = s.facts.get(m)
+            if v is not None:
+                z[s.symbol] += (float(v) - mean) / std
+    return {k: v / len(ZMETRICS) for k, v in z.items()}
+
+
+class ZScoreMilton(Milton):
+    """Shadow G: exactly Milton's eligibility (Strong setups only), but ranked by how far each stock stands out from
+    the whole watchlist at this moment (composite z-score), not by the capped 0-100 score."""
+    key, name = "zscore", "Strong setups (Z-score ranked)"
+
+    def rank_all(self, cands, sheets, stats, cfg):
+        z = composite_z(sheets)
+        return {c.symbol: z.get(c.symbol, 0.0) for c in cands}
+
+
+MILTON, DIP, ZSCORE = Milton(), DipBuyer(), ZScoreMilton()
 
 
 @dataclass(frozen=True)
@@ -68,7 +101,11 @@ def decide(sheet, rule, held, focus):
 def candidates(sheets, rule, held, focus, stats, cfg):
     """The sheets `rule` says ENTER to, best first. The sort is stable: ties keep the scanner's order."""
     c = [s for s in sheets if decide(s, rule, held, focus).action == "ENTER"]
-    c.sort(key=lambda s: rule.rank(s, stats, cfg), reverse=True)
+    if hasattr(rule, "rank_all"):                 # ranks that need the whole watchlist at this moment (Z-score)
+        ranks = rule.rank_all(c, sheets, stats, cfg)
+        c.sort(key=lambda s: ranks[s.symbol], reverse=True)
+    else:
+        c.sort(key=lambda s: rule.rank(s, stats, cfg), reverse=True)
     return c
 
 

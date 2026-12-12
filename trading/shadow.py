@@ -1,4 +1,4 @@
-"""Shadow tests: six frozen strategies replayed every market day on exactly the same fact sheets, each with its own
+"""Shadow tests: seven frozen strategies replayed every market day on exactly the same fact sheets, each with its own
 pretend account. Nothing here trades, writes to the journal or changes Milton's observations: it only keeps score.
 
   A  Milton as he is now (the control): his rule, his planned window, his news focus.
@@ -8,6 +8,8 @@ pretend account. Nothing here trades, writes to the journal or changes Milton's 
   E  Random entries: at every check where A buys k stocks, each of `shadow_random_seeds` coin-flippers buys k RANDOM
      stocks from the same pool A chose from (Strong or Weak only: never Volatile or Avoid, which Milton may not buy), with the same exit plan, size limits and costs. Many seeds, so one lucky
      coin flip cannot set the bar. Their average is the "luck" baseline.
+  G  Milton with Z-score ranking: A's filter, focus, exits and sizes, but candidates ranked by an equal-weight
+     composite of cross-sectional z-scores (day %, relative volume, range position, 30-min momentum).
   F  Cash: does nothing, earns nothing. A strategy that cannot beat F after costs is worse than doing nothing.
 
 HONEST REPLAY. The replay runs in the after-close review. At each check (every `check_every_min` minutes) it only uses
@@ -31,7 +33,7 @@ from analyst import fact_sheet
 from strategy import decision_weigher as rules
 from trading import brain, clock, execution, risk, sprint
 
-VERSION = 2            # 2 (Dec 11): decisions from live Milton's saved fact sheets when they exist
+VERSION = 3            # 3 (Dec 12): shadow G (Z-score ranking) added, all start fresh. 2 (Dec 11): decisions from live Milton's saved fact sheets when they exist
 DATA = Path("data")
 DIR = DATA / "shadows"
 SHADOWS = {
@@ -45,6 +47,9 @@ SHADOWS = {
           "about": "The opposite style: buys stocks that are up on the day but pulled back in the last 30 minutes."},
     "E": {"name": "Random entries", "rule": None, "window": None, "focus": True,
           "about": "Buys random stocks at the same moments as A, with A's exit plans and costs. The luck baseline."},
+    "G": {"name": "Milton with Z-score ranking", "rule": rules.ZSCORE, "window": None, "focus": True,
+          "about": "Same Strong-setup filter, news focus, and risk limits as A, but ranks stocks using cross-sectional "
+                   "Z-scores across the watchlist."},
     "F": {"name": "Cash", "rule": None, "window": None, "focus": False,
           "about": "Does nothing. Anything that cannot beat cash after costs is worse than not trading."},
 }
@@ -262,7 +267,7 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None, record=Non
                                       stats, cfg):
                 if got >= int(cfg["max_new_buys_per_run"]):
                     break
-                if SHADOWS[key]["rule"] is rules.MILTON and brain.veto(r.flags, stats, mode, cfg):
+                if SHADOWS[key]["rule"] in (rules.MILTON, rules.ZSCORE) and brain.veto(r.flags, stats, mode, cfg):
                     continue                                   # Milton skips what he has learned hurts
                 if r.facts["quote_age_s"] > cfg["max_quote_age_s"]:
                     continue
