@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-14",
+ "label": "Midday (10:35 CT)",
+ "checks": 11,
+ "stocks": {
+  "MSFT": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 10,
+    "below today's average price (VWAP)": 10,
+    "not near the top of today's range": 10,
+    "not rising in the last 30 minutes": 7,
+    "Avoid: price is 120 s old": 1,
+    "trading less than usual": 1
+   },
+   "closest": {
+    "time": "2026-12-14 16:38:00",
+    "missed": [
+     "Avoid: price is 120 s old"
+    ]
+   }
+  },
+  "NVDA": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 11
+   },
+   "closest": {
+    "time": "2026-12-14 16:35:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes"
+    ]
+   }
+  },
+  "MU": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 11
+   },
+   "closest": {
+    "time": "2026-12-14 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "GOOGL": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 11,
+    "trading less than usual": 11
+   },
+   "closest": {
+    "time": "2026-12-14 16:35:00",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes",
+     "trading less than usual"
+    ]
+   }
+  },
+  "AMZN": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not rising in the last 30 minutes": 11,
+    "not near the top of today's range": 8
+   },
+   "closest": {
+    "time": "2026-12-14 16:35:00",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not rising in the last 30 minutes"
+    ]
+   }
+  }
+ }
+}
