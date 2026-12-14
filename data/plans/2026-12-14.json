@@ -1,0 +1,329 @@
+{
+ "date": "2026-12-14",
+ "made_at": "2026-12-14 12:19:13",
+ "window": "midday",
+ "label": "Midday (10:35 CT)",
+ "start": "2026-12-14 16:35:00",
+ "end": "2026-12-14 18:35:00",
+ "why": "urgent news for NVDA, MSFT, GOOGL, AMZN, MU: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "rule": "starting rule",
+ "focus": [
+  {
+   "symbol": "NVDA",
+   "count": 300,
+   "tone": 1,
+   "urgent": 37,
+   "fresh": 20,
+   "headlines": [
+    "YieldMax\u00ae ETFs Announces Distributions on MSST, NVIT, and TEST",
+    "Lockheed Martin Expects Up to $8 Billion in Free Cash Flow This Year. Here's What That Means for Its Dividend in 2027.",
+    "Energy Transfer vs. Enterprise Products Partners: Which High-Yield Pipeline Stock Will Outperform in 2027?"
+   ],
+   "reason": "300 headlines since the last close, tone +1, 37 urgent, 20 in the last 3 hours"
+  },
+  {
+   "symbol": "MSFT",
+   "count": 92,
+   "tone": 6,
+   "urgent": 11,
+   "fresh": 8,
+   "headlines": [
+    "Should You Worry About AI In 2027? The Top Spot Changed Hands 41 Times",
+    "Microsoft restores Azure Storage after multi-region outage",
+    "Oil Collapses, Airlines Soar (UAL) and Chips Bounce Back (AVGO), But Wall Street Still Books Its Second-Worst Week of 2026"
+   ],
+   "reason": "92 headlines since the last close, tone +6, 11 urgent, 8 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 86,
+   "tone": 10,
+   "urgent": 7,
+   "fresh": 6,
+   "headlines": [
+    "Should You Worry About AI In 2027? The Top Spot Changed Hands 41 Times",
+    "Oil Collapses, Airlines Soar (UAL) and Chips Bounce Back (AVGO), But Wall Street Still Books Its Second-Worst Week of 2026",
+    "The Data Center Build-Out Is \u201cPoised to Slow Down\u201d Next Year, per Torsten Slok. Bad News for Nvidia"
+   ],
+   "reason": "86 headlines since the last close, tone +10, 7 urgent, 6 in the last 3 hours"
+  },
+  {
+   "symbol": "AMZN",
+   "count": 81,
+   "tone": 9,
+   "urgent": 4,
+   "fresh": 8,
+   "headlines": [
+    "Should You Worry About AI In 2027? The Top Spot Changed Hands 41 Times",
+    "Is Constellation Energy Riskier Than It Looks?",
+    "Oil Collapses, Airlines Soar (UAL) and Chips Bounce Back (AVGO), But Wall Street Still Books Its Second-Worst Week of 2026"
+   ],
+   "reason": "81 headlines since the last close, tone +9, 4 urgent, 8 in the last 3 hours"
+  },
+  {
+   "symbol": "MU",
+   "count": 74,
+   "tone": 2,
+   "urgent": 15,
+   "fresh": 8,
+   "headlines": [
+    "AI Chips Today - Revolutionizing Data Centers With Sustainable Cooling Innovations",
+    "US Equity Investors to Focus on Oracle, Micron Technology's Earnings, Secretary Lutnick's Testimony on Nvidia This Week",
+    "Stocks start week firmer on tech boost"
+   ],
+   "reason": "74 headlines since the last close, tone +2, 15 urgent, 8 in the last 3 hours"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "NKE",
+   "count": 14,
+   "tone": -2,
+   "headlines": [
+    "Stock Futures Are Rising Ahead of Oracle, Micron Earnings",
+    "Stock Futures Poised to Trade Ahead of Oracle, Micron Earnings"
+   ]
+  },
+  {
+   "symbol": "WMT",
+   "count": 19,
+   "tone": -2,
+   "headlines": [
+    "Walmart Is Sued Over $2.9 Billion in Trump Tariff Refunds. That\u2019s a Risk to Walmart\u2019s Margin Windfall",
+    "Bye, Bye American AI? Markets Adjust, Painfully, to the Big Change in Tech Stocks."
+   ]
+  },
+  {
+   "symbol": "JPM",
+   "count": 14,
+   "tone": -2,
+   "headlines": [
+    "Top 3 Dividend Stocks To Watch In December 2026",
+    "JPMorgan Is Bullish on Memory Stocks but Starts Pricing in the Downturn"
+   ]
+  },
+  {
+   "symbol": "BA",
+   "count": 9,
+   "tone": -3,
+   "headlines": [
+    "Boeing Adds Another 777X Customer As Sun PhuQuoc Airways Signs Up For Up To 20 Jets",
+    "Market Chatter: Boeing 777X Risks Facing Further Delays as GE Changes Engine Fix"
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 47,
+   "tone": 2,
+   "urgent": 0
+  },
+  "MSFT": {
+   "count": 92,
+   "tone": 6,
+   "urgent": 11
+  },
+  "NVDA": {
+   "count": 300,
+   "tone": 1,
+   "urgent": 37
+  },
+  "AMD": {
+   "count": 23,
+   "tone": 2,
+   "urgent": 2
+  },
+  "AVGO": {
+   "count": 60,
+   "tone": 7,
+   "urgent": 10
+  },
+  "ORCL": {
+   "count": 64,
+   "tone": 5,
+   "urgent": 17
+  },
+  "CRM": {
+   "count": 12,
+   "tone": 0,
+   "urgent": 1
+  },
+  "INTC": {
+   "count": 16,
+   "tone": 1,
+   "urgent": 1
+  },
+  "MU": {
+   "count": 74,
+   "tone": 2,
+   "urgent": 15
+  },
+  "PLTR": {
+   "count": 14,
+   "tone": 1,
+   "urgent": 4
+  },
+  "META": {
+   "count": 68,
+   "tone": 9,
+   "urgent": 11
+  },
+  "GOOGL": {
+   "count": 86,
+   "tone": 10,
+   "urgent": 7
+  },
+  "NFLX": {
+   "count": 15,
+   "tone": 2,
+   "urgent": 1
+  },
+  "AMZN": {
+   "count": 81,
+   "tone": 9,
+   "urgent": 4
+  },
+  "TSLA": {
+   "count": 74,
+   "tone": 0,
+   "urgent": 19
+  },
+  "HD": {
+   "count": 11,
+   "tone": 0,
+   "urgent": 5
+  },
+  "NKE": {
+   "count": 14,
+   "tone": -2,
+   "urgent": 4
+  },
+  "MCD": {
+   "count": 7,
+   "tone": 1,
+   "urgent": 4
+  },
+  "WMT": {
+   "count": 19,
+   "tone": -2,
+   "urgent": 2
+  },
+  "COST": {
+   "count": 21,
+   "tone": 2,
+   "urgent": 5
+  },
+  "KO": {
+   "count": 15,
+   "tone": 3,
+   "urgent": 6
+  },
+  "JPM": {
+   "count": 14,
+   "tone": -2,
+   "urgent": 3
+  },
+  "BAC": {
+   "count": 15,
+   "tone": 1,
+   "urgent": 2
+  },
+  "GS": {
+   "count": 19,
+   "tone": 1,
+   "urgent": 1
+  },
+  "V": {
+   "count": 13,
+   "tone": 1,
+   "urgent": 2
+  },
+  "UNH": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 2
+  },
+  "LLY": {
+   "count": 19,
+   "tone": 2,
+   "urgent": 3
+  },
+  "PFE": {
+   "count": 10,
+   "tone": 0,
+   "urgent": 3
+  },
+  "JNJ": {
+   "count": 16,
+   "tone": 4,
+   "urgent": 5
+  },
+  "XOM": {
+   "count": 8,
+   "tone": 0,
+   "urgent": 1
+  },
+  "CVX": {
+   "count": 16,
+   "tone": 2,
+   "urgent": 4
+  },
+  "CAT": {
+   "count": 8,
+   "tone": 0,
+   "urgent": 2
+  },
+  "BA": {
+   "count": 9,
+   "tone": -3,
+   "urgent": 1
+  }
+ },
+ "inputs": {
+  "news_since": "2026-12-11 21:00:00",
+  "headlines_considered": 1266,
+  "windows": {
+   "open": {
+    "mean": -0.30719771296734305,
+    "unc": 0.34980663204771534,
+    "days": 14,
+    "n": 431
+   },
+   "midday": {
+    "mean": -0.355092700617284,
+    "unc": 0.35723128174693475,
+    "days": 12,
+    "n": 144
+   },
+   "close": {
+    "mean": -0.21624433421516756,
+    "unc": 0.3716075203126599,
+    "days": 9,
+    "n": 74
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": -0.455522010990178,
+    "unc": 0.44107222974148114,
+    "days": 9,
+    "n": 259
+   },
+   "midday": {
+    "mean": -0.43493964985994404,
+    "unc": 0.4514139478419341,
+    "days": 7,
+    "n": 76
+   },
+   "close": {
+    "mean": -0.27705583333333333,
+    "unc": 0.6728568031832757,
+    "days": 5,
+    "n": 43
+   }
+  },
+  "observations": 7850
+ }
+}
