@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-15",
+ "label": "Midday (10:35 CT)",
+ "checks": 11,
+ "stocks": {
+  "MSFT": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 11
+   },
+   "closest": {
+    "time": "2026-12-15 16:35:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes"
+    ]
+   }
+  },
+  "NVDA": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 10,
+    "below today's average price (VWAP)": 4,
+    "not near the top of today's range": 9,
+    "not rising in the last 30 minutes": 5,
+    "Avoid: price is 120 s old": 1
+   },
+   "closest": {
+    "time": "2026-12-15 16:44:00",
+    "missed": [
+     "Avoid: price is 120 s old"
+    ]
+   }
+  },
+  "ORCL": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 5,
+    "Avoid: moving 10% or more today": 6
+   },
+   "closest": {
+    "time": "2026-12-15 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "META": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not near the top of today's range": 10,
+    "trading less than usual": 7,
+    "not rising in the last 30 minutes": 6,
+    "below today's average price (VWAP)": 1
+   },
+   "closest": {
+    "time": "2026-12-15 16:56:00",
+    "missed": [
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "GOOGL": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "trading less than usual": 11,
+    "not rising in the last 30 minutes": 8
+   },
+   "closest": {
+    "time": "2026-12-15 16:35:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  }
+ }
+}
