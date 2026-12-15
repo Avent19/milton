@@ -1,114 +1,132 @@
 {
- "date": "2026-12-14",
- "made_at": "2026-12-14 12:19:13",
+ "date": "2026-12-15",
+ "made_at": "2026-12-15 12:05:44",
  "window": "midday",
  "label": "Midday (10:35 CT)",
- "start": "2026-12-14 16:35:00",
- "end": "2026-12-14 18:35:00",
- "why": "urgent news for NVDA, MSFT, GOOGL, AMZN, MU: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "start": "2026-12-15 16:35:00",
+ "end": "2026-12-15 18:35:00",
+ "why": "urgent news for NVDA, ORCL, GOOGL, META, MSFT: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
  "rule": "starting rule",
  "focus": [
   {
    "symbol": "NVDA",
-   "count": 300,
-   "tone": 1,
-   "urgent": 37,
-   "fresh": 20,
+   "count": 60,
+   "tone": 6,
+   "urgent": 9,
+   "fresh": 7,
    "headlines": [
-    "YieldMax\u00ae ETFs Announces Distributions on MSST, NVIT, and TEST",
-    "Lockheed Martin Expects Up to $8 Billion in Free Cash Flow This Year. Here's What That Means for Its Dividend in 2027.",
-    "Energy Transfer vs. Enterprise Products Partners: Which High-Yield Pipeline Stock Will Outperform in 2027?"
+    "Vanguard\u2019s Top Economist Told the WSJ You May Be \u201cSitting on Too Much Risk.\u201d Here\u2019s the 5-Minute Check",
+    "Market Chatter: Alibaba Executive's Firm Accessed Restricted Nvidia Hopper Chips",
+    "Oracle cloud sales jump; PPI ahead; Bitcoin drops - what\u2019s moving markets"
    ],
-   "reason": "300 headlines since the last close, tone +1, 37 urgent, 20 in the last 3 hours"
+   "reason": "60 headlines since the last close, tone +6, 9 urgent, 7 in the last 3 hours"
   },
   {
-   "symbol": "MSFT",
-   "count": 92,
-   "tone": 6,
-   "urgent": 11,
-   "fresh": 8,
+   "symbol": "ORCL",
+   "count": 47,
+   "tone": 19,
+   "urgent": 20,
+   "fresh": 3,
    "headlines": [
-    "Should You Worry About AI In 2027? The Top Spot Changed Hands 41 Times",
-    "Microsoft restores Azure Storage after multi-region outage",
-    "Oil Collapses, Airlines Soar (UAL) and Chips Bounce Back (AVGO), But Wall Street Still Books Its Second-Worst Week of 2026"
+    "Oracle\u2019s Credit Rating to Fall Below Investment-Grade? Crypto Bettors Wager Even as ORCL Beats Wall Street Expectations in Q2",
+    "Oracle cloud sales jump; PPI ahead; Bitcoin drops - what\u2019s moving markets",
+    "Stock market today: Dow, S&P 500, Nasdaq futures gain as Oracle stock rises, bitcoin drops"
    ],
-   "reason": "92 headlines since the last close, tone +6, 11 urgent, 8 in the last 3 hours"
+   "reason": "47 headlines since the last close, tone +19, 20 urgent, 3 in the last 3 hours"
   },
   {
    "symbol": "GOOGL",
-   "count": 86,
+   "count": 28,
    "tone": 10,
    "urgent": 7,
-   "fresh": 6,
+   "fresh": 2,
    "headlines": [
-    "Should You Worry About AI In 2027? The Top Spot Changed Hands 41 Times",
-    "Oil Collapses, Airlines Soar (UAL) and Chips Bounce Back (AVGO), But Wall Street Still Books Its Second-Worst Week of 2026",
-    "The Data Center Build-Out Is \u201cPoised to Slow Down\u201d Next Year, per Torsten Slok. Bad News for Nvidia"
+    "Market Chatter: Intel Joins Toray Engineering in Tackling Chip-Packaging Bottleneck",
+    "Google's Quantum AI Researchers Just Outlined a New Attack Scenario For Bitcoin. Here's What They're Not Telling You.",
+    "OpenAI enlists Chinese ad agencies to attract overseas advertisers before 2027 IPO"
    ],
-   "reason": "86 headlines since the last close, tone +10, 7 urgent, 6 in the last 3 hours"
+   "reason": "28 headlines since the last close, tone +10, 7 urgent, 2 in the last 3 hours"
   },
   {
-   "symbol": "AMZN",
-   "count": 81,
-   "tone": 9,
-   "urgent": 4,
-   "fresh": 8,
+   "symbol": "META",
+   "count": 25,
+   "tone": 7,
+   "urgent": 6,
+   "fresh": 0,
    "headlines": [
-    "Should You Worry About AI In 2027? The Top Spot Changed Hands 41 Times",
-    "Is Constellation Energy Riskier Than It Looks?",
-    "Oil Collapses, Airlines Soar (UAL) and Chips Bounce Back (AVGO), But Wall Street Still Books Its Second-Worst Week of 2026"
+    "OpenAI enlists Chinese ad agencies to attract overseas advertisers before 2027 IPO",
+    "Is the AI IPO Boom Fading? OpenAI and DeepSeek Will Test It in 2027",
+    "Nvidia's Fastest-Growing Customers Aren't Microsoft or Meta. But They're Growing by 195%."
    ],
-   "reason": "81 headlines since the last close, tone +9, 4 urgent, 8 in the last 3 hours"
+   "reason": "25 headlines since the last close, tone +7, 6 urgent"
   },
   {
-   "symbol": "MU",
-   "count": 74,
-   "tone": 2,
-   "urgent": 15,
-   "fresh": 8,
+   "symbol": "MSFT",
+   "count": 24,
+   "tone": 0,
+   "urgent": 2,
+   "fresh": 3,
    "headlines": [
-    "AI Chips Today - Revolutionizing Data Centers With Sustainable Cooling Innovations",
-    "US Equity Investors to Focus on Oracle, Micron Technology's Earnings, Secretary Lutnick's Testimony on Nvidia This Week",
-    "Stocks start week firmer on tech boost"
+    "Microsoft (NASDAQ:MSFT) Dividend Quality Beats Headline Yield for Dividend Investors",
+    "Market Chatter: Intel Joins Toray Engineering in Tackling Chip-Packaging Bottleneck",
+    "Bill Gates\u2019 Microsoft Invested $150 Million In A Near-Broke Apple In 1997 And Sold Its Entire Stake By 2003. Four Years Later, The First iPhone Was Sold. Today Microsoft\u2019s $150 Million Would Be Worth About $340 Billion."
    ],
-   "reason": "74 headlines since the last close, tone +2, 15 urgent, 8 in the last 3 hours"
+   "reason": "24 headlines since the last close, tone +0, 2 urgent, 3 in the last 3 hours"
   }
  ],
  "avoid": [
   {
-   "symbol": "NKE",
-   "count": 14,
+   "symbol": "AAPL",
+   "count": 6,
    "tone": -2,
    "headlines": [
-    "Stock Futures Are Rising Ahead of Oracle, Micron Earnings",
-    "Stock Futures Poised to Trade Ahead of Oracle, Micron Earnings"
+    "Bill Gates\u2019 Microsoft Invested $150 Million In A Near-Broke Apple In 1997 And Sold Its Entire Stake By 2003. Four Years Later, The First iPhone Was Sold. Today Microsoft\u2019s $150 Million Would Be Worth About $340 Billion.",
+    "Warren Buffett\u2019s Wife Could Own Nearly 11 Times More Of NVDA, AAPL And MSFT Than Berkshire Through One Index Fund"
    ]
   },
   {
-   "symbol": "WMT",
-   "count": 19,
+   "symbol": "AVGO",
+   "count": 7,
+   "tone": -1,
+   "headlines": [
+    "Broadcom Has Just Piled More Misery on Nvidia Stock Investors",
+    "Nscale Reportedly Eyes Arrangements With Google, Nvidia After Delaying IPO Amid Financing Strain"
+   ]
+  },
+  {
+   "symbol": "NFLX",
+   "count": 6,
+   "tone": -1,
+   "headlines": [
+    "Evercore Picks AMZN, META, NFLX Stocks As Favorites Going Into 2027 \u2014  \u2018It\u2019s The Most Attractive Setup I\u2019ve Seen Since 2023\u2019",
+    "NFLX Vs DIS Vs CMCSA: Which Streaming Service Is Poised To Win In 2026?"
+   ]
+  },
+  {
+   "symbol": "COST",
+   "count": 5,
    "tone": -2,
    "headlines": [
-    "Walmart Is Sued Over $2.9 Billion in Trump Tariff Refunds. That\u2019s a Risk to Walmart\u2019s Margin Windfall",
-    "Bye, Bye American AI? Markets Adjust, Painfully, to the Big Change in Tech Stocks."
+    "Costco\u2019s CFO just warned which big-ticket items are getting pricier",
+    "Costco (COST) Members Keep Renewing. Is the Stock Worth Its Premium Price?"
    ]
   },
   {
    "symbol": "JPM",
-   "count": 14,
-   "tone": -2,
+   "count": 12,
+   "tone": -1,
    "headlines": [
-    "Top 3 Dividend Stocks To Watch In December 2026",
-    "JPMorgan Is Bullish on Memory Stocks but Starts Pricing in the Downturn"
+    "Top European utility stocks for 2027, according to JP Morgan",
+    "JPMorgan Chase (JPM) Faces New Defamation Claim Over Trump Account Closures"
    ]
   },
   {
-   "symbol": "BA",
-   "count": 9,
-   "tone": -3,
+   "symbol": "GS",
+   "count": 4,
+   "tone": -1,
    "headlines": [
-    "Boeing Adds Another 777X Customer As Sun PhuQuoc Airways Signs Up For Up To 20 Jets",
-    "Market Chatter: Boeing 777X Risks Facing Further Delays as GE Changes Engine Fix"
+    "Could Coinbase Actually Climb 65%? Or Is Goldman Sachs Totally Wrong?",
+    "Credo Is Down 72% Since June. Goldman Sachs Still Sees 115% Upside"
    ]
   }
  ],
@@ -116,214 +134,214 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 47,
-   "tone": 2,
-   "urgent": 0
+   "count": 6,
+   "tone": -2,
+   "urgent": 1
   },
   "MSFT": {
-   "count": 92,
-   "tone": 6,
-   "urgent": 11
-  },
-  "NVDA": {
-   "count": 300,
-   "tone": 1,
-   "urgent": 37
-  },
-  "AMD": {
-   "count": 23,
-   "tone": 2,
+   "count": 24,
+   "tone": 0,
    "urgent": 2
   },
-  "AVGO": {
+  "NVDA": {
    "count": 60,
-   "tone": 7,
-   "urgent": 10
+   "tone": 6,
+   "urgent": 9
+  },
+  "AMD": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 0
+  },
+  "AVGO": {
+   "count": 7,
+   "tone": -1,
+   "urgent": 1
   },
   "ORCL": {
-   "count": 64,
-   "tone": 5,
-   "urgent": 17
+   "count": 47,
+   "tone": 19,
+   "urgent": 20
   },
   "CRM": {
-   "count": 12,
-   "tone": 0,
-   "urgent": 1
+   "count": 3,
+   "tone": 1,
+   "urgent": 0
   },
   "INTC": {
-   "count": 16,
-   "tone": 1,
-   "urgent": 1
+   "count": 4,
+   "tone": 0,
+   "urgent": 0
   },
   "MU": {
-   "count": 74,
+   "count": 13,
    "tone": 2,
-   "urgent": 15
-  },
-  "PLTR": {
-   "count": 14,
-   "tone": 1,
    "urgent": 4
   },
+  "PLTR": {
+   "count": 2,
+   "tone": 1,
+   "urgent": 0
+  },
   "META": {
-   "count": 68,
-   "tone": 9,
-   "urgent": 11
+   "count": 25,
+   "tone": 7,
+   "urgent": 6
   },
   "GOOGL": {
-   "count": 86,
+   "count": 28,
    "tone": 10,
    "urgent": 7
   },
   "NFLX": {
-   "count": 15,
-   "tone": 2,
-   "urgent": 1
+   "count": 6,
+   "tone": -1,
+   "urgent": 0
   },
   "AMZN": {
-   "count": 81,
-   "tone": 9,
-   "urgent": 4
+   "count": 16,
+   "tone": 1,
+   "urgent": 2
   },
   "TSLA": {
-   "count": 74,
-   "tone": 0,
-   "urgent": 19
+   "count": 8,
+   "tone": 1,
+   "urgent": 2
   },
   "HD": {
-   "count": 11,
-   "tone": 0,
-   "urgent": 5
+   "count": 1,
+   "tone": 1,
+   "urgent": 0
   },
   "NKE": {
-   "count": 14,
-   "tone": -2,
-   "urgent": 4
+   "count": 6,
+   "tone": 0,
+   "urgent": 0
   },
   "MCD": {
-   "count": 7,
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "WMT": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "COST": {
+   "count": 5,
+   "tone": -2,
+   "urgent": 0
+  },
+  "KO": {
+   "count": 6,
    "tone": 1,
    "urgent": 4
   },
-  "WMT": {
-   "count": 19,
-   "tone": -2,
-   "urgent": 2
-  },
-  "COST": {
-   "count": 21,
-   "tone": 2,
-   "urgent": 5
-  },
-  "KO": {
-   "count": 15,
-   "tone": 3,
-   "urgent": 6
-  },
   "JPM": {
-   "count": 14,
-   "tone": -2,
-   "urgent": 3
+   "count": 12,
+   "tone": -1,
+   "urgent": 0
   },
   "BAC": {
-   "count": 15,
-   "tone": 1,
-   "urgent": 2
+   "count": 4,
+   "tone": 0,
+   "urgent": 1
   },
   "GS": {
-   "count": 19,
-   "tone": 1,
+   "count": 4,
+   "tone": -1,
    "urgent": 1
   },
   "V": {
-   "count": 13,
+   "count": 4,
+   "tone": 1,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 7,
+   "tone": 2,
+   "urgent": 1
+  },
+  "PFE": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "JNJ": {
+   "count": 7,
    "tone": 1,
    "urgent": 2
   },
-  "UNH": {
-   "count": 6,
-   "tone": 2,
-   "urgent": 2
-  },
-  "LLY": {
-   "count": 19,
-   "tone": 2,
-   "urgent": 3
-  },
-  "PFE": {
-   "count": 10,
-   "tone": 0,
-   "urgent": 3
-  },
-  "JNJ": {
-   "count": 16,
-   "tone": 4,
-   "urgent": 5
-  },
   "XOM": {
-   "count": 8,
+   "count": 1,
    "tone": 0,
-   "urgent": 1
+   "urgent": 0
   },
   "CVX": {
-   "count": 16,
-   "tone": 2,
-   "urgent": 4
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
   },
   "CAT": {
-   "count": 8,
+   "count": 0,
    "tone": 0,
-   "urgent": 2
+   "urgent": 0
   },
   "BA": {
    "count": 9,
-   "tone": -3,
+   "tone": 1,
    "urgent": 1
   }
  },
  "inputs": {
-  "news_since": "2026-12-11 21:00:00",
-  "headlines_considered": 1266,
+  "news_since": "2026-12-14 21:00:00",
+  "headlines_considered": 326,
   "windows": {
    "open": {
-    "mean": -0.30719771296734305,
-    "unc": 0.34980663204771534,
-    "days": 14,
-    "n": 431
+    "mean": -0.3363583532410649,
+    "unc": 0.34127128535911794,
+    "days": 15,
+    "n": 472
    },
    "midday": {
-    "mean": -0.355092700617284,
-    "unc": 0.35723128174693475,
-    "days": 12,
-    "n": 144
+    "mean": -0.3739951851851852,
+    "unc": 0.33519876135216875,
+    "days": 13,
+    "n": 148
    },
    "close": {
-    "mean": -0.21624433421516756,
-    "unc": 0.3716075203126599,
-    "days": 9,
-    "n": 74
+    "mean": -0.17847323412698413,
+    "unc": 0.3577013493757968,
+    "days": 10,
+    "n": 77
    }
   },
   "news_windows": {
    "open": {
-    "mean": -0.455522010990178,
-    "unc": 0.44107222974148114,
-    "days": 9,
-    "n": 259
+    "mean": -0.48443054159847726,
+    "unc": 0.40727525454899915,
+    "days": 10,
+    "n": 300
    },
    "midday": {
-    "mean": -0.43493964985994404,
-    "unc": 0.4514139478419341,
-    "days": 7,
-    "n": 76
+    "mean": -0.45567531862745103,
+    "unc": 0.39761541938199335,
+    "days": 8,
+    "n": 80
    },
    "close": {
-    "mean": -0.27705583333333333,
-    "unc": 0.6728568031832757,
-    "days": 5,
-    "n": 43
+    "mean": -0.20396875,
+    "unc": 0.6060200297841964,
+    "days": 6,
+    "n": 46
    }
   },
-  "observations": 7850
+  "observations": 8430
  }
 }
