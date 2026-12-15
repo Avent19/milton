@@ -1,17 +1,17 @@
 {
  "date": "2026-12-15",
  "label": "Midday (10:35 CT)",
- "checks": 22,
+ "checks": 33,
  "stocks": {
   "MSFT": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
-    "not up on the day": 22,
-    "below today's average price (VWAP)": 22,
-    "not near the top of today's range": 22,
-    "not rising in the last 30 minutes": 22,
-    "trading less than usual": 10
+    "not up on the day": 33,
+    "below today's average price (VWAP)": 33,
+    "not near the top of today's range": 33,
+    "not rising in the last 30 minutes": 30,
+    "trading less than usual": 21
    },
    "closest": {
     "time": "2026-12-15 16:35:00",
@@ -24,13 +24,13 @@
    }
   },
   "NVDA": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
-    "not up on the day": 21,
-    "below today's average price (VWAP)": 12,
-    "not near the top of today's range": 20,
-    "not rising in the last 30 minutes": 13,
+    "not up on the day": 32,
+    "below today's average price (VWAP)": 20,
+    "not near the top of today's range": 30,
+    "not rising in the last 30 minutes": 20,
     "Avoid: price is 120 s old": 1
    },
    "closest": {
@@ -41,11 +41,11 @@
    }
   },
   "ORCL": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 5,
-    "Avoid: moving 10% or more today": 17
+    "moving too much today (Volatile)": 6,
+    "Avoid: moving 10% or more today": 27
    },
    "closest": {
     "time": "2026-12-15 16:35:00",
@@ -55,13 +55,13 @@
    }
   },
   "META": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
-    "not near the top of today's range": 21,
+    "not near the top of today's range": 32,
     "trading less than usual": 7,
-    "not rising in the last 30 minutes": 17,
-    "below today's average price (VWAP)": 11
+    "not rising in the last 30 minutes": 22,
+    "below today's average price (VWAP)": 21
    },
    "closest": {
     "time": "2026-12-15 16:56:00",
@@ -71,14 +71,14 @@
    }
   },
   "GOOGL": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
-    "not up on the day": 22,
-    "below today's average price (VWAP)": 22,
-    "not near the top of today's range": 22,
-    "trading less than usual": 22,
-    "not rising in the last 30 minutes": 19
+    "not up on the day": 33,
+    "below today's average price (VWAP)": 33,
+    "not near the top of today's range": 33,
+    "trading less than usual": 33,
+    "not rising in the last 30 minutes": 27
    },
    "closest": {
     "time": "2026-12-15 16:35:00",
