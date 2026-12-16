@@ -1,27 +1,27 @@
 {
  "date": "2026-12-16",
  "label": "Midday (10:35 CT)",
- "checks": 22,
+ "checks": 33,
  "stocks": {
   "AAPL": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
-    "not up on the day": 22,
+    "not up on the day": 33,
     "below today's average price (VWAP)": 15,
-    "not near the top of today's range": 22,
-    "not rising in the last 30 minutes": 4
+    "not near the top of today's range": 24,
+    "not rising in the last 30 minutes": 5,
+    "trading less than usual": 2
    },
    "closest": {
-    "time": "2026-12-16 16:44:00",
+    "time": "2026-12-16 17:47:00",
     "missed": [
-     "not up on the day",
-     "not near the top of today's range"
+     "not up on the day"
     ]
    }
   },
   "MSFT": {
-   "checks": 22,
+   "checks": 33,
    "bought": true,
    "reasons": {
     "not near the top of today's range": 3
@@ -34,10 +34,10 @@
    }
   },
   "ORCL": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 22
+    "moving too much today (Volatile)": 33
    },
    "closest": {
     "time": "2026-12-16 16:35:00",
@@ -47,13 +47,13 @@
    }
   },
   "GOOGL": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
     "not up on the day": 6,
-    "trading less than usual": 22,
+    "trading less than usual": 33,
     "not near the top of today's range": 1,
-    "not rising in the last 30 minutes": 6
+    "not rising in the last 30 minutes": 7
    },
    "closest": {
     "time": "2026-12-16 16:44:00",
@@ -63,13 +63,13 @@
    }
   },
   "AMZN": {
-   "checks": 22,
+   "checks": 33,
    "bought": false,
    "reasons": {
-    "not up on the day": 22,
+    "not up on the day": 33,
     "below today's average price (VWAP)": 3,
     "not near the top of today's range": 16,
-    "trading less than usual": 22,
+    "trading less than usual": 33,
     "not rising in the last 30 minutes": 5
    },
    "closest": {
