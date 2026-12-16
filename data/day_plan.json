@@ -1,132 +1,176 @@
 {
- "date": "2026-12-15",
- "made_at": "2026-12-15 12:05:44",
+ "date": "2026-12-16",
+ "made_at": "2026-12-16 12:21:31",
  "window": "midday",
  "label": "Midday (10:35 CT)",
- "start": "2026-12-15 16:35:00",
- "end": "2026-12-15 18:35:00",
- "why": "urgent news for NVDA, ORCL, GOOGL, META, MSFT: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
+ "start": "2026-12-16 16:35:00",
+ "end": "2026-12-16 18:35:00",
+ "why": "urgent news for ORCL, GOOGL, AMZN, MSFT, AAPL: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
  "rule": "starting rule",
  "focus": [
   {
-   "symbol": "NVDA",
-   "count": 60,
-   "tone": 6,
-   "urgent": 9,
-   "fresh": 7,
-   "headlines": [
-    "Vanguard\u2019s Top Economist Told the WSJ You May Be \u201cSitting on Too Much Risk.\u201d Here\u2019s the 5-Minute Check",
-    "Market Chatter: Alibaba Executive's Firm Accessed Restricted Nvidia Hopper Chips",
-    "Oracle cloud sales jump; PPI ahead; Bitcoin drops - what\u2019s moving markets"
-   ],
-   "reason": "60 headlines since the last close, tone +6, 9 urgent, 7 in the last 3 hours"
-  },
-  {
    "symbol": "ORCL",
-   "count": 47,
-   "tone": 19,
-   "urgent": 20,
-   "fresh": 3,
+   "count": 38,
+   "tone": 7,
+   "urgent": 5,
+   "fresh": 5,
    "headlines": [
-    "Oracle\u2019s Credit Rating to Fall Below Investment-Grade? Crypto Bettors Wager Even as ORCL Beats Wall Street Expectations in Q2",
-    "Oracle cloud sales jump; PPI ahead; Bitcoin drops - what\u2019s moving markets",
-    "Stock market today: Dow, S&P 500, Nasdaq futures gain as Oracle stock rises, bitcoin drops"
+    "2 Stocks I Bought During November's Sell-Off That I'll Keep Buying in 2027",
+    "OpenAI Might Be Slowing Down, and That's Bad News for Oracle Stock in 2027",
+    "Michael Burry Warns AI's Biggest Bill May Come After the Boom"
    ],
-   "reason": "47 headlines since the last close, tone +19, 20 urgent, 3 in the last 3 hours"
+   "reason": "38 headlines since the last close, tone +7, 5 urgent, 5 in the last 3 hours"
   },
   {
    "symbol": "GOOGL",
-   "count": 28,
-   "tone": 10,
-   "urgent": 7,
-   "fresh": 2,
+   "count": 29,
+   "tone": 3,
+   "urgent": 2,
+   "fresh": 5,
    "headlines": [
-    "Market Chatter: Intel Joins Toray Engineering in Tackling Chip-Packaging Bottleneck",
-    "Google's Quantum AI Researchers Just Outlined a New Attack Scenario For Bitcoin. Here's What They're Not Telling You.",
-    "OpenAI enlists Chinese ad agencies to attract overseas advertisers before 2027 IPO"
+    "Google Unleashes New Gemini AI Agent to Take On OpenAI and Meta",
+    "OpenAI's Skydive kicks off a new era of self-driving computers",
+    "How Does a Top High-Yield Fund Do It? With Plenty of Stocks and Cash."
    ],
-   "reason": "28 headlines since the last close, tone +10, 7 urgent, 2 in the last 3 hours"
+   "reason": "29 headlines since the last close, tone +3, 2 urgent, 5 in the last 3 hours"
   },
   {
-   "symbol": "META",
-   "count": 25,
-   "tone": 7,
-   "urgent": 6,
-   "fresh": 0,
+   "symbol": "AMZN",
+   "count": 29,
+   "tone": 2,
+   "urgent": 1,
+   "fresh": 6,
    "headlines": [
-    "OpenAI enlists Chinese ad agencies to attract overseas advertisers before 2027 IPO",
-    "Is the AI IPO Boom Fading? OpenAI and DeepSeek Will Test It in 2027",
-    "Nvidia's Fastest-Growing Customers Aren't Microsoft or Meta. But They're Growing by 195%."
+    "OpenAI's Skydive lets you run your computer just by talking",
+    "Billionaire Bill Ackman Says Some Of His Best Businesses Haven\u2019t Been This Cheap Since March 2020. Here Are His Biggest Bets",
+    "Is Constellation Energy Stock Paying You Enough For The Swings?"
    ],
-   "reason": "25 headlines since the last close, tone +7, 6 urgent"
+   "reason": "29 headlines since the last close, tone +2, 1 urgent, 6 in the last 3 hours"
   },
   {
    "symbol": "MSFT",
-   "count": 24,
-   "tone": 0,
+   "count": 25,
+   "tone": 4,
    "urgent": 2,
+   "fresh": 4,
+   "headlines": [
+    "US Traders Can Now Bet on Apple, Nvidia and 55 More Stocks and ETFs Through Coinbase Perps",
+    "Post-Quantum Shift Accelerates: Leading Certificate Authority Gives Customers Five Steps to Manage the Transition with Confidence",
+    "Tom Lee Says It\u2019s \u2018Very Reckless\u2019 To Claim Bitcoin Can Be Hacked After Bill Gates\u2019 AI Warning \u2014 Calls October Sell-Off \u2018Engineered\u2019"
+   ],
+   "reason": "25 headlines since the last close, tone +4, 2 urgent, 4 in the last 3 hours"
+  },
+  {
+   "symbol": "AAPL",
+   "count": 15,
+   "tone": 1,
+   "urgent": 1,
    "fresh": 3,
    "headlines": [
-    "Microsoft (NASDAQ:MSFT) Dividend Quality Beats Headline Yield for Dividend Investors",
-    "Market Chatter: Intel Joins Toray Engineering in Tackling Chip-Packaging Bottleneck",
-    "Bill Gates\u2019 Microsoft Invested $150 Million In A Near-Broke Apple In 1997 And Sold Its Entire Stake By 2003. Four Years Later, The First iPhone Was Sold. Today Microsoft\u2019s $150 Million Would Be Worth About $340 Billion."
+    "US Traders Can Now Bet on Apple, Nvidia and 55 More Stocks and ETFs Through Coinbase Perps",
+    "OpenAI's Skydive kicks off a new era of self-driving computers",
+    "An 85-Year-Old Will Sell $600,000 of Apple Stock to Make Things Simpler for Her Kids. She Will Pay Capital Gains Tax That Would Have Disappeared the Day She Died"
    ],
-   "reason": "24 headlines since the last close, tone +0, 2 urgent, 3 in the last 3 hours"
+   "reason": "15 headlines since the last close, tone +1, 1 urgent, 3 in the last 3 hours"
   }
  ],
  "avoid": [
   {
-   "symbol": "AAPL",
-   "count": 6,
-   "tone": -2,
+   "symbol": "NVDA",
+   "count": 85,
+   "tone": -11,
    "headlines": [
-    "Bill Gates\u2019 Microsoft Invested $150 Million In A Near-Broke Apple In 1997 And Sold Its Entire Stake By 2003. Four Years Later, The First iPhone Was Sold. Today Microsoft\u2019s $150 Million Would Be Worth About $340 Billion.",
-    "Warren Buffett\u2019s Wife Could Own Nearly 11 Times More Of NVDA, AAPL And MSFT Than Berkshire Through One Index Fund"
+    "Trump on Nvidia and Jensen Huang: 'I don't want to preside over a depression'",
+    "US Traders Can Now Bet on Apple, Nvidia and 55 More Stocks and ETFs Through Coinbase Perps"
    ]
   },
   {
-   "symbol": "AVGO",
+   "symbol": "AMD",
+   "count": 7,
+   "tone": -2,
+   "headlines": [
+    "NVDA, AVGO, MU, AMD Jump Overnight: China Reportedly Says Trump Is Open To More Chip Exports \u2014 Nvidia Misses BofA\u2019s Top 5 For 2027",
+    "The Zacks Analyst Blog Highlights NVIDIA, AMD, Micron Technology and Sandisk"
+   ]
+  },
+  {
+   "symbol": "MU",
+   "count": 18,
+   "tone": -2,
+   "headlines": [
+    "AI Chips Update - AI Infrastructure Boom Fuels Tech Supply Chain Growth",
+    "\u201cThey Still Like It\u201d: Morgan Stanley Cuts Micron\u2019s Target to $1,080 From $1,200. Wall Street Is Converging on One Number"
+   ]
+  },
+  {
+   "symbol": "META",
+   "count": 20,
+   "tone": -1,
+   "headlines": [
+    "Google Unleashes New Gemini AI Agent to Take On OpenAI and Meta",
+    "What's Different About Oracle Stock After Earnings?"
+   ]
+  },
+  {
+   "symbol": "HD",
+   "count": 1,
+   "tone": -1,
+   "headlines": [
+    "Stock Market Today: Dow Wipes Out 2026 Gains As Nvidia Shares Drop On More China Chip News"
+   ]
+  },
+  {
+   "symbol": "WMT",
    "count": 7,
    "tone": -1,
    "headlines": [
-    "Broadcom Has Just Piled More Misery on Nvidia Stock Investors",
-    "Nscale Reportedly Eyes Arrangements With Google, Nvidia After Delaying IPO Amid Financing Strain"
-   ]
-  },
-  {
-   "symbol": "NFLX",
-   "count": 6,
-   "tone": -1,
-   "headlines": [
-    "Evercore Picks AMZN, META, NFLX Stocks As Favorites Going Into 2027 \u2014  \u2018It\u2019s The Most Attractive Setup I\u2019ve Seen Since 2023\u2019",
-    "NFLX Vs DIS Vs CMCSA: Which Streaming Service Is Poised To Win In 2026?"
+    "Opinion: Walmart, Costco and Starbucks Multiples Are \u201cFrankly Indefensible,\u201d per Ed Elson. Who Falls First?",
+    "Walmart's Myntra Wins Court Relief in $535 Million India Case"
    ]
   },
   {
    "symbol": "COST",
-   "count": 5,
-   "tone": -2,
-   "headlines": [
-    "Costco\u2019s CFO just warned which big-ticket items are getting pricier",
-    "Costco (COST) Members Keep Renewing. Is the Stock Worth Its Premium Price?"
-   ]
-  },
-  {
-   "symbol": "JPM",
-   "count": 12,
-   "tone": -1,
-   "headlines": [
-    "Top European utility stocks for 2027, according to JP Morgan",
-    "JPMorgan Chase (JPM) Faces New Defamation Claim Over Trump Account Closures"
-   ]
-  },
-  {
-   "symbol": "GS",
    "count": 4,
    "tone": -1,
    "headlines": [
-    "Could Coinbase Actually Climb 65%? Or Is Goldman Sachs Totally Wrong?",
-    "Credo Is Down 72% Since June. Goldman Sachs Still Sees 115% Upside"
+    "Prediction: These Dividend Stocks May Be the Gift That Keeps on Giving in 2027",
+    "Opinion: Walmart, Costco and Starbucks Multiples Are \u201cFrankly Indefensible,\u201d per Ed Elson. Who Falls First?"
+   ]
+  },
+  {
+   "symbol": "KO",
+   "count": 2,
+   "tone": -1,
+   "headlines": [
+    "Prediction: These Dividend Stocks May Be the Gift That Keeps on Giving in 2027",
+    "Five Resilient Dow Jones Stocks Flash A Warning As Nvidia Hits New Low"
+   ]
+  },
+  {
+   "symbol": "V",
+   "count": 6,
+   "tone": -2,
+   "headlines": [
+    "GIDX and Visa collaborate on telehealth payment and risk tools",
+    "Asia Pacific Emerging as a Home for AI-powered Entrepreneurship, with Eight Markets in the Global Top 30: Visa Report"
+   ]
+  },
+  {
+   "symbol": "PFE",
+   "count": 10,
+   "tone": -2,
+   "headlines": [
+    "Pfizer\u2019s TALZENNA Plus XTANDI Approved by European Commission for Earlier Metastatic Prostate Cancer",
+    "Pfizer Inc. (PFE) ELREXFIO: Phase III Trials and Expansion Opportunities in Multiple Myeloma Transcript"
+   ]
+  },
+  {
+   "symbol": "BA",
+   "count": 8,
+   "tone": -2,
+   "headlines": [
+    "Boeing Has Disappointed All Year: Why Susquehanna Still Sees 66% Upside",
+    "BAE Systems (LSE:BA.), Why Is It Getting So Much Attention Today?"
    ]
   }
  ],
@@ -134,180 +178,180 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 6,
-   "tone": -2,
+   "count": 15,
+   "tone": 1,
    "urgent": 1
   },
   "MSFT": {
-   "count": 24,
-   "tone": 0,
+   "count": 25,
+   "tone": 4,
    "urgent": 2
   },
   "NVDA": {
-   "count": 60,
-   "tone": 6,
+   "count": 85,
+   "tone": -11,
    "urgent": 9
   },
   "AMD": {
-   "count": 4,
-   "tone": 0,
-   "urgent": 0
+   "count": 7,
+   "tone": -2,
+   "urgent": 2
   },
   "AVGO": {
-   "count": 7,
-   "tone": -1,
+   "count": 9,
+   "tone": 3,
    "urgent": 1
   },
   "ORCL": {
-   "count": 47,
-   "tone": 19,
-   "urgent": 20
+   "count": 38,
+   "tone": 7,
+   "urgent": 5
   },
   "CRM": {
-   "count": 3,
-   "tone": 1,
-   "urgent": 0
-  },
-  "INTC": {
    "count": 4,
    "tone": 0,
    "urgent": 0
   },
+  "INTC": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
   "MU": {
-   "count": 13,
-   "tone": 2,
-   "urgent": 4
+   "count": 18,
+   "tone": -2,
+   "urgent": 5
   },
   "PLTR": {
-   "count": 2,
-   "tone": 1,
-   "urgent": 0
+   "count": 5,
+   "tone": 0,
+   "urgent": 1
   },
   "META": {
-   "count": 25,
-   "tone": 7,
-   "urgent": 6
+   "count": 20,
+   "tone": -1,
+   "urgent": 3
   },
   "GOOGL": {
-   "count": 28,
-   "tone": 10,
-   "urgent": 7
+   "count": 29,
+   "tone": 3,
+   "urgent": 2
   },
   "NFLX": {
    "count": 6,
-   "tone": -1,
+   "tone": 1,
    "urgent": 0
   },
   "AMZN": {
-   "count": 16,
-   "tone": 1,
-   "urgent": 2
+   "count": 29,
+   "tone": 2,
+   "urgent": 1
   },
   "TSLA": {
-   "count": 8,
-   "tone": 1,
-   "urgent": 2
+   "count": 12,
+   "tone": 3,
+   "urgent": 3
   },
   "HD": {
    "count": 1,
-   "tone": 1,
+   "tone": -1,
    "urgent": 0
   },
   "NKE": {
-   "count": 6,
+   "count": 1,
    "tone": 0,
    "urgent": 0
   },
   "MCD": {
-   "count": 3,
-   "tone": 0,
-   "urgent": 1
-  },
-  "WMT": {
-   "count": 3,
-   "tone": 0,
-   "urgent": 1
-  },
-  "COST": {
-   "count": 5,
-   "tone": -2,
+   "count": 2,
+   "tone": 1,
    "urgent": 0
   },
+  "WMT": {
+   "count": 7,
+   "tone": -1,
+   "urgent": 0
+  },
+  "COST": {
+   "count": 4,
+   "tone": -1,
+   "urgent": 1
+  },
   "KO": {
-   "count": 6,
-   "tone": 1,
-   "urgent": 4
+   "count": 2,
+   "tone": -1,
+   "urgent": 1
   },
   "JPM": {
-   "count": 12,
-   "tone": -1,
+   "count": 9,
+   "tone": 0,
    "urgent": 0
   },
   "BAC": {
-   "count": 4,
-   "tone": 0,
-   "urgent": 1
+   "count": 10,
+   "tone": 1,
+   "urgent": 0
   },
   "GS": {
-   "count": 4,
-   "tone": -1,
-   "urgent": 1
+   "count": 6,
+   "tone": 1,
+   "urgent": 0
   },
   "V": {
-   "count": 4,
-   "tone": 1,
+   "count": 6,
+   "tone": -2,
    "urgent": 0
   },
   "UNH": {
-   "count": 1,
-   "tone": 0,
-   "urgent": 0
+   "count": 6,
+   "tone": 2,
+   "urgent": 3
   },
   "LLY": {
-   "count": 7,
-   "tone": 2,
-   "urgent": 1
-  },
-  "PFE": {
-   "count": 0,
+   "count": 1,
    "tone": 0,
    "urgent": 0
   },
+  "PFE": {
+   "count": 10,
+   "tone": -2,
+   "urgent": 1
+  },
   "JNJ": {
-   "count": 7,
-   "tone": 1,
-   "urgent": 2
+   "count": 1,
+   "tone": 0,
+   "urgent": 1
   },
   "XOM": {
-   "count": 1,
+   "count": 2,
    "tone": 0,
    "urgent": 0
   },
   "CVX": {
-   "count": 0,
+   "count": 4,
    "tone": 0,
    "urgent": 0
   },
   "CAT": {
-   "count": 0,
-   "tone": 0,
-   "urgent": 0
-  },
-  "BA": {
-   "count": 9,
+   "count": 2,
    "tone": 1,
    "urgent": 1
+  },
+  "BA": {
+   "count": 8,
+   "tone": -2,
+   "urgent": 2
   }
  },
  "inputs": {
-  "news_since": "2026-12-14 21:00:00",
-  "headlines_considered": 326,
+  "news_since": "2026-12-15 21:00:00",
+  "headlines_considered": 387,
   "windows": {
    "open": {
-    "mean": -0.3363583532410649,
-    "unc": 0.34127128535911794,
-    "days": 15,
-    "n": 472
+    "mean": -0.37167686525440746,
+    "unc": 0.34232797978996704,
+    "days": 16,
+    "n": 483
    },
    "midday": {
     "mean": -0.3739951851851852,
@@ -316,18 +360,18 @@
     "n": 148
    },
    "close": {
-    "mean": -0.17847323412698413,
-    "unc": 0.3577013493757968,
-    "days": 10,
-    "n": 77
+    "mean": -0.19301203102453104,
+    "unc": 0.32753005372295535,
+    "days": 11,
+    "n": 80
    }
   },
   "news_windows": {
    "open": {
-    "mean": -0.48443054159847726,
-    "unc": 0.40727525454899915,
-    "days": 10,
-    "n": 300
+    "mean": -0.5205459469077066,
+    "unc": 0.38947699823249493,
+    "days": 11,
+    "n": 310
    },
    "midday": {
     "mean": -0.45567531862745103,
@@ -336,12 +380,12 @@
     "n": 80
    },
    "close": {
-    "mean": -0.20396875,
-    "unc": 0.6060200297841964,
-    "days": 6,
-    "n": 46
+    "mean": -0.2231732142857143,
+    "unc": 0.5165720754865226,
+    "days": 7,
+    "n": 49
    }
   },
-  "observations": 8430
+  "observations": 9010
  }
 }
