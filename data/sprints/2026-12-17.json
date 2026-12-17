@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-17",
+ "label": "Midday (10:35 CT)",
+ "checks": 11,
+ "stocks": {
+  "AAPL": {
+   "checks": 11,
+   "bought": true,
+   "reasons": {},
+   "closest": null
+  },
+  "NVDA": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 2,
+    "Avoid: moving 10% or more today": 9
+   },
+   "closest": {
+    "time": "2026-12-17 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "AVGO": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 11
+   },
+   "closest": {
+    "time": "2026-12-17 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "MU": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 11
+   },
+   "closest": {
+    "time": "2026-12-17 16:35:00",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "AMZN": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "trading less than usual": 11
+   },
+   "closest": {
+    "time": "2026-12-17 16:35:00",
+    "missed": [
+     "trading less than usual"
+    ]
+   }
+  }
+ }
+}
