@@ -1,16 +1,16 @@
 {
  "date": "2026-12-18",
  "label": "Midday (10:35 CT)",
- "checks": 33,
+ "checks": 41,
  "stocks": {
   "AAPL": {
-   "checks": 33,
+   "checks": 41,
    "bought": true,
    "reasons": {},
    "closest": null
   },
   "NVDA": {
-   "checks": 33,
+   "checks": 41,
    "bought": true,
    "reasons": {
     "Strong setup, but not bought this check (others ranked higher)": 1
@@ -23,10 +23,10 @@
    }
   },
   "MU": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 33
+    "moving too much today (Volatile)": 41
    },
    "closest": {
     "time": "2026-12-18 16:35:00",
@@ -36,7 +36,7 @@
    }
   },
   "GOOGL": {
-   "checks": 33,
+   "checks": 41,
    "bought": true,
    "reasons": {
     "trading less than usual": 5,
@@ -50,7 +50,7 @@
    }
   },
   "AMZN": {
-   "checks": 33,
+   "checks": 41,
    "bought": true,
    "reasons": {},
    "closest": null
