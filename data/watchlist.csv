@@ -1,34 +1,34 @@
 scanned_at,symbol,name,sector,price,day_pct,rvol,score,bucket,why,quote_age_s,blockers
-2026-12-17 18:35:00,AAPL,Apple,Tech,329.4375,0.8780636958293675,1.3322124649995017,66,WEAK,no clear setup,60.000121,not rising in the last 30 minutes
-2026-12-17 18:35:00,MSFT,Microsoft,Tech,440.8299865722656,4.390342573158823,2.5129000086162114,92,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,NVDA,NVIDIA,Tech,137.77499389648438,11.757783306874693,3.7107927523007467,100,AVOID,moving 10% or more today,60.000121,Avoid: moving 10% or more today
-2026-12-17 18:35:00,AMD,Advanced Micro Devices,Tech,501.1000061035156,10.265154063904468,1.1974543596737448,85,AVOID,moving 10% or more today,60.000121,Avoid: moving 10% or more today
-2026-12-17 18:35:00,AVGO,Broadcom,Tech,384.68060302734375,6.654267172822337,0.9213503240863813,78,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,ORCL,Oracle,Tech,120.29000091552734,7.000536270028168,1.1290197015696255,79,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,CRM,Salesforce,Tech,158.37989807128906,1.0269144319408063,0.7291683221000016,61,WEAK,no clear setup,60.000121,trading less than usual
-2026-12-17 18:35:00,INTC,Intel,Tech,57.974998474121094,8.061503868095809,0.7735810225583019,76,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,MU,Micron Technology,Tech,836.8200073242188,4.368978193399209,2.7273684787724775,90,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,PLTR,Palantir Technologies,Tech,193.0800018310547,5.53126079242785,0.9690352835189693,80,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,META,Meta Platforms,Communication,708.8900146484375,4.5699344649265505,1.0474392402363872,78,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,GOOGL,Alphabet,Communication,279.2900085449219,4.996243813880397,2.541666301289091,98,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,NFLX,Netflix,Communication,60.349700927734375,1.257890055045574,0.8631576878018711,65,WEAK,no clear setup,60.000121,trading less than usual
-2026-12-17 18:35:00,AMZN,Amazon,Consumer,259.4798889160156,3.6716991795100906,0.7884529540093345,71,WEAK,no clear setup,60.000121,not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,TSLA,Tesla,Consumer,376.9700012207031,3.688525622225014,5.907683955338291,85,WEAK,no clear setup,60.000121,not near the top of today's range; not rising in the last 30 minutes
-2026-12-17 18:35:00,HD,Home Depot,Consumer,328.0849914550781,-0.13849670603558462,0.5984958677731844,51,WEAK,no clear setup,60.000121,not up on the day; not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,NKE,Nike,Consumer,34.002601623535156,1.22834614192604,2.4216579883731044,78,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000121,
-2026-12-17 18:35:00,MCD,McDonald's,Consumer,279.1600036621094,0.05734898283489276,0.7814228616765116,58,WEAK,no clear setup,60.000121,trading less than usual
-2026-12-17 18:35:00,WMT,Walmart,Staples,119.37889862060547,-0.042787979937819465,1.3618358369258166,60,WEAK,no clear setup,60.000121,not up on the day; not rising in the last 30 minutes
-2026-12-17 18:35:00,COST,Costco,Staples,1017.6599731445312,0.4094644689168758,0.49159906914384344,54,AVOID,price is 120 s old,120.000121,Avoid: price is 120 s old
-2026-12-17 18:35:00,KO,Coca-Cola,Staples,92.73999786376953,-0.4294626674899438,0.4958464207402478,48,WEAK,no clear setup,60.000121,not up on the day; not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,JPM,JPMorgan Chase,Finance,300.760009765625,2.996472623326496,0.7733666121356613,69,WEAK,no clear setup,60.000121,not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,BAC,Bank of America,Finance,46.05500030517578,2.8472567231698553,0.9836155455308802,74,WEAK,no clear setup,60.000121,trading less than usual
-2026-12-17 18:35:00,GS,Goldman Sachs,Finance,816.25,2.9396924719176543,0.5546520130126961,65,WEAK,no clear setup,60.000121,not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,V,Visa,Finance,422.1499938964844,0.761409802002122,1.0076874708381582,59,WEAK,no clear setup,60.000121,not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,UNH,UnitedHealth,Health,346.25,2.174809670383504,0.6738117058755004,60,WEAK,no clear setup,60.000121,not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,LLY,Eli Lilly,Health,1323.8699951171875,-0.5439062372041947,0.6200403330380359,44,WEAK,no clear setup,60.000121,not up on the day; not near the top of today's range; not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,PFE,Pfizer,Health,25.8700008392334,1.4509836832682366,2.4884660439188577,81,STRONGER,"up, above VWAP, near the top of the range, rising, busy",0.000121,
-2026-12-17 18:35:00,JNJ,Johnson & Johnson,Health,252.27499389648438,-0.48323712170241784,1.9077789222497048,64,WEAK,no clear setup,60.000121,not up on the day
-2026-12-17 18:35:00,XOM,Exxon Mobil,Energy,149.63999938964844,1.8652182484737656,0.5570311600508279,57,WEAK,no clear setup,60.000121,not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,CVX,Chevron,Energy,196.49000549316406,1.9086188378027336,0.6161463309175461,61,WEAK,no clear setup,60.000121,not rising in the last 30 minutes; trading less than usual
-2026-12-17 18:35:00,CAT,Caterpillar,Industrial,568.7999877929688,4.437872077091476,1.487852522436808,87,VOLATILE,big move or big range today,60.000121,moving too much today (Volatile)
-2026-12-17 18:35:00,BA,Boeing,Industrial,152.67999267578125,1.4350175006708321,1.071441341071232,63,WEAK,no clear setup,60.000121,not rising in the last 30 minutes; trading less than usual
+2026-12-18 17:05:00,AAPL,Apple,Tech,337.5,2.667839479382561,1.9552211094641865,79,WEAK,no clear setup,60.000106,not rising in the last 30 minutes
+2026-12-18 17:05:00,MSFT,Microsoft,Tech,449.6000061035156,2.3679402567006402,1.785295534356389,75,WEAK,no clear setup,0.000106,not rising in the last 30 minutes
+2026-12-18 17:05:00,NVDA,NVIDIA,Tech,139.03790283203125,0.9203008784574473,4.173693594514922,88,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000106,
+2026-12-18 17:05:00,AMD,Advanced Micro Devices,Tech,513.9395141601562,1.3327657995168662,1.0059213751899079,77,WEAK,no clear setup,60.000106,trading less than usual
+2026-12-18 17:05:00,AVGO,Broadcom,Tech,393.57000732421875,1.1618094520170708,1.0444700779562053,76,WEAK,no clear setup,60.000106,trading less than usual
+2026-12-18 17:05:00,ORCL,Oracle,Tech,121.02999877929688,0.8499263602283369,0.9630040622976026,65,WEAK,no clear setup,60.000106,trading less than usual
+2026-12-18 17:05:00,CRM,Salesforce,Tech,158.72000122070312,-0.3265537895772441,1.5659334447559268,52,WEAK,no clear setup,0.000106,not up on the day; not near the top of today's range; not rising in the last 30 minutes
+2026-12-18 17:05:00,INTC,Intel,Tech,58.220001220703125,-0.631505258442,1.0852229053463547,68,WEAK,no clear setup,60.000106,not up on the day; trading less than usual
+2026-12-18 17:05:00,MU,Micron Technology,Tech,795.2999877929688,-7.502821547644167,2.3552150251079724,59,VOLATILE,big move or big range today,0.000106,moving too much today (Volatile)
+2026-12-18 17:05:00,PLTR,Palantir Technologies,Tech,204.72999572753906,5.097532094567203,3.575714242866907,93,VOLATILE,big move or big range today,60.000106,moving too much today (Volatile)
+2026-12-18 17:05:00,META,Meta Platforms,Communication,714.1500244140625,1.4705934641388918,0.9649702979711063,64,WEAK,no clear setup,60.000106,trading less than usual
+2026-12-18 17:05:00,GOOGL,Alphabet,Communication,281.8340148925781,0.6837672810193318,1.9961634506844053,73,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000106,
+2026-12-18 17:05:00,NFLX,Netflix,Communication,61.947898864746094,2.4270822315146656,1.9001864524901324,73,WEAK,no clear setup,60.000106,not rising in the last 30 minutes
+2026-12-18 17:05:00,AMZN,Amazon,Consumer,266.1050109863281,2.572955517479003,1.4968399721227632,78,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000106,
+2026-12-18 17:05:00,TSLA,Tesla,Consumer,392.010009765625,4.249663866766995,1.6027952698648968,90,VOLATILE,big move or big range today,0.000106,moving too much today (Volatile)
+2026-12-18 17:05:00,HD,Home Depot,Consumer,333.3299865722656,0.9754328446847316,0.9516218539485705,59,WEAK,no clear setup,60.000106,not rising in the last 30 minutes; trading less than usual
+2026-12-18 17:05:00,NKE,Nike,Consumer,32.53499984741211,-4.336955445208613,4.183272572598061,39,VOLATILE,big move or big range today,60.000106,moving too much today (Volatile)
+2026-12-18 17:05:00,MCD,McDonald's,Consumer,284.55999755859375,1.7448530501320558,1.6376622531117413,72,WEAK,no clear setup,60.000106,not rising in the last 30 minutes
+2026-12-18 17:05:00,WMT,Walmart,Staples,122.30359649658203,1.817843573153044,1.0539760822777655,65,WEAK,no clear setup,60.000106,not rising in the last 30 minutes; trading less than usual
+2026-12-18 17:05:00,COST,Costco,Staples,1041.1700439453125,2.10552431904083,0.9553959587524027,70,WEAK,no clear setup,60.000106,trading less than usual
+2026-12-18 17:05:00,KO,Coca-Cola,Staples,93.9749984741211,1.2770746275480027,0.9057297613625406,62,WEAK,no clear setup,60.000106,not rising in the last 30 minutes; trading less than usual
+2026-12-18 17:05:00,JPM,JPMorgan Chase,Finance,306.05999755859375,1.7148566855353709,2.063984850968133,79,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000106,
+2026-12-18 17:05:00,BAC,Bank of America,Finance,46.85499954223633,1.6156992453336017,1.0589166753201866,68,WEAK,no clear setup,60.000106,trading less than usual
+2026-12-18 17:05:00,GS,Goldman Sachs,Finance,827.1099853515625,1.5469393174877277,1.2213030998853496,66,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000106,
+2026-12-18 17:05:00,V,Visa,Finance,430.8800048828125,1.7089958417604079,1.844218175527988,75,WEAK,no clear setup,60.000106,not rising in the last 30 minutes
+2026-12-18 17:05:00,UNH,UnitedHealth,Health,350.5199890136719,0.3895020441340602,0.6884784336829805,50,WEAK,no clear setup,60.000106,not near the top of today's range; trading less than usual
+2026-12-18 17:05:00,LLY,Eli Lilly,Health,1310.2049560546875,-1.1166070902122627,3.8203053780151346,62,WEAK,no clear setup,60.000106,not up on the day
+2026-12-18 17:05:00,PFE,Pfizer,Health,25.780000686645508,-0.8842735110049516,1.3200289834123553,47,WEAK,no clear setup,60.000106,not up on the day; below today's average price (VWAP); not near the top of today's range
+2026-12-18 17:05:00,JNJ,Johnson & Johnson,Health,254.36000061035156,0.569350961502213,1.087660001002574,60,WEAK,no clear setup,60.000106,trading less than usual
+2026-12-18 17:05:00,XOM,Exxon Mobil,Energy,154.02000427246094,2.591087233151601,2.5121389817077615,89,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000106,
+2026-12-18 17:05:00,CVX,Chevron,Energy,200.2899932861328,1.8044056591693503,2.142854449061807,81,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000106,
+2026-12-18 17:05:00,CAT,Caterpillar,Industrial,577.31787109375,1.3478435938267141,1.5640853916234712,75,STRONGER,"up, above VWAP, near the top of the range, rising, busy",60.000106,
+2026-12-18 17:05:00,BA,Boeing,Industrial,155.97000122070312,2.4770067989837052,1.0866859856680608,75,WEAK,no clear setup,60.000106,trading less than usual
