@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-21",
+ "label": "Midday (10:35 CT)",
+ "checks": 11,
+ "stocks": {
+  "NVDA": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 5
+   },
+   "closest": {
+    "time": "2026-12-21 17:55:33",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "MU": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "not near the top of today's range": 11,
+    "below today's average price (VWAP)": 7,
+    "not rising in the last 30 minutes": 9
+   },
+   "closest": {
+    "time": "2026-12-21 17:55:33",
+    "missed": [
+     "not up on the day",
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "GOOGL": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 7
+   },
+   "closest": {
+    "time": "2026-12-21 17:55:33",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "AMZN": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "learned: above today's average price (vwap) hurts": 2,
+    "not near the top of today's range": 9,
+    "not rising in the last 30 minutes": 4
+   },
+   "closest": {
+    "time": "2026-12-21 17:55:33",
+    "missed": [
+     "learned: above today's average price (vwap) hurts"
+    ]
+   }
+  },
+  "TSLA": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "trading less than usual": 9,
+    "not rising in the last 30 minutes": 7
+   },
+   "closest": {
+    "time": "2026-12-21 17:55:33",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  }
+ }
+}
