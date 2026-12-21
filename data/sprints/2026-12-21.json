@@ -1,15 +1,15 @@
 {
  "date": "2026-12-21",
  "label": "Midday (10:35 CT)",
- "checks": 11,
+ "checks": 14,
  "stocks": {
   "NVDA": {
-   "checks": 11,
+   "checks": 14,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 11,
-    "not near the top of today's range": 11,
-    "not rising in the last 30 minutes": 5
+    "below today's average price (VWAP)": 14,
+    "not near the top of today's range": 14,
+    "not rising in the last 30 minutes": 8
    },
    "closest": {
     "time": "2026-12-21 17:55:33",
@@ -20,13 +20,13 @@
    }
   },
   "MU": {
-   "checks": 11,
+   "checks": 14,
    "bought": false,
    "reasons": {
-    "not up on the day": 11,
-    "not near the top of today's range": 11,
-    "below today's average price (VWAP)": 7,
-    "not rising in the last 30 minutes": 9
+    "not up on the day": 14,
+    "not near the top of today's range": 14,
+    "below today's average price (VWAP)": 10,
+    "not rising in the last 30 minutes": 12
    },
    "closest": {
     "time": "2026-12-21 17:55:33",
@@ -37,12 +37,12 @@
    }
   },
   "GOOGL": {
-   "checks": 11,
+   "checks": 14,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 11,
-    "not near the top of today's range": 11,
-    "not rising in the last 30 minutes": 7
+    "below today's average price (VWAP)": 14,
+    "not near the top of today's range": 14,
+    "not rising in the last 30 minutes": 10
    },
    "closest": {
     "time": "2026-12-21 17:55:33",
@@ -53,12 +53,13 @@
    }
   },
   "AMZN": {
-   "checks": 11,
+   "checks": 14,
    "bought": false,
    "reasons": {
     "learned: above today's average price (vwap) hurts": 2,
-    "not near the top of today's range": 9,
-    "not rising in the last 30 minutes": 4
+    "not near the top of today's range": 12,
+    "not rising in the last 30 minutes": 7,
+    "below today's average price (VWAP)": 1
    },
    "closest": {
     "time": "2026-12-21 17:55:33",
@@ -68,13 +69,13 @@
    }
   },
   "TSLA": {
-   "checks": 11,
+   "checks": 14,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 11,
-    "not near the top of today's range": 11,
+    "below today's average price (VWAP)": 14,
+    "not near the top of today's range": 14,
     "trading less than usual": 9,
-    "not rising in the last 30 minutes": 7
+    "not rising in the last 30 minutes": 10
    },
    "closest": {
     "time": "2026-12-21 17:55:33",
