@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-22",
+ "label": "Open (8:35 CT)",
+ "checks": 12,
+ "stocks": {
+  "MSFT": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 12,
+    "not near the top of today's range": 12,
+    "not rising in the last 30 minutes": 12,
+    "trading less than usual": 12,
+    "not up on the day": 6
+   },
+   "closest": {
+    "time": "2026-12-22 15:48:03",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes",
+     "trading less than usual"
+    ]
+   }
+  },
+  "NVDA": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 2,
+    "moving too much today (Volatile)": 10
+   },
+   "closest": {
+    "time": "2026-12-22 15:48:03",
+    "missed": [
+     "not up on the day"
+    ]
+   }
+  },
+  "GOOGL": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "trading less than usual": 11,
+    "not rising in the last 30 minutes": 9,
+    "not near the top of today's range": 3,
+    "Avoid: price is 120 s old": 1
+   },
+   "closest": {
+    "time": "2026-12-22 16:14:00",
+    "missed": [
+     "Avoid: price is 120 s old"
+    ]
+   }
+  },
+  "AMZN": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not rising in the last 30 minutes": 10,
+    "trading less than usual": 12,
+    "not near the top of today's range": 2,
+    "below today's average price (VWAP)": 1
+   },
+   "closest": {
+    "time": "2026-12-22 16:02:00",
+    "missed": [
+     "trading less than usual"
+    ]
+   }
+  },
+  "TSLA": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 12,
+    "not rising in the last 30 minutes": 12,
+    "trading less than usual": 12,
+    "below today's average price (VWAP)": 4,
+    "not near the top of today's range": 5
+   },
+   "closest": {
+    "time": "2026-12-22 15:48:03",
+    "missed": [
+     "not up on the day",
+     "not rising in the last 30 minutes",
+     "trading less than usual"
+    ]
+   }
+  }
+ }
+}

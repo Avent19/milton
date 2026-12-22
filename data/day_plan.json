@@ -1,168 +1,141 @@
 {
- "date": "2026-12-21",
- "made_at": "2026-12-21 12:52:09",
- "window": "midday",
- "label": "Midday (10:35 CT)",
- "start": "2026-12-21 16:35:00",
- "end": "2026-12-21 18:35:00",
- "why": "urgent news for NVDA, MU, TSLA, GOOGL, AMZN: waiting for Midday so the first reaction can settle (a starting rule, not proven yet; his reviews will test it)",
- "rule": "starting rule",
+ "date": "2026-12-22",
+ "made_at": "2026-12-22 15:47:25",
+ "window": "open",
+ "label": "Open (8:35 CT)",
+ "start": "2026-12-22 14:35:00",
+ "end": "2026-12-22 16:35:00",
+ "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate -0.81% a trade)",
+ "rule": "evidence",
  "focus": [
   {
    "symbol": "NVDA",
-   "count": 263,
-   "tone": 14,
-   "urgent": 30,
-   "fresh": 17,
+   "count": 134,
+   "tone": 13,
+   "urgent": 6,
+   "fresh": 18,
    "headlines": [
-    "2026 Was Supposed to Be the Year of the Space Stock. Here's What Went Wrong -- and the 1 Name I'd Still Buy.",
-    "AI Chips Today - AI-Driven Clinical Trials Revolutionize Data Management in Life Sciences",
-    "Is USA Rare Earth the Next Millionaire-Maker Stock? Here's What Has to Go Right."
+    "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+    "No 401(k)? 3 Tax-Advantaged Accounts Where You Can Save $4,500 or More for Retirement in 2027",
+    "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day"
    ],
-   "reason": "263 headlines since the last close, tone +14, 30 urgent, 17 in the last 3 hours"
-  },
-  {
-   "symbol": "MU",
-   "count": 121,
-   "tone": 14,
-   "urgent": 27,
-   "fresh": 6,
-   "headlines": [
-    "AI Chips Today - AI-Driven Clinical Trials Revolutionize Data Management in Life Sciences",
-    "Hyperscaler CapEx Growth Could Slow More Than Consensus Expects, Says Saxo \u2014 Flags Deteriorating Free Cash Flow",
-    "Cantor Fitzgerald\u2019s Top 3 Chip Stocks for 2027 -- and the 1 Stock on the List I\u2019d Dump"
-   ],
-   "reason": "121 headlines since the last close, tone +14, 27 urgent, 6 in the last 3 hours"
-  },
-  {
-   "symbol": "TSLA",
-   "count": 78,
-   "tone": 11,
-   "urgent": 8,
-   "fresh": 5,
-   "headlines": [
-    "Why Did Rivian Stock Jump?",
-    "Ride-Hailing Goes \u201cFrom 1% of Rides to 30%\u201d in 10 to 15 Years, per Jason Calacanis. That\u2019s Great News for Uber",
-    "\u2018Bull Markets Die From Too Much Supply,\u2019 Jim Cramer Warned. Anthropic Joins the Nasdaq-100 Today With About 1 Billion More Shares Free to Sell by Feb. 2"
-   ],
-   "reason": "78 headlines since the last close, tone +11, 8 urgent, 5 in the last 3 hours"
-  },
-  {
-   "symbol": "GOOGL",
-   "count": 73,
-   "tone": 3,
-   "urgent": 9,
-   "fresh": 2,
-   "headlines": [
-    "Hyperscaler CapEx Growth Could Slow More Than Consensus Expects, Says Saxo \u2014 Flags Deteriorating Free Cash Flow",
-    "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
-    "JPMorgan, Bernstein See AI Capex Boom Giving Way To Credit Discipline In 2027 \u2014 Meta, Google, Hyperscalers Better Placed To Reap Gain"
-   ],
-   "reason": "73 headlines since the last close, tone +3, 9 urgent, 2 in the last 3 hours"
+   "reason": "134 headlines since the last close, tone +13, 6 urgent, 18 in the last 3 hours"
   },
   {
    "symbol": "AMZN",
-   "count": 65,
-   "tone": 2,
-   "urgent": 5,
-   "fresh": 5,
+   "count": 52,
+   "tone": 7,
+   "urgent": 3,
+   "fresh": 6,
    "headlines": [
-    "Amazon Backs 960 MW Nuclear Expansion in Pennsylvania",
-    "Hyperscaler CapEx Growth Could Slow More Than Consensus Expects, Says Saxo \u2014 Flags Deteriorating Free Cash Flow",
-    "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X"
+    "X-energy CEO Says Nuclear Can Bring Power Prices Back To \u2018More Normal Levels\u2019 After Amazon-Vistra Deal",
+    "Customer Paradigm Shares Insights on AWS' $1B AI Investment in DesignRush Feature",
+    "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next"
    ],
-   "reason": "65 headlines since the last close, tone +2, 5 urgent, 5 in the last 3 hours"
+   "reason": "52 headlines since the last close, tone +7, 3 urgent, 6 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 50,
+   "tone": 10,
+   "urgent": 1,
+   "fresh": 9,
+   "headlines": [
+    "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day",
+    "Opera and Google Renew Search Distribution Agreement",
+    "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next"
+   ],
+   "reason": "50 headlines since the last close, tone +10, 1 urgent, 9 in the last 3 hours"
+  },
+  {
+   "symbol": "MSFT",
+   "count": 43,
+   "tone": 3,
+   "urgent": 5,
+   "fresh": 7,
+   "headlines": [
+    "S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?",
+    "Nadella Warns AI Cyberattacks Could Be a \u201cPermanent Tax on the World.\u201d Palo Alto Is First in Line to Collect",
+    "Palo Alto, Okta and Fortinet Stocks Are All on Pace for Their Best Years Ever"
+   ],
+   "reason": "43 headlines since the last close, tone +3, 5 urgent, 7 in the last 3 hours"
+  },
+  {
+   "symbol": "TSLA",
+   "count": 34,
+   "tone": 6,
+   "urgent": 1,
+   "fresh": 4,
+   "headlines": [
+    "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day",
+    "SpaceX Just Gained 19% in a Month: Take Profits, or Buy More?",
+    "FP Markets extends trading hours on 10 leading US Share CFDs"
+   ],
+   "reason": "34 headlines since the last close, tone +6, 1 urgent, 4 in the last 3 hours"
   }
  ],
  "avoid": [
   {
-   "symbol": "CRM",
-   "count": 4,
+   "symbol": "AMD",
+   "count": 22,
    "tone": -1,
    "headlines": [
-    "Opinion: AI Will Be \u201c30, 40% of IT Budgets,\u201d per Dan Ives. Microsoft Collects; Salesforce Has to Fight",
-    "1 Analyst Sees a Tough 2027 Ahead for Salesforce, Downgrades CRM Stock to Sell"
+    "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+    "Broadcom vs. AMD: Cathie Wood Bought One and Sold Half the Other"
    ]
   },
   {
-   "symbol": "INTC",
-   "count": 9,
+   "symbol": "AVGO",
+   "count": 26,
    "tone": -1,
    "headlines": [
-    "Own An S&P 500 Fund? You Own Nvidia's Fall",
-    "5 Stocks Jim Cramer Changed His Mind About in 2026"
+    "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+    "Broadcom vs. AMD: Cathie Wood Bought One and Sold Half the Other"
+   ]
+  },
+  {
+   "symbol": "MU",
+   "count": 35,
+   "tone": -1,
+   "headlines": [
+    "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+    "S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?"
    ]
   },
   {
    "symbol": "NKE",
-   "count": 38,
-   "tone": -4,
+   "count": 5,
+   "tone": -1,
    "headlines": [
-    "How Low Could Lululemon Stock Go In A Sell-Off?",
-    "China Comping Down 32% Is \u201cDampening the Entire Company,\u201d Says Nike\u2019s CFO. So Where Does That Leave the Turnaround?"
-   ]
-  },
-  {
-   "symbol": "MCD",
-   "count": 4,
-   "tone": -2,
-   "headlines": [
-    "McDonald's Is About to Pay Its First Dividend as a Dividend King. Is the Stock a Buy Before 2027?",
-    "What Krispy Kreme (DNUT) Bears Saw Before The Fall"
+    "Nike dumps Kevin Durant in stunning split that raises bigger questions for investors",
+    "S&P 500 Up 18% in 2027, Trump Out as President, Nike Out of Dow Jones: Market Expert Jay Woods Shares New Year Predictions"
    ]
   },
   {
    "symbol": "COST",
-   "count": 10,
-   "tone": -2,
-   "headlines": [
-    "Inflation Is Back. 3 Stocks to Buy for 2027 if Prices Keep Rising.",
-    "Major bread maker recalls 36 products sold at Walmart, Costco, Aldi, Target"
-   ]
-  },
-  {
-   "symbol": "JPM",
-   "count": 22,
-   "tone": -2,
-   "headlines": [
-    "JPMorgan, Bernstein See AI Capex Boom Giving Way To Credit Discipline In 2027 \u2014 Meta, Google, Hyperscalers Better Placed To Reap Gain",
-    "JPMorgan picks top 7 European financial stocks for 2027"
-   ]
-  },
-  {
-   "symbol": "BAC",
-   "count": 19,
-   "tone": -3,
-   "headlines": [
-    "BofA Anaylst Says He Sees Buying Opportunity After Global Stock Market Rout",
-    "Trump: The Fed Has \u201cthe Inflation Yips.\u201d Bank of America\u2019s Slide Shows Who\u2019s Paying"
-   ]
-  },
-  {
-   "symbol": "GS",
-   "count": 21,
-   "tone": -2,
-   "headlines": [
-    "Goldman Sachs Names Its Top 3 Airline Stocks for 2027",
-    "Best CD rates today, Monday, December 21, 2026: Earn 4.70% APY"
-   ]
-  },
-  {
-   "symbol": "PFE",
-   "count": 9,
+   "count": 6,
    "tone": -1,
    "headlines": [
-    "GT Biopharma Is Upping The Dose In Its 2027 Clinical Trials",
-    "Eli Lilly's Next Weight-Loss Drug Just Beat Its Current Best Seller. Here's What It Means for Novo Nordisk, Viking, and Pfizer."
+    "XLP Fell Less In All Nine Big Market Falls",
+    "Better Buy for 2027: Amazon vs Costco"
    ]
   },
   {
-   "symbol": "CVX",
-   "count": 11,
+   "symbol": "KO",
+   "count": 6,
    "tone": -1,
    "headlines": [
-    "3 U.S. Oil Stocks With Cash Flow Leverage to Higher Oil Prices",
-    "Better Dividend Stock for Retirees: Altria vs. Chevron"
+    "S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?",
+    "How Much Further Could Vita Coco Stock Fall?"
+   ]
+  },
+  {
+   "symbol": "UNH",
+   "count": 7,
+   "tone": -1,
+   "headlines": [
+    "Elevance Health Estimates Rise: Is the Stock a Buy Right Now?",
+    "Can Humana's OneHome Model Help Restore Medicare Advantage Margins?"
    ]
   }
  ],
@@ -170,214 +143,214 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 42,
+   "count": 20,
    "tone": 5,
-   "urgent": 2
+   "urgent": 0
   },
   "MSFT": {
-   "count": 60,
-   "tone": 4,
-   "urgent": 7
+   "count": 43,
+   "tone": 3,
+   "urgent": 5
   },
   "NVDA": {
-   "count": 263,
-   "tone": 14,
-   "urgent": 30
+   "count": 134,
+   "tone": 13,
+   "urgent": 6
   },
   "AMD": {
-   "count": 19,
-   "tone": 2,
-   "urgent": 2
-  },
-  "AVGO": {
-   "count": 35,
-   "tone": 7,
-   "urgent": 7
-  },
-  "ORCL": {
-   "count": 49,
-   "tone": 6,
-   "urgent": 3
-  },
-  "CRM": {
-   "count": 4,
+   "count": 22,
    "tone": -1,
    "urgent": 0
   },
-  "INTC": {
-   "count": 9,
+  "AVGO": {
+   "count": 26,
    "tone": -1,
-   "urgent": 1
-  },
-  "MU": {
-   "count": 121,
-   "tone": 14,
-   "urgent": 27
-  },
-  "PLTR": {
-   "count": 21,
-   "tone": 1,
    "urgent": 3
   },
+  "ORCL": {
+   "count": 23,
+   "tone": 3,
+   "urgent": 0
+  },
+  "CRM": {
+   "count": 5,
+   "tone": 1,
+   "urgent": 0
+  },
+  "INTC": {
+   "count": 22,
+   "tone": 3,
+   "urgent": 0
+  },
+  "MU": {
+   "count": 35,
+   "tone": -1,
+   "urgent": 4
+  },
+  "PLTR": {
+   "count": 15,
+   "tone": 0,
+   "urgent": 0
+  },
   "META": {
-   "count": 52,
+   "count": 31,
    "tone": 2,
-   "urgent": 5
+   "urgent": 0
   },
   "GOOGL": {
-   "count": 73,
-   "tone": 3,
-   "urgent": 9
+   "count": 50,
+   "tone": 10,
+   "urgent": 1
   },
   "NFLX": {
-   "count": 5,
+   "count": 6,
    "tone": 0,
    "urgent": 0
   },
   "AMZN": {
-   "count": 65,
-   "tone": 2,
-   "urgent": 5
+   "count": 52,
+   "tone": 7,
+   "urgent": 3
   },
   "TSLA": {
-   "count": 78,
-   "tone": 11,
-   "urgent": 8
+   "count": 34,
+   "tone": 6,
+   "urgent": 1
   },
   "HD": {
-   "count": 3,
+   "count": 6,
    "tone": 0,
    "urgent": 1
   },
   "NKE": {
-   "count": 38,
-   "tone": -4,
-   "urgent": 11
+   "count": 5,
+   "tone": -1,
+   "urgent": 1
   },
   "MCD": {
-   "count": 4,
-   "tone": -2,
-   "urgent": 3
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
   },
   "WMT": {
-   "count": 17,
-   "tone": 0,
-   "urgent": 3
-  },
-  "COST": {
-   "count": 10,
-   "tone": -2,
-   "urgent": 0
-  },
-  "KO": {
-   "count": 15,
-   "tone": 0,
-   "urgent": 7
-  },
-  "JPM": {
-   "count": 22,
-   "tone": -2,
-   "urgent": 2
-  },
-  "BAC": {
-   "count": 19,
-   "tone": -3,
-   "urgent": 3
-  },
-  "GS": {
-   "count": 21,
-   "tone": -2,
-   "urgent": 1
-  },
-  "V": {
-   "count": 12,
-   "tone": 3,
-   "urgent": 1
-  },
-  "UNH": {
-   "count": 4,
-   "tone": 1,
-   "urgent": 0
-  },
-  "LLY": {
-   "count": 19,
-   "tone": 4,
-   "urgent": 4
-  },
-  "PFE": {
-   "count": 9,
-   "tone": -1,
-   "urgent": 2
-  },
-  "JNJ": {
-   "count": 12,
-   "tone": 0,
-   "urgent": 5
-  },
-  "XOM": {
    "count": 6,
    "tone": 1,
+   "urgent": 0
+  },
+  "COST": {
+   "count": 6,
+   "tone": -1,
+   "urgent": 1
+  },
+  "KO": {
+   "count": 6,
+   "tone": -1,
    "urgent": 2
   },
-  "CVX": {
+  "JPM": {
    "count": 11,
+   "tone": 1,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 12,
+   "tone": 0,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 0
+  },
+  "V": {
+   "count": 6,
+   "tone": 1,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 7,
    "tone": -1,
+   "urgent": 2
+  },
+  "LLY": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 1
+  },
+  "PFE": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 0
+  },
+  "JNJ": {
+   "count": 5,
+   "tone": 1,
+   "urgent": 2
+  },
+  "XOM": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "CVX": {
+   "count": 3,
+   "tone": 0,
    "urgent": 1
   },
   "CAT": {
-   "count": 4,
+   "count": 0,
    "tone": 0,
    "urgent": 0
   },
   "BA": {
-   "count": 11,
-   "tone": 0,
-   "urgent": 1
+   "count": 4,
+   "tone": 1,
+   "urgent": 0
   }
  },
  "inputs": {
-  "news_since": "2026-12-18 21:00:00",
-  "headlines_considered": 1133,
+  "news_since": "2026-12-21 21:00:00",
+  "headlines_considered": 615,
   "windows": {
    "open": {
-    "mean": -0.31513112436098084,
-    "unc": 0.3469271897749486,
-    "days": 19,
-    "n": 667
+    "mean": -0.3220977939493834,
+    "unc": 0.33002602162218225,
+    "days": 20,
+    "n": 698
    },
    "midday": {
-    "mean": -0.3334992381645759,
-    "unc": 0.29533353657295525,
-    "days": 16,
-    "n": 236
+    "mean": -0.304037518272542,
+    "unc": 0.29596184143114995,
+    "days": 17,
+    "n": 246
    },
    "close": {
-    "mean": -0.19325267535044321,
-    "unc": 0.25656287923540455,
-    "days": 14,
-    "n": 135
+    "mean": -0.17630805254930257,
+    "unc": 0.24609984253881487,
+    "days": 15,
+    "n": 147
    }
   },
   "news_windows": {
    "open": {
-    "mean": -0.4112570445822915,
-    "unc": 0.42818007021140286,
-    "days": 14,
-    "n": 492
+    "mean": -0.41413754268540753,
+    "unc": 0.39874142549435654,
+    "days": 15,
+    "n": 523
    },
    "midday": {
-    "mean": -0.3854911408199644,
-    "unc": 0.3447925066851155,
-    "days": 11,
-    "n": 161
+    "mean": -0.339421045751634,
+    "unc": 0.35364994634807884,
+    "days": 12,
+    "n": 171
    },
    "close": {
-    "mean": -0.22831955357142858,
-    "unc": 0.3530271834941105,
-    "days": 10,
-    "n": 100
+    "mean": -0.20202535173160174,
+    "unc": 0.33232211456419414,
+    "days": 11,
+    "n": 112
    }
   },
-  "observations": 10750
+  "observations": 11330
  }
 }

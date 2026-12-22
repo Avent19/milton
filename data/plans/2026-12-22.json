@@ -1,0 +1,356 @@
+{
+ "date": "2026-12-22",
+ "made_at": "2026-12-22 15:47:25",
+ "window": "open",
+ "label": "Open (8:35 CT)",
+ "start": "2026-12-22 14:35:00",
+ "end": "2026-12-22 16:35:00",
+ "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate -0.81% a trade)",
+ "rule": "evidence",
+ "focus": [
+  {
+   "symbol": "NVDA",
+   "count": 134,
+   "tone": 13,
+   "urgent": 6,
+   "fresh": 18,
+   "headlines": [
+    "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+    "No 401(k)? 3 Tax-Advantaged Accounts Where You Can Save $4,500 or More for Retirement in 2027",
+    "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day"
+   ],
+   "reason": "134 headlines since the last close, tone +13, 6 urgent, 18 in the last 3 hours"
+  },
+  {
+   "symbol": "AMZN",
+   "count": 52,
+   "tone": 7,
+   "urgent": 3,
+   "fresh": 6,
+   "headlines": [
+    "X-energy CEO Says Nuclear Can Bring Power Prices Back To \u2018More Normal Levels\u2019 After Amazon-Vistra Deal",
+    "Customer Paradigm Shares Insights on AWS' $1B AI Investment in DesignRush Feature",
+    "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next"
+   ],
+   "reason": "52 headlines since the last close, tone +7, 3 urgent, 6 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 50,
+   "tone": 10,
+   "urgent": 1,
+   "fresh": 9,
+   "headlines": [
+    "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day",
+    "Opera and Google Renew Search Distribution Agreement",
+    "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next"
+   ],
+   "reason": "50 headlines since the last close, tone +10, 1 urgent, 9 in the last 3 hours"
+  },
+  {
+   "symbol": "MSFT",
+   "count": 43,
+   "tone": 3,
+   "urgent": 5,
+   "fresh": 7,
+   "headlines": [
+    "S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?",
+    "Nadella Warns AI Cyberattacks Could Be a \u201cPermanent Tax on the World.\u201d Palo Alto Is First in Line to Collect",
+    "Palo Alto, Okta and Fortinet Stocks Are All on Pace for Their Best Years Ever"
+   ],
+   "reason": "43 headlines since the last close, tone +3, 5 urgent, 7 in the last 3 hours"
+  },
+  {
+   "symbol": "TSLA",
+   "count": 34,
+   "tone": 6,
+   "urgent": 1,
+   "fresh": 4,
+   "headlines": [
+    "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day",
+    "SpaceX Just Gained 19% in a Month: Take Profits, or Buy More?",
+    "FP Markets extends trading hours on 10 leading US Share CFDs"
+   ],
+   "reason": "34 headlines since the last close, tone +6, 1 urgent, 4 in the last 3 hours"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "AMD",
+   "count": 22,
+   "tone": -1,
+   "headlines": [
+    "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+    "Broadcom vs. AMD: Cathie Wood Bought One and Sold Half the Other"
+   ]
+  },
+  {
+   "symbol": "AVGO",
+   "count": 26,
+   "tone": -1,
+   "headlines": [
+    "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+    "Broadcom vs. AMD: Cathie Wood Bought One and Sold Half the Other"
+   ]
+  },
+  {
+   "symbol": "MU",
+   "count": 35,
+   "tone": -1,
+   "headlines": [
+    "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+    "S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?"
+   ]
+  },
+  {
+   "symbol": "NKE",
+   "count": 5,
+   "tone": -1,
+   "headlines": [
+    "Nike dumps Kevin Durant in stunning split that raises bigger questions for investors",
+    "S&P 500 Up 18% in 2027, Trump Out as President, Nike Out of Dow Jones: Market Expert Jay Woods Shares New Year Predictions"
+   ]
+  },
+  {
+   "symbol": "COST",
+   "count": 6,
+   "tone": -1,
+   "headlines": [
+    "XLP Fell Less In All Nine Big Market Falls",
+    "Better Buy for 2027: Amazon vs Costco"
+   ]
+  },
+  {
+   "symbol": "KO",
+   "count": 6,
+   "tone": -1,
+   "headlines": [
+    "S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?",
+    "How Much Further Could Vita Coco Stock Fall?"
+   ]
+  },
+  {
+   "symbol": "UNH",
+   "count": 7,
+   "tone": -1,
+   "headlines": [
+    "Elevance Health Estimates Rise: Is the Stock a Buy Right Now?",
+    "Can Humana's OneHome Model Help Restore Medicare Advantage Margins?"
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 20,
+   "tone": 5,
+   "urgent": 0
+  },
+  "MSFT": {
+   "count": 43,
+   "tone": 3,
+   "urgent": 5
+  },
+  "NVDA": {
+   "count": 134,
+   "tone": 13,
+   "urgent": 6
+  },
+  "AMD": {
+   "count": 22,
+   "tone": -1,
+   "urgent": 0
+  },
+  "AVGO": {
+   "count": 26,
+   "tone": -1,
+   "urgent": 3
+  },
+  "ORCL": {
+   "count": 23,
+   "tone": 3,
+   "urgent": 0
+  },
+  "CRM": {
+   "count": 5,
+   "tone": 1,
+   "urgent": 0
+  },
+  "INTC": {
+   "count": 22,
+   "tone": 3,
+   "urgent": 0
+  },
+  "MU": {
+   "count": 35,
+   "tone": -1,
+   "urgent": 4
+  },
+  "PLTR": {
+   "count": 15,
+   "tone": 0,
+   "urgent": 0
+  },
+  "META": {
+   "count": 31,
+   "tone": 2,
+   "urgent": 0
+  },
+  "GOOGL": {
+   "count": 50,
+   "tone": 10,
+   "urgent": 1
+  },
+  "NFLX": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 0
+  },
+  "AMZN": {
+   "count": 52,
+   "tone": 7,
+   "urgent": 3
+  },
+  "TSLA": {
+   "count": 34,
+   "tone": 6,
+   "urgent": 1
+  },
+  "HD": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 1
+  },
+  "NKE": {
+   "count": 5,
+   "tone": -1,
+   "urgent": 1
+  },
+  "MCD": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 6,
+   "tone": 1,
+   "urgent": 0
+  },
+  "COST": {
+   "count": 6,
+   "tone": -1,
+   "urgent": 1
+  },
+  "KO": {
+   "count": 6,
+   "tone": -1,
+   "urgent": 2
+  },
+  "JPM": {
+   "count": 11,
+   "tone": 1,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 12,
+   "tone": 0,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 0
+  },
+  "V": {
+   "count": 6,
+   "tone": 1,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 7,
+   "tone": -1,
+   "urgent": 2
+  },
+  "LLY": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 1
+  },
+  "PFE": {
+   "count": 6,
+   "tone": 2,
+   "urgent": 0
+  },
+  "JNJ": {
+   "count": 5,
+   "tone": 1,
+   "urgent": 2
+  },
+  "XOM": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "CVX": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "CAT": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "BA": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 0
+  }
+ },
+ "inputs": {
+  "news_since": "2026-12-21 21:00:00",
+  "headlines_considered": 615,
+  "windows": {
+   "open": {
+    "mean": -0.3220977939493834,
+    "unc": 0.33002602162218225,
+    "days": 20,
+    "n": 698
+   },
+   "midday": {
+    "mean": -0.304037518272542,
+    "unc": 0.29596184143114995,
+    "days": 17,
+    "n": 246
+   },
+   "close": {
+    "mean": -0.17630805254930257,
+    "unc": 0.24609984253881487,
+    "days": 15,
+    "n": 147
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": -0.41413754268540753,
+    "unc": 0.39874142549435654,
+    "days": 15,
+    "n": 523
+   },
+   "midday": {
+    "mean": -0.339421045751634,
+    "unc": 0.35364994634807884,
+    "days": 12,
+    "n": 171
+   },
+   "close": {
+    "mean": -0.20202535173160174,
+    "unc": 0.33232211456419414,
+    "days": 11,
+    "n": 112
+   }
+  },
+  "observations": 11330
+ }
+}
