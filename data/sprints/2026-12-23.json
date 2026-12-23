@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-23",
+ "label": "Open (8:35 CT)",
+ "checks": 12,
+ "stocks": {
+  "NVDA": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 6,
+    "not up on the day": 6
+   },
+   "closest": {
+    "time": "2026-12-23 15:42:48",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "AVGO": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 12,
+    "not rising in the last 30 minutes": 10,
+    "trading less than usual": 12
+   },
+   "closest": {
+    "time": "2026-12-23 15:50:00",
+    "missed": [
+     "not up on the day",
+     "trading less than usual"
+    ]
+   }
+  },
+  "MU": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "moving too much today (Volatile)": 12
+   },
+   "closest": {
+    "time": "2026-12-23 15:42:48",
+    "missed": [
+     "moving too much today (Volatile)"
+    ]
+   }
+  },
+  "GOOGL": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 12,
+    "below today's average price (VWAP)": 12,
+    "not near the top of today's range": 12,
+    "not rising in the last 30 minutes": 9,
+    "trading less than usual": 12
+   },
+   "closest": {
+    "time": "2026-12-23 15:47:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "AMZN": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 12,
+    "not near the top of today's range": 12,
+    "not rising in the last 30 minutes": 12,
+    "trading less than usual": 12
+   },
+   "closest": {
+    "time": "2026-12-23 15:42:48",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes",
+     "trading less than usual"
+    ]
+   }
+  }
+ }
+}
