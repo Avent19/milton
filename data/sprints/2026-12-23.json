@@ -1,14 +1,15 @@
 {
  "date": "2026-12-23",
  "label": "Open (8:35 CT)",
- "checks": 12,
+ "checks": 19,
  "stocks": {
   "NVDA": {
-   "checks": 12,
+   "checks": 19,
    "bought": false,
    "reasons": {
     "moving too much today (Volatile)": 6,
-    "not up on the day": 6
+    "not up on the day": 13,
+    "not rising in the last 30 minutes": 1
    },
    "closest": {
     "time": "2026-12-23 15:42:48",
@@ -18,12 +19,12 @@
    }
   },
   "AVGO": {
-   "checks": 12,
+   "checks": 19,
    "bought": false,
    "reasons": {
-    "not up on the day": 12,
-    "not rising in the last 30 minutes": 10,
-    "trading less than usual": 12
+    "not up on the day": 19,
+    "not rising in the last 30 minutes": 15,
+    "trading less than usual": 19
    },
    "closest": {
     "time": "2026-12-23 15:50:00",
@@ -34,10 +35,10 @@
    }
   },
   "MU": {
-   "checks": 12,
+   "checks": 19,
    "bought": false,
    "reasons": {
-    "moving too much today (Volatile)": 12
+    "moving too much today (Volatile)": 19
    },
    "closest": {
     "time": "2026-12-23 15:42:48",
@@ -47,14 +48,14 @@
    }
   },
   "GOOGL": {
-   "checks": 12,
+   "checks": 19,
    "bought": false,
    "reasons": {
-    "not up on the day": 12,
-    "below today's average price (VWAP)": 12,
-    "not near the top of today's range": 12,
-    "not rising in the last 30 minutes": 9,
-    "trading less than usual": 12
+    "not up on the day": 19,
+    "below today's average price (VWAP)": 19,
+    "not near the top of today's range": 19,
+    "not rising in the last 30 minutes": 12,
+    "trading less than usual": 19
    },
    "closest": {
     "time": "2026-12-23 15:47:00",
@@ -67,20 +68,19 @@
    }
   },
   "AMZN": {
-   "checks": 12,
+   "checks": 19,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 12,
-    "not near the top of today's range": 12,
-    "not rising in the last 30 minutes": 12,
-    "trading less than usual": 12
+    "below today's average price (VWAP)": 19,
+    "not near the top of today's range": 19,
+    "not rising in the last 30 minutes": 14,
+    "trading less than usual": 19
    },
    "closest": {
-    "time": "2026-12-23 15:42:48",
+    "time": "2026-12-23 16:23:00",
     "missed": [
      "below today's average price (VWAP)",
      "not near the top of today's range",
-     "not rising in the last 30 minutes",
      "trading less than usual"
     ]
    }
