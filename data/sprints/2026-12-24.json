@@ -1,14 +1,14 @@
 {
  "date": "2026-12-24",
  "label": "Open (8:35 CT)",
- "checks": 12,
+ "checks": 20,
  "stocks": {
   "AAPL": {
-   "checks": 12,
+   "checks": 20,
    "bought": false,
    "reasons": {
-    "not rising in the last 30 minutes": 4,
-    "trading less than usual": 12
+    "not rising in the last 30 minutes": 6,
+    "trading less than usual": 20
    },
    "closest": {
     "time": "2026-12-24 15:41:00",
@@ -18,13 +18,13 @@
    }
   },
   "MSFT": {
-   "checks": 12,
+   "checks": 20,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 6,
-    "not near the top of today's range": 12,
-    "trading less than usual": 12,
-    "not rising in the last 30 minutes": 3
+    "below today's average price (VWAP)": 13,
+    "not near the top of today's range": 20,
+    "trading less than usual": 20,
+    "not rising in the last 30 minutes": 9
    },
    "closest": {
     "time": "2026-12-24 15:41:00",
@@ -35,12 +35,12 @@
    }
   },
   "GOOGL": {
-   "checks": 12,
+   "checks": 20,
    "bought": false,
    "reasons": {
     "not near the top of today's range": 10,
     "not rising in the last 30 minutes": 6,
-    "trading less than usual": 12,
+    "trading less than usual": 20,
     "below today's average price (VWAP)": 1
    },
    "closest": {
@@ -51,13 +51,13 @@
    }
   },
   "AMZN": {
-   "checks": 12,
+   "checks": 20,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 11,
-    "not near the top of today's range": 12,
-    "trading less than usual": 12,
-    "not rising in the last 30 minutes": 5
+    "below today's average price (VWAP)": 18,
+    "not near the top of today's range": 20,
+    "trading less than usual": 20,
+    "not rising in the last 30 minutes": 9
    },
    "closest": {
     "time": "2026-12-24 15:44:00",
@@ -68,11 +68,11 @@
    }
   },
   "TSLA": {
-   "checks": 12,
+   "checks": 20,
    "bought": false,
    "reasons": {
-    "below today's average price (VWAP)": 12,
-    "not near the top of today's range": 12,
+    "below today's average price (VWAP)": 20,
+    "not near the top of today's range": 20,
     "not rising in the last 30 minutes": 11,
     "not up on the day": 2
    },
