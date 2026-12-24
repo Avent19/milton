@@ -1,0 +1,365 @@
+{
+ "date": "2026-12-24",
+ "made_at": "2026-12-24 15:38:23",
+ "window": "open",
+ "label": "Open (8:35 CT)",
+ "start": "2026-12-24 14:35:00",
+ "end": "2026-12-24 16:35:00",
+ "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate -0.75% a trade)",
+ "rule": "evidence",
+ "focus": [
+  {
+   "symbol": "AMZN",
+   "count": 37,
+   "tone": 1,
+   "urgent": 2,
+   "fresh": 7,
+   "headlines": [
+    "What Could Amazon\u2019s AWS Business Be Worth by 2027?",
+    "What Is Options Market Telling Us About Meta Stock?",
+    "Alphabet Has One of the Cheapest AI Valuations in Big Tech. Here's What the Market Is Missing."
+   ],
+   "reason": "37 headlines since the last close, tone +1, 2 urgent, 7 in the last 3 hours"
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 36,
+   "tone": 2,
+   "urgent": 2,
+   "fresh": 6,
+   "headlines": [
+    "Alphabet Has One of the Cheapest AI Valuations in Big Tech. Here's What the Market Is Missing.",
+    "Berkshire Hathaway Puts 60% of Its Stock Portfolio in Just 4 Companies. Here\u2019s What $100,000 in Each Did Over 10 Years",
+    "Why Should D-Wave Stock Holders Watch One Number Closely?"
+   ],
+   "reason": "36 headlines since the last close, tone +2, 2 urgent, 6 in the last 3 hours"
+  },
+  {
+   "symbol": "TSLA",
+   "count": 30,
+   "tone": 4,
+   "urgent": 2,
+   "fresh": 3,
+   "headlines": [
+    "SoFi vs. Lemonade: AI Claims Bots vs. 56% Lending Contribution Margins\u2014Pick Your Chaos",
+    "Wall Street Is Split Down the Middle on Whether Tesla Breaks Its 2023 Record",
+    "Tesla Delivers Two Cybercabs, but Did Elon Musk Keep His $30,000 Promise?"
+   ],
+   "reason": "30 headlines since the last close, tone +4, 2 urgent, 3 in the last 3 hours"
+  },
+  {
+   "symbol": "MSFT",
+   "count": 26,
+   "tone": 3,
+   "urgent": 3,
+   "fresh": 6,
+   "headlines": [
+    "Alphabet Has One of the Cheapest AI Valuations in Big Tech. Here's What the Market Is Missing.",
+    "Will The Santa Claus Rally Save 2027?",
+    "Why Should D-Wave Stock Holders Watch One Number Closely?"
+   ],
+   "reason": "26 headlines since the last close, tone +3, 3 urgent, 6 in the last 3 hours"
+  },
+  {
+   "symbol": "AAPL",
+   "count": 26,
+   "tone": 3,
+   "urgent": 3,
+   "fresh": 4,
+   "headlines": [
+    "What Is Options Market Telling Us About Meta Stock?",
+    "Berkshire Hathaway Puts 60% of Its Stock Portfolio in Just 4 Companies. Here\u2019s What $100,000 in Each Did Over 10 Years",
+    "Meta Ordered To Halt Smart Glasses Sales In Netherlands \u2014 Gene Munster Sees \u2018Little To No Impact\u2019 On Meta, Apple"
+   ],
+   "reason": "26 headlines since the last close, tone +3, 3 urgent, 4 in the last 3 hours"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "NVDA",
+   "count": 127,
+   "tone": -2,
+   "headlines": [
+    "SK Hynix commits $10B in 2027 to chip and AI ventures fund",
+    "Nvidia Has a Stronger Profit Shield Against a Brutal Slump"
+   ]
+  },
+  {
+   "symbol": "PLTR",
+   "count": 4,
+   "tone": -1,
+   "headlines": [
+    "Nebius Eyes Pre-Tax Breakeven by 2027: The Funding Shift Bulls Watch",
+    "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years"
+   ]
+  },
+  {
+   "symbol": "META",
+   "count": 25,
+   "tone": -4,
+   "headlines": [
+    "What Is Options Market Telling Us About Meta Stock?",
+    "Louisiana family rejected Entergy's $2K offer for power lines to Meta's $50B data center \u2014 now they're being sued"
+   ]
+  },
+  {
+   "symbol": "WMT",
+   "count": 7,
+   "tone": -1,
+   "headlines": [
+    "Shareholder Lawsuit Alleges Jeff Bezos Sold Nearly $37 Billion Of Amazon Stock At Prices Inflated By Prime \u201cDark Patterns\u201d",
+    "Christmas Shopping Is Costing Americans More This Year, but They\u2019re Bringing Home Less: Professor Calls It a \u2018Warning Sign\u2019"
+   ]
+  },
+  {
+   "symbol": "LLY",
+   "count": 8,
+   "tone": -1,
+   "headlines": [
+    "What Could Still Lift Eli Lilly Stock?",
+    "UBS Picks Top Pharma and Biotech Stocks for 2027 as Major Drug Catalysts Approach"
+   ]
+  },
+  {
+   "symbol": "XOM",
+   "count": 3,
+   "tone": -1,
+   "headlines": [
+    "How Exxonmobil Hldg Stacks Up Against Chevron And Imperial Oil",
+    "Energy Stocks Still Look Cheap Heading Into 2027"
+   ]
+  },
+  {
+   "symbol": "CVX",
+   "count": 4,
+   "tone": -1,
+   "headlines": [
+    "IBM on Track to Rejoin the Dogs of the Dow. Is Its Dividend Worth Buying For?",
+    "Chevron Is Up 39% in a Year. Mizuho Sees Another 26%"
+   ]
+  },
+  {
+   "symbol": "BA",
+   "count": 4,
+   "tone": -1,
+   "headlines": [
+    "Could Buying Archer Aviation Stock Under $3 Make You Rich by 2035?",
+    "Reported Earlier, 'Grounded SpiceJet Faces Loss of All Its Boeing Jets Within Weeks' - Bloomberg"
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 26,
+   "tone": 3,
+   "urgent": 3
+  },
+  "MSFT": {
+   "count": 26,
+   "tone": 3,
+   "urgent": 3
+  },
+  "NVDA": {
+   "count": 127,
+   "tone": -2,
+   "urgent": 12
+  },
+  "AMD": {
+   "count": 13,
+   "tone": 0,
+   "urgent": 0
+  },
+  "AVGO": {
+   "count": 23,
+   "tone": 2,
+   "urgent": 1
+  },
+  "ORCL": {
+   "count": 13,
+   "tone": 1,
+   "urgent": 2
+  },
+  "CRM": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 1
+  },
+  "INTC": {
+   "count": 5,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MU": {
+   "count": 22,
+   "tone": 3,
+   "urgent": 6
+  },
+  "PLTR": {
+   "count": 4,
+   "tone": -1,
+   "urgent": 0
+  },
+  "META": {
+   "count": 25,
+   "tone": -4,
+   "urgent": 2
+  },
+  "GOOGL": {
+   "count": 36,
+   "tone": 2,
+   "urgent": 2
+  },
+  "NFLX": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 0
+  },
+  "AMZN": {
+   "count": 37,
+   "tone": 1,
+   "urgent": 2
+  },
+  "TSLA": {
+   "count": 30,
+   "tone": 4,
+   "urgent": 2
+  },
+  "HD": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "NKE": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MCD": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 7,
+   "tone": -1,
+   "urgent": 1
+  },
+  "COST": {
+   "count": 9,
+   "tone": 1,
+   "urgent": 2
+  },
+  "KO": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 1
+  },
+  "JPM": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 5,
+   "tone": 0,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 14,
+   "tone": 0,
+   "urgent": 1
+  },
+  "V": {
+   "count": 4,
+   "tone": 3,
+   "urgent": 1
+  },
+  "UNH": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 8,
+   "tone": -1,
+   "urgent": 0
+  },
+  "PFE": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 1
+  },
+  "JNJ": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 1
+  },
+  "XOM": {
+   "count": 3,
+   "tone": -1,
+   "urgent": 0
+  },
+  "CVX": {
+   "count": 4,
+   "tone": -1,
+   "urgent": 1
+  },
+  "CAT": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "BA": {
+   "count": 4,
+   "tone": -1,
+   "urgent": 0
+  }
+ },
+ "inputs": {
+  "news_since": "2026-12-23 21:00:00",
+  "headlines_considered": 479,
+  "windows": {
+   "open": {
+    "mean": -0.3080226960605047,
+    "unc": 0.3049374344671701,
+    "days": 22,
+    "n": 718
+   },
+   "midday": {
+    "mean": -0.31928682281295634,
+    "unc": 0.28409407083943006,
+    "days": 18,
+    "n": 250
+   },
+   "close": {
+    "mean": -0.199564948327816,
+    "unc": 0.23969098714384393,
+    "days": 17,
+    "n": 160
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": -0.3850945043896793,
+    "unc": 0.3625067022847252,
+    "days": 17,
+    "n": 543
+   },
+   "midday": {
+    "mean": -0.35781365761689293,
+    "unc": 0.33161881747430577,
+    "days": 13,
+    "n": 175
+   },
+   "close": {
+    "mean": -0.22848170787545788,
+    "unc": 0.30826904063359734,
+    "days": 13,
+    "n": 125
+   }
+  },
+  "observations": 12490
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-24",
+ "label": "Open (8:35 CT)",
+ "checks": 12,
+ "stocks": {
+  "AAPL": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not rising in the last 30 minutes": 4,
+    "trading less than usual": 12
+   },
+   "closest": {
+    "time": "2026-12-24 15:41:00",
+    "missed": [
+     "trading less than usual"
+    ]
+   }
+  },
+  "MSFT": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 6,
+    "not near the top of today's range": 12,
+    "trading less than usual": 12,
+    "not rising in the last 30 minutes": 3
+   },
+   "closest": {
+    "time": "2026-12-24 15:41:00",
+    "missed": [
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "GOOGL": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "not near the top of today's range": 10,
+    "not rising in the last 30 minutes": 6,
+    "trading less than usual": 12,
+    "below today's average price (VWAP)": 1
+   },
+   "closest": {
+    "time": "2026-12-24 15:59:00",
+    "missed": [
+     "trading less than usual"
+    ]
+   }
+  },
+  "AMZN": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 12,
+    "trading less than usual": 12,
+    "not rising in the last 30 minutes": 5
+   },
+   "closest": {
+    "time": "2026-12-24 15:44:00",
+    "missed": [
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "TSLA": {
+   "checks": 12,
+   "bought": false,
+   "reasons": {
+    "below today's average price (VWAP)": 12,
+    "not near the top of today's range": 12,
+    "not rising in the last 30 minutes": 11,
+    "not up on the day": 2
+   },
+   "closest": {
+    "time": "2026-12-24 16:11:00",
+    "missed": [
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  }
+ }
+}
