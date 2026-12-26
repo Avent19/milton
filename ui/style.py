@@ -1,13 +1,13 @@
 """Look and feel: colors, sharp line icons, and the page styling."""
 import base64
 
-ACCENT = "#4FA83B"          # Milton signature green
-BG, PANEL, PANEL_HI = "#0D0E0E", "#161717", "#222424"
-GRAD = "#161717"            # flat charcoal surface (no gradients)
-LINE = "#2A2C2C"
-MUTED = "#A0A5A5"
-GOOD, BAD = "#4FA83B", "#E05252"
-COLOR = {"STRONGER": "#5CC447", "VOLATILE": "#D99B26", "WEAK": "#8A8F8F", "AVOID": "#E05252"}
+ACCENT = "#f59e0b"          # terminal amber (active highlights)
+BG, PANEL, PANEL_HI = "#090b0f", "#11151d", "#1a202b"
+GRAD = "#11151d"            # flat charcoal surface (no gradients)
+LINE = "#1f2633"
+MUTED = "#94a3b8"
+GOOD, BAD = "#22c55e", "#ef4444"
+COLOR = {"STRONGER": "#22c55e", "VOLATILE": "#f59e0b", "WEAK": "#64748b", "AVOID": "#ef4444"}
 LABEL = {"STRONGER": "Strong setup", "VOLATILE": "Volatile, watch",
          "WEAK": "Low priority", "AVOID": "Avoid"}
 ICON_OF = {"STRONGER": "flame", "VOLATILE": "question", "WEAK": "dash", "AVOID": "stop"}
@@ -66,13 +66,13 @@ border-bottom:1px solid __LINE__}
 overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.35);gap:0 !important;padding:0 !important}
 [class*="st-key-tile_"] [data-testid="stExpander"]{border:none;border-top:1px solid __LINE__;border-radius:0}
 [class*="st-key-tile_"] [data-testid="stExpander"] summary{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
-.banner{border-top:3px solid var(--c,#4FA83B);position:relative;height:108px;display:flex;align-items:center;justify-content:center;overflow:hidden;
-background:linear-gradient(135deg,rgba(79,168,59,.14),rgba(255,255,255,.02) 55%,rgba(0,0,0,.18))}
-.banner:before{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(79,168,59,.16);
+.banner{border-top:3px solid var(--c,#f59e0b);position:relative;height:108px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(255,255,255,.02) 55%,rgba(0,0,0,.18))}
+.banner:before{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(245,158,11,.16);
 border-radius:50%;right:-40px;top:-30px}
 .b-left,.b-right{position:absolute;top:10px;line-height:0;z-index:2}.b-left{left:12px}.b-right{right:12px}
 .logo{width:62px;height:62px;border-radius:50%;object-fit:cover;border:1.5px solid __ACCENT__;display:flex;
-align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem;background:#222424;z-index:1}
+align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem;background:#1a202b;z-index:1}
 .body{padding:14px 16px 4px}
 .state{letter-spacing:.22em;text-transform:uppercase;font-size:.64rem;font-weight:700}
 .sym{font-size:1.5rem;font-weight:700;line-height:1.15;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

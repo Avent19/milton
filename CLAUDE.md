@@ -229,6 +229,18 @@
   day-clustered bootstrap 95% CIs (2,000). Reject audit: forward 1d/5d from saved prices, also vs SPY.
   Changes nothing live; freeze Dec 14 - Jan 26 untouched. Run: python -m research.milton_regime_review
 
+## Terminal restyle (Dec 26, presentation only)
+- Site theme is now a dark terminal: near-black #090b0f, panels #11151d, 1px #1f2633 borders, 2-4px corners, ONE
+  monospace stack (system fonts only, no downloads), tabular numbers; amber #f59e0b = accent, emerald #22c55e = gains,
+  crimson #ef4444 = losses, slate = neutral. Old green palette removed (test_theme checks it is gone).
+- kit.shell: top telemetry bar ([MILTON // QUANTITATIVE ENGINE], SYSTEM_MODE, freeze day, feed, shadow gate, updated)
+  + left rail ([01] OVERVIEW ... [07] DATA_SOURCES, aria-labels keep the old page names) + build/rules/data block.
+- New overview.html (build_site.page_overview): panels 01-07 with inline SVG charts from ui/terminal.py (segmented
+  gauges, donut, sparklines, block meters). Shows SHADOW A numbers + graduation.status (read only; no new stats saved).
+- Freeze Dec 14, 2026 - Jan 26, 2027 is 29 NYSE market days (Jan 1 and MLK Day closed), shown as "DAY n OF 29".
+- Logo (owner design): steel-gray M + amber upward slash, inline SVG in kit.LOGO_SHAPES; also the tab icon (data: SVG).
+- Tests: tests/test_terminal_ui.py (10). Logic, shadows, data and workflows untouched.
+
 ## Next step
 Monday Dec 14: the first sprint that saves fact sheets. After the evening review, the Shadow tests page should show
 1 "live record" day (plus Dec 8-11 on evening bars) and the journal/trades should match shadow A for Dec 14.
