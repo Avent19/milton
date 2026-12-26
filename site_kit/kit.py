@@ -7,9 +7,17 @@ from datetime import datetime, timezone
 from ui.fmt import ct, esc
 from ui.style import ACCENT, BAD, COLOR, GOOD, LABEL, PATHS, css, icon, verdict_icon
 
-# Milton mark: a geometric M whose right peak rises higher, like an upward trendline (white on the green bar)
-LOGO = ('<svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" '
-        f'stroke="#f59e0b" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{PATHS["mark"]}</svg>')
+# Milton logo (the owner's design, Dec 26): a steel-gray M whose right half is an amber upward slash, like a rising
+# trendline cutting through the letter. Drawn as inline SVG so it is sharp at any size and needs no image file.
+LOGO_SHAPES = ('<defs><linearGradient id="mlg" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">'
+               '<stop offset="0" stop-color="#9ca3af"/><stop offset=".52" stop-color="#9ca3af"/>'
+               '<stop offset=".68" stop-color="#c8a25a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>'
+               '<polygon fill="url(#mlg)" points="581,321 683,321 840,470 1095,262 800,530 785,545 683,450 683,615 581,615"/>'
+               '<polygon fill="#f59e0b" points="720,652 1095,321 1095,615 990,615 990,457"/>')
+LOGO = ('<svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="570 250 535 415" width="22" height="22" '
+        f'role="img" aria-label="Milton logo">{LOGO_SHAPES}</svg>')
+FAVICON = "data:image/svg+xml," + __import__("urllib.parse").parse.quote(
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="570 250 535 415">{LOGO_SHAPES}</svg>')
 BRAND = (f'{LOGO}<span class="br">[</span><span class="wm">MILTON</span><span class="dv">//</span>'
          '<span class="sub">QUANTITATIVE ENGINE</span><span class="br">]</span>')
 NOW = datetime.now(timezone.utc)
@@ -221,7 +229,7 @@ a{color:#22c55e}
 .hdr{display:block;background:#0d1016;border-bottom:1px solid #1f2633;padding:0;margin:0;position:sticky;top:0;z-index:40}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:8px 18px;min-height:40px}
 .brand{display:flex;align-items:center;gap:6px;color:#e5e7eb;font-size:.78rem;letter-spacing:.04em;font-weight:600;white-space:nowrap}
-.brand-mark{display:block;flex:none;width:16px;height:16px;margin-right:4px}
+.brand-mark{display:block;flex:none;width:26px;height:22px;margin-right:6px}
 .brand .wm{font-weight:700;color:#e5e7eb}.brand .br{color:#64748b}
 .brand .dv{color:#64748b;padding:0 2px}
 .brand .sub{color:#e5e7eb;font-weight:600}
@@ -491,7 +499,7 @@ def shell(title, active, body, with_js=True, legend=False, scripts=()):
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="robots" content="noindex, nofollow">'
             f'<meta name="referrer" content="no-referrer"><title>{esc(title)} · Milton</title>'
-            f'<link rel="icon" href="data:,">'
+            f'<link rel="icon" type="image/svg+xml" href="{FAVICON}">'
             f'{page_css}<style>{PAGE_CSS.replace("__FONT__", SANS)}{UI_CSS.replace("__SANS__", SANS).replace("__MONO__", MONO)}{THEME_CSS}</style></head>'
             f'<body>{header(legend)}<div class="frame">{rail(nav)}<div class="wrap">{body}</div></div>'
             f'{"<script>" + JS + "</script>" if with_js else ""}'

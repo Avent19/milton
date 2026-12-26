@@ -93,6 +93,14 @@ class Site(unittest.TestCase):
             self.assertIn('href="/overview.html"', html, name)
             self.assertRegex(html, r"DAY \d+ OF 29", name)          # Dec 14 - Jan 26 has 29 market days
 
+    def test_owner_logo_in_header_and_tab_icon(self):
+        for name, html in self.pages.items():
+            head = html.split("</header>")[0]
+            self.assertIn('aria-label="Milton logo"', head, name)
+            self.assertIn('points="720,652 1095,321 1095,615 990,615 990,457"', head, name)   # amber slash and stem
+            self.assertIn('stop-color="#9ca3af"', head, name)                                 # steel-gray M
+            self.assertIn('rel="icon" type="image/svg+xml" href="data:image/svg+xml,', html, name)
+
     def test_monospace_tabular_and_no_external_fonts(self):
         html = self.pages["overview.html"]
         self.assertIn("JetBrains Mono", html)

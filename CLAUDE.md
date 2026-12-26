@@ -238,7 +238,8 @@
 - New overview.html (build_site.page_overview): panels 01-07 with inline SVG charts from ui/terminal.py (segmented
   gauges, donut, sparklines, block meters). Shows SHADOW A numbers + graduation.status (read only; no new stats saved).
 - Freeze Dec 14, 2026 - Jan 26, 2027 is 29 NYSE market days (Jan 1 and MLK Day closed), shown as "DAY n OF 29".
-- Tests: tests/test_terminal_ui.py (9). Logic, shadows, data and workflows untouched.
+- Logo (owner design): steel-gray M + amber upward slash, inline SVG in kit.LOGO_SHAPES; also the tab icon (data: SVG).
+- Tests: tests/test_terminal_ui.py (10). Logic, shadows, data and workflows untouched.
 
 ## Next step
 Monday Dec 14: the first sprint that saves fact sheets. After the evening review, the Shadow tests page should show
