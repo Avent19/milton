@@ -43,13 +43,13 @@ class BarTests(unittest.TestCase):
         bar = build_site.factor_bar(12.5)
         self.assertIn("left:50.0%", bar)
         self.assertIn("width:25.0%", bar)
-        self.assertIn("#4FA83B", bar)
+        self.assertIn("#22c55e", bar)
 
     def test_negative_effect_grows_left_in_red(self):
         bar = build_site.factor_bar(-12.5)
         self.assertIn("left:25.0%", bar)
         self.assertIn("width:25.0%", bar)
-        self.assertIn("#E05252", bar)
+        self.assertIn("#ef4444", bar)
 
     def test_huge_effect_is_clipped_to_half_the_track(self):
         self.assertIn("width:50.0%", build_site.factor_bar(400.0))
@@ -107,14 +107,14 @@ class BrainPageTests(Short):
 
     def test_every_nav_links_to_milton_s_brain_and_not_strategy(self):
         for name, html in self.pages.items():
-            nav = re.search(r"<nav class=\"nav\">(.*?)</nav>", html, re.S).group(1)
+            nav = re.search(r"<nav class=\"nav\"[^>]*>(.*?)</nav>", html, re.S).group(1)
             self.has('<a href="/brain.html"', nav, name)
-            self.has("Milton's Brain</a>", nav, name)
+            self.matches(nav, r'aria-label="Milton(\'|&#x27;|&#39;)s Brain"', name)
             self.lacks("Strategy", nav, name)
             self.lacks("/strategy.html", html, name)
 
     def test_brain_tab_is_the_active_one_on_its_own_page(self):
-        self.matches(self.brain, r'<a href="/brain.html" class=on>Milton\'s Brain</a>')
+        self.matches(self.brain, r'<a href="/brain.html" aria-label="Milton(\'|&#x27;|&#39;)s Brain" class=on>')
 
     def test_page_title_names_the_page(self):
         title = htmllib.unescape(re.search(r"<title>(.*?)</title>", self.brain).group(1))

@@ -1,4 +1,4 @@
-"""Tests for the black-and-green redesign. They build the real site into an empty temp folder (no network, no keys)
+"""Tests for the site design (terminal theme since Dec 26; first written for the black-and-green redesign). They build the real site into an empty temp folder (no network, no keys)
 and check the things the design brief asks for: Milton's name and logo, the green top bar, uniform cards, one green
 accent, the grouped guardrails on Milton's Brain and the status dots on the Data sources page."""
 import html as htmllib
@@ -14,7 +14,8 @@ from trading import settings
 from ui.charts import equity_line
 
 NOW = datetime(2026, 11, 25, 15, 10, 10, tzinfo=timezone.utc)
-OLD_COLORS = ("#4DC8F4", "#2DD4BF", "#3DDC97", "#FF5C6C", "#5AA9FF", "#F2B84B", "#161619")   # cyan / mint / blue theme
+OLD_COLORS = ("#4DC8F4", "#2DD4BF", "#3DDC97", "#FF5C6C", "#5AA9FF", "#F2B84B", "#161619",   # cyan / mint / blue theme
+              "#4FA83B", "#2E6F20", "#0D0E0E", "#161717", "#E05252")                                # old green theme
 
 
 class Short(unittest.TestCase):
@@ -62,18 +63,18 @@ class SiteTests(Short):
             self.has('class="brand-mark"', head, name)
             self.has('width="22" height="22"', head, name)
             self.has(">MILTON<", head, name)
-            self.has(">TRADING<", head, name)
+            self.has(">QUANTITATIVE ENGINE<", head, name)
 
-    def test_header_is_a_full_width_green_bar_outside_the_page_wrapper(self):
+    def test_header_is_a_full_width_telemetry_bar_outside_the_page_wrapper(self):
         html = self.pages["index.html"]
         self.assertLess(html.index('<header class="hdr">'), html.index('<div class="wrap">'))
-        self.matches(html, r"\.hdr\{[^}]*background:#2E6F20")
+        self.matches(html, r"\.hdr\{[^}]*background:#0d1016")
 
     def test_only_the_new_palette_is_used(self):
         for name, html in self.pages.items():
             for old in OLD_COLORS:
                 self.lacks(old.lower(), html.lower(), f"{old} still on {name}")
-        self.has("#0D0E0E", self.pages["index.html"])
+        self.has("#090b0f", self.pages["index.html"])
 
     # ---- watchlist ----
     def test_filter_cards_are_uniform_with_only_a_thin_accent_color(self):
@@ -93,7 +94,7 @@ class SiteTests(Short):
         html = self.pages["index.html"]
         self.has('class="pill v-STRONGER"', html)
         self.has('class="pill v-hold"', html)
-        self.matches(html, r"\.pill\.v-STRONGER[^}]*#162914[^}]*#5CC447")
+        self.matches(html, r"\.pill\.v-STRONGER[^}]*#0f2a1a[^}]*#22c55e")
 
     # ---- results ----
     def test_only_account_value_card_has_the_green_top_bar(self):
@@ -111,13 +112,13 @@ class SiteTests(Short):
 
     def test_chart_is_two_pixel_green_with_a_soft_fill(self):
         svg = equity_line([500, 502, 501, 505], 500)
-        self.has('stroke="#4FA83B" stroke-width="2"', svg)
+        self.has('stroke="#22c55e" stroke-width="2"', svg)
         self.has('stop-opacity=".18"', svg)
         self.has('vector-effect="non-scaling-stroke"', svg)
-        self.has('stroke="#3A3D3D"', svg)
+        self.has('stroke="#334155"', svg)
 
     def test_chart_turns_muted_red_below_the_start_line(self):
-        self.has("#E05252", equity_line([500, 497, 495], 500))
+        self.has("#ef4444", equity_line([500, 497, 495], 500))
 
     def test_chart_empty_message_names_milton(self):
         msg = equity_line([500], 500)
@@ -131,12 +132,12 @@ class SiteTests(Short):
         self.assertEqual(len(cards), 4)
         dots = [re.search(r'class="sdot" style="--d:(#[0-9A-Fa-f]{6})"', c).group(1) for c in cards]
         # yfinance unreliable (red), Finnhub not set up (grey), Twelve Data no data (grey), Stooq delayed (amber)
-        self.assertEqual(dots, ["#E05252", "#555959", "#555959", "#D99B26"])
+        self.assertEqual(dots, ["#ef4444", "#475569", "#475569", "#f59e0b"])
 
     def test_how_to_read_card_is_a_quiet_reference_panel(self):
         html = self.pages["data.html"]
         self.matches(html, r'<div class="card note-card"><h3>How to read this</h3>')
-        self.matches(html, r"\.note-card\{[^}]*#141515[^}]*#262828")
+        self.matches(html, r"\.note-card\{[^}]*#0d1016[^}]*#1f2633")
 
 
 class GuardrailsTests(Short):

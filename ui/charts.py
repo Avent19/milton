@@ -43,7 +43,7 @@ def compare_lines(milton, spy, w=900, h=230):
     pts = lambda vals: " ".join(f"{x:.1f},{h - 6 - (v - lo) / (hi - lo) * (h - 12):.1f}" for x, v in zip(xs, vals))
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="none" role="img" '
             f'aria-label="Milton compared with holding SPY">'
-            f'<polyline points="{pts(spy)}" fill="none" stroke="#8A8F8F" stroke-width="2" stroke-dasharray="5 5" '
+            f'<polyline points="{pts(spy)}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5" '
             f'vector-effect="non-scaling-stroke"/>'
             f'<polyline points="{pts(milton)}" fill="none" stroke="{GOOD}" stroke-width="2" stroke-linejoin="round" '
             f'vector-effect="non-scaling-stroke"/></svg>')
@@ -65,7 +65,7 @@ def equity_line(points, start, w=320, h=86):
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="none">'
             f'<defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".18"/>'
             f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>'
-            f'<line x1="0" x2="{w}" y1="{base:.1f}" y2="{base:.1f}" stroke="#3A3D3D" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>'
+            f'<line x1="0" x2="{w}" y1="{base:.1f}" y2="{base:.1f}" stroke="#334155" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>'
             f'<polygon points="{area}" fill="url(#eqg)"/>'
             f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
             f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="3.2" fill="{color}"/></svg>')

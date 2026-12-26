@@ -1,0 +1,113 @@
+"""Smoke tests for the terminal restyle (presentation only): the Overview page renders its inline SVG charts, every
+page has the telemetry bar and the left rail, and the charts handle empty data. Builds into a temp folder."""
+import re
+import shutil
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+import build_site
+from ui import terminal
+
+ROOT = Path(__file__).resolve().parent.parent
+NOW = datetime(2026, 12, 26, 22, 0, tzinfo=timezone.utc)
+
+
+def svgs(html, kind):
+    return re.findall(rf'<svg class="tsvg [^"]*" data-chart="{kind}".*?</svg>', html, re.S)
+
+
+class Charts(unittest.TestCase):
+    def test_gauge_has_discrete_ticks_with_the_done_share_lit(self):
+        svg = terminal.seg_gauge(13, 30, "DAYS", "g1", ticks=56)
+        lit = re.search(r'stroke="#f59e0b"[^>]*filter="url\(#g1\)">(.*?)</g>', svg, re.S).group(1)
+        off = re.search(r'stroke="#1f2633"[^>]*>(.*?)</g>', svg, re.S).group(1)
+        self.assertEqual(lit.count("<line"), round(13 / 30 * 56))
+        self.assertEqual(lit.count("<line") + off.count("<line"), 56)
+        self.assertIn("43.3%", svg)
+        self.assertIn("13 / 30 DAYS", svg)
+
+    def test_gauge_caps_at_full(self):
+        svg = terminal.seg_gauge(40, 30, "DAYS", "g2")
+        self.assertIn("100.0%", svg)
+
+    def test_donut_slices_legend_and_cut_strokes(self):
+        svg = terminal.donut([("TAKE_PROFIT", 13, terminal.TAKE_PROFIT), ("STOP_LOSS", 9, terminal.STOP_LOSS),
+                              ("TIME_LIMIT", 2, terminal.TIME_LIMIT)])
+        self.assertEqual(svg.count('stroke="#090b0f" stroke-width="2"'), 3)
+        for text in ("TAKE_PROFIT: ", "54.2%", "STOP_LOSS: ", "37.5%", "TIME_LIMIT: ", "8.3%"):
+            self.assertIn(text, svg)
+        self.assertEqual(svg.count("<polyline"), 3)                   # one leader line per slice
+        self.assertIn('fill="#0d1016"', svg)                          # dark center cut-out
+
+    def test_donut_empty_and_single_slice(self):
+        empty = terminal.donut([])
+        self.assertIn(">0%<", empty)
+        self.assertIn("<circle", empty)
+        one = terminal.donut([("STOP_LOSS", 3, terminal.STOP_LOSS)])
+        self.assertIn("100.0%", one)
+        self.assertNotIn("nan", one.lower())
+
+    def test_sparkline_and_meter(self):
+        self.assertIn("<polyline", terminal.sparkline([0, 1, -1, 2]))
+        self.assertIn("stroke-dasharray", terminal.sparkline([1]))     # too few points: a flat dashed line
+        self.assertEqual(terminal.block_meter(0.5, 20).count('fill="#f59e0b"'), 10)
+
+
+class Site(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        root = Path(cls._tmp.name)
+        data = root / "data"
+        if (ROOT / "data" / "shadows").exists():                      # real shadow files when present
+            shutil.copytree(ROOT / "data" / "shadows", data / "shadows")
+        data.mkdir(exist_ok=True)
+        build_site.build(out=root / "site", data_dir=data, now=NOW)
+        cls.pages = {p.name: p.read_text(encoding="utf-8") for p in (root / "site").glob("*.html")}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def test_overview_renders_the_charts(self):
+        html = self.pages["overview.html"]
+        self.assertEqual(len(svgs(html, "gauge")), 2)
+        self.assertGreaterEqual(len(svgs(html, "donut")), 1)
+        self.assertGreaterEqual(len(svgs(html, "spark")), 8)          # P&L card + one per shadow
+        for kind in ("gauge", "donut", "spark"):
+            for svg in svgs(html, kind):
+                self.assertRegex(svg, r"<(line|path|circle|polyline|rect)", kind)
+        for pid in ("[01_FREEZE_GATE]", "[02_TRADE_MINIMUM]", "[03_NET_SHADOW_PNL]", "[04_EFFICIENCY_METRICS]",
+                    "[05_SHADOW_GRADUATION_MATRIX]", "[06_OUTCOME_DISTRIBUTION]", "[07_LIVE_SHADOW_EVENT_LOG]",
+                    "[PORTFOLIO_EXPOSURE_MIX]"):
+            self.assertIn(pid, html)
+
+    def test_every_page_has_the_telemetry_bar_and_rail(self):
+        for name, html in self.pages.items():
+            self.assertIn("SYSTEM_MODE: <b>FROZEN_SHADOW_REPLAY</b>", html, name)
+            self.assertIn("QUANTITATIVE ENGINE", html, name)
+            self.assertIn('<aside class="rail">', html, name)
+            self.assertIn("[01]</span>OVERVIEW", html, name)
+            self.assertIn('href="/overview.html"', html, name)
+            self.assertRegex(html, r"DAY \d+ OF 29", name)          # Dec 14 - Jan 26 has 29 market days
+
+    def test_monospace_tabular_and_no_external_fonts(self):
+        html = self.pages["overview.html"]
+        self.assertIn("JetBrains Mono", html)
+        self.assertIn("font-variant-numeric:tabular-nums", html)
+        for name, h in self.pages.items():
+            self.assertNotIn("fonts.googleapis", h, name)
+            self.assertNotIn("<script src=\"http", h, name)
+
+
+class Freeze(unittest.TestCase):
+    def test_freeze_day_counter(self):
+        self.assertEqual(build_site.freeze_progress(datetime(2026, 12, 1, tzinfo=timezone.utc)), (0, 29))
+        self.assertEqual(build_site.freeze_progress(NOW), (9, 29))
+        self.assertEqual(build_site.freeze_progress(datetime(2027, 3, 1, tzinfo=timezone.utc)), (29, 29))
+
+
+if __name__ == "__main__":
+    unittest.main()

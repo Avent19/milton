@@ -7,8 +7,8 @@
   if (!panel || !LC) return;
   var box = document.getElementById('tchart-box'), head = document.getElementById('tchart-head');
   var note = document.getElementById('tchart-note'), chart = null, current = null;
-  var C = { bg: '#161717', grid: '#1F2121', line: '#2A2C2C', text: '#A0A5A5', up: '#4FA83B', down: '#E05252',
-            amber: '#D99B26', white: '#EEF1F4' };
+  var C = { bg: '#11151d', grid: '#151b25', line: '#1f2633', text: '#94a3b8', up: '#22c55e', down: '#ef4444',
+            amber: '#f59e0b', white: '#e5e7eb' };
   var MONO = 'ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace';
 
   function ny(t, withDate) {
@@ -86,7 +86,7 @@
         lastValueVisible: false, priceLineVisible: false });
       chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
       vs.setData(candles.map(function (c) { return { time: c.t, value: c.v || 0,
-        color: c.c >= c.o ? 'rgba(79,168,59,.35)' : 'rgba(224,82,82,.35)' }; }));
+        color: c.c >= c.o ? 'rgba(245,158,11,.35)' : 'rgba(239,68,68,.35)' }; }));
     }
     function line(price, color, style, title, width) {
       if (price == null) return;
