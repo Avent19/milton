@@ -638,36 +638,60 @@ def page_overview(data_dir, cfg=None):
     stake = float(_num(ta["stake"]).sum()) if len(ta) else 0.0
     fz_day, fz_total = freeze_progress(kit.NOW)
 
-    def panel(pid, title, inner, cls="", sub=""):
-        return (f'<section class="card {cls}" data-panel-id="{pid}"><div class="ph2">[{pid}_{title}]'
-                f'{f"<span>{esc(sub)}</span>" if sub else ""}</div>{inner}</section>')
+    def head(pid, title, sub=""):
+        return f'<div class="ph2">[{pid}_{title}]{f"<span>{esc(sub)}</span>" if sub else ""}</div>'
 
-    gate = lambda done, need, unit, gid, cap: (
-        f'<div class="gwrap">{term.seg_gauge(done, need, unit, gid)}'
-        f'<div class="gcap">{cap}</div>{term.block_meter(done / max(1, need), 20, label=f"{done} of {need}")}</div>')
-    p1 = panel("01", "FREEZE_GATE", gate(a["days"], nd, "DAYS", "glow1",
-                                         f"[SHADOW A DAYS SCORED · FREEZE RUNS UNTIL {FREEZE[1].isoformat()}]"),
-               sub=f"FREEZE DAY {fz_day}/{fz_total}")
-    p2 = panel("02", "TRADE_MINIMUM", gate(a["closed"], nt, "TRADES", "glow2",
-                                           f"[MINIMUM GATE REQUIREMENT: {nt} CLOSED TRADES]"), sub="SHADOW A")
+    def panel(pid, title, inner, cls="", sub=""):
+        return f'<section class="card {cls}" data-panel-id="{pid}">{head(pid, title, sub)}<div class="pbody">{inner}</div></section>'
+
+    acct = d.ACCOUNT
+    sample = " · SAMPLE" if d is sample_data else ""
+    # ---- 03: net shadow P&L with the A vs SPY chart (like a portfolio equity curve)
     total = float(pnl.sum()) if len(pnl) else 0.0
     ret = (total / stake * 100) if stake else None
-    acct = d.ACCOUNT
+    per_a = (_num(daily[daily["shadow"] == "A"]["pnl_usd"]).groupby(daily[daily["shadow"] == "A"]["date"].astype(str)).sum()
+             if len(daily) else pd.Series(dtype=float)).sort_index()
+    per_s = (_num(spy["pnl_usd"]).groupby(spy["date"].astype(str)).sum() if len(spy) else pd.Series(dtype=float))
+    dates = list(per_a.index)
+    cum_a = per_a.cumsum().tolist()
+    cum_s = per_s.reindex(dates).fillna(0.0).cumsum().tolist() if dates else []
+    labels = [pd.Timestamp(x).strftime("%b %d") for x in dates]
+    series = [("Shadow A", cum_a, term.GREEN if total >= 0 else term.RED, False)]
+    if len(per_s):
+        series.append(("SPY", cum_s, term.SLATE, True))
     p3 = panel("03", "NET_SHADOW_PNL",
-               f'<div class="big {"pos" if total >= 0 else "neg"}">{"+" if total >= 0 else "-"}${abs(total):,.2f}</div>'
-               f'<div class="bsub">{signed(ret, "[{:+.2f}% ON $ STAKED]") if ret is not None else "[NO TRADES YET]"}</div>'
-               + term.sparkline(_cum_daily(daily, "A"), w=300, h=70, color=term.GREEN if total >= 0 else term.RED).replace(
-                   'class="tsvg spark"', 'class="tsvg spark lg2"')
-               + f'<div class="foot2">LIVE ACCOUNT: <b>${acct["equity"]:,.2f}</b> ({acct["return_pct"]:+.2f}%)'
-               f'{" · SAMPLE" if d is sample_data else ""}</div>', sub="SHADOW A · AFTER COSTS")
+               f'<div class="pnlrow"><div class="big {"pos" if total >= 0 else "neg"}">{"+" if total >= 0 else "-"}'
+               f'${abs(total):,.2f}</div><span class="chip2 {"pos" if (ret or 0) >= 0 else "neg"}">'
+               f'{f"{ret:+.2f}% ON $ STAKED" if ret is not None else "NO TRADES YET"}</span>'
+               f'<span class="lgd"><i class="sw a"></i>SHADOW A <i class="sw s"></i>SPY, SAME WINDOW</span></div>'
+               f'<div class="chartbox">{term.line_chart(labels, series)}</div>',
+               "big1", sub="SHADOW A · AFTER COSTS · CUMULATIVE $")
+    # ---- 01 + 02: the two gates side by side
+    gate = lambda done, need, unit, gid, cap: (
+        f'<div class="gwrap">{term.seg_gauge(done, need, unit, gid)}'
+        f'{term.block_meter(done / max(1, need), 20, label=f"{done} of {need}")}<div class="gcap">{cap}</div></div>')
+    p12 = (f'<section class="card" data-panel-id="01"><div class="gates"><div>{head("01", "FREEZE_GATE", f"DAY {fz_day}/{fz_total}")}'
+           f'{gate(a["days"], nd, "DAYS", "glow1", f"SHADOW A DAYS SCORED · FREEZE UNTIL {FREEZE[1]:%b %d}".upper())}</div>'
+           f'<div>{head("02", "TRADE_MINIMUM", "SHADOW A")}'
+           f'{gate(a["closed"], nt, "TRADES", "glow2", f"MINIMUM GATE: {nt} CLOSED TRADES")}</div></div></section>')
+    # ---- 04: account and efficiency (like bankroll & risk sizing)
     wins, losses = int((pnl > 0).sum()), int((pnl <= 0).sum())
     gross_w, gross_l = float(pnl[pnl > 0].sum()), float(-pnl[pnl < 0].sum())
     pf = "-" if not len(pnl) else ("inf" if gross_l == 0 else f"{gross_w / gross_l:.2f}")
-    p4 = panel("04", "EFFICIENCY_METRICS", '<div class="eff">'
-               f'<div><span>WIN_RATE:</span><b>{f"{wins / len(pnl) * 100:.1f}%" if len(pnl) else "-"} [{wins}W/{losses}L]</b></div>'
-               f'<div><span>PROFIT_FACTOR:</span><b>{pf}</b></div>'
-               f'<div><span>AVG_TRADE:</span><b>{signed(float(pnl.mean()), "{:+.2f}") if len(pnl) else "-"}</b>'
-               f'<span>$ PER ${cfg["max_trade_usd"]:g} BET</span></div></div>', sub="SHADOW A")
+    kv = lambda k, v: f'<div class="kv3"><span>{k}</span><b>{v}</b></div>'
+    done_live, goal = practice_progress()[:2]
+    p4 = panel("04", "EFFICIENCY_METRICS",
+               f'<div class="boxes"><div><b>${acct["equity"]:,.2f}</b><span>LIVE ACCOUNT{sample} ({acct["return_pct"]:+.2f}%)</span></div>'
+               f'<div><b>${float(cfg["max_trade_usd"]):,.2f}</b><span>STAKE PER TRADE (MAX)</span></div></div>'
+               + kv("LIVE CASH", f'${acct["cash"]:,.2f}') + kv("LIVE REALIZED / UNREALIZED",
+                                                               f'{signed(acct["realized"], "{:+,.2f}")} / {signed(acct["unrealized"], "{:+,.2f}")}')
+               + kv("LIVE PRACTICE TRADES", f"{done_live} / {goal}")
+               + kv("SHADOW A WIN_RATE", f'{f"{wins / len(pnl) * 100:.1f}%" if len(pnl) else "-"} [{wins}W/{losses}L]')
+               + kv("SHADOW A PROFIT_FACTOR", pf)
+               + kv("SHADOW A AVG_TRADE", signed(float(pnl.mean()), "{:+.3f}") if len(pnl) else "-")
+               + kv("SPY YARDSTICK (SAME WINDOW)", signed(float(per_s.sum()), "{:+,.2f}") if len(per_s) else "-"),
+               sub="LIVE + SHADOW A")
+    # ---- 05: graduation matrix (scrolls inside its panel)
     rows = []
     for key, sh in shadow.SHADOWS.items():
         v = g.get(key) or {"days": 0, "closed": 0, "status": "baseline" if key in "EF" else "too early", "vs_a": {}}
@@ -675,20 +699,19 @@ def page_overview(data_dir, cfg=None):
         days_ = v["days"]
         hot = key in graduation.CANDIDATES and z is not None and z > se
         tag, tone = STATUS_TAG.get(v["status"], (v["status"].upper(), ""))
-        base = key in ("A", "E")
-        spark = term.sparkline(_cum_daily(daily, key), color=term.SLATE if base else None, sid=key)
+        spark = term.sparkline(_cum_daily(daily, key), color=term.SLATE if key in ("A", "E") else None, sid=key)
         zt = "-" if z is None else f'<span class="{"pos-c" if z >= 0 else "neg-c"}">{z:+.2f}</span>'
-        rows.append(f'<tr class="{"hot" if hot else ""}"><td class="k">[SHADOW_{key}]</td>'
-                    f'<td class="nm3">{esc(sh["name"].upper())}</td><td><span class="lbl">SE vs A:</span>{zt}</td>'
-                    f'<td><span class="lbl">TRADES:</span>{v["closed"]}</td>'
-                    f'<td><span class="tag {"hot" if hot else tone}">[{tag}]</span></td>'
-                    f'<td>{term.block_meter(v["days"] / nd, 10, w=90, h=7, label=f"{days_} of {nd} days")}</td>'
-                    f'<td>{spark}</td></tr>')
-    p5 = panel("05", "SHADOW_GRADUATION_MATRIX", f'<div class="mxw"><table class="mx">{"".join(rows)}</table></div>'
-               f'<p class="cap">SE vs A = average daily $ edge over Milton (A) ÷ its standard error. Graduation needs '
-               f'more than {se:g} vs A AND vs random (E), {nd} days, {nt} trades, then your approval. Bars: days scored '
-               f'of {nd}. Lines: cumulative $ after costs (A and E in slate).</p>',
-               "w3", sub=f"TARGET: >{se:.2f} SE")
+        rows.append(f'<tr class="{"hot" if hot else ""}"><td class="k">{key}</td><td class="nm3">{esc(sh["name"].upper())}</td>'
+                    f'<td class="num">{zt}</td><td class="num">{v["closed"]}</td>'
+                    f'<td class="dcol">{term.block_meter(days_ / nd, 10, w=70, h=7, label=f"{days_} of {nd} days")}</td>'
+                    f'<td><span class="tag {"hot" if hot else tone}">[{tag}]</span></td><td>{spark}</td></tr>')
+    p5 = panel("05", "SHADOW_GRADUATION_MATRIX",
+               '<table class="mx"><thead><tr><th>ID</th><th>SHADOW</th><th class="num">SE VS A</th><th class="num">TRADES</th>'
+               f'<th class="dcol">DAYS /{nd}</th><th>STATUS</th><th>TREND</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+               f'<p class="cap">SE vs A = average daily $ edge over Milton (A) ÷ its standard error. Graduation needs more '
+               f'than {se:g} vs A AND vs random (E), {nd} days, {nt} trades, then your approval. Trend: cumulative $ after '
+               f'costs (A and E in slate). No verdict before {nd} days.</p>', sub=f"TARGET: >{se:.2f} SE")
+    # ---- 06: outcome donut + exposure mix
     counts = {}
     for r in (ta["reason"].fillna("still open").astype(str).str.lower() if len(ta) else []):
         lab, st = OUTCOME.get(r, ("END_OF_SPRINT" if "end of" in r else "OPEN" if r == "still open" else "OTHER", term.OTHER))
@@ -702,27 +725,27 @@ def page_overview(data_dir, cfg=None):
     p6 = panel("06", "OUTCOME_DISTRIBUTION", f'<div class="dwrap">{term.donut(slices)}</div>'
                f'<div class="mix"><div class="mh">[PORTFOLIO_EXPOSURE_MIX] · SHARE OF $ STAKED BY STOCK</div>{mix}</div>',
                sub="SHADOW A EXITS")
+    # ---- 07: shadow trade log as a compact list (scrolls inside its panel)
     ev = trades[trades["shadow"] != "E"].copy() if len(trades) else trades
     if len(ev):
-        ev = ev.sort_values(["entry_time", "shadow"], ascending=False).head(8)
-    erows = []
+        ev = ev.sort_values(["entry_time", "shadow"], ascending=False).head(30)
+    items = []
     for _, r in (ev.iterrows() if len(ev) else []):
         done_ = str(r.get("exit_time", "")) not in ("", "nan", "None")
         ret_ = pd.to_numeric(r.get("return_pct"), errors="coerce")
-        erows.append([f"<b>{esc(str(r['symbol']))}</b>", f"SHAD_{esc(str(r['shadow']))}", esc(_ct_any(r["entry_time"])),
-                      _px(r.get("entry_fill")), _px(r.get("exit_fill")) if done_ else "-",
-                      signed(float(ret_), "{:+.2f}%") if pd.notna(ret_) else "-",
-                      f'<span class="{"st" if done_ else "st open"}">[{"COMPLETED" if done_ else "OPEN"}]</span>'])
+        why = str(r.get("reason", "")) if done_ and str(r.get("reason", "")) not in ("nan", "None") else "still open"
+        items.append(f'<li><div class="l1"><b>{esc(str(r["symbol"]))}</b><span class="tag">SHAD_{esc(str(r["shadow"]))}</span>'
+                     f'<span class="chip2 {"pos" if pd.notna(ret_) and ret_ >= 0 else "neg"}">'
+                     f'{f"{float(ret_):+.2f}%" if pd.notna(ret_) else "-"}</span></div>'
+                     f'<div class="l2">{esc(_ct_any(r["entry_time"]))} · {_px(r.get("entry_fill"))} → '
+                     f'{_px(r.get("exit_fill")) if done_ else "-"} · {esc(why)} · '
+                     f'<span class="{"st" if done_ else "st open"}">[{"COMPLETED" if done_ else "OPEN"}]</span></div></li>')
     p7 = panel("07", "LIVE_SHADOW_EVENT_LOG",
-               (dtable(["Ticker", "Strat", "Entry (CT)", "Entry px", "Exit px", "Net P&L", "Status"], erows, num={3, 4, 5},
-                       attrs='data-log="events"') if erows else '<p class="note">No shadow trades scored yet.</p>')
-               + '<p class="cap">The latest shadow trades (random entries E, 20 runs a day, left out of the list). Net '
-                 'P&L after spread and slippage. Shadows replay in the evening, so these are never live orders.</p>',
-               "w4", sub="RECENT REPLAYS")
-    body = ('<div class="hero"><div class="lab">Overview</div><h1>Frozen shadow run: is any rule better than Milton?</h1>'
-            f'<p>Every number below comes from the shadow files (rules version {shadow.VERSION}) and the account files. '
-            f'No verdict before {nd} market days and {nt} trades.{sample_badge()}</p></div>'
-            f'<div class="ov">{p1}{p2}{p3}{p4}{p5}{p6}{p7}</div>')
+               (f'<ul class="evl" data-log="events">{"".join(items)}</ul>' if items else '<p class="note">No shadow trades scored yet.</p>')
+               + '<p class="cap">Latest shadow trades, net of spread and slippage (random entries E left out: 20 runs a day). '
+                 'Shadows replay in the evening: never live orders.</p>', sub="RECENT REPLAYS")
+    body = (f'<h1 class="sr">Overview: frozen shadow run (rules version {shadow.VERSION})</h1>'
+            f'<div class="ov ov-fit">{p3}{p12}{p4}{p5}{p7}{p6}</div>')
     return shell("Overview", "overview", body)
 
 
