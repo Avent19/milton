@@ -1,0 +1,2046 @@
+{
+ "generated_utc": "2026-12-26T22:27:46+00:00",
+ "shadow_version": 3,
+ "live_record_days": [
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24"
+ ],
+ "cost_per_side_pct": 0.1,
+ "commission_usd": 0.0,
+ "ruler": [
+  {
+   "trades": 11,
+   "win_rate": 0.09090909090909091,
+   "profit_factor": 0.2243760178361106,
+   "net_return_pct": -0.21025163636363636,
+   "pnl_usd": -0.578192,
+   "shadow": "A",
+   "seeds": 1,
+   "unique_days": 5,
+   "net_return_ci95": [
+    -0.6160233333333333,
+    -0.0917176
+   ],
+   "time_matched": {
+    "trades": 8,
+    "win_rate": 0.25,
+    "profit_factor": 0.4756945394154713,
+    "net_return_pct": -0.09466203865837564,
+    "pnl_usd": -0.18932407731675127
+   },
+   "random_R": {
+    "trades": 160,
+    "win_rate": 0.375,
+    "profit_factor": 0.6588412675188077,
+    "net_return_pct": -0.05568170617253392,
+    "pnl_usd": -2.2272682469013567,
+    "seeds": 20
+   },
+   "edge_vs_R_pct": -0.03898033248584172,
+   "edge_vs_R_ci95": [
+    -0.263791445732808,
+    0.0033281079068926737
+   ],
+   "matched_days": 3
+  },
+  {
+   "trades": 38,
+   "win_rate": 0.3157894736842105,
+   "profit_factor": 0.5469741877296175,
+   "net_return_pct": -0.14037863157894737,
+   "pnl_usd": -1.333597,
+   "shadow": "B",
+   "seeds": 1,
+   "unique_days": 6,
+   "net_return_ci95": [
+    -0.3952515555555556,
+    0.024294235294117648
+   ],
+   "time_matched": {
+    "trades": 22,
+    "win_rate": 0.22727272727272727,
+    "profit_factor": 0.3349815952393111,
+    "net_return_pct": -0.16646724578160194,
+    "pnl_usd": -0.9155698517988107
+   },
+   "random_R": {
+    "trades": 440,
+    "win_rate": 0.22045454545454546,
+    "profit_factor": 0.2682573065011291,
+    "net_return_pct": -0.1906415763050819,
+    "pnl_usd": -20.97057339355901,
+    "seeds": 20
+   },
+   "edge_vs_R_pct": 0.024174330523479972,
+   "edge_vs_R_ci95": [
+    -0.26560458589892644,
+    0.11124484690248908
+   ],
+   "matched_days": 3
+  },
+  {
+   "trades": 26,
+   "win_rate": 0.4230769230769231,
+   "profit_factor": 1.1246040468352962,
+   "net_return_pct": 0.058067076923076916,
+   "pnl_usd": 0.37743599999999994,
+   "shadow": "C",
+   "seeds": 1,
+   "unique_days": 7,
+   "net_return_ci95": [
+    -0.3400976774193548,
+    0.6458340952380952
+   ]
+  },
+  {
+   "trades": 31,
+   "win_rate": 0.3548387096774194,
+   "profit_factor": 0.3079077988825996,
+   "net_return_pct": -0.24351509677419356,
+   "pnl_usd": -1.8872419999999999,
+   "shadow": "D",
+   "seeds": 1,
+   "unique_days": 7,
+   "net_return_ci95": [
+    -0.4706395294117647,
+    -0.026006758620689657
+   ],
+   "time_matched": {
+    "trades": 28,
+    "win_rate": 0.35714285714285715,
+    "profit_factor": 0.3018680092586752,
+    "net_return_pct": -0.22379706701515903,
+    "pnl_usd": -1.566579469106113
+   },
+   "random_R": {
+    "trades": 560,
+    "win_rate": 0.24464285714285713,
+    "profit_factor": 0.2560477931458127,
+    "net_return_pct": -0.21053605172685708,
+    "pnl_usd": -29.475047241759988,
+    "seeds": 20
+   },
+   "edge_vs_R_pct": -0.013261015288301944,
+   "edge_vs_R_ci95": [
+    -0.1403803414637216,
+    0.08682831251201713
+   ],
+   "matched_days": 5
+  },
+  {
+   "trades": 220,
+   "win_rate": 0.36363636363636365,
+   "profit_factor": 0.627087669821405,
+   "net_return_pct": -0.06856725454545454,
+   "pnl_usd": -3.7711989999999997,
+   "shadow": "E",
+   "seeds": 20,
+   "unique_days": 5,
+   "net_return_ci95": [
+    -0.21296389999999998,
+    0.0241706
+   ],
+   "time_matched": {
+    "trades": 160,
+    "win_rate": 0.43125,
+    "profit_factor": 0.8111249778691362,
+    "net_return_pct": -0.028744529211440904,
+    "pnl_usd": -1.1497811684576362
+   },
+   "random_R": {
+    "trades": 3200,
+    "win_rate": 0.4065625,
+    "profit_factor": 0.746574754764986,
+    "net_return_pct": -0.03930842286782825,
+    "pnl_usd": -31.446738294262598,
+    "seeds": 20
+   },
+   "edge_vs_R_pct": 0.010563893656387343,
+   "edge_vs_R_ci95": [
+    -0.03631144739333283,
+    0.019106495477173722
+   ],
+   "matched_days": 3
+  },
+  {
+   "trades": 12,
+   "win_rate": 0.16666666666666666,
+   "profit_factor": 0.19506572893189356,
+   "net_return_pct": -0.17785666666666666,
+   "pnl_usd": -0.53357,
+   "shadow": "G",
+   "seeds": 1,
+   "unique_days": 5,
+   "net_return_ci95": [
+    -0.6160233333333333,
+    -0.060976
+   ],
+   "time_matched": {
+    "trades": 9,
+    "win_rate": 0.3333333333333333,
+    "profit_factor": 0.4640801472960382,
+    "net_return_pct": -0.06867872468215966,
+    "pnl_usd": -0.15452713053485923
+   },
+   "random_R": {
+    "trades": 180,
+    "win_rate": 0.43333333333333335,
+    "profit_factor": 0.7254939189217784,
+    "net_return_pct": -0.03991336757774175,
+    "pnl_usd": -1.7961015409983787,
+    "seeds": 20
+   },
+   "edge_vs_R_pct": -0.028765357104417903,
+   "edge_vs_R_ci95": [
+    -0.2809876886836705,
+    0.011990816079685985
+   ],
+   "matched_days": 3
+  }
+ ],
+ "by_regime": {
+  "A": {
+   "weekday": {
+    "Tue": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.19794,
+     "pnl_usd": -0.09897
+    },
+    "Wed": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.670604,
+     "pnl_usd": -0.335302
+    },
+    "Thu": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.0032600000000000003,
+     "pnl_usd": -0.000815
+    },
+    "Fri": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.5389168307197608,
+     "net_return_pct": -0.09540333333333331,
+     "pnl_usd": -0.14310499999999998
+    }
+   },
+   "tod": {
+    "late morning 10:30-12:00": {
+     "trades": 8,
+     "win_rate": 0.125,
+     "profit_factor": 0.2652783835436112,
+     "net_return_pct": -0.23162649999999999,
+     "pnl_usd": -0.46325299999999997
+    },
+    "midday 12:00-14:00": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.153252,
+     "pnl_usd": -0.114939
+    }
+   },
+   "spy_day": {
+    "no record": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.375342,
+     "pnl_usd": -0.563013
+    },
+    "up": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "profit_factor": 0.9168004998876349,
+     "net_return_pct": -0.012143200000000002,
+     "pnl_usd": -0.015179000000000003
+    }
+   },
+   "spy_vwap": {
+    "no record": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.375342,
+     "pnl_usd": -0.563013
+    },
+    "above": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "profit_factor": 1.1057840421523062,
+     "net_return_pct": 0.016000999999999994,
+     "pnl_usd": 0.016000999999999994
+    },
+    "below": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.12472,
+     "pnl_usd": -0.03118
+    }
+   },
+   "spy_sma": {
+    "no record": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.375342,
+     "pnl_usd": -0.563013
+    },
+    "unknown": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "profit_factor": 0.9168004998876349,
+     "net_return_pct": -0.012143200000000002,
+     "pnl_usd": -0.015179000000000003
+    }
+   },
+   "vol": {
+    "no record": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.375342,
+     "pnl_usd": -0.563013
+    },
+    "high": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "profit_factor": 0.9168004998876349,
+     "net_return_pct": -0.012143200000000002,
+     "pnl_usd": -0.015179000000000003
+    }
+   }
+  },
+  "B": {
+   "weekday": {
+    "Tue": {
+     "trades": 7,
+     "win_rate": 0.5714285714285714,
+     "profit_factor": 0.522623075513834,
+     "net_return_pct": -0.11763085714285715,
+     "pnl_usd": -0.205854
+    },
+    "Wed": {
+     "trades": 8,
+     "win_rate": 0.25,
+     "profit_factor": 0.3368593190624217,
+     "net_return_pct": -0.24756599999999998,
+     "pnl_usd": -0.49513199999999996
+    },
+    "Fri": {
+     "trades": 19,
+     "win_rate": 0.3157894736842105,
+     "profit_factor": 0.9408606971121914,
+     "net_return_pct": -0.014996631578947373,
+     "pnl_usd": -0.07123400000000002
+    },
+    "Mon": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.561377,
+     "pnl_usd": -0.561377
+    }
+   },
+   "tod": {
+    "late morning 10:30-12:00": {
+     "trades": 22,
+     "win_rate": 0.36363636363636365,
+     "profit_factor": 0.4190611200491,
+     "net_return_pct": -0.18724272727272728,
+     "pnl_usd": -1.029835
+    },
+    "midday 12:00-14:00": {
+     "trades": 16,
+     "win_rate": 0.25,
+     "profit_factor": 0.7406064829165695,
+     "net_return_pct": -0.07594050000000001,
+     "pnl_usd": -0.30376200000000003
+    }
+   },
+   "spy_day": {
+    "no record": {
+     "trades": 19,
+     "win_rate": 0.42105263157894735,
+     "profit_factor": 0.6054017536939704,
+     "net_return_pct": -0.15543200000000001,
+     "pnl_usd": -0.738302
+    },
+    "down": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.396386,
+     "pnl_usd": -0.198193
+    },
+    "up": {
+     "trades": 17,
+     "win_rate": 0.23529411764705882,
+     "profit_factor": 0.5459304319985364,
+     "net_return_pct": -0.09343576470588236,
+     "pnl_usd": -0.397102
+    }
+   },
+   "spy_vwap": {
+    "no record": {
+     "trades": 19,
+     "win_rate": 0.42105263157894735,
+     "profit_factor": 0.6054017536939704,
+     "net_return_pct": -0.15543200000000001,
+     "pnl_usd": -0.738302
+    },
+    "below": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.22063999999999998,
+     "pnl_usd": -0.33096
+    },
+    "above": {
+     "trades": 13,
+     "win_rate": 0.3076923076923077,
+     "profit_factor": 0.6436443494168701,
+     "net_return_pct": -0.08133384615384617,
+     "pnl_usd": -0.26433500000000004
+    }
+   },
+   "spy_sma": {
+    "no record": {
+     "trades": 19,
+     "win_rate": 0.42105263157894735,
+     "profit_factor": 0.6054017536939704,
+     "net_return_pct": -0.15543200000000001,
+     "pnl_usd": -0.738302
+    },
+    "unknown": {
+     "trades": 19,
+     "win_rate": 0.21052631578947367,
+     "profit_factor": 0.44506694582901807,
+     "net_return_pct": -0.12532526315789475,
+     "pnl_usd": -0.595295
+    }
+   },
+   "vol": {
+    "no record": {
+     "trades": 19,
+     "win_rate": 0.42105263157894735,
+     "profit_factor": 0.6054017536939704,
+     "net_return_pct": -0.15543200000000001,
+     "pnl_usd": -0.738302
+    },
+    "high": {
+     "trades": 19,
+     "win_rate": 0.21052631578947367,
+     "profit_factor": 0.44506694582901807,
+     "net_return_pct": -0.12532526315789475,
+     "pnl_usd": -0.595295
+    }
+   }
+  },
+  "C": {
+   "weekday": {
+    "Tue": {
+     "trades": 9,
+     "win_rate": 0.1111111111111111,
+     "profit_factor": 0.22244101376478037,
+     "net_return_pct": -0.5431733333333333,
+     "pnl_usd": -1.22214
+    },
+    "Wed": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.7380388027956636,
+     "net_return_pct": -0.1320333333333334,
+     "pnl_usd": -0.09902500000000003
+    },
+    "Thu": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "profit_factor": 1.727024567788899,
+     "net_return_pct": 0.39949999999999997,
+     "pnl_usd": 0.19974999999999998
+    },
+    "Fri": {
+     "trades": 7,
+     "win_rate": 0.8571428571428571,
+     "profit_factor": 6.62357415832575,
+     "net_return_pct": 0.8829011428571428,
+     "pnl_usd": 1.545077
+    },
+    "Mon": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "profit_factor": 0.9127488656182287,
+     "net_return_pct": -0.036980800000000015,
+     "pnl_usd": -0.04622600000000002
+    }
+   },
+   "tod": {
+    "open 9:30-10:30": {
+     "trades": 24,
+     "win_rate": 0.375,
+     "profit_factor": 1.0738292744041678,
+     "net_return_pct": 0.03727249999999999,
+     "pnl_usd": 0.22363499999999994
+    },
+    "late morning 10:30-12:00": {
+     "trades": 2,
+     "win_rate": 1.0,
+     "profit_factor": "inf",
+     "net_return_pct": 0.307602,
+     "pnl_usd": 0.153801
+    }
+   },
+   "spy_day": {
+    "no record": {
+     "trades": 26,
+     "win_rate": 0.4230769230769231,
+     "profit_factor": 1.1246040468352962,
+     "net_return_pct": 0.058067076923076916,
+     "pnl_usd": 0.37743599999999994
+    }
+   },
+   "spy_vwap": {
+    "no record": {
+     "trades": 26,
+     "win_rate": 0.4230769230769231,
+     "profit_factor": 1.1246040468352962,
+     "net_return_pct": 0.058067076923076916,
+     "pnl_usd": 0.37743599999999994
+    }
+   },
+   "spy_sma": {
+    "no record": {
+     "trades": 26,
+     "win_rate": 0.4230769230769231,
+     "profit_factor": 1.1246040468352962,
+     "net_return_pct": 0.058067076923076916,
+     "pnl_usd": 0.37743599999999994
+    }
+   },
+   "vol": {
+    "no record": {
+     "trades": 26,
+     "win_rate": 0.4230769230769231,
+     "profit_factor": 1.1246040468352962,
+     "net_return_pct": 0.058067076923076916,
+     "pnl_usd": 0.37743599999999994
+    }
+   }
+  },
+  "D": {
+   "weekday": {
+    "Tue": {
+     "trades": 8,
+     "win_rate": 0.25,
+     "profit_factor": 0.2685125801840448,
+     "net_return_pct": -0.276586,
+     "pnl_usd": -0.553172
+    },
+    "Thu": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.6990419999999999,
+     "pnl_usd": -0.34952099999999997
+    },
+    "Mon": {
+     "trades": 10,
+     "win_rate": 0.3,
+     "profit_factor": 0.1326924801004105,
+     "net_return_pct": -0.4334012,
+     "pnl_usd": -1.0835029999999999
+    },
+    "Wed": {
+     "trades": 11,
+     "win_rate": 0.5454545454545454,
+     "profit_factor": 1.2661176894549582,
+     "net_return_pct": 0.035983272727272725,
+     "pnl_usd": 0.09895399999999999
+    }
+   },
+   "tod": {
+    "late morning 10:30-12:00": {
+     "trades": 13,
+     "win_rate": 0.3076923076923077,
+     "profit_factor": 0.3791958650024803,
+     "net_return_pct": -0.26800553846153846,
+     "pnl_usd": -0.871018
+    },
+    "midday 12:00-14:00": {
+     "trades": 18,
+     "win_rate": 0.3888888888888889,
+     "profit_factor": 0.23235311225040922,
+     "net_return_pct": -0.22582755555555556,
+     "pnl_usd": -1.016224
+    }
+   },
+   "spy_day": {
+    "no record": {
+     "trades": 7,
+     "win_rate": 0.42857142857142855,
+     "profit_factor": 0.6970299298660501,
+     "net_return_pct": -0.10878685714285713,
+     "pnl_usd": -0.19037699999999996
+    },
+    "up": {
+     "trades": 14,
+     "win_rate": 0.2857142857142857,
+     "profit_factor": 0.13249720950713237,
+     "net_return_pct": -0.2904488571428572,
+     "pnl_usd": -1.0165710000000001
+    },
+    "down": {
+     "trades": 10,
+     "win_rate": 0.4,
+     "profit_factor": 0.26586450262232103,
+     "net_return_pct": -0.27211759999999996,
+     "pnl_usd": -0.680294
+    }
+   },
+   "spy_vwap": {
+    "no record": {
+     "trades": 7,
+     "win_rate": 0.42857142857142855,
+     "profit_factor": 0.6970299298660501,
+     "net_return_pct": -0.10878685714285713,
+     "pnl_usd": -0.19037699999999996
+    },
+    "below": {
+     "trades": 12,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.2019590435460508,
+     "net_return_pct": -0.324505,
+     "pnl_usd": -0.973515
+    },
+    "above": {
+     "trades": 12,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.17671562629820795,
+     "net_return_pct": -0.2411166666666667,
+     "pnl_usd": -0.72335
+    }
+   },
+   "spy_sma": {
+    "no record": {
+     "trades": 7,
+     "win_rate": 0.42857142857142855,
+     "profit_factor": 0.6970299298660501,
+     "net_return_pct": -0.10878685714285713,
+     "pnl_usd": -0.19037699999999996
+    },
+    "unknown": {
+     "trades": 21,
+     "win_rate": 0.38095238095238093,
+     "profit_factor": 0.22108452968116965,
+     "net_return_pct": -0.2695255238095238,
+     "pnl_usd": -1.415009
+    },
+    "above": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.37580800000000003,
+     "pnl_usd": -0.281856
+    }
+   },
+   "vol": {
+    "no record": {
+     "trades": 7,
+     "win_rate": 0.42857142857142855,
+     "profit_factor": 0.6970299298660501,
+     "net_return_pct": -0.10878685714285713,
+     "pnl_usd": -0.19037699999999996
+    },
+    "high": {
+     "trades": 23,
+     "win_rate": 0.34782608695652173,
+     "profit_factor": 0.20263424365391575,
+     "net_return_pct": -0.27485530434782607,
+     "pnl_usd": -1.5804179999999999
+    },
+    "normal": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.46578800000000004,
+     "pnl_usd": -0.116447
+    }
+   }
+  },
+  "E": {
+   "weekday": {
+    "Tue": {
+     "trades": 40,
+     "win_rate": 0.375,
+     "profit_factor": 0.8037403698135573,
+     "net_return_pct": -0.03271439999999999,
+     "pnl_usd": -0.32714399999999993
+    },
+    "Wed": {
+     "trades": 40,
+     "win_rate": 0.5,
+     "profit_factor": 0.21571024405896233,
+     "net_return_pct": -0.20042759999999998,
+     "pnl_usd": -2.004276
+    },
+    "Thu": {
+     "trades": 20,
+     "win_rate": 0.55,
+     "profit_factor": 53.12842535787322,
+     "net_return_pct": 0.0764724,
+     "pnl_usd": 0.382362
+    },
+    "Fri": {
+     "trades": 120,
+     "win_rate": 0.2833333333333333,
+     "profit_factor": 0.6902738382725621,
+     "net_return_pct": -0.06073803333333334,
+     "pnl_usd": -1.822141
+    }
+   },
+   "tod": {
+    "late morning 10:30-12:00": {
+     "trades": 160,
+     "win_rate": 0.4375,
+     "profit_factor": 0.7224674140451303,
+     "net_return_pct": -0.051201175,
+     "pnl_usd": -2.048047
+    },
+    "midday 12:00-14:00": {
+     "trades": 60,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.3695816886769225,
+     "net_return_pct": -0.1148768,
+     "pnl_usd": -1.723152
+    }
+   },
+   "spy_day": {
+    "no record": {
+     "trades": 120,
+     "win_rate": 0.39166666666666666,
+     "profit_factor": 0.6505355400495779,
+     "net_return_pct": -0.06943523333333332,
+     "pnl_usd": -2.0830569999999997
+    },
+    "up": {
+     "trades": 100,
+     "win_rate": 0.33,
+     "profit_factor": 0.5934262947247646,
+     "net_return_pct": -0.06752568,
+     "pnl_usd": -1.688142
+    }
+   },
+   "spy_vwap": {
+    "no record": {
+     "trades": 120,
+     "win_rate": 0.39166666666666666,
+     "profit_factor": 0.6505355400495779,
+     "net_return_pct": -0.06943523333333332,
+     "pnl_usd": -2.0830569999999997
+    },
+    "above": {
+     "trades": 80,
+     "win_rate": 0.4125,
+     "profit_factor": 0.76442841666222,
+     "net_return_pct": -0.0379658,
+     "pnl_usd": -0.759316
+    },
+    "below": {
+     "trades": 20,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.18576520000000002,
+     "pnl_usd": -0.928826
+    }
+   },
+   "spy_sma": {
+    "no record": {
+     "trades": 120,
+     "win_rate": 0.39166666666666666,
+     "profit_factor": 0.6505355400495779,
+     "net_return_pct": -0.06943523333333332,
+     "pnl_usd": -2.0830569999999997
+    },
+    "unknown": {
+     "trades": 100,
+     "win_rate": 0.33,
+     "profit_factor": 0.5934262947247646,
+     "net_return_pct": -0.06752568,
+     "pnl_usd": -1.688142
+    }
+   },
+   "vol": {
+    "no record": {
+     "trades": 120,
+     "win_rate": 0.39166666666666666,
+     "profit_factor": 0.6505355400495779,
+     "net_return_pct": -0.06943523333333332,
+     "pnl_usd": -2.0830569999999997
+    },
+    "high": {
+     "trades": 100,
+     "win_rate": 0.33,
+     "profit_factor": 0.5934262947247646,
+     "net_return_pct": -0.06752568,
+     "pnl_usd": -1.688142
+    }
+   }
+  },
+  "G": {
+   "weekday": {
+    "Tue": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.19794,
+     "pnl_usd": -0.09897
+    },
+    "Wed": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.670604,
+     "pnl_usd": -0.335302
+    },
+    "Thu": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.0032600000000000003,
+     "pnl_usd": -0.000815
+    },
+    "Fri": {
+     "trades": 7,
+     "win_rate": 0.2857142857142857,
+     "profit_factor": 0.567653114532436,
+     "net_return_pct": -0.056276,
+     "pnl_usd": -0.098483
+    }
+   },
+   "tod": {
+    "late morning 10:30-12:00": {
+     "trades": 8,
+     "win_rate": 0.125,
+     "profit_factor": 0.107805125348985,
+     "net_return_pct": -0.24990199999999999,
+     "pnl_usd": -0.49980399999999997
+    },
+    "midday 12:00-14:00": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "profit_factor": 0.6711466915989793,
+     "net_return_pct": -0.033766000000000004,
+     "pnl_usd": -0.033766000000000004
+    }
+   },
+   "spy_day": {
+    "no record": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.13006239083757062,
+     "net_return_pct": -0.2692926666666667,
+     "pnl_usd": -0.403939
+    },
+    "up": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.347088540014002,
+     "net_return_pct": -0.08642066666666666,
+     "pnl_usd": -0.129631
+    }
+   },
+   "spy_vwap": {
+    "no record": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.13006239083757062,
+     "net_return_pct": -0.2692926666666667,
+     "pnl_usd": -0.403939
+    },
+    "above": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "profit_factor": 0.7117096647594655,
+     "net_return_pct": -0.027914000000000005,
+     "pnl_usd": -0.027914
+    },
+    "below": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.203434,
+     "pnl_usd": -0.101717
+    }
+   },
+   "spy_sma": {
+    "no record": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.13006239083757062,
+     "net_return_pct": -0.2692926666666667,
+     "pnl_usd": -0.403939
+    },
+    "unknown": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.347088540014002,
+     "net_return_pct": -0.08642066666666666,
+     "pnl_usd": -0.129631
+    }
+   },
+   "vol": {
+    "no record": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.13006239083757062,
+     "net_return_pct": -0.2692926666666667,
+     "pnl_usd": -0.403939
+    },
+    "high": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "profit_factor": 0.347088540014002,
+     "net_return_pct": -0.08642066666666666,
+     "pnl_usd": -0.129631
+    }
+   }
+  }
+ },
+ "rejects": [
+  {
+   "date": "2026-12-14",
+   "symbol": "AMZN",
+   "kind": "focus, setup never appeared",
+   "why": "below today's average price (VWAP)",
+   "t": "2026-12-14T16:35:00.000152+00:00",
+   "price": 254.2100067138672,
+   "fwd_1d_pct": -0.19275617805069034,
+   "spy_1d_pct": -1.9660886039395753,
+   "excess_1d_pct": 1.773332425888885,
+   "fwd_5d_pct": 5.393181366498623,
+   "spy_5d_pct": 3.3967664109308293,
+   "excess_5d_pct": 1.9964149555677935
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "GOOGL",
+   "kind": "focus, setup never appeared",
+   "why": "below today's average price (VWAP)",
+   "t": "2026-12-14T17:17:00.000141+00:00",
+   "price": 270.17498779296875,
+   "fwd_1d_pct": -2.3096106287813,
+   "spy_1d_pct": -1.3340343609059002,
+   "excess_1d_pct": -0.9755762678753999,
+   "fwd_5d_pct": 7.219396970143999,
+   "spy_5d_pct": 4.063396600375824,
+   "excess_5d_pct": 3.156000369768175
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "LLY",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-14T16:35:00.000152+00:00",
+   "price": 1375.77001953125,
+   "fwd_1d_pct": -2.3142224684542745,
+   "spy_1d_pct": -1.9660886039395753,
+   "excess_1d_pct": -0.3481338645146992,
+   "fwd_5d_pct": -5.349365784856985,
+   "spy_5d_pct": 3.3967664109308293,
+   "excess_5d_pct": -8.746132195787816
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "MCD",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-14T16:35:00.000152+00:00",
+   "price": 288.489990234375,
+   "fwd_1d_pct": -1.4263892591323213,
+   "spy_1d_pct": -1.9660886039395753,
+   "excess_1d_pct": 0.539699344807254,
+   "fwd_5d_pct": -2.637868074861105,
+   "spy_5d_pct": 3.3967664109308293,
+   "excess_5d_pct": -6.034634485791934
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "MSFT",
+   "kind": "focus, setup never appeared",
+   "why": "Avoid: price is 120 s old",
+   "t": "2026-12-14T16:38:00.000136+00:00",
+   "price": 435.8550109863281,
+   "fwd_1d_pct": -3.1317809982665756,
+   "spy_1d_pct": -2.0181722668839996,
+   "excess_1d_pct": -1.113608731382576,
+   "fwd_5d_pct": 5.454815213760278,
+   "spy_5d_pct": 3.3418335590778447,
+   "excess_5d_pct": 2.112981654682433
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "MU",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-14T16:35:00.000152+00:00",
+   "price": 780.389892578125,
+   "fwd_1d_pct": -1.4470462324615463,
+   "spy_1d_pct": -1.9660886039395753,
+   "excess_1d_pct": 0.519042371478029,
+   "fwd_5d_pct": 1.786302544958085,
+   "spy_5d_pct": 3.3967664109308293,
+   "excess_5d_pct": -1.6104638659727444
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "NKE",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-14T18:05:00.000138+00:00",
+   "price": 34.814998626708984,
+   "fwd_1d_pct": -3.2026365295161563,
+   "spy_1d_pct": -1.1395902133166769,
+   "excess_1d_pct": -2.0630463161994794,
+   "fwd_5d_pct": -7.755269437726864,
+   "spy_5d_pct": 4.268477636335244,
+   "excess_5d_pct": -12.023747074062108
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "NVDA",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-14T17:47:00.000103+00:00",
+   "price": 125.26000213623047,
+   "fwd_1d_pct": -3.3530293038546155,
+   "spy_1d_pct": -1.2847948592887626,
+   "excess_1d_pct": -2.068234444565853,
+   "fwd_5d_pct": 13.228557372637816,
+   "spy_5d_pct": 4.115329703670367,
+   "excess_5d_pct": 9.113227668967449
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "PFE",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-14T17:47:00.000103+00:00",
+   "price": 27.828699111938477,
+   "fwd_1d_pct": -3.5707742696442613,
+   "spy_1d_pct": -1.2847948592887626,
+   "excess_1d_pct": -2.2859794103554987,
+   "fwd_5d_pct": -6.553306512231149,
+   "spy_5d_pct": 4.115329703670367,
+   "excess_5d_pct": -10.668636215901516
+  },
+  {
+   "date": "2026-12-15",
+   "symbol": "GOOGL",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-15T16:35:00.000152+00:00",
+   "price": 266.17498779296875,
+   "fwd_1d_pct": -1.0462940818080968,
+   "spy_1d_pct": -0.2942717873324452,
+   "excess_1d_pct": -0.7520222944756516,
+   "fwd_5d_pct": 8.267119711461412,
+   "spy_5d_pct": 4.518444267048949,
+   "excess_5d_pct": 3.748675444412463
+  },
+  {
+   "date": "2026-12-15",
+   "symbol": "META",
+   "kind": "focus, setup never appeared",
+   "why": "not near the top of today's range",
+   "t": "2026-12-15T16:56:00.000202+00:00",
+   "price": 672.010009765625,
+   "fwd_1d_pct": -0.8653148549728207,
+   "spy_1d_pct": -0.32296046803014233,
+   "excess_1d_pct": -0.5423543869426783,
+   "fwd_5d_pct": 9.011025400782469,
+   "spy_5d_pct": 4.488370806593367,
+   "excess_5d_pct": 4.522654594189102
+  },
+  {
+   "date": "2026-12-15",
+   "symbol": "MSFT",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-15T16:35:00.000152+00:00",
+   "price": 427.04998779296875,
+   "fwd_1d_pct": -0.8546994499046501,
+   "spy_1d_pct": -0.2942717873324452,
+   "excess_1d_pct": -0.5604276625722049,
+   "fwd_5d_pct": 6.936591038143658,
+   "spy_5d_pct": 4.518444267048949,
+   "excess_5d_pct": 2.418146771094709
+  },
+  {
+   "date": "2026-12-15",
+   "symbol": "NVDA",
+   "kind": "focus, setup never appeared",
+   "why": "Avoid: price is 120 s old",
+   "t": "2026-12-15T16:44:00.000153+00:00",
+   "price": 121.11000061035156,
+   "fwd_1d_pct": -0.5202741819551715,
+   "spy_1d_pct": -0.18079996201459947,
+   "excess_1d_pct": -0.33947421994057203,
+   "fwd_5d_pct": 11.675335908172602,
+   "spy_5d_pct": 4.63739328695949,
+   "excess_5d_pct": 7.037942621213112
+  },
+  {
+   "date": "2026-12-15",
+   "symbol": "ORCL",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-15T16:35:00.000152+00:00",
+   "price": 107.94499969482422,
+   "fwd_1d_pct": -0.24086538233871746,
+   "spy_1d_pct": -0.2942717873324452,
+   "excess_1d_pct": 0.05340640499372773,
+   "fwd_5d_pct": 8.516007310139617,
+   "spy_5d_pct": 4.518444267048949,
+   "excess_5d_pct": 3.9975630430906683
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "AAPL",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-16T17:47:00.000132+00:00",
+   "price": 326.0299987792969,
+   "fwd_1d_pct": 1.0451495977245262,
+   "spy_1d_pct": 3.3418720760432397,
+   "excess_1d_pct": -2.2967224783187135,
+   "fwd_5d_pct": 4.656011021261031,
+   "spy_5d_pct": 5.119236909099967,
+   "excess_5d_pct": -0.46322588783893615
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "AMZN",
+   "kind": "focus, setup never appeared",
+   "why": "Avoid: price is 120 s old",
+   "t": "2026-12-16T18:23:00.000132+00:00",
+   "price": 248.39999389648438,
+   "fwd_1d_pct": 4.4605053509576775,
+   "spy_1d_pct": 3.5608069411037446,
+   "excess_1d_pct": 0.8996984098539329,
+   "fwd_5d_pct": 8.961356808608212,
+   "spy_5d_pct": 5.341937209429548,
+   "excess_5d_pct": 3.6194195991786637
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "BAC",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-16T16:47:00.000136+00:00",
+   "price": 44.28390121459961,
+   "fwd_1d_pct": 3.999419748484745,
+   "spy_1d_pct": 3.5533354439779785,
+   "excess_1d_pct": 0.4460843045067664,
+   "fwd_5d_pct": 5.388181458500441,
+   "spy_5d_pct": 5.334337210894091,
+   "excess_5d_pct": 0.05384424760634943
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "GOOGL",
+   "kind": "focus, setup never appeared",
+   "why": "trading less than usual",
+   "t": "2026-12-16T16:44:00.000127+00:00",
+   "price": 262.6300048828125,
+   "fwd_1d_pct": 6.343526387833398,
+   "spy_1d_pct": 3.756992682948357,
+   "excess_1d_pct": 2.586533704885041,
+   "fwd_5d_pct": 9.698438041055745,
+   "spy_5d_pct": 5.541497127020123,
+   "excess_5d_pct": 4.156940914035622
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "JNJ",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-16T18:23:00.000132+00:00",
+   "price": 255.72999572753906,
+   "fwd_1d_pct": -1.3510350325644738,
+   "spy_1d_pct": 3.5608069411037446,
+   "excess_1d_pct": -4.911841973668219,
+   "fwd_5d_pct": -0.3010945241215479,
+   "spy_5d_pct": 5.341937209429548,
+   "excess_5d_pct": -5.643031733551096
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "ORCL",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-16T16:35:00.000120+00:00",
+   "price": 106.73999786376953,
+   "fwd_1d_pct": 12.694400714764353,
+   "spy_1d_pct": 4.101741204975484,
+   "excess_1d_pct": 8.592659509788868,
+   "fwd_5d_pct": 9.743303104757661,
+   "spy_5d_pct": 5.8921749387629285,
+   "excess_5d_pct": 3.8511281659947327
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "UNH",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-16T16:38:00.000132+00:00",
+   "price": 338.239990234375,
+   "fwd_1d_pct": 2.3681439205561317,
+   "spy_1d_pct": 4.0458768677572365,
+   "excess_1d_pct": -1.6777329472011049,
+   "fwd_5d_pct": 3.1220428877367423,
+   "spy_5d_pct": 5.835349797309197,
+   "excess_5d_pct": -2.713306909572455
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "WMT",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-16T17:14:00.000114+00:00",
+   "price": 120.37999725341797,
+   "fwd_1d_pct": -0.8316154308468993,
+   "spy_1d_pct": 3.5329516777775183,
+   "excess_1d_pct": -4.364567108624417,
+   "fwd_5d_pct": 2.4007305661957634,
+   "spy_5d_pct": 5.313602866670597,
+   "excess_5d_pct": -2.9128723004748336
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "AMZN",
+   "kind": "focus, setup never appeared",
+   "why": "trading less than usual",
+   "t": "2026-12-17T16:35:00.000123+00:00",
+   "price": 258.5950012207031,
+   "fwd_1d_pct": 2.8906228149151003,
+   "spy_1d_pct": 1.585751612722075,
+   "excess_1d_pct": 1.3048712021930253,
+   "fwd_5d_pct": 5.910788526443356,
+   "spy_5d_pct": 3.511296778584372,
+   "excess_5d_pct": 2.399491747858984
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "AVGO",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-17T16:35:00.000123+00:00",
+   "price": 380.010009765625,
+   "fwd_1d_pct": 2.6104530552430782,
+   "spy_1d_pct": 1.585751612722075,
+   "excess_1d_pct": 1.0247014425210033,
+   "fwd_5d_pct": 5.044599462519295,
+   "spy_5d_pct": 3.511296778584372,
+   "excess_5d_pct": 1.5333026839349229
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "BA",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-17T16:41:00.000111+00:00",
+   "price": 152.60499572753906,
+   "fwd_1d_pct": 2.2967825306783096,
+   "spy_1d_pct": 1.5431636385973002,
+   "excess_1d_pct": 0.7536188920810094,
+   "fwd_5d_pct": 6.084337945716278,
+   "spy_5d_pct": 3.4679015547577796,
+   "excess_5d_pct": 2.6164363909584987
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "META",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-17T16:38:00.000131+00:00",
+   "price": 704.5800170898438,
+   "fwd_1d_pct": 1.3951511278007311,
+   "spy_1d_pct": 1.6162975783155176,
+   "excess_1d_pct": -0.22114645051478643,
+   "fwd_5d_pct": 4.699251262946413,
+   "spy_5d_pct": 3.5424217391200497,
+   "excess_5d_pct": 1.1568295238263637
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "MU",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-17T16:35:00.000123+00:00",
+   "price": 835.8099975585938,
+   "fwd_1d_pct": -2.9564161765035624,
+   "spy_1d_pct": 1.585751612722075,
+   "excess_1d_pct": -4.542167789225637,
+   "fwd_5d_pct": -7.813377785206866,
+   "spy_5d_pct": 3.511296778584372,
+   "excess_5d_pct": -11.324674563791238
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "NKE",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-17T17:08:00.000126+00:00",
+   "price": 33.880001068115234,
+   "fwd_1d_pct": -4.442151772927783,
+   "spy_1d_pct": 1.4092022748038557,
+   "excess_1d_pct": -5.851354047731639,
+   "fwd_5d_pct": -1.5200689888203889,
+   "spy_5d_pct": 3.3314009701349345,
+   "excess_5d_pct": -4.851469958955324
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "NVDA",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-17T16:35:00.000123+00:00",
+   "price": 135.17019653320312,
+   "fwd_1d_pct": 2.981278801388143,
+   "spy_1d_pct": 1.585751612722075,
+   "excess_1d_pct": 1.395527188666068,
+   "fwd_5d_pct": 6.025593005779517,
+   "spy_5d_pct": 3.511296778584372,
+   "excess_5d_pct": 2.5142962271951452
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "PFE",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-17T16:35:00.000123+00:00",
+   "price": 25.7450008392334,
+   "fwd_1d_pct": 0.5632105095684237,
+   "spy_1d_pct": 1.585751612722075,
+   "excess_1d_pct": -1.0225411031536513,
+   "fwd_5d_pct": 3.651188953454998,
+   "spy_5d_pct": 3.511296778584372,
+   "excess_5d_pct": 0.1398921748706261
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "TSLA",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-17T16:35:00.000123+00:00",
+   "price": 377.614990234375,
+   "fwd_1d_pct": 3.1884350082206803,
+   "spy_1d_pct": 1.585751612722075,
+   "excess_1d_pct": 1.6026833954986053,
+   "fwd_5d_pct": 4.552418001811587,
+   "spy_5d_pct": 3.511296778584372,
+   "excess_5d_pct": 1.041121223227215
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "V",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-17T16:47:00.000119+00:00",
+   "price": 421.3700866699219,
+   "fwd_1d_pct": 1.8441993835938586,
+   "spy_1d_pct": 1.5232858811633054,
+   "excess_1d_pct": 0.32091350243055317,
+   "fwd_5d_pct": 5.892664506239553,
+   "spy_5d_pct": 3.447647016927635,
+   "excess_5d_pct": 2.445017489311918
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "WMT",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-17T17:53:00.000125+00:00",
+   "price": 119.5199966430664,
+   "fwd_1d_pct": 1.915998142441544,
+   "spy_1d_pct": 1.3886773487346016,
+   "excess_1d_pct": 0.5273207937069424,
+   "fwd_5d_pct": 3.932400192139207,
+   "spy_5d_pct": 3.310486996669315,
+   "excess_5d_pct": 0.621913195469892
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "CAT",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:41:00.000118+00:00",
+   "price": 574.1799926757812,
+   "fwd_1d_pct": 0.6139232399295702,
+   "spy_1d_pct": 0.4277657354222697,
+   "excess_1d_pct": 0.1861575045073005,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "CVX",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 199.92999267578125,
+   "fwd_1d_pct": 1.8456472648354483,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": 1.365345500061177,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "GS",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:50:00.000129+00:00",
+   "price": 826.3560180664062,
+   "fwd_1d_pct": -1.0314559764567854,
+   "spy_1d_pct": 0.30321677421052406,
+   "excess_1d_pct": -1.3346727506673095,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "JNJ",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 254.17999267578125,
+   "fwd_1d_pct": -0.2832583140532363,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": -0.7635600788275076,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "JPM",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 305.7200012207031,
+   "fwd_1d_pct": -0.11938709698994243,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": -0.5996888617642138,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "MCD",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 284.9100036621094,
+   "fwd_1d_pct": -1.4144813195384631,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": -1.8947830843127345,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "MSFT",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 450.1600036621094,
+   "fwd_1d_pct": 2.103717055357457,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": 1.6234152905831856,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "MU",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 786.6420288085938,
+   "fwd_1d_pct": 0.9773172548247722,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": 0.49701549005050083,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "NFLX",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 62.150001525878906,
+   "fwd_1d_pct": 1.1906642728904737,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": 0.7103625081162024,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "TSLA",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 390.3890075683594,
+   "fwd_1d_pct": 0.883987177565948,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": 0.4036854127916767,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "V",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:41:00.000118+00:00",
+   "price": 431.2699890136719,
+   "fwd_1d_pct": 0.18666339273931687,
+   "spy_1d_pct": 0.4277657354222697,
+   "excess_1d_pct": -0.24110234268295283,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "XOM",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-18T16:35:00.000284+00:00",
+   "price": 153.72000122070312,
+   "fwd_1d_pct": 1.3531107302479972,
+   "spy_1d_pct": 0.48030176477427133,
+   "excess_1d_pct": 0.8728089654737259,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "AAPL",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-21T17:55:33.306248+00:00",
+   "price": 341.0849914550781,
+   "fwd_1d_pct": 0.027852653468518618,
+   "spy_1d_pct": -0.6211744985667123,
+   "excess_1d_pct": 0.6490271520352309,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "AMZN",
+   "kind": "strong, focus, blocked at buy",
+   "why": "price check / risk / buy-time rule",
+   "t": "2026-12-21T17:55:33.306248+00:00",
+   "price": 268.6000061035156,
+   "fwd_1d_pct": 0.8804877813232581,
+   "spy_1d_pct": -0.6211744985667123,
+   "excess_1d_pct": 1.5016622798899704,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "GOOGL",
+   "kind": "focus, setup never appeared",
+   "why": "below today's average price (VWAP)",
+   "t": "2026-12-21T17:55:33.306248+00:00",
+   "price": 290.6990051269531,
+   "fwd_1d_pct": -0.8665363165146656,
+   "spy_1d_pct": -0.6211744985667123,
+   "excess_1d_pct": -0.2453618179479533,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "MU",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-21T17:55:33.306248+00:00",
+   "price": 796.6799926757812,
+   "fwd_1d_pct": -3.5528685213637945,
+   "spy_1d_pct": -0.6211744985667123,
+   "excess_1d_pct": -2.9316940227970822,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "NKE",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-21T17:55:33.306248+00:00",
+   "price": 32.025001525878906,
+   "fwd_1d_pct": 0.8274765871105316,
+   "spy_1d_pct": -0.6211744985667123,
+   "excess_1d_pct": 1.4486510856772439,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "NVDA",
+   "kind": "focus, setup never appeared",
+   "why": "below today's average price (VWAP)",
+   "t": "2026-12-21T17:55:33.306248+00:00",
+   "price": 142.13299560546875,
+   "fwd_1d_pct": -4.8426444374496285,
+   "spy_1d_pct": -0.6211744985667123,
+   "excess_1d_pct": -4.221469938882916,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "PLTR",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-21T17:55:33.306248+00:00",
+   "price": 208.77000427246094,
+   "fwd_1d_pct": -2.1371878908205466,
+   "spy_1d_pct": -0.6211744985667123,
+   "excess_1d_pct": -1.5160133922538344,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "TSLA",
+   "kind": "focus, setup never appeared",
+   "why": "below today's average price (VWAP)",
+   "t": "2026-12-21T17:55:33.306248+00:00",
+   "price": 395.3599853515625,
+   "fwd_1d_pct": -1.3658114190211235,
+   "spy_1d_pct": -0.6211744985667123,
+   "excess_1d_pct": -0.7446369204544112,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "AMZN",
+   "kind": "focus, setup never appeared",
+   "why": "trading less than usual",
+   "t": "2026-12-22T16:02:00.000131+00:00",
+   "price": 271.7149963378906,
+   "fwd_1d_pct": -0.38827178845488586,
+   "spy_1d_pct": 0.3175167001015389,
+   "excess_1d_pct": -0.7057884885564247,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "CVX",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-22T16:20:00.000136+00:00",
+   "price": 208.5500030517578,
+   "fwd_1d_pct": 0.2757117908550155,
+   "spy_1d_pct": 0.4708145636420191,
+   "excess_1d_pct": -0.1951027727870036,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "GOOGL",
+   "kind": "focus, setup never appeared",
+   "why": "Avoid: price is 120 s old",
+   "t": "2026-12-22T16:14:00.000128+00:00",
+   "price": 288.364990234375,
+   "fwd_1d_pct": -0.09154268365473284,
+   "spy_1d_pct": 0.4251901501212574,
+   "excess_1d_pct": -0.5167328337759902,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "MSFT",
+   "kind": "focus, setup never appeared",
+   "why": "below today's average price (VWAP)",
+   "t": "2026-12-22T15:48:03.878929+00:00",
+   "price": 459.8550109863281,
+   "fwd_1d_pct": -0.5708320964840086,
+   "spy_1d_pct": 0.24449273081799117,
+   "excess_1d_pct": -0.8153248273019997,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "NVDA",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-22T15:48:03.878929+00:00",
+   "price": 136.11000061035156,
+   "fwd_1d_pct": -0.19469501760349672,
+   "spy_1d_pct": 0.24449273081799117,
+   "excess_1d_pct": -0.4391877484214879,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "TSLA",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-22T16:29:00.000113+00:00",
+   "price": 389.3066101074219,
+   "fwd_1d_pct": 0.8716528339123286,
+   "spy_1d_pct": 0.4735751279663747,
+   "excess_1d_pct": 0.39807770594595393,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "AMZN",
+   "kind": "focus, setup never appeared",
+   "why": "below today's average price (VWAP)",
+   "t": "2026-12-23T16:23:00.000116+00:00",
+   "price": 270.7200012207031,
+   "fwd_1d_pct": 1.167259030681378,
+   "spy_1d_pct": 1.4583469101324464,
+   "excess_1d_pct": -0.2910878794510685,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "AVGO",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-23T15:50:00.000115+00:00",
+   "price": 395.0697937011719,
+   "fwd_1d_pct": 1.0403728759172948,
+   "spy_1d_pct": 1.473652504225309,
+   "excess_1d_pct": -0.43327962830801425,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "GOOGL",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-23T15:47:00.000132+00:00",
+   "price": 288.2799987792969,
+   "fwd_1d_pct": 1.5991452368049996,
+   "spy_1d_pct": 1.4208197908250009,
+   "excess_1d_pct": 0.17832544597999878,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "MU",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-23T15:42:48.100041+00:00",
+   "price": 759.6201171875,
+   "fwd_1d_pct": 1.4329383133787843,
+   "spy_1d_pct": 1.4722601239428146,
+   "excess_1d_pct": -0.03932181056403028,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "NFLX",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-23T15:42:48.100041+00:00",
+   "price": 64.87000274658203,
+   "fwd_1d_pct": 1.0328320341879582,
+   "spy_1d_pct": 1.4722601239428146,
+   "excess_1d_pct": -0.43942808975485637,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "NVDA",
+   "kind": "focus, setup never appeared",
+   "why": "moving too much today (Volatile)",
+   "t": "2026-12-23T15:42:48.100041+00:00",
+   "price": 135.65499877929688,
+   "fwd_1d_pct": 5.646679983073666,
+   "spy_1d_pct": 1.4722601239428146,
+   "excess_1d_pct": 4.174419859130851,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-24",
+   "symbol": "AAPL",
+   "kind": "focus, setup never appeared",
+   "why": "trading less than usual",
+   "t": "2026-12-24T15:41:00.000131+00:00",
+   "price": 344.5,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-24",
+   "symbol": "AMZN",
+   "kind": "focus, setup never appeared",
+   "why": "not near the top of today's range",
+   "t": "2026-12-24T15:44:00.000119+00:00",
+   "price": 274.4049987792969,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-24",
+   "symbol": "GOOGL",
+   "kind": "focus, setup never appeared",
+   "why": "trading less than usual",
+   "t": "2026-12-24T15:59:00.000113+00:00",
+   "price": 292.29998779296875,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-24",
+   "symbol": "MSFT",
+   "kind": "focus, setup never appeared",
+   "why": "not near the top of today's range",
+   "t": "2026-12-24T15:41:00.000131+00:00",
+   "price": 464.1050109863281,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-24",
+   "symbol": "NVDA",
+   "kind": "strong, not a focus stock",
+   "why": "not a focus stock today",
+   "t": "2026-12-24T15:59:00.000113+00:00",
+   "price": 142.68499755859375,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-24",
+   "symbol": "TSLA",
+   "kind": "focus, setup never appeared",
+   "why": "below today's average price (VWAP)",
+   "t": "2026-12-24T16:11:00.000126+00:00",
+   "price": 394.3999938964844,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  }
+ ],
+ "reject_summary": {
+  "focus, setup never appeared": {
+   "count": 38,
+   "fwd_1d": {
+    "n": 33,
+    "pending": 5,
+    "mean_pct": 0.5142428030901642,
+    "share_up": 0.42424242424242425
+   },
+   "fwd_5d": {
+    "n": 18,
+    "pending": 20,
+    "mean_pct": 6.650835834550917,
+    "share_up": 0.9444444444444444
+   },
+   "excess_1d": {
+    "n": 33,
+    "pending": 5,
+    "mean_pct": -0.03566251607226603,
+    "share_up": 0.3939393939393939
+   },
+   "excess_5d": {
+    "n": 18,
+    "pending": 20,
+    "mean_pct": 2.3766567857545033,
+    "share_up": 0.8333333333333334
+   },
+   "top_reasons": {
+    "moving too much today (Volatile)": 9,
+    "not up on the day": 9,
+    "below today's average price (VWAP)": 8,
+    "trading less than usual": 5,
+    "Avoid: price is 120 s old": 4
+   }
+  },
+  "strong, focus, blocked at buy": {
+   "count": 1,
+   "fwd_1d": {
+    "n": 1,
+    "pending": 0,
+    "mean_pct": 0.8804877813232581,
+    "share_up": 1.0
+   },
+   "fwd_5d": {
+    "n": 0,
+    "pending": 1,
+    "mean_pct": null,
+    "share_up": null
+   },
+   "excess_1d": {
+    "n": 1,
+    "pending": 0,
+    "mean_pct": 1.5016622798899704,
+    "share_up": 1.0
+   },
+   "excess_5d": {
+    "n": 0,
+    "pending": 1,
+    "mean_pct": null,
+    "share_up": null
+   },
+   "top_reasons": {
+    "price check / risk / buy-time rule": 1
+   }
+  },
+  "strong, not a focus stock": {
+   "count": 32,
+   "fwd_1d": {
+    "n": 31,
+    "pending": 1,
+    "mean_pct": 0.1867203615995973,
+    "share_up": 0.6129032258064516
+   },
+   "fwd_5d": {
+    "n": 15,
+    "pending": 17,
+    "mean_pct": 1.040416163474863,
+    "share_up": 0.6
+   },
+   "excess_1d": {
+    "n": 31,
+    "pending": 1,
+    "mean_pct": -0.5897071271850656,
+    "share_up": 0.45161290322580644
+   },
+   "excess_5d": {
+    "n": 15,
+    "pending": 17,
+    "mean_pct": -3.0345851085884146,
+    "share_up": 0.4666666666666667
+   },
+   "top_reasons": {
+    "not a focus stock today": 32
+   }
+  },
+  "round_trip_cost_pct": 0.2
+ },
+ "regime_counts": {
+  "spy_day": {
+   "up": 161,
+   "down": 114
+  },
+  "spy_vwap": {
+   "below": 138,
+   "above": 137
+  },
+  "spy_sma": {
+   "unknown": 205,
+   "above": 70
+  },
+  "vol": {
+   "high": 219,
+   "normal": 56
+  },
+  "weekday": {
+   "Thu": 61,
+   "Wed": 60,
+   "Tue": 58,
+   "Mon": 55,
+   "Fri": 41
+  },
+  "tod": {
+   "midday 12:00-14:00": 174,
+   "late morning 10:30-12:00": 101
+  }
+ }
+}

@@ -220,6 +220,15 @@
   `start`, open of start+1); everything else (PLTR in a 10-year test) is left out of BOTH strategies and the basket,
   and the report lists it. The basket is now called "Equal-weight basket" (it may hold fewer than 33).
 
+## Regime review (Dec 26, research only, read-only)
+- `research/milton_regime_review.py` (+ tests/test_research.py, 13 tests): reads saved sheets + shadow v3 logs, writes
+  ONLY research/milton_regime_report.md/.json. Regime tags per check (SPY up/down, SPY vs running avg of checks = VWAP
+  proxy, SPY vs 5 earlier saved closes, median range vol buckets with FIXED cuts, weekday, NY time of day) use only
+  data known at that moment (scramble-the-future test, proven to catch 2 planted peeks). Ruler: each shadow vs matched
+  random R (20 seeds, same pool as that shadow: focus stocks for A/C/E/G, same moments, timer exit, same costs),
+  day-clustered bootstrap 95% CIs (2,000). Reject audit: forward 1d/5d from saved prices, also vs SPY.
+  Changes nothing live; freeze Dec 14 - Jan 26 untouched. Run: python -m research.milton_regime_review
+
 ## Next step
 Monday Dec 14: the first sprint that saves fact sheets. After the evening review, the Shadow tests page should show
 1 "live record" day (plus Dec 8-11 on evening bars) and the journal/trades should match shadow A for Dec 14.
