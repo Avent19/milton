@@ -49,6 +49,15 @@ class Charts(unittest.TestCase):
         self.assertIn("100.0%", one)
         self.assertNotIn("nan", one.lower())
 
+    def test_line_chart_axes_and_placeholder(self):
+        svg = terminal.line_chart(["Dec 08", "Dec 09", "Dec 10"], [("A", [0.0, -0.2, -0.5], "#ef4444", False),
+                                                                  ("SPY", [0.0, 0.1, 0.05], "#64748b", True)])
+        self.assertEqual(svg.count("<polyline"), 2)
+        self.assertIn("Dec 08", svg)
+        self.assertIn('stroke-dasharray="5 4"', svg)                  # SPY dashed
+        self.assertIn("-$0.", svg)                                    # money axis labels
+        self.assertIn("CHART STARTS", terminal.line_chart(["Dec 08"], [("A", [0.0], "#22c55e", False)]))
+
     def test_sparkline_and_meter(self):
         self.assertIn("<polyline", terminal.sparkline([0, 1, -1, 2]))
         self.assertIn("stroke-dasharray", terminal.sparkline([1]))     # too few points: a flat dashed line
@@ -75,8 +84,10 @@ class Site(unittest.TestCase):
         html = self.pages["overview.html"]
         self.assertEqual(len(svgs(html, "gauge")), 2)
         self.assertGreaterEqual(len(svgs(html, "donut")), 1)
-        self.assertGreaterEqual(len(svgs(html, "spark")), 8)          # P&L card + one per shadow
-        for kind in ("gauge", "donut", "spark"):
+        self.assertGreaterEqual(len(svgs(html, "spark")), 7)          # one trend line per shadow
+        self.assertEqual(len(svgs(html, "line")), 1)                  # the big A vs SPY chart
+        self.assertIn('class="ov ov-fit"', html)                      # the one-screen grid
+        for kind in ("gauge", "donut", "spark", "line"):
             for svg in svgs(html, kind):
                 self.assertRegex(svg, r"<(line|path|circle|polyline|rect)", kind)
         for pid in ("[01_FREEZE_GATE]", "[02_TRADE_MINIMUM]", "[03_NET_SHADOW_PNL]", "[04_EFFICIENCY_METRICS]",

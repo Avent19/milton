@@ -238,6 +238,9 @@
 - New overview.html (build_site.page_overview): panels 01-07 with inline SVG charts from ui/terminal.py (segmented
   gauges, donut, sparklines, block meters). Shows SHADOW A numbers + graduation.status (read only; no new stats saved).
 - Freeze Dec 14, 2026 - Jan 26, 2027 is 29 NYSE market days (Jan 1 and MLK Day closed), shown as "DAY n OF 29".
+- Dec 26 (owner request, like Gerbert's page): overview.html fits ONE screen on desktop (>=1100x640): slim icon rail,
+  one-line top bar, 2x3 grid (03 P&L + A vs SPY chart | 01+02 gates | 04 account+efficiency / 05 matrix | 07 trade log |
+  06 donut+mix); long panels scroll inside. Smaller screens scroll normally.
 - Logo (owner design): steel-gray M + amber upward slash, inline SVG in kit.LOGO_SHAPES; also the tab icon (data: SVG).
 - Tests: tests/test_terminal_ui.py (10). Logic, shadows, data and workflows untouched.
 

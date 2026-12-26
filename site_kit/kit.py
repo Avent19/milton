@@ -25,10 +25,19 @@ NEXT_DUE = None       # when the next update is expected (set by build_site.buil
 LIVE_UNTIL = None     # end of the sprint Milton is trading in right now (None = not trading)
 LATE_AT = None        # when the page should start saying the update is late (NEXT_DUE + a grace period)
 TELEMETRY = {}        # top-bar tags set by build_site.build: freeze_day, freeze_days, gate_done, gate_need, sample, build
-NAV = (("overview", "/overview.html", "OVERVIEW", "Overview"), ("shadows", "/shadows.html", "SHADOW_A-G", "Shadow tests"),
-       ("live", "/live.html", "LIVE_TRADING", "Live Trading"), ("results", "/results.html", "RESULTS", "Results"),
-       ("home", "/", "WATCHLIST", "Watchlist"), ("brain", "/brain.html", "MILTON_BRAIN", "Milton's Brain"),
-       ("data", "/data.html", "DATA_SOURCES", "Data sources"))
+NAV = (("overview", "/overview.html", "OVERVIEW", "Overview"), ("shadows", "/shadows.html", "SHADOWS", "Shadow tests"),
+       ("live", "/live.html", "LIVE", "Live Trading"), ("results", "/results.html", "RESULTS", "Results"),
+       ("home", "/", "WATCHLIST", "Watchlist"), ("brain", "/brain.html", "BRAIN", "Milton's Brain"),
+       ("data", "/data.html", "DATA", "Data sources"))
+NAV_ICON = {   # small line icons for the rail (24x24, drawn with the text color)
+    "overview": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "shadows": '<path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/>',
+    "live": '<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+    "results": '<path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/>',
+    "home": '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    "brain": '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
+    "data": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+}
 
 MONO = '"JetBrains Mono","Fira Code",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace'
 SANS = MONO           # terminal theme: one monospace face everywhere (system fonts only: no font downloads)
@@ -451,6 +460,70 @@ table[data-log] td{white-space:nowrap}
 .mx td{border:0;padding:0}.mx td.nm3{flex-basis:100%;white-space:normal}.mx .spark{width:100px}
 .ov{grid-template-columns:minmax(0,1fr)}.ov .w2,.ov .w3{grid-column:auto}.big{font-size:1.7rem}
 .mix{grid-template-columns:repeat(3,minmax(0,1fr))}.tele .tg.opt{display:none}}
+/* ---- slim icon rail (like Gerbert) ---- */
+.frame{grid-template-columns:96px minmax(0,1fr)}
+.rail .rt{display:none}
+.rail .nav a{flex-direction:column;gap:5px;padding:12px 4px;text-align:center;border-left-width:2px;font-size:.6rem;letter-spacing:.04em}
+.rail .nav a .nl{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
+.rail .nav a .nk{font-size:.56rem}
+.rail .nav a .ldot{margin:0 0 2px}
+.rail .nav a .ni{color:inherit}
+.rail .rf{padding:10px 8px 14px;font-size:.56rem;text-align:center}
+.hdr-in{flex-wrap:nowrap;min-height:44px;padding:6px 16px}
+@media(min-width:901px){.hdr{height:45px;box-sizing:border-box;overflow:hidden}.hdr-in{height:44px;box-sizing:border-box;padding-top:0;padding-bottom:0}}
+.tele{flex-wrap:nowrap;overflow:hidden;min-width:0}
+.hdr .lab{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-basis:auto!important;text-align:right}
+.hdr .nx{display:none}
+@media(min-width:2200px){.hdr .nx{display:inline}}
+.rail{top:45px;height:calc(100vh - 45px)}.frame{min-height:calc(100vh - 45px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---- one-screen overview grid ---- */
+.ov-fit{grid-template-columns:minmax(0,5fr) minmax(0,3.4fr) minmax(0,3.4fr);grid-auto-rows:auto;gap:12px}
+.ov-fit .card{padding:12px 14px;overflow:hidden}
+.ov-fit .pbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#334155 transparent}
+.ov-fit .ph2{margin-bottom:8px;flex:none}
+.pnlrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pnlrow .big{margin:0;text-align:left;font-size:1.9rem}
+.chip2{font-family:var(--mono);font-size:.68rem;padding:2px 7px;border-radius:2px;border:1px solid #334155;color:#94a3b8;white-space:nowrap}
+.chip2.pos{color:#22c55e;border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.08)}
+.chip2.neg{color:#ef4444;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.08)}
+.lgd{margin-left:auto;font-size:.62rem;color:#64748b;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.lgd .sw{display:inline-block;width:14px;height:2px;background:#22c55e}.lgd .sw.s{background:repeating-linear-gradient(90deg,#64748b 0 4px,transparent 4px 7px)}
+.chartbox{flex:1;min-height:150px;position:relative}
+.chartbox .lchart{position:absolute;inset:0;width:100%;height:100%}
+.ax{font-size:12px}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%}
+.gates>div{display:flex;flex-direction:column;min-width:0}
+.gates .gwrap{gap:6px}.gates .gwrap .gauge{width:min(200px,100%);max-height:calc(100% - 60px)}.gates .gwrap .meter{width:min(170px,100%)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.boxes div{background:#0d1016;border:1px solid #1f2633;border-radius:3px;padding:8px 10px}
+.boxes b{display:block;font-family:var(--mono);font-size:1.05rem;color:#e5e7eb;font-weight:600}
+.boxes span{font-size:.58rem;color:#64748b;letter-spacing:.04em}
+.kv3{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #1a202b;font-size:.72rem}
+.kv3:last-child{border-bottom:0}.kv3 span{color:#94a3b8}.kv3 b{font-family:var(--mono);color:#e5e7eb;font-weight:500;white-space:nowrap}
+.ov-fit .mx th{position:sticky;top:0;background:#11151d;font-size:.6rem;color:#64748b;padding:6px 8px;border-bottom:1px solid #1f2633;text-align:left;font-weight:500}
+.ov-fit .mx th.num,.ov-fit .mx td.num{text-align:right}
+.ov-fit .mx td{padding:6px 8px}.ov-fit .mx td.k{font-weight:700}.ov-fit .mx .nm3{white-space:normal;min-width:150px;font-size:.7rem}
+.ov-fit .mx .spark{width:96px;height:22px}
+@media(max-width:1700px){.ov-fit .mx .dcol{display:none}.ov-fit .mx .nm3{min-width:120px}}
+.evl{list-style:none;margin:0;padding:0}
+.evl li{padding:8px 0;border-bottom:1px solid #1a202b}
+.evl .l1{display:flex;align-items:center;gap:8px}.evl .l1 b{color:#e5e7eb;font-size:.8rem}.evl .l1 .chip2{margin-left:auto}
+.evl .l2{font-size:.64rem;color:#64748b;margin-top:3px}
+.evl .st{color:#22c55e}.evl .st.open{color:#f59e0b}
+.ov-fit .dwrap .donut{max-width:330px}
+.ov-fit .cap{font-size:.62rem;margin-top:8px}
+@media(min-width:1100px) and (min-height:640px){
+.wrap:has(.ov-fit){padding:12px 14px;height:calc(100vh - 45px);box-sizing:border-box;overflow:hidden}
+.ov-fit{height:100%;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.ov-fit .card{min-height:0}}
+@media(max-width:1099px){.ov-fit{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-fit .big1{grid-column:1/-1}.chartbox{min-height:220px}}
+@media(max-width:900px){.frame{grid-template-columns:minmax(0,1fr)}
+.rail{position:static;height:auto}.frame{min-height:0}
+.rail .nav a{flex-direction:row;padding:10px 12px;border-left:0}.rail .nav a .nl{flex-direction:row;gap:4px}.rail .nav a .ni{display:none}
+.hdr-in{flex-wrap:wrap}.tele{flex-wrap:wrap}.hdr .lab{white-space:normal;text-align:left}}
+@media(max-width:640px){.ov-fit .mx thead{display:none}.ov-fit .evl{max-height:420px;overflow:auto}
+.ov-fit{grid-template-columns:minmax(0,1fr)}.gates{grid-template-columns:1fr 1fr}.lgd{margin-left:0}}
 """
 
 JS = r"""
@@ -490,7 +563,9 @@ def shell(title, active, body, with_js=True, legend=False, scripts=()):
     dot = (f'<i class="ldot on" data-live-until="{_iso(LIVE_UNTIL)}" aria-label="live"></i>' if LIVE_UNTIL
            else '<i class="ldot off" aria-label="not trading"></i>')
     nav = "".join(f'<a href="{href}" aria-label="{esc(name)}"{" class=on" if key == active else ""}>'
-                  f'<span class="nk">[{i:02d}]</span>{dot if key == "live" else ""}{code}</a>'
+                  f'<svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+                  f'stroke-width="1.6" aria-hidden="true">{NAV_ICON[key]}</svg>'
+                  f'<span class="nl"><span class="nk">[{i:02d}]</span>{dot if key == "live" else ""}{code}</span></a>'
                   for i, (key, href, code, name) in enumerate(NAV, 1))
     page_css = css() .replace("@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');", "")
     page_css = re.sub(r"([^{}<>]+)\{([^{}]*)\}",
@@ -519,7 +594,7 @@ def header(legend=False):
     late = f' data-next="{_iso(LATE_AT)}"' if LATE_AT else ""
     tags = ['<span class="tg mode">[SYSTEM_MODE: <b>FROZEN_SHADOW_REPLAY</b>]</span>']
     if t.get("freeze_days"):
-        tags.append(f'<span class="tg opt">[FREEZE: {esc(t.get("freeze_label", ""))} // '
+        tags.append(f'<span class="tg opt" title="Freeze {esc(t.get("freeze_label", ""))}">[FREEZE // '
                     f'<b>DAY {t["freeze_day"]} OF {t["freeze_days"]}</b>]</span>')
     tags.append(f'<span class="tg feed-live">[FEED: <b>LIVE</b>]</span>' if LIVE_UNTIL
                 else '<span class="tg">[FEED: <b>IDLE</b>]</span>')
@@ -535,10 +610,10 @@ def header(legend=False):
 def rail(nav):
     """Left navigation rail with a status block at the bottom (build time, frozen rules, data source)."""
     t = TELEMETRY
-    data = "SAMPLE (labelled)" if t.get("sample") else "LIVE FILES"
+    data = "SAMPLE" if t.get("sample") else "LIVE FILES"
     return (f'<aside class="rail"><div><div class="rt">// MENU</div><nav class="nav" aria-label="Pages">{nav}</nav></div>'
-            f'<div class="rf">[BUILD <b>{esc(ct(NOW))}</b>]<br>[SHADOW_RULES: <b>V{esc(str(t.get("version", "?")))} FROZEN</b>]<br>'
-            f'[DATA: <b>{data}</b>]</div></aside>')
+            f'<div class="rf" title="Built {esc(ct(NOW))}">[RULES<br><b>V{esc(str(t.get("version", "?")))} FROZEN</b>]<br>'
+            f'[DATA<br><b>{data}</b>]</div></aside>')
 
 
 def legend_tip():

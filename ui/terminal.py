@@ -157,3 +157,41 @@ def sparkline(values, w=120, h=28, color=None, fill=True, sid="s"):
             f'vector-effect="non-scaling-stroke"/>{area}'
             f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="1.6" stroke-linejoin="round" '
             f'vector-effect="non-scaling-stroke"/><circle cx="{_f(xs[-1])}" cy="{_f(ys[-1])}" r="2" fill="{color}"/></svg>')
+
+
+def line_chart(labels, series, w=620, h=330, money=True):
+    """Bigger line chart with a y axis (3 ticks), a zero line and up to 5 date labels.
+    series: [(name, values, color, dashed)], all the same length as labels. Fewer than 2 points: a placeholder."""
+    if len(labels) < 2 or not series:
+        return (f'<svg class="tsvg lchart" data-chart="line" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid meet" role="img" '
+                f'aria-label="not enough days yet"><line x1="48" x2="{w - 8}" y1="{h / 2}" y2="{h / 2}" stroke="#334155" '
+                f'stroke-dasharray="4 4"/><text x="{w / 2}" y="{h / 2 - 10}" text-anchor="middle" class="ax" '
+                f'fill="{MUTED}">CHART STARTS AFTER 2 SCORED DAYS</text></svg>')
+    allv = [float(v) for _, vals, _, _ in series for v in vals] + [0.0]
+    lo, hi = min(allv), max(allv)
+    pad = (hi - lo) * 0.12 or 0.5
+    lo, hi = lo - pad, hi + pad
+    x0, x1, y0, y1 = 52, w - 10, 10, h - 26
+    X = lambda i: x0 + i / (len(labels) - 1) * (x1 - x0)
+    Y = lambda v: y1 - (v - lo) / (hi - lo) * (y1 - y0)
+    fmt = (lambda v: f"{'+' if v > 0 else '-' if v < 0 else ''}${abs(v):.2f}") if money else (lambda v: f"{v:+.2f}")
+    out = []
+    for v in (lo + pad, (lo + hi) / 2, hi - pad):
+        out.append(f'<line x1="{x0}" x2="{x1}" y1="{_f(Y(v))}" y2="{_f(Y(v))}" stroke="#1a202b" stroke-width="1"/>'
+                   f'<text x="{x0 - 6}" y="{_f(Y(v) + 3)}" text-anchor="end" class="ax" fill="{SLATE}">{fmt(v)}</text>')
+    out.append(f'<line x1="{x0}" x2="{x1}" y1="{_f(Y(0))}" y2="{_f(Y(0))}" stroke="#334155" stroke-width="1" '
+               f'stroke-dasharray="3 4"/>')
+    n = len(labels)
+    for k in sorted({round(i * (n - 1) / 4) for i in range(5)} if n > 5 else range(n)):
+        anchor = "start" if k == 0 else "end" if k == n - 1 else "middle"
+        out.append(f'<text x="{_f(X(k))}" y="{h - 8}" text-anchor="{anchor}" class="ax" fill="{SLATE}">{esc(labels[k])}</text>')
+    for name, vals, color, dashed in series:
+        pts = " ".join(f"{_f(X(i))},{_f(Y(float(v)))}" for i, v in enumerate(vals))
+        dash = 'stroke-dasharray="5 4" ' if dashed else ""
+        if not dashed:
+            out.append(f'<polygon points="{_f(X(0))},{_f(Y(0))} {pts} {_f(X(n - 1))},{_f(Y(0))}" fill="{color}" fill-opacity=".10"/>')
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{1.4 if dashed else 2}" '
+                   f'{dash}stroke-linejoin="round"/>'
+                   f'<circle cx="{_f(X(n - 1))}" cy="{_f(Y(float(vals[-1])))}" r="2.6" fill="{color}"/>')
+    return (f'<svg class="tsvg lchart" data-chart="line" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid meet" role="img" '
+            f'aria-label="{esc(", ".join(s[0] for s in series))} over time">{"".join(out)}</svg>')
