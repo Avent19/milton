@@ -49,8 +49,8 @@ def compare_lines(milton, spy, w=900, h=230):
             f'vector-effect="non-scaling-stroke"/></svg>')
 
 
-def equity_line(points, start, w=320, h=86):
-    """Account value over time, with the starting amount as a dashed reference."""
+def equity_line(points, start, w=320, h=86, base_label=False):
+    """Account value over time, with the starting amount as a dashed reference (base_label writes the amount on it)."""
     if len(points) < 2:
         return f'<div class="sub" style="padding:10px 0">The account chart appears after Milton has been running a little while.</div>'
     lo, hi = min(min(points), start), max(max(points), start)
@@ -62,10 +62,13 @@ def equity_line(points, start, w=320, h=86):
     base = h - 6 - (start - lo) / (hi - lo) * (h - 12)
     color = GOOD if points[-1] >= start else BAD
     area = f"{xs[0]:.1f},{h} {line} {xs[-1]:.1f},{h}"
-    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="none">'
+    svg = (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="none">'
             f'<defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".18"/>'
             f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>'
             f'<line x1="0" x2="{w}" y1="{base:.1f}" y2="{base:.1f}" stroke="#334155" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>'
             f'<polygon points="{area}" fill="url(#eqg)"/>'
             f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
             f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="3.2" fill="{color}"/></svg>')
+    if not base_label:
+        return svg
+    return (f'<div class="eqb">{svg}<span style="top:{base / h * 100:.1f}%">${start:,.2f}</span></div>')     # HTML text: the svg stretches

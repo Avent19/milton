@@ -248,6 +248,10 @@
   are #0b0e14 so the glow shows. The outcome ring is the gauges' tick ring shared out between outcomes, in calm colors
   (owner disliked fat bright slices): END_OF_SPRINT amber, TIME_LIMIT soft white, STOP_LOSS red, TAKE_PROFIT green. Results opens on Closed trades when nothing is open.
   Check by eye with Playwright at 1920x1080, 1440x900, 1366x625, 1280x720 (page height must equal the screen).
+- Dec 27 (owner request): [05] WATCHLIST is a dense table (build_site.tile = one <tr class="tile">, same data-* values, so
+  the filter/sort code in kit.JS is untouched); one-line pills with [counts], one toolbar row, [STRONG]/[LOW]/[VOLATILE]/
+  [AVOID]/[HELD] tags; green/red only for DAY % in the table; side panel [PAPER_SIM // $500_BASE], block meter, $500.00
+  label on the dashed line. Checked: 1,620 filter/sort combinations give the same stocks in the same order as before.
 - Logo (owner design): steel-gray M + amber upward slash, inline SVG in kit.LOGO_SHAPES; also the tab icon (data: SVG).
 - Tests: tests/test_terminal_ui.py (10). Logic, shadows, data and workflows untouched.
 

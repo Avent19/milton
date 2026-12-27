@@ -36,8 +36,7 @@ class NotTradingYet(Short):
 
     def test_sidebar_tagline_does_not_claim_he_trades_on_his_own(self):
         home = build_site.page_home()
-        self.has("Will trade on his own", home)
-        self.lacks("Trades on its own", home)
+        self.has("[PAPER_SIM // $500_BASE // STANDBY]", home)
 
     def test_brain_intro_is_in_the_future_tense_until_he_trades(self):
         html = build_site.page_brain(settings_defaults())
@@ -58,7 +57,8 @@ class NotTradingYet(Short):
             home, brain = build_site.page_home(), build_site.page_brain(settings_defaults())
         self.has("Active", chip(home))
         self.lacks("Not trading yet", home)
-        self.lacks("Will trade on his own", home)
+        self.has("[PAPER_SIM // $500_BASE]", home)
+        self.lacks("STANDBY", home)
         self.has("Active · Small bets", brain)
         self.lacks("Not trading yet", brain)
 

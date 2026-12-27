@@ -160,7 +160,7 @@ class BrainPageTests(Short):
 
     def test_milton_sidebar_on_the_watchlist_links_to_practice(self):
         home = self.pages["index.html"]
-        self.matches(home, r'<a class="prac" href="/brain.html">.*?Practice <b>3 / 20</b> trades')
+        self.matches(home, r'<a class="prac" href="/brain.html">.*?PRACTICE: <b>3 / 20</b>.*?data-chart="meter"')
 
     # ---- what he has learned ----
     def test_learned_table_has_groups_and_computed_verdicts(self):

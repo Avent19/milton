@@ -26,58 +26,62 @@ BOT = "Milton"
 d = sample_data          # build() swaps in the real data (site_data.load) once Milton has run
 
 
+TAG = {"STRONGER": "STRONG", "VOLATILE": "VOLATILE", "WEAK": "LOW", "AVOID": "AVOID"}
+
+
 def tile(row, held, idx):
+    """One stock as a table row. The data-* values drive the filters and sorting in kit.JS (class "tile", .rank)."""
     sym, name, sector, price, chg, rvol, score, v = row
     data = (f'data-v="{v}" data-chain="{esc(sector)}" data-score="{score}" data-att="{2 if rvol >= 2 else 1 if rvol >= 1.2 else 0}" '
             f'data-overall="{(3 - ORDER.index(v)) * 1000 + score}" data-liquidity="0" data-volume="{rvol}" data-change="{chg}" data-age="0"')
-    pill_ = f'<span class="pill v-{v}">{verdict_icon(v, 12)}{LABEL[v]}</span>'
-    hold = (f'<span class="pill v-hold">{icon("bot", "#22c55e", 12)}Bot holds</span>' if held else "")
-    return (f'<article class="tile" {data}><div class="ch"><div class="logo">{esc(sym[:2].upper())}</div><div class="id"><div class="sym">{esc(sym)}</div>'
-            f'<div class="nm">{esc(name)}</div></div><span class="rank"></span></div>'
-            f'<div class="pills">{pill_}{hold}<span class="meta">{esc(sector)}</span></div>'
-            f'<div class="foot"><div><span>Score</span><b>{score}</b></div><div><span>Price</span><b>${price:,.2f}</b></div>'
-            f'<div><span>Day</span><b style="color:{GOOD if chg >= 0 else BAD}">{chg:+.1f}%</b></div><div><span>Rel. vol</span><b>{rvol:.1f}x</b></div></div></article>')
+    hold = '<span class="tg2 v-hold" title="Milton is holding this stock">[HELD]</span>' if held else ""
+    return (f'<tr class="tile" {data}><td class="rank"></td><td class="sym">{esc(sym)}</td><td class="nm">{esc(name)}</td>'
+            f'<td class="vd"><span class="tg2 v-{v}" title="{LABEL[v]}">[{TAG[v]}]</span>{hold}</td><td class="sct">{esc(sector)}</td>'
+            f'<td class="num sc">{score}</td><td class="num px">${price:,.2f}</td>'
+            f'<td class="num day {"pos" if chg > 0 else "neg" if chg < 0 else ""}">{chg:+.1f}%</td>'
+            f'<td class="num rv">{rvol:.1f}x</td></tr>')
 
 
 def page_home():
     held = {p[0] for p in d.POSITIONS}
     rows = sorted(d.WATCHLIST, key=lambda r: ((3 - ORDER.index(r[7])) * 1000 + r[6]), reverse=True)
-    stats = "".join(f'<button type="button" class="stat" data-k="{v}" aria-pressed="false" style="--c:{KPI[v]}">'
-                    f'<span class="l">{verdict_icon(v, 18)}<span class="lab">{LABEL[v]}</span></span>'
-                    f'<span class="n">{sum(r[7] == v for r in rows)}</span></button>' for v in ORDER)
+    stats = "".join(f'<button type="button" class="stat" data-k="{v}" aria-pressed="false">{LABEL[v].upper()} '
+                    f'<b>[{sum(r[7] == v for r in rows)}]</b></button>' for v in ORDER)
     sectors = sorted({r[2] for r in rows})
     bar = ('<div class="bar"><label class="f">Sector<select id="f-c"><option value="all">All</option>'
            + "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in sectors) + '</select></label>'
            '<label class="f">Volume<select id="f-a"><option value="0">Any</option><option value="1">Above normal</option><option value="2">Very high</option></select></label>'
            '<label class="f">Sort<select id="f-o"><option value="overall">Best to worst</option><option value="score">Score</option>'
            '<option value="volume">Relative volume</option><option value="change">Day change</option></select></label>'
-           '<label class="f rng">Min score<input type="range" id="f-s" min="0" max="100" value="0"><output id="f-s-out">0</output></label></div>')
+           '<label class="f rng">Min score<input type="range" id="f-s" min="0" max="100" value="0"><output id="f-s-out">0</output></label>'
+           f'<span class="cnt" title="Stocks rated Avoid are listed only when AVOID is selected">SHOWING <b id="count">0</b> / {len(rows)}</span></div>')
     chip = (f'<span class="chip" style="color:{GOOD};border-color:{GOOD}">Active</span>' if d.IS_TRADING
             else '<span class="chip off">Not trading yet</span>')
-    tagline = "Trades on its own · pretend money" if d.IS_TRADING else "Will trade on his own · pretend money"
-    done, goal, pct = practice_progress()
-    prac = (f'<a class="prac" href="/brain.html"><span>Practice <b>{done} / {goal}</b> trades</span>'
-            f'<span class="pb"><i style="width:{pct:.1f}%"></i></span></a>')
     a = d.ACCOUNT
+    tagline = f'[PAPER_SIM // ${a["start"]:,.0f}_BASE{"" if d.IS_TRADING else " // STANDBY"}]'
+    done, goal, _ = practice_progress()
+    prac = (f'<a class="prac" href="/brain.html"><span>PRACTICE: <b>{done} / {goal}</b></span>'
+            f'{term.block_meter(done / max(1, goal), 20, w=240, h=8, label=f"{done} of {goal} practice trades")}</a>')
     whole, cents = f"{a['equity']:,.2f}".split(".")
-    side = (f'<div class="gerb"><div class="nm2">{icon("bot", ACCENT, 26, 1.5)}{esc(BOT.upper())}</div>{chip}</div>'
+    side = (f'<div class="gerb"><div class="nm2">{icon("bot", ACCENT, 20, 1.5)}{esc(BOT.upper())}</div>{chip}</div>'
             f'<div class="lab">{tagline}{sample_badge()}</div>{prac}'
-            f'<div class="gcard"><div class="lab">Total portfolio value</div><div class="tpv">${whole}<small>.{cents}</small></div>'
+            f'<div class="gcard"><div class="lab">TOTAL_PORTFOLIO_VALUE</div><div class="tpv">${whole}<small>.{cents}</small></div>'
             f'<div class="today" style="color:{GOOD}">{a["return_pct"]:+.2f}% since start</div>'
-            f'<dl class="kv"><dt>Cash</dt><dd>${a["cash"]:,.2f}</dd><dt>Positions</dt><dd>${a["market_value"]:,.2f}</dd>'
-            f'<dt>Started with</dt><dd>${a["start"]:,.0f}</dd><dt>All time</dt><dd>{signed(a["equity"] - a["start"], "{:+,.2f}")}</dd></dl>'
-            f'{equity_line(d.EQUITY, a["start"])}'
-            f'<p class="disc">Simulated paper trading with pretend money. Results are estimates.</p></div>')
-    main = (f'<div class="stats4">{stats}</div>{bar}<p class="note">Click a card above to filter by it. Showing <b id="count">0</b> stocks.</p>'
-            f'<div class="grid" id="grid">{"".join(tile(r, r[0] in held, i) for i, r in enumerate(rows))}</div>')
+            f'<dl class="kv"><dt>CASH</dt><dd>${a["cash"]:,.2f}</dd><dt>POSITIONS</dt><dd>${a["market_value"]:,.2f}</dd>'
+            f'<dt>STARTED_WITH</dt><dd>${a["start"]:,.0f}</dd><dt>ALL_TIME</dt><dd>{signed(a["equity"] - a["start"], "{:+,.2f}")}</dd></dl>'
+            f'{equity_line(d.EQUITY, a["start"], base_label=True)}'
+            f'<p class="disc">Simulated fills, no real orders. Results are estimates.</p></div>')
+    # (sort key, heading, extra classes): the column being sorted lights up (CSS only, from the Sort menu)
+    cols = [("overall", "#", ""), ("", "TICKER", ""), ("", "NAME", ""), ("", "VERDICT", ""), ("", "SECTOR", ""),
+            ("score", "SCORE", "num"), ("", "PRICE", "num"), ("change", "DAY %", "num"), ("volume", "REL VOL", "num")]
+    head = "".join(f'<th scope="col" class="{c}"{f" data-s={k}" if k else ""}>{t}</th>' for k, t, c in cols)
+    main = (f'<div class="stats4">{stats}</div>{bar}<div class="wlw"><table class="wl"><thead><tr>{head}</tr></thead>'
+            f'<tbody id="grid">{"".join(tile(r, r[0] in held, i) for i, r in enumerate(rows))}</tbody></table></div>')
     fresh = ""
     if getattr(d, "SCANNED", ""):
         ages = getattr(d, "AGES", None)
-        fresh = (f" Prices from yfinance, scanned {esc(d.SCANNED)}"
-                 + (f"; the newest was {ages[0]:.0f} s old, the oldest {ages[1]:.0f} s." if ages else ".")
-                 + " Stocks with old prices are marked Avoid.")
-    body = ('<div class="hero"><div class="lab">Watchlist</div><h1>Here is what is moving.</h1>'
-            f'<p>Research aid only, not financial advice.{fresh}</p></div>'
+        fresh = f"yfinance snapshot: {esc(d.SCANNED)}" + (f" · max age {ages[1]:.0f}s" if ages else "") + " · "
+    body = (f'<div class="hero"><h1>[05_WATCHLIST // {len(rows)}_SYMBOLS]</h1><p>{fresh}research aid only</p></div>'
             f'<div class="layout"><div>{main}</div><aside>{side}</aside></div>')
     return shell("Watchlist", "home", f'<div class="fit fit-home">{body}</div>', legend=True)
 

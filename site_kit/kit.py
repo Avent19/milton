@@ -606,6 +606,53 @@ grid-template-rows:auto repeat(6,minmax(0,1fr))}
 .hdr-in{flex-wrap:wrap}.tele{flex-wrap:wrap}.hdr .lab{white-space:normal;text-align:left}}
 @media(max-width:640px){.ov-fit .mx thead{display:none}.ov-fit .evl{max-height:420px;overflow:auto}
 .ov-fit{grid-template-columns:minmax(0,1fr)}.gates{grid-template-columns:1fr 1fr}.lgd{margin-left:0}}
+/* ---- [05] watchlist: one-line pills, one toolbar, dense table ---- */
+.tg2{font-size:.72rem;letter-spacing:.04em;white-space:nowrap;color:#94a3b8}
+.tg2.v-STRONGER{color:#f59e0b;font-weight:600}.tg2.v-VOLATILE{color:#e5e7eb}.tg2.v-AVOID{color:#64748b}.tg2.v-hold{color:#f59e0b;margin-left:6px}
+.fit-home .hero h1{font-size:.95rem;letter-spacing:.05em}.fit-home .hero p{font-size:.74rem}
+.fit-home .stats4{display:flex;flex-wrap:wrap;gap:8px}
+.fit-home button.stat{display:inline-block;width:auto;flex:none;padding:5px 12px;border:1px solid #1f2633;border-radius:2px;background:#0b0e14;color:#94a3b8;font-size:.72rem;letter-spacing:.05em;line-height:1.5;white-space:nowrap}
+.fit-home button.stat::before{content:none}
+.fit-home button.stat b{color:#e5e7eb;font-weight:600}
+.fit-home button.stat:hover{border-color:#334155;color:#e5e7eb}
+.fit-home button.stat.on{border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,.07)}.fit-home button.stat.on b{color:#f59e0b}
+.fit-home .bar{gap:0;border:1px solid #1f2633;border-radius:2px;background:#0b0e14}
+.fit-home .bar .f{height:30px;border:0;border-right:1px solid #1f2633;border-radius:0;background:none;font-size:.72rem}
+.fit-home .bar .f select{font-size:.72rem}.fit-home .bar .f:focus-within{box-shadow:inset 0 0 0 1px #f59e0b}
+.fit-home .bar .cnt{margin-left:auto;padding:0 12px;font-size:.7rem;color:#64748b;letter-spacing:.05em;white-space:nowrap}.fit-home .cnt b{color:#e5e7eb}
+.wlw{border:1px solid #1f2633;border-radius:2px;background:#0b0e14}
+.wl{width:100%;border-collapse:collapse;font-size:.76rem;font-variant-numeric:tabular-nums}
+.wl th{position:sticky;top:0;z-index:2;background:#0d1016;color:#64748b;font-size:.66rem;font-weight:500;letter-spacing:.06em;text-align:left;padding:7px 10px;white-space:nowrap;box-shadow:inset 0 -1px 0 #1f2633}
+.wl th.num,.wl td.num{text-align:right}
+.wl th[data-s]::after{content:" \2195";color:#334155}
+.fit-home:has(#f-o option[value=overall]:checked) th[data-s=overall],.fit-home:has(#f-o option[value=score]:checked) th[data-s=score],
+.fit-home:has(#f-o option[value=change]:checked) th[data-s=change],.fit-home:has(#f-o option[value=volume]:checked) th[data-s=volume]{color:#f59e0b}
+.fit-home:has(#f-o option[value=overall]:checked) th[data-s=overall]::after,.fit-home:has(#f-o option[value=score]:checked) th[data-s=score]::after,
+.fit-home:has(#f-o option[value=change]:checked) th[data-s=change]::after,.fit-home:has(#f-o option[value=volume]:checked) th[data-s=volume]::after{content:" \2193";color:#f59e0b}
+tr.tile{display:table-row}tr.tile.hide{display:none}
+.wl td{padding:5px 10px;border-bottom:1px solid #1f2633;color:#cbd5e1;white-space:nowrap}
+.wl tbody tr:hover td{background:#11161f}
+.wl td.rank{position:static;color:#64748b;font-size:inherit;font-weight:400;letter-spacing:0;width:44px}
+.wl td.sym{color:#fff;font-weight:600;font-size:inherit}.wl td.nm,.wl td.sct{color:#94a3b8;font-size:inherit}
+.wl td.day.pos{color:#22c55e}.wl td.day.neg{color:#ef4444}
+.fit-home aside .lab{font-size:.7rem;letter-spacing:.05em;color:#94a3b8}
+.fit-home .prac{display:block;margin:8px 0 10px;font-size:.72rem;letter-spacing:.05em}.fit-home .prac .meter{display:block;width:100%;height:8px;margin-top:6px}
+.fit-home .kv{font-size:.76rem}.fit-home .tpv{font-size:1.8rem}
+.eqb{position:relative}.eqb svg{display:block}
+.eqb span{position:absolute;right:0;transform:translateY(2px);font-size:.6rem;color:#94a3b8;background:rgba(11,14,20,.8);padding:0 3px}
+@media(min-width:1100px) and (min-height:540px){.fit-home .layout>div{display:flex;flex-direction:column;overflow:hidden}
+.fit-home .stats4,.fit-home .bar{flex:none;flex-wrap:nowrap}.fit-home .wlw{flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#6b4a12 transparent}
+.fit-home .hero p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(min-width:1100px) and (max-width:1400px){.fit-home .layout{grid-template-columns:minmax(0,1fr) 280px}.fit-home .bar .f{padding-left:8px;gap:5px;white-space:nowrap}
+.fit-home .bar .f select{padding-right:22px}.fit-home .bar .f input[type=range]{width:70px}.fit-home .bar .cnt{padding:0 8px}.wl th,.wl td{padding-left:7px;padding-right:7px}}
+@media(max-width:700px){.fit-home .bar .f{flex:1 1 45%;border-bottom:1px solid #1f2633}.fit-home .bar .f.rng{flex-basis:100%}.fit-home .bar .f select{flex:1;min-width:0}
+.fit-home .bar .f.rng input{flex:1}.fit-home .bar .cnt{margin:0;padding:7px 12px}
+.wl,.wl tbody{display:block}.wl thead{display:none}
+tr.tile{display:grid;grid-template-columns:34px 56px minmax(0,1fr) auto 62px;gap:2px 8px;align-items:baseline;padding:8px 10px;border-bottom:1px solid #1f2633}
+.wl td{padding:0;border:0}.wl td.rank{width:auto;grid-area:1/1}.wl td.sym{grid-area:1/2}.wl td.nm{grid-area:1/3;overflow:hidden;text-overflow:ellipsis}
+.wl td.px{grid-area:1/4}.wl td.day{grid-area:1/5}.wl td.vd{grid-area:2/2/3/4}.wl td.sct{grid-area:3/2/4/4}
+.wl td.sc{grid-area:2/4/3/6}.wl td.rv{grid-area:3/4/4/6;color:#94a3b8}
+.wl td.sc::before{content:"SCORE ";color:#64748b;font-size:.64rem}.wl td.rv::before{content:"REL VOL ";color:#64748b;font-size:.64rem}}
 """
 
 JS = r"""
@@ -699,10 +746,9 @@ def rail(nav):
 
 
 def legend_tip():
-    rows = [("STRONGER", "Strong setup"), ("VOLATILE", "Volatile, watch"),
-            ("AVOID", "Avoid"), ("WEAK", "Low priority")]
-    items = "".join(f'<span class="r">{verdict_icon(v, 16)}<span>{t}</span></span>' for v, t in rows)
-    items += f'<span class="r">{icon("bot", ACCENT, 16)}<span>Bot is holding it</span></span>'
+    rows = [("STRONGER", "STRONG", "Strong setup"), ("VOLATILE", "VOLATILE", "Volatile, watch"),
+            ("WEAK", "LOW", "Low priority"), ("AVOID", "AVOID", "Avoid"), ("hold", "HELD", "Milton is holding it")]
+    items = "".join(f'<span class="r"><span class="tg2 v-{v}">[{t}]</span><span>{text}</span></span>' for v, t, text in rows)
     return f'<span class="lg" tabindex="0" role="button" aria-label="Legend"><span class="q">?</span><span class="lgbox">{items}</span></span>'
 
 
