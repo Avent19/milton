@@ -241,6 +241,12 @@
 - Dec 26 (owner request, like Gerbert's page): overview.html fits ONE screen on desktop (>=1100x640): slim icon rail,
   one-line top bar, 2x3 grid (03 P&L + A vs SPY chart | 01+02 gates | 04 account+efficiency / 05 matrix | 07 trade log |
   06 donut+mix); long panels scroll inside. Smaller screens scroll normally.
+- Dec 26 (owner request): EVERY tab fits one screen (>=1100x540; `.fit` / `.fgrid` rules in kit.py): titles and table
+  headers stay pinned, panels scroll inside; smaller screens/phones stack and scroll. Overview's donut panel is
+  full-height on the right (percentages on leader lines, legend + exposure bars below). Colors are "dash lamps":
+  ui/terminal.py draws lit parts with a near-white core + halo (_bloom, .lit), unlit parts keep a faint tint; panels
+  are #0b0e14 so the glow shows. END_OF_SPRINT is blue. Results opens on Closed trades when nothing is open.
+  Check by eye with Playwright at 1920x1080, 1440x900, 1366x625, 1280x720 (page height must equal the screen).
 - Logo (owner design): steel-gray M + amber upward slash, inline SVG in kit.LOGO_SHAPES; also the tab icon (data: SVG).
 - Tests: tests/test_terminal_ui.py (10). Logic, shadows, data and workflows untouched.
 

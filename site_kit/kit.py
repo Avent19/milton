@@ -360,7 +360,7 @@ code.chip{font-family:var(--mono);font-size:.78rem;background:#0d1016;border:1px
 .tchart-wrap{position:relative}
 .tc-delay{position:absolute;top:8px;left:8px;z-index:3;background:rgba(13,14,14,.88);border:1px solid #f59e0b;color:#f59e0b;
 font-family:var(--mono);font-size:.7rem;border-radius:6px;padding:2px 8px;pointer-events:none}
-tr[data-trade]{cursor:pointer}tr[data-trade]:hover td{background:#151b25}tr[data-trade].sel td{background:#0f2a1a}
+tr[data-trade]{cursor:pointer}tr[data-trade]:hover td{background:#151b25}tr[data-trade].sel td{background:rgba(255,171,26,.10);box-shadow:inset 0 1px 0 rgba(255,171,26,.25)}
 tr[data-trade]:focus-visible{outline:2px solid #f59e0b;outline-offset:-2px}
 .tchart{margin-top:14px}.tchart .tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 #tchart-head{flex:1;min-width:0}
@@ -478,7 +478,8 @@ table[data-log] td{white-space:nowrap}
 .rail{top:45px;height:calc(100vh - 45px)}.frame{min-height:calc(100vh - 45px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* ---- one-screen overview grid ---- */
-.ov-fit{grid-template-columns:minmax(0,5fr) minmax(0,3.4fr) minmax(0,3.4fr);grid-auto-rows:auto;gap:12px}
+.ov-fit{grid-template-columns:minmax(0,5fr) minmax(0,2.45fr) minmax(0,2.45fr) minmax(0,3.9fr);grid-auto-rows:auto;gap:12px}
+.ov-fit>[data-panel-id="01"]{grid-column:span 2}.ov-fit .tall{grid-row:1/3;grid-column:4}
 .ov-fit .card{padding:12px 14px;overflow:hidden}
 .ov-fit .pbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#334155 transparent}
 .ov-fit .ph2{margin-bottom:8px;flex:none}
@@ -504,20 +505,101 @@ table[data-log] td{white-space:nowrap}
 .ov-fit .mx th{position:sticky;top:0;background:#11151d;font-size:.6rem;color:#64748b;padding:6px 8px;border-bottom:1px solid #1f2633;text-align:left;font-weight:500}
 .ov-fit .mx th.num,.ov-fit .mx td.num{text-align:right}
 .ov-fit .mx td{padding:6px 8px}.ov-fit .mx td.k{font-weight:700}.ov-fit .mx .nm3{white-space:normal;min-width:150px;font-size:.7rem}
-.ov-fit .mx .spark{width:96px;height:22px}
-@media(max-width:1700px){.ov-fit .mx .dcol{display:none}.ov-fit .mx .nm3{min-width:120px}}
+.ov-fit .mx .spark{width:84px;height:22px}.ov-fit .mx td:last-child{padding-right:2px}
+.gates .gcap{min-height:2.6em}.gates .ph2{flex-wrap:nowrap}.gates .gwrap{min-height:0}.gates .gwrap .gauge{flex:0 1 auto;min-height:0}
+@media(max-width:1700px){.ov-fit .mx .dcol{display:none}.ov-fit .mx .nm3{min-width:96px}.ov-fit .mx td,.ov-fit .mx th{padding-left:5px;padding-right:5px}}
 .evl{list-style:none;margin:0;padding:0}
 .evl li{padding:8px 0;border-bottom:1px solid #1a202b}
 .evl .l1{display:flex;align-items:center;gap:8px}.evl .l1 b{color:#e5e7eb;font-size:.8rem}.evl .l1 .chip2{margin-left:auto}
 .evl .l2{font-size:.64rem;color:#64748b;margin-top:3px}
 .evl .st{color:#22c55e}.evl .st.open{color:#f59e0b}
-.ov-fit .dwrap .donut{max-width:330px}
+.ov-fit .dwrap .donut{max-width:440px}
+.tall .pbody{justify-content:space-evenly;gap:14px}.tall .mix{grid-template-columns:minmax(0,1fr);gap:9px;margin:0}
+.tall .mix div:not(.mh){display:grid;grid-template-columns:64px minmax(0,1fr) 40px;align-items:center;gap:8px;text-align:left}
+.tall .mix b{order:0}.tall .mix .meter{order:1;height:8px;margin:0}.tall .mix .mv2{order:2;text-align:right}.tall .mix .mh{margin-bottom:2px}
 .ov-fit .cap{font-size:.62rem;margin-top:8px}
-@media(min-width:1100px) and (min-height:640px){
+@media(min-width:1100px) and (min-height:540px){
 .wrap:has(.ov-fit){padding:12px 14px;height:calc(100vh - 45px);box-sizing:border-box;overflow:hidden}
 .ov-fit{height:100%;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 .ov-fit .card{min-height:0}}
-@media(max-width:1099px){.ov-fit{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-fit .big1{grid-column:1/-1}.chartbox{min-height:220px}}
+@media(max-width:1099px){.ov-fit{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-fit .big1{grid-column:1/-1}.ov-fit>[data-panel-id="01"]{grid-column:1/-1}.ov-fit .tall{grid-row:auto;grid-column:1/-1}.chartbox{min-height:220px}}
+/* ---- dashboard lamps: lit things glow in their own color on near-black glass ---- */
+.card,.kpi,.gcard,article.tile{background:#0b0e14;box-shadow:inset 0 1px 0 rgba(148,163,184,.07)}
+.ov-fit .mx th{background:#0b0e14}
+.tsvg .lit{filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px currentColor)}
+.tsvg .lampt{paint-order:stroke;filter:drop-shadow(0 0 5px rgba(255,171,26,.55))}
+.donut .lampt{filter:none}
+.d-call{font-size:12px;font-weight:700}.d-sub{letter-spacing:.06em}
+.pos-c,.big.pos,.chip2.pos,.pl.g{color:#3df07f;text-shadow:0 0 8px rgba(34,224,107,.55)}
+.neg-c,.big.neg,.chip2.neg,.pl.r{color:#ff5a52;text-shadow:0 0 8px rgba(255,59,59,.6)}
+.pl.a,.pl.c,.tag.hot,.mx td.k,.hero .lab{text-shadow:0 0 8px rgba(255,171,26,.5)}
+.chip2.pos{box-shadow:0 0 10px rgba(34,224,107,.18)}.chip2.neg{box-shadow:0 0 10px rgba(255,59,59,.2)}
+.pb{background:#2a1d0c}.pb i{background:linear-gradient(180deg,#ffab1a,#fff0c9 50%,#ffab1a);box-shadow:0 0 8px rgba(255,171,26,.7)}
+.ldot.on,.livebadge{box-shadow:0 0 10px 1px rgba(255,59,59,.8)}.sdot{box-shadow:0 0 8px 1px var(--d)}
+.nav a.on .ni{filter:drop-shadow(0 0 5px rgba(255,171,26,.9))}.nav a.on .nl{text-shadow:0 0 8px rgba(255,171,26,.6)}
+.dot2:not(.off){box-shadow:0 0 8px currentColor}
+/* ---- every tab fits one screen; long panels scroll inside, their titles stay put ---- */
+.fit .fgrid>.card,.fit .r2>.card{margin:0}.fit .fgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.fit .r2{margin:0}
+@media(min-width:1100px) and (min-height:540px){
+.wrap:has(.fit){padding:12px 14px;height:calc(100vh - 45px);box-sizing:border-box;overflow:hidden}
+.fit{height:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
+.fit>*{flex:none;margin:0}
+.fit .hero h1{margin:0;font-size:1.1rem}.fit .hero p{margin:0;font-size:.76rem}.fit .hero .lab{display:none}
+.fit .kpis{margin:0}.fit .kpi{padding:8px 12px}.fit .kpi .n{font-size:1.25rem}
+.fit>.fgrid,.fit>.layout{flex:1;min-height:0;align-items:stretch;gap:12px}
+.fit .card,.fit .layout>div,.fit .layout>aside{min-height:0;overflow:auto;margin:0;scrollbar-width:thin;scrollbar-color:#6b4a12 transparent}
+.fit .card{padding:0 14px 12px}
+.fit .card>h3,.fit .card>.tabs{position:sticky;top:0;left:0;z-index:5;background:#0b0e14;margin:0;padding:11px 0 8px}
+.fit .card>.tabs{padding:4px 0 0}
+.fit .card>p.note:first-child,.fit .card>.pc:first-child{padding-top:12px}
+.fit .tw{overflow:visible;margin:0}
+.fit .card .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fit-shadows .fgrid{grid-template-columns:minmax(0,2.7fr) minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
+.fit-shadows .fgrid>.card:first-child{grid-row:1/3}
+.fit-shadows table.dt td{padding-top:6px;padding-bottom:6px}
+.fit-live .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.fit-live .fgrid>.tchart{grid-column:2;grid-row:1/3}
+.fit-live .fgrid>.card:first-child:nth-last-child(2){grid-row:1/3}
+.fit-live .fgrid.one,.fit-live .fgrid:has(.tchart[hidden]){grid-template-columns:minmax(0,1fr)}
+.fit-live .fgrid.one{grid-template-rows:auto minmax(0,1fr)}
+.fit .tchart:not([hidden]){display:flex;flex-direction:column;padding-top:12px}
+.fit .tchart .tchart-wrap{flex:1 1 0;min-height:200px}.fit .tchart .tchart-box{height:100%}
+.fit .tchart .tc-top,.fit .tchart .cap{flex:none}
+.fit .tc-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-bottom:8px}.fit .tc-grid div{padding:4px 8px}
+.fit-results .fgrid{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
+.fit-results .fgrid>.r2{min-height:0;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+.fit-results .fgrid>.card:nth-child(n+3){grid-column:1/-1}
+.fit-results .fgrid>.r2:first-child{grid-column:1/-1}.fit-results .fgrid>.r2:first-child+.card{grid-column:1/-1}
+.fit-results .fgrid>.tchart{position:absolute;inset:0;z-index:20;border-color:#f59e0b}
+.fit-results .fgrid svg{max-height:180px}.fit-results .fgrid .kpi{padding:5px 10px}.fit-results .fgrid .kpi .n{font-size:1rem;margin:0}
+.fit-results .fgrid .kpi .s{font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.fit-results .fgrid .kpis{gap:6px;margin-bottom:6px}.fit-results .ar{padding-top:4px;padding-bottom:4px;font-size:.76rem}
+.fit table.dt{font-size:.76rem}.fit table.dt td{padding:6px 8px;vertical-align:top}.fit table.dt th{padding:6px 8px}
+.fit .card>h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:18px;line-height:18px;box-sizing:content-box}
+.fit .card>h3~.tw thead th{position:sticky;top:37px;z-index:4}
+.fit .lesson{min-width:640px;font-size:.74rem}.fit-brain .ef>*:last-child{width:70px!important;min-width:0}.fit-brain .ef{gap:6px}.fit-brain .ef b{min-width:46px}
+.fit-brain>.bgrid+.card td{white-space:nowrap}.fit-brain>.bgrid+.card td:last-child{white-space:normal}
+.fit .cap,.fit .note{font-size:.72rem}.fit .card>p,.fit .card ol,.fit .card ul{font-size:.76rem}
+.fit-home .layout{grid-template-columns:minmax(0,1fr) minmax(300px,360px)}
+.fit-home .stats4,.fit-home .bar{margin-bottom:8px}
+.fit-brain{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr);
+grid-template-rows:auto repeat(6,minmax(0,1fr))}
+.fit-brain>.top2,.fit-brain>.bgrid{display:contents}
+.fit-brain .hero{grid-column:1/-1;grid-row:1}
+.fit-brain .practice{grid-column:1;grid-row:2/4}
+.fit-brain .bgrid>.card:last-child{grid-column:1;grid-row:4/8}
+.fit-brain>.card{grid-column:3}
+.fit-brain>.top2+.card{grid-column:2;grid-row:2/5}
+.fit-brain .bgrid>.card:first-child{grid-column:2;grid-row:5/8}
+.fit-brain>.top2+.bgrid>.card:first-child{grid-row:2/8}
+.fit-brain>.bgrid+.card{grid-row:2/4}.fit-brain>.bgrid+.card+.card{grid-row:4/6}.fit-brain>.guard{grid-row:6/8}
+.fit-brain .practice .pb{margin:8px 0}
+.fit-brain .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-height:700px){.gates .gcap{display:none}}
+@media(max-width:1400px){.tele .tg{font-size:.64rem}}
+.fit-data>.card{flex:0 1 auto;min-height:0}.fit-data>.note-card{flex:1 1 0;min-height:120px}
+}
 @media(max-width:900px){.frame{grid-template-columns:minmax(0,1fr)}
 .rail{position:static;height:auto}.frame{min-height:0}
 .rail .nav a{flex-direction:row;padding:10px 12px;border-left:0}.rail .nav a .nl{flex-direction:row;gap:4px}.rail .nav a .ni{display:none}
