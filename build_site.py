@@ -79,7 +79,7 @@ def page_home():
     body = ('<div class="hero"><div class="lab">Watchlist</div><h1>Here is what is moving.</h1>'
             f'<p>Research aid only, not financial advice.{fresh}</p></div>'
             f'<div class="layout"><div>{main}</div><aside>{side}</aside></div>')
-    return shell("Watchlist", "home", body, legend=True)
+    return shell("Watchlist", "home", f'<div class="fit fit-home">{body}</div>', legend=True)
 
 
 def page_results():
@@ -92,7 +92,7 @@ def page_results():
             + kp("Open trades", len(d.POSITIONS), f"${a['market_value']:,.2f} market value")
             + kp("Closed trades", len(d.CLOSED), f"{wins}W / {len(d.CLOSED) - wins}L")
             + kp("Win rate", f"{wins / len(d.CLOSED) * 100:.0f}%" if d.CLOSED else "-", "Need 5+ trades") + '</div>')
-    body += scoreboard_card(getattr(d, "SCOREBOARD", None))
+    body += '<div class="fgrid">' + scoreboard_card(getattr(d, "SCOREBOARD", None))
     body += (f'<div class="r2"><div class="card">{account_card(a)}</div><div class="card"><h3>Account value over time</h3>'
              f'{equity_line(d.EQUITY, a["start"], w=900, h=230)}<p class="cap">The dashed line is the starting amount.</p></div></div>')
     tid = lambda row, k: row[k] if len(row) > k else None          # real trades carry their id; sample rows do not
@@ -103,14 +103,17 @@ def page_results():
                         {2, 4, 5}, tid(c, 6), c[0]) for c in d.CLOSED]
     hist = [trade_row([esc(h[0]), f"<b>{esc(h[1])}</b>", pill(h[2], "g" if h[2] == "buy" else "a"), f"{h[3]:+,.2f}",
                        f"{h[4]:.1f}%", f"{h[5]:,.3f}", f"{h[6]:,.2f}"], {3, 4, 5, 6}, tid(h, 7), h[1]) for h in d.HISTORY]
-    body += tabbed([("open", "Open positions", (dtable(["Stock", "Signal", "Shares", "Entry", "Last", "Return", "Held", "Price age"], pos, num={2, 3, 4, 5, 6, 7}), len(pos))),
+    tabs = [("open", "Open positions", (dtable(["Stock", "Signal", "Shares", "Entry", "Last", "Return", "Held", "Price age"], pos, num={2, 3, 4, 5, 6, 7}), len(pos))),
                     ("closed", "Closed trades", (dtable(["Stock", "Signal", "Stake", "Why it sold", "Return", "Sold"], closed, num={2, 4, 5}), len(closed))),
-                    ("hist", "Trade history", (dtable(["Time", "Stock", "Type", "Cash change ($)", "Cost %", "Fee ($)", "Cash after ($)"], hist, num={3, 4, 5, 6}), len(hist)))])
+                    ("hist", "Trade history", (dtable(["Time", "Stock", "Type", "Cash change ($)", "Cost %", "Fee ($)", "Cash after ($)"], hist, num={3, 4, 5, 6}), len(hist)))]
+    if not pos and closed:                                          # nothing open: show the closed trades first
+        tabs = [tabs[1], tabs[2], tabs[0]]
+    body += tabbed(tabs)
     charts_on = any(tid(r, k) is not None for rows, k in ((d.POSITIONS, 8), (d.CLOSED, 6), (d.HISTORY, 7)) for r in rows)
     if not charts_on:
-        return shell("Results", "results", body)
-    body += chart_panel() + '<p class="note">Click any trade above to see its candlestick chart.</p>'
-    return shell("Results", "results", body, scripts=CHART_SCRIPTS)
+        return shell("Results", "results", f'<div class="fit fit-results">{body}</div></div>')
+    body += chart_panel() + '</div><p class="note">Click any trade to see its candlestick chart.</p>'
+    return shell("Results", "results", f'<div class="fit fit-results">{body}</div>', scripts=CHART_SCRIPTS)
 
 
 def chart_panel(autoload=None):
@@ -178,9 +181,9 @@ def page_live(now):
             f'<p>Pretend money only. During a sprint this page is republished every {every} minutes, so everything here '
             f'is up to {every} minutes behind.</p></div>' + status)
     if not trades:
-        body += ('<div class="card"><p class="note">No trades yet. When Milton buys during a sprint, the trade and its chart '
-                 'appear here.</p></div>' + why_card())
-        return shell("Live Trading", "live", body)
+        body += ('<div class="fgrid one"><div class="card"><p class="note">No trades yet. When Milton buys during a sprint, the trade and its chart '
+                 'appear here.</p></div>' + why_card() + '</div>')
+        return shell("Live Trading", "live", f'<div class="fit fit-live">{body}</div>')
     label = "Today's sprint" if day == clock.market_date(now) else f"Last sprint ({day:%b %d})"
     rows = [trade_row([f"<b>{esc(t['symbol'])}</b>", pill("Open", "g") if t["status"] == "open" else pill("Closed", "n"),
                        esc(t["plan"]), esc(t["opened"]), f"${t['entry']:,.2f}",
@@ -188,10 +191,10 @@ def page_live(now):
                        esc(t["closed"] + (" · " + t["reason"] if t["reason"] else ""))],
                       {4, 5}, t["id"], t["symbol"]) for t in trades]
     auto = next((t["id"] for t in trades if t["status"] == "open"), trades[0]["id"])
-    body += (f'<div class="card"><h3>{esc(label)}: {len(trades)} trade{"" if len(trades) == 1 else "s"}</h3>'
+    body += (f'<div class="fgrid"><div class="card"><h3>{esc(label)}: {len(trades)} trade{"" if len(trades) == 1 else "s"}</h3>'
              + dtable(["Stock", "Status", "Exit plan", "Bought (CT)", "Entry", "Result", "Sold (CT) · why"], rows, num={4, 5})
-             + '<p class="cap">Click a trade to see its chart. Results are after costs.</p></div>' + chart_panel(auto) + why_card())
-    return shell("Live Trading", "live", body, scripts=CHART_SCRIPTS)
+             + '<p class="cap">Click a trade to see its chart. Results are after costs.</p></div>' + chart_panel(auto) + why_card() + '</div>')
+    return shell("Live Trading", "live", f'<div class="fit fit-live">{body}</div>', scripts=CHART_SCRIPTS)
 
 
 CHART_LIB = "lightweight-charts.standalone.production.js"
@@ -486,7 +489,7 @@ def page_brain(cfg=None):
     body = ('<div class="top2"><div class="hero"><div class="lab">Autopilot</div><h1>What Milton has learned.</h1>'
             f'<p>{intro}</p></div>'
             f'{practice}</div>{sprint_card()}<div class="bgrid">{learned_card}{journal_card}</div>{log_card}{plans_card}{guard}')
-    return shell("Milton's Brain", "brain", body)
+    return shell("Milton's Brain", "brain", f'<div class="fit fit-brain">{body}</div>')
 
 
 SHADOW_LABEL = {"too early": "Too early to tell", "ready": "Ready: needs your approval", "not better": "Not better",
@@ -542,7 +545,7 @@ def page_shadows(data_dir, cfg=None):
     body = ('<div class="hero"><div class="lab">Shadow tests</div><h1>Would another way have done better?</h1>'
             '<p>Every evening Milton replays the day seven ways, on exactly the same facts, with pretend money. '
             'Nothing here trades or changes Milton.</p></div>'
-            '<div class="card"><h3>The seven shadows</h3>'
+            '<div class="fgrid"><div class="card"><h3>The seven shadows</h3>'
             + dtable(["", "Strategy", "Progress to graduation", "Total $ after costs", "vs. Milton (A), $ a day",
                       "vs. random (E), $ a day", "vs. SPY, $ a day", "Status"], rows, num={3, 4, 5, 6})
             + '<p class="cap">"vs." columns: the average daily difference in dollars after spread and slippage, ± '
@@ -562,8 +565,8 @@ def page_shadows(data_dir, cfg=None):
             'without saved sheets, use the finished evening bars instead. Every shadow pays the same spread and '
             'slippage as live Milton. Not copied: the circuit breaker (bets are only $25). '
             'The replay only uses prices known at each moment. '
-            f'Rules are frozen at version {shadow.VERSION}: changing one restarts the scores.</p></div>')
-    return shell("Shadow tests", "shadows", body)
+            f'Rules are frozen at version {shadow.VERSION}: changing one restarts the scores.</p></div></div>')
+    return shell("Shadow tests", "shadows", f'<div class="fit fit-shadows">{body}</div>')
 
 
 # ---- Overview: the terminal dashboard. Presentation only: it reads the shadow files and graduation.status (the same
@@ -663,7 +666,7 @@ def page_overview(data_dir, cfg=None):
                f'<div class="pnlrow"><div class="big {"pos" if total >= 0 else "neg"}">{"+" if total >= 0 else "-"}'
                f'${abs(total):,.2f}</div><span class="chip2 {"pos" if (ret or 0) >= 0 else "neg"}">'
                f'{f"{ret:+.2f}% ON $ STAKED" if ret is not None else "NO TRADES YET"}</span>'
-               f'<span class="lgd"><i class="sw a"></i>SHADOW A <i class="sw s"></i>SPY, SAME WINDOW</span></div>'
+               f'<span class="lgd"><i class="sw" style="background:{series[0][2]}"></i>SHADOW A <i class="sw s"></i>SPY, SAME WINDOW</span></div>'
                f'<div class="chartbox">{term.line_chart(labels, series)}</div>',
                "big1", sub="SHADOW A · AFTER COSTS · CUMULATIVE $")
     # ---- 01 + 02: the two gates side by side
@@ -714,17 +717,17 @@ def page_overview(data_dir, cfg=None):
     # ---- 06: outcome donut + exposure mix
     counts = {}
     for r in (ta["reason"].fillna("still open").astype(str).str.lower() if len(ta) else []):
-        lab, st = OUTCOME.get(r, ("END_OF_SPRINT" if "end of" in r else "OPEN" if r == "still open" else "OTHER", term.OTHER))
+        lab, st = OUTCOME.get(r, ("END_OF_SPRINT", term.END_SPRINT) if "end of" in r else ("OPEN" if r == "still open" else "OTHER", term.OTHER))
         counts[lab] = (counts.get(lab, (0, st))[0] + 1, st)
     order = ["TAKE_PROFIT", "STOP_LOSS", "TIME_LIMIT", "END_OF_SPRINT", "OPEN", "OTHER"]
     slices = [(k, counts[k][0], counts[k][1]) for k in order if k in counts]
     by_sym = (_num(ta["stake"]).groupby(ta["symbol"]).sum().sort_values(ascending=False) if len(ta) else pd.Series(dtype=float))
     top = list(by_sym.items())[:4] + ([("OTHER", float(by_sym.iloc[4:].sum()))] if len(by_sym) > 4 else [])
-    mix = "".join(f'<div><b>{esc(str(s_))}</b>{v_ / stake * 100:.0f}%{term.block_meter(v_ / stake, 10, w=60, h=5)}</div>'
+    mix = "".join(f'<div><b>{esc(str(s_))}</b><span class="mv2">{v_ / stake * 100:.0f}%</span>{term.block_meter(v_ / stake, 20, w=160, h=6)}</div>'
                   for s_, v_ in top) if stake else '<div>-</div>'
     p6 = panel("06", "OUTCOME_DISTRIBUTION", f'<div class="dwrap">{term.donut(slices)}</div>'
                f'<div class="mix"><div class="mh">[PORTFOLIO_EXPOSURE_MIX] · SHARE OF $ STAKED BY STOCK</div>{mix}</div>',
-               sub="SHADOW A EXITS")
+               "tall", sub="SHADOW A EXITS")
     # ---- 07: shadow trade log as a compact list (scrolls inside its panel)
     ev = trades[trades["shadow"] != "E"].copy() if len(trades) else trades
     if len(ev):
@@ -745,7 +748,7 @@ def page_overview(data_dir, cfg=None):
                + '<p class="cap">Latest shadow trades, net of spread and slippage (random entries E left out: 20 runs a day). '
                  'Shadows replay in the evening: never live orders.</p>', sub="RECENT REPLAYS")
     body = (f'<h1 class="sr">Overview: frozen shadow run (rules version {shadow.VERSION})</h1>'
-            f'<div class="ov ov-fit">{p3}{p12}{p4}{p5}{p7}{p6}</div>')
+            f'<div class="ov ov-fit">{p3}{p12}{p6}{p5}{p4}{p7}</div>')
     return shell("Overview", "overview", body)
 
 
@@ -805,7 +808,7 @@ def page_data(summary, over, now):
             f'<p>{esc(intro)}</p></div><div class="kpis">{cards}</div>'
             f'<div class="card"><h3>Per source, all measurements so far</h3>{table}</div>'
             f'<div class="card note-card">{notes}</div>')
-    return shell("Data sources", "data", body)
+    return shell("Data sources", "data", f'<div class="fit fit-data">{body}</div>')
 
 
 LATE_GRACE = timedelta(minutes=90)     # GitHub often starts jobs 45+ minutes late; a sprint or review then takes a while
