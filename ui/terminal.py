@@ -3,7 +3,7 @@
 Everything is plain SVG text built here, so the site needs no chart library, no network and no script for these.
 seg_gauge  : a ring of separate tick marks; the done share lights up amber.
 block_meter: a row of small blocks, the same idea in a line.
-donut      : a thick hollow ring with cut slices, percentages on leader lines, and a legend with a block bar per label below.
+donut      : the gauge's ring of tick marks, shared out between the outcomes; percentages on leader lines, legend below.
 sparkline  : a small line (with a soft fill) for a run of values.
 
 Colors are LAMPS, like the warning lights on a car's dashboard: a near-white hot core, the saturated color around it and
@@ -18,15 +18,15 @@ GREEN, RED, SLATE = "#22c55e", "#ef4444", "#64748b"
 CANVAS, INSET = "#090b0f", "#0d1016"
 TEXT, MUTED = "#e5e7eb", "#94a3b8"
 
-# lamps: (off / deep color, lit color, hot core)
-TAKE_PROFIT = ("#0b3d20", "#22e06b", "#d6ffe4")       # green
-STOP_LOSS = ("#5a0f12", "#ff3b3b", "#ffd9d2")         # red
-TIME_LIMIT = ("#5c3703", "#ffab1a", "#fff0c9")        # amber
-END_SPRINT = ("#0a3560", "#2f9bff", "#d8eeff")        # high-beam blue
-OTHER = ("#2b3442", "#9fb4d0", "#f1f6ff")             # cool white
+# lamps: (unlit tint, lit color, hot core). Calm on purpose, like an instrument cluster: amber is the main light, soft
+# white the second, red only for stop losses and green only for targets.
+TAKE_PROFIT = ("#0c2216", "#22c55e", "#d6ffe4")       # green
+STOP_LOSS = ("#2a0f10", "#ef4444", "#ffd9d2")         # red
+TIME_LIMIT = ("#1a202b", "#b8c4d6", "#ffffff")        # soft white
+END_SPRINT = (AMBER_DIM, AMBER, "#fff0c9")            # the gauges' amber
+OTHER = ("#1a202b", "#64748b", "#cbd5e1")             # slate
 HOT = {AMBER: "#fff0c9", GREEN: "#d6ffe4", RED: "#ffd9d2", SLATE: "#cbd5e1"}
-DIM = {AMBER: AMBER_DIM, TAKE_PROFIT[1]: "#0c2216", STOP_LOSS[1]: "#2a0f10", TIME_LIMIT[1]: AMBER_DIM,
-       END_SPRINT[1]: "#0c1c2e", OTHER[1]: "#1a202b"}
+DIM = {st[1]: st[0] for st in (TAKE_PROFIT, STOP_LOSS, TIME_LIMIT, END_SPRINT, OTHER)}
 
 
 def _f(x):
@@ -87,14 +87,16 @@ def block_meter(share, blocks=20, color=AMBER, w=200, h=8, label=""):
             f'role="img" aria-label="{esc(label or f"{share * 100:.0f}%")}">{_blocks(blocks, lit, bw, gap, h, color)}</svg>')
 
 
-def _arc(cx, cy, r_out, r_in, a0, a1):
-    """Closed ring slice from angle a0 to a1 (radians, clockwise from 12 o'clock)."""
-    large = 1 if a1 - a0 > math.pi else 0
-    p = lambda r, a: (cx + r * math.sin(a), cy - r * math.cos(a))
-    (x0, y0), (x1, y1) = p(r_out, a0), p(r_out, a1)
-    (x2, y2), (x3, y3) = p(r_in, a1), p(r_in, a0)
-    return (f"M{_f(x0)} {_f(y0)}A{r_out} {r_out} 0 {large} 1 {_f(x1)} {_f(y1)}"
-            f"L{_f(x2)} {_f(y2)}A{r_in} {r_in} 0 {large} 0 {_f(x3)} {_f(y3)}Z")
+def _share_ticks(counts, ticks):
+    """Split `ticks` marks between the counts in proportion (largest remainder); every count > 0 gets at least one."""
+    total = sum(counts)
+    raw = [c / total * ticks for c in counts]
+    out = [max(1, int(r)) for r in raw]
+    while sum(out) < ticks:
+        out[max(range(len(out)), key=lambda i: raw[i] - out[i])] += 1
+    while sum(out) > ticks:
+        out[max(range(len(out)), key=lambda i: out[i] - raw[i] if out[i] > 1 else -ticks)] -= 1
+    return out
 
 
 def _spread(ys, lo, hi, gap):
@@ -109,64 +111,57 @@ def _spread(ys, lo, hi, gap):
     return out
 
 
-def donut(slices, center_label="TRADES", empty_text="NO TRADES YET"):
-    """slices: [(label, count, (deep, lit, hot))]. A big hollow ring (inner radius 55% of outer), slices cut by 2 px
-    canvas-colored strokes and lit like lamps, each percentage on a leader line; the legend with a block bar per label
-    sits below, so the panel can be tall. No data: a muted hollow ring that says 0%."""
+def donut(slices, center_label="TRADES", empty_text="NO TRADES YET", ticks=60):
+    """slices: [(label, count, (unlit, lit, hot))]. The same ring of separate tick marks as seg_gauge, shared out between
+    the outcomes; a thin line and a percentage per outcome, and a legend with a block bar per label below."""
     total = sum(max(0, v) for _, v, _ in slices)
-    cx, cy, ro = 160, 104, 88
-    ri = round(ro * 0.55, 1)
+    cx, cy, r1, r2 = 160, 104, 70.4, 88
     rows = [(lab, v, st) for lab, v, st in slices if v > 0] if total else []
-    glass = f'<circle cx="{cx}" cy="{cy}" r="{_f(ri - 3)}" fill="{INSET}"/>'
+
+    def tick(i, a=0.0, b=0.0):
+        t = -math.pi / 2 + 2 * math.pi * (i + 0.5) / ticks
+        return (f'<line x1="{_f(cx + (r1 + a) * math.cos(t))}" y1="{_f(cy + (r1 + a) * math.sin(t))}" '
+                f'x2="{_f(cx + (r2 - b) * math.cos(t))}" y2="{_f(cy + (r2 - b) * math.sin(t))}"/>')
+
     if not rows:
         h = 236
-        inner = (f'<circle cx="{cx}" cy="{cy}" r="{(ro + ri) / 2}" fill="none" stroke="#1a202b" stroke-width="{ro - ri}"/>'
-                 f'<circle cx="{cx}" cy="{cy}" r="{ro}" fill="none" stroke="#334155" stroke-width="1"/>{glass}'
+        inner = (f'<g stroke="{AMBER_DIM}" stroke-width="4">{"".join(tick(i) for i in range(ticks))}</g>'
                  f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" class="d-pct" fill="{MUTED}">0%</text>'
                  f'<text x="{cx}" y="222" text-anchor="middle" class="d-lab" fill="{MUTED}">{esc(empty_text)}</text>')
     else:
         h = 214 + 32 * len(rows)
-        grads, off, lit, legend, tips = [], [], [], [], []
-        a = 0.0
-        for k, (lab, v, (deep, color, hot)) in enumerate(rows):
+        lit, hot_, legend, tips = [], [], [], []
+        first = 0
+        for k, ((lab, v, (_, color, hot)), n) in enumerate(zip(rows, _share_ticks([v for _, v, _ in rows], ticks))):
             share = v / total
-            a1 = a + share * 2 * math.pi
-            r = lambda x: _f(x / ro)
-            grads.append(f'<radialGradient id="dl{k}" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="{ro}">'
-                         f'<stop offset="{r(ri)}" stop-color="{deep}"/><stop offset="{r(ri + 9)}" stop-color="{color}"/>'
-                         f'<stop offset="{r((ri + ro) / 2)}" stop-color="{hot}"/><stop offset="{r(ro - 9)}" stop-color="{color}"/>'
-                         f'<stop offset="1" stop-color="{deep}"/></radialGradient>')
-            if share >= 0.9999:            # one slice: draw two halves (an arc cannot close on itself)
-                shape = _arc(cx, cy, ro, ri, 0, math.pi) + _arc(cx, cy, ro, ri, math.pi, 2 * math.pi - 1e-6)
-            else:
-                shape = _arc(cx, cy, ro, ri, a, a1)
-            lit.append(f'<path d="{shape}" fill="url(#dl{k})" stroke="{CANVAS}" stroke-width="2"/>')
-            tips.append(((a + a1) / 2, share, color))
+            marks = range(first, first + n)
+            lit.append(f'<g data-slice="{esc(lab)}" stroke="{color}">{"".join(tick(i) for i in marks)}</g>')
+            hot_.append(f'<g stroke="{hot}">{"".join(tick(i, 1.5, 1.5) for i in marks)}</g>')
+            tips.append((2 * math.pi * (first + n / 2) / ticks, share, color))
+            first += n
             y = 226 + 32 * k
-            legend.append(f'<circle cx="18" cy="{y - 4}" r="4" fill="{color}" class="lit" style="color:{color}"/>'
-                          f'<circle cx="18" cy="{y - 4}" r="1.7" fill="{hot}"/>'
-                          f'<text x="32" y="{y}" class="d-lab" fill="{TEXT}">{esc(lab)}: '
-                          f'<tspan class="lampt" fill="{color}">{share * 100:.1f}%</tspan></text>'
+            legend.append(f'<rect x="12" y="{y - 9}" width="3" height="10" fill="{color}" class="lit" style="color:{color}"/>'
+                          f'<text x="22" y="{y}" class="d-lab" fill="{TEXT}">{esc(lab)}: '
+                          f'<tspan fill="{color}">{share * 100:.1f}%</tspan></text>'
                           f'<text x="308" y="{y}" text-anchor="end" class="d-sub" fill="{MUTED}">{v} OF {total}</text>'
-                          f'<g transform="translate(12 {y + 6})">'
-                          f'{_blocks(24, max(1, round(share * 24)), 10.4, 2, 6, color)}</g>')
-            a = a1
+                          f'<g transform="translate(12 {y + 7})">'
+                          f'{_blocks(24, max(1, round(share * 24)), 10.4, 2, 5, color)}</g>')
         lead = []
-        for right in (True, False):        # percentages beside the ring, joined to their slice by a thin line
+        for right in (True, False):        # percentages beside the ring, joined to their part by a thin line
             side = [t for t in tips if (math.sin(t[0]) >= 0) == right]
-            ys = _spread([cy - (ro + 8) * math.cos(m) for m, _, _ in side], 12, 200, 15)
+            ys = _spread([cy - (r2 + 8) * math.cos(m) for m, _, _ in side], 12, 200, 15)
             for (m, share, color), y in zip(side, ys):
-                sx, sy = cx + (ro + 2) * math.sin(m), cy - (ro + 2) * math.cos(m)
-                ex = 268 if right else 52
+                sx, sy = cx + (r2 + 5) * math.sin(m), cy - (r2 + 5) * math.cos(m)
+                ex = 272 if right else 48
                 lead.append(f'<polyline points="{_f(sx)},{_f(sy)} {ex - 8 if right else ex + 8},{_f(y)} {ex},{_f(y)}" fill="none" '
-                            f'stroke="{color}" stroke-opacity=".55" stroke-width="0.8"/>'
+                            f'stroke="#475569" stroke-width="0.8"/>'
                             f'<text x="{ex + 4 if right else ex - 4}" y="{_f(y + 4)}" text-anchor="{"start" if right else "end"}" '
-                            f'class="d-call lampt" fill="{color}">{share * 100:.0f}%</text>')
-        inner = (f'<defs>{"".join(grads)}{_bloom("dbloom", 2, 9)}</defs>'
-                 f'<circle cx="{cx}" cy="{cy}" r="{ro + 3}" fill="{CANVAS}"/>'
-                 f'<g filter="url(#dbloom)">{"".join(lit)}</g>{glass}'
-                 f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" class="d-pct" fill="#fff">{total}</text>'
-                 f'<text x="{cx}" y="{cy + 23}" text-anchor="middle" class="d-sub" fill="{MUTED}">{esc(center_label)}</text>'
+                            f'class="d-call" fill="{color}">{share * 100:.0f}%</text>')
+        inner = (f'<defs>{_bloom("dbloom")}</defs>'
+                 f'<g stroke-width="4" filter="url(#dbloom)">{"".join(lit)}</g>'
+                 f'<g stroke-width="1.3" stroke-linecap="round" opacity=".9">{"".join(hot_)}</g>'
+                 f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" class="d-big" fill="#ffbe4d">{total}</text>'
+                 f'<text x="{cx}" y="{cy + 25}" text-anchor="middle" class="d-sub" fill="{MUTED}">{esc(center_label)}</text>'
                  f'{"".join(lead)}{"".join(legend)}')
     return (f'<svg class="tsvg donut" data-chart="donut" viewBox="0 0 320 {h}" role="img" '
             f'aria-label="{esc(center_label.lower())} breakdown">{inner}</svg>')

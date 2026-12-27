@@ -32,21 +32,24 @@ class Charts(unittest.TestCase):
         svg = terminal.seg_gauge(40, 30, "DAYS", "g2")
         self.assertIn("100.0%", svg)
 
-    def test_donut_slices_legend_and_cut_strokes(self):
+    def test_donut_shares_out_the_ticks_and_has_a_legend(self):
         svg = terminal.donut([("TAKE_PROFIT", 13, terminal.TAKE_PROFIT), ("STOP_LOSS", 9, terminal.STOP_LOSS),
                               ("TIME_LIMIT", 2, terminal.TIME_LIMIT)])
-        self.assertEqual(svg.count('stroke="#090b0f" stroke-width="2"'), 3)
+        n = [g.count("<line") for g in re.findall(r'<g data-slice="\w+"[^>]*>(.*?)</g>', svg)]
+        self.assertEqual((sum(n), len(n)), (60, 3))                   # every tick belongs to one outcome
+        for got, want in zip(n, (13, 9, 2)):
+            self.assertAlmostEqual(got, want / 24 * 60, delta=1)
         for text in ("TAKE_PROFIT: ", "54.2%", "STOP_LOSS: ", "37.5%", "TIME_LIMIT: ", "8.3%"):
             self.assertIn(text, svg)
         self.assertEqual(svg.count("<polyline"), 3)                   # one leader line per slice
-        self.assertIn('fill="#0d1016"', svg)                          # dark center cut-out
+        self.assertEqual(terminal._share_ticks([1, 500], 60), [1, 59])  # a rare outcome still gets a tick
 
     def test_lit_parts_glow_like_lamps(self):
         svg = terminal.donut([("STOP_LOSS", 1, terminal.STOP_LOSS), ("TIME_LIMIT", 3, terminal.TIME_LIMIT)])
         self.assertIn("feGaussianBlur", svg)                          # the halo
-        for deep, color, hot in (terminal.STOP_LOSS, terminal.TIME_LIMIT):
-            self.assertIn(f'stop-color="{hot}"', svg)                 # near-white core
-            self.assertIn(f'stop-color="{color}"', svg)
+        for _, color, hot in (terminal.STOP_LOSS, terminal.TIME_LIMIT):
+            self.assertIn(f'stroke="{hot}"', svg)                     # near-white core
+            self.assertIn(f'stroke="{color}"', svg)
         self.assertIn('class="lit"', terminal.block_meter(0.5, 20))
 
     def test_donut_labels_never_overlap(self):
@@ -58,7 +61,7 @@ class Charts(unittest.TestCase):
     def test_donut_empty_and_single_slice(self):
         empty = terminal.donut([])
         self.assertIn(">0%<", empty)
-        self.assertIn("<circle", empty)
+        self.assertEqual(empty.count("<line"), 60)                    # all ticks, unlit
         one = terminal.donut([("STOP_LOSS", 3, terminal.STOP_LOSS)])
         self.assertIn("100.0%", one)
         self.assertNotIn("nan", one.lower())

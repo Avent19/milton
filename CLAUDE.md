@@ -245,7 +245,8 @@
   headers stay pinned, panels scroll inside; smaller screens/phones stack and scroll. Overview's donut panel is
   full-height on the right (percentages on leader lines, legend + exposure bars below). Colors are "dash lamps":
   ui/terminal.py draws lit parts with a near-white core + halo (_bloom, .lit), unlit parts keep a faint tint; panels
-  are #0b0e14 so the glow shows. END_OF_SPRINT is blue. Results opens on Closed trades when nothing is open.
+  are #0b0e14 so the glow shows. The outcome ring is the gauges' tick ring shared out between outcomes, in calm colors
+  (owner disliked fat bright slices): END_OF_SPRINT amber, TIME_LIMIT soft white, STOP_LOSS red, TAKE_PROFIT green. Results opens on Closed trades when nothing is open.
   Check by eye with Playwright at 1920x1080, 1440x900, 1366x625, 1280x720 (page height must equal the screen).
 - Logo (owner design): steel-gray M + amber upward slash, inline SVG in kit.LOGO_SHAPES; also the tab icon (data: SVG).
 - Tests: tests/test_terminal_ui.py (10). Logic, shadows, data and workflows untouched.
