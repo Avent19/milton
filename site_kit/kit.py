@@ -529,7 +529,7 @@ table[data-log] td{white-space:nowrap}
 .tsvg .lit{filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px currentColor)}
 .tsvg .lampt{paint-order:stroke;filter:drop-shadow(0 0 5px rgba(255,171,26,.55))}
 .donut .lampt{filter:none}
-.d-call{font-size:12px;font-weight:700}.d-sub{letter-spacing:.06em}
+.d-call{font-size:12px;font-weight:600}.d-big{font-size:30px;font-weight:700;filter:drop-shadow(0 0 5px rgba(255,171,26,.55))}.d-sub{letter-spacing:.06em}
 .pos-c,.big.pos,.chip2.pos,.pl.g{color:#3df07f;text-shadow:0 0 8px rgba(34,224,107,.55)}
 .neg-c,.big.neg,.chip2.neg,.pl.r{color:#ff5a52;text-shadow:0 0 8px rgba(255,59,59,.6)}
 .pl.a,.pl.c,.tag.hot,.mx td.k,.hero .lab{text-shadow:0 0 8px rgba(255,171,26,.5)}
