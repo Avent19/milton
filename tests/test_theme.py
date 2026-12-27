@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import build_site
+import sample_data
 from tests.test_stats import SAMPLE, write_log
 from trading import settings
 from ui.charts import equity_line
@@ -77,24 +78,36 @@ class SiteTests(Short):
         self.has("#090b0f", self.pages["index.html"])
 
     # ---- watchlist ----
-    def test_filter_cards_are_uniform_with_only_a_thin_accent_color(self):
+    def test_filter_pills_are_one_line_with_bracketed_counts(self):
         html = self.pages["index.html"]
-        cards = re.findall(r'<button type="button" class="stat".*?</button>', html, re.S)
-        self.assertEqual(len(cards), 4)
-        for c in cards:
-            self.lacks("linear-gradient", c)
-            self.matches(c, r'style="--c:#[0-9A-Fa-f]{6}"')
+        pills = re.findall(r'<button type="button" class="stat"[^>]*>(.*?)</button>', html, re.S)
+        self.assertEqual([re.sub(r"\s*<b>.*", "", p) for p in pills], ["STRONG SETUP", "VOLATILE, WATCH", "LOW PRIORITY", "AVOID"])
+        counts = [int(re.search(r"<b>\[(\d+)\]</b>$", p).group(1)) for p in pills]
+        self.assertEqual(sum(counts), html.count('<tr class="tile"'))
+        self.matches(html, r"button\.stat\.on\{border-color:#f59e0b")
 
-    def test_stock_avatars_are_uniform_dark_badges(self):
+    def test_watchlist_is_a_dense_table_without_avatars(self):
         html = self.pages["index.html"]
         self.lacks("hsl(", html)
-        self.matches(html, r'<div class="logo">[A-Z]{1,2}</div>')
+        self.lacks('class="logo"', html)
+        heads = re.findall(r'<th scope="col"[^>]*>([^<]+)</th>', html)
+        self.assertEqual(heads, ["#", "TICKER", "NAME", "VERDICT", "SECTOR", "SCORE", "PRICE", "DAY %", "REL VOL"])
+        rows = re.findall(r'<tr class="tile".*?</tr>', html, re.S)
+        self.assertEqual(len(rows), len(sample_data.WATCHLIST))
+        self.has(f"[05_WATCHLIST // {len(rows)}_SYMBOLS]", html)
+        for r in rows:                                                # the sign decides the color, nothing else is green/red
+            chg = float(re.search(r'data-change="([^"]+)"', r).group(1))
+            self.has(f'class="num day {"pos" if chg > 0 else "neg" if chg < 0 else ""}"', r)
 
-    def test_strong_and_bot_holds_pills(self):
+    def test_strong_and_held_tags(self):
         html = self.pages["index.html"]
-        self.has('class="pill v-STRONGER"', html)
-        self.has('class="pill v-hold"', html)
-        self.matches(html, r"\.pill\.v-STRONGER[^}]*#0f2a1a[^}]*#22c55e")
+        self.has('class="tg2 v-STRONGER" title="Strong setup">[STRONG]', html)
+        self.has('>[HELD]</span>', html)
+        self.matches(html, r"\.tg2\.v-STRONGER\{color:#f59e0b")          # green is kept for a rising day
+
+    def test_sparkline_names_the_starting_amount(self):
+        self.has(">$500.00</span>", equity_line([500, 502, 501], 500, base_label=True))
+        self.lacks("<span", equity_line([500, 502, 501], 500))         # the Results chart is unchanged
 
     # ---- results ----
     def test_only_account_value_card_has_the_green_top_bar(self):
