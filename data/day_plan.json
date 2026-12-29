@@ -1,141 +1,87 @@
 {
- "date": "2026-12-28",
- "made_at": "2026-12-28 12:57:58",
+ "date": "2026-12-29",
+ "made_at": "2026-12-29 12:19:38",
  "window": "open",
  "label": "Open (8:35 CT)",
- "start": "2026-12-28 14:35:00",
- "end": "2026-12-28 16:35:00",
- "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate -0.73% a trade)",
+ "start": "2026-12-29 14:35:00",
+ "end": "2026-12-29 16:35:00",
+ "why": "for stocks in the news, best so far: Open (8:35 CT) (cautious estimate -0.71% a trade)",
  "rule": "evidence",
  "focus": [
   {
    "symbol": "NVDA",
-   "count": 333,
-   "tone": 25,
-   "urgent": 27,
-   "fresh": 13,
+   "count": 59,
+   "tone": 4,
+   "urgent": 6,
+   "fresh": 18,
    "headlines": [
-    "YieldMax\u00ae ETFs Announces Distributions on MSST, NVIT, and TEST",
-    "Claude AI Predicts 55% Chance of 10,000 Amazon Job Cuts",
-    "Advanced Micro Devices (AMD) Stock Is Down 26% Heading Into 2027. Should You Buy the Dip, or Run for the Hills?"
+    "Deere Stock At $639: A New Trade Fight With China Could Hit It Hard",
+    "Should You Buy Nvidia Stock Before Jan. 5?",
+    "\u201cI Don\u2019t Think That AI Is a Bubble,\u201d Says Marissa Mayer. Richard Bernstein Disagrees. Who\u2019s Right?"
    ],
-   "reason": "333 headlines since the last close, tone +25, 27 urgent, 13 in the last 3 hours"
-  },
-  {
-   "symbol": "GOOGL",
-   "count": 101,
-   "tone": 11,
-   "urgent": 4,
-   "fresh": 3,
-   "headlines": [
-    "3 Magnificent Seven Stocks to Buy Before 2027 (And 1 to Avoid)",
-    "A $9.3 Billion Fund Has 44% of Its Stock Portfolio in 3 Stocks. TKO Has Jumped 23% Since Sept. 30",
-    "Alphabet Is Down 10% in 2026. Is It a Buy for 2027?"
-   ],
-   "reason": "101 headlines since the last close, tone +11, 4 urgent, 3 in the last 3 hours"
+   "reason": "59 headlines since the last close, tone +4, 6 urgent, 18 in the last 3 hours"
   },
   {
    "symbol": "AMZN",
-   "count": 86,
-   "tone": 6,
-   "urgent": 5,
-   "fresh": 4,
+   "count": 19,
+   "tone": 3,
+   "urgent": 1,
+   "fresh": 7,
    "headlines": [
-    "Claude AI Predicts 55% Chance of 10,000 Amazon Job Cuts",
-    "Anterix Grows Its Spectrum Deal Pipeline to 16",
-    "AI Is \u201cCheaper to Catch Up and More Expensive to Stay Ahead,\u201d per SemiAnalysis. That\u2019s Anthropic\u2019s Problem"
+    "\u201cI Don\u2019t Think That AI Is a Bubble,\u201d Says Marissa Mayer. Richard Bernstein Disagrees. Who\u2019s Right?",
+    "Trade Desk Lost About 60%, But Its Cash Grew",
+    "Funding Thinking Machines and SSI Is \u201cThrowing Money at Hope and Prayers,\u201d per Jason Lemkin. Anthropic Holders Own the Exception"
    ],
-   "reason": "86 headlines since the last close, tone +6, 5 urgent, 4 in the last 3 hours"
+   "reason": "19 headlines since the last close, tone +3, 1 urgent, 7 in the last 3 hours"
   },
   {
    "symbol": "MU",
-   "count": 80,
-   "tone": 4,
-   "urgent": 7,
-   "fresh": 2,
+   "count": 17,
+   "tone": 1,
+   "urgent": 2,
+   "fresh": 3,
    "headlines": [
-    "AI Chips Update - Omantel and Dyna.Ai Propel Oman's AI Transformation",
-    "Counterpoint\u2019s 2027 HBM Forecast Moves 9 Points From SK Hynix to Samsung. Micron\u2019s Slice Comes Through Untouched",
-    "Not Micron. Not AMD. The Hottest Stock in the S&P 500 Is a COVID-19 Darling Now Up Roughly 750% This Year"
+    "AI Data Centers Could Push Sandisk Stock Higher",
+    "SK Hynix Accelerates AI Memory Production With 20% Efficiency Gain",
+    "The 2026 Stock Market Winners Are Easy to Spot. Here's How I'd Find the 2027 Ones"
    ],
-   "reason": "80 headlines since the last close, tone +4, 7 urgent, 2 in the last 3 hours"
+   "reason": "17 headlines since the last close, tone +1, 2 urgent, 3 in the last 3 hours"
   },
   {
    "symbol": "MSFT",
-   "count": 73,
-   "tone": 4,
-   "urgent": 8,
+   "count": 14,
+   "tone": 1,
+   "urgent": 2,
+   "fresh": 7,
+   "headlines": [
+    "Trump Moves to Stop \u201cthe Corporate Offshoring of White-Collar Jobs.\u201d Microsoft Is Already Under Scrutiny",
+    "Why Salesforce Stock's Worst May Not Be Over",
+    "Microsoft CEO Satya Nadella Warns of Growing Global AI Risks"
+   ],
+   "reason": "14 headlines since the last close, tone +1, 2 urgent, 7 in the last 3 hours"
+  },
+  {
+   "symbol": "TSLA",
+   "count": 11,
+   "tone": 0,
+   "urgent": 3,
    "fresh": 2,
    "headlines": [
-    "3 Magnificent Seven Stocks to Buy Before 2027 (And 1 to Avoid)",
-    "US Strike On Cuba Weighs On Stocks \u2014 NVDA, SMCI, MSFT, SKHY In Focus",
-    "Anthropic Is \u201cthe Riskiest Superintelligence Company,\u201d per David Sacks. That\u2019s a Problem for Its Valuation"
+    "Lucid Is About to Learn a Lesson Rivian Already Knows",
+    "Tesla Faces NHTSA Engineering Probe Over Electronic Door Handle Malfunctions",
+    "U.S. judge closes $40 million fund from Musk, Tesla SEC settlement"
    ],
-   "reason": "73 headlines since the last close, tone +4, 8 urgent, 2 in the last 3 hours"
+   "reason": "11 headlines since the last close, tone +0, 3 urgent, 2 in the last 3 hours"
   }
  ],
  "avoid": [
   {
    "symbol": "ORCL",
-   "count": 30,
-   "tone": -3,
-   "headlines": [
-    "CRWV, NBIS, ORCL: OpenAI Suppliers Plunge Premarket As AI Lab Reportedly Misses Internal Q4 Target",
-    "Is SoftBank Group (TSE:9984) Still Trading At A Discount Or Is Its AI Story Priced In?"
-   ]
-  },
-  {
-   "symbol": "NFLX",
-   "count": 11,
+   "count": 3,
    "tone": -1,
    "headlines": [
-    "Netflix fair value and upside: what the models show",
-    "Netflix customers want answers after NFL Christmas mess"
-   ]
-  },
-  {
-   "symbol": "HD",
-   "count": 9,
-   "tone": -1,
-   "headlines": [
-    "ONEOK or Home Depot: I Can Only Pick One Dividend Stock for the Next 20 Years. Here\u2019s Mine",
-    "Dorian LPG or Home Depot: Only One Gets My Dividend Dollars for the Next 10 Years"
-   ]
-  },
-  {
-   "symbol": "NKE",
-   "count": 9,
-   "tone": -1,
-   "headlines": [
-    "Nike Doesn\u2019t Expect Sales to Grow Again Until 2029. What It Means If You\u2019re Holding NKE Stock for a Comeback.",
-    "Kimberly-Clark or Nike: Only One Gets My Dividend Dollars for the Next 20 Years"
-   ]
-  },
-  {
-   "symbol": "JPM",
-   "count": 22,
-   "tone": -3,
-   "headlines": [
-    "Google rolls out Gemini safeguards as AI encryption fears rattle Wall Street",
-    "Looking At 3 Big Banks, And A Comment On Regional Banks"
-   ]
-  },
-  {
-   "symbol": "BAC",
-   "count": 17,
-   "tone": -1,
-   "headlines": [
-    "Bank of America (BAC) Stock May Trade At A Discount To Fair Value",
-    "Looking At 3 Big Banks, And A Comment On Regional Banks"
-   ]
-  },
-  {
-   "symbol": "PFE",
-   "count": 11,
-   "tone": -2,
-   "headlines": [
-    "Moderna vs. BioNTech: Moderna's Cancer Breakthrough Changes the Equation, but Which Stock Is the Better Buy for 2027?",
-    "Pfizer (PFE) On Its HitGen Deal And The Case For An Undervalued Pipeline"
+    "Why Salesforce Stock's Worst May Not Be Over",
+    "Michael Burry Warned Oracle \u2018Could Fail\u2019 if OpenAI Did. Sam Altman\u2019s OpenAI Reportedly Just Missed Its Own Targets. Here\u2019s What It Means for a Retiree With 1,000 Shares"
    ]
   }
  ],
@@ -143,214 +89,214 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 59,
-   "tone": 6,
-   "urgent": 7
-  },
-  "MSFT": {
-   "count": 73,
-   "tone": 4,
-   "urgent": 8
-  },
-  "NVDA": {
-   "count": 333,
-   "tone": 25,
-   "urgent": 27
-  },
-  "AMD": {
-   "count": 45,
-   "tone": 4,
-   "urgent": 2
-  },
-  "AVGO": {
-   "count": 53,
-   "tone": 10,
-   "urgent": 4
-  },
-  "ORCL": {
-   "count": 30,
-   "tone": -3,
-   "urgent": 3
-  },
-  "CRM": {
-   "count": 13,
+   "count": 14,
    "tone": 1,
    "urgent": 0
   },
-  "INTC": {
-   "count": 25,
+  "MSFT": {
+   "count": 14,
+   "tone": 1,
+   "urgent": 2
+  },
+  "NVDA": {
+   "count": 59,
+   "tone": 4,
+   "urgent": 6
+  },
+  "AMD": {
+   "count": 7,
+   "tone": 1,
+   "urgent": 1
+  },
+  "AVGO": {
+   "count": 9,
    "tone": 0,
    "urgent": 3
   },
-  "MU": {
-   "count": 80,
-   "tone": 4,
-   "urgent": 7
+  "ORCL": {
+   "count": 3,
+   "tone": -1,
+   "urgent": 1
   },
-  "PLTR": {
-   "count": 20,
-   "tone": 4,
+  "CRM": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "INTC": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MU": {
+   "count": 17,
+   "tone": 1,
    "urgent": 2
   },
+  "PLTR": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
   "META": {
-   "count": 71,
-   "tone": 4,
-   "urgent": 7
+   "count": 9,
+   "tone": 0,
+   "urgent": 0
   },
   "GOOGL": {
-   "count": 101,
-   "tone": 11,
-   "urgent": 4
+   "count": 11,
+   "tone": 1,
+   "urgent": 0
   },
   "NFLX": {
-   "count": 11,
-   "tone": -1,
+   "count": 1,
+   "tone": 0,
    "urgent": 0
   },
   "AMZN": {
-   "count": 86,
-   "tone": 6,
-   "urgent": 5
+   "count": 19,
+   "tone": 3,
+   "urgent": 1
   },
   "TSLA": {
-   "count": 54,
-   "tone": 8,
+   "count": 11,
+   "tone": 0,
    "urgent": 3
   },
   "HD": {
-   "count": 9,
-   "tone": -1,
-   "urgent": 5
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
   },
   "NKE": {
-   "count": 9,
-   "tone": -1,
-   "urgent": 3
+   "count": 3,
+   "tone": 2,
+   "urgent": 0
   },
   "MCD": {
-   "count": 5,
-   "tone": 3,
-   "urgent": 2
-  },
-  "WMT": {
-   "count": 20,
-   "tone": 0,
-   "urgent": 2
-  },
-  "COST": {
-   "count": 13,
-   "tone": 0,
-   "urgent": 2
-  },
-  "KO": {
-   "count": 14,
-   "tone": 0,
-   "urgent": 5
-  },
-  "JPM": {
-   "count": 22,
-   "tone": -3,
-   "urgent": 2
-  },
-  "BAC": {
-   "count": 17,
-   "tone": -1,
-   "urgent": 2
-  },
-  "GS": {
-   "count": 12,
-   "tone": 2,
-   "urgent": 2
-  },
-  "V": {
-   "count": 15,
-   "tone": 0,
-   "urgent": 5
-  },
-  "UNH": {
    "count": 3,
    "tone": 0,
    "urgent": 1
   },
-  "LLY": {
-   "count": 18,
+  "WMT": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "COST": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "KO": {
+   "count": 5,
    "tone": 1,
    "urgent": 2
   },
+  "JPM": {
+   "count": 10,
+   "tone": 1,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 1
+  },
+  "V": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 1
+  },
   "PFE": {
-   "count": 11,
-   "tone": -2,
-   "urgent": 3
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
   },
   "JNJ": {
-   "count": 15,
-   "tone": 2,
-   "urgent": 8
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
   },
   "XOM": {
-   "count": 8,
+   "count": 0,
    "tone": 0,
-   "urgent": 2
+   "urgent": 0
   },
   "CVX": {
-   "count": 15,
+   "count": 1,
    "tone": 0,
-   "urgent": 5
+   "urgent": 0
   },
   "CAT": {
-   "count": 7,
-   "tone": 2,
+   "count": 1,
+   "tone": 0,
    "urgent": 1
   },
   "BA": {
-   "count": 11,
-   "tone": 1,
+   "count": 1,
+   "tone": 0,
    "urgent": 0
   }
  },
  "inputs": {
-  "news_since": "2026-12-24 18:00:00",
-  "headlines_considered": 1278,
+  "news_since": "2026-12-28 21:00:00",
+  "headlines_considered": 222,
   "windows": {
    "open": {
-    "mean": -0.3140251875361349,
-    "unc": 0.29213420405815194,
-    "days": 23,
-    "n": 738
+    "mean": -0.3154255269443515,
+    "unc": 0.279740145001414,
+    "days": 24,
+    "n": 744
    },
    "midday": {
-    "mean": -0.3552901479280639,
-    "unc": 0.2968040487130198,
-    "days": 19,
-    "n": 252
+    "mean": -0.3323549262459464,
+    "unc": 0.2927920385203344,
+    "days": 20,
+    "n": 259
    },
    "close": {
-    "mean": -0.199564948327816,
-    "unc": 0.23969098714384393,
-    "days": 17,
-    "n": 160
+    "mean": -0.20787245119849287,
+    "unc": 0.2278457115947356,
+    "days": 18,
+    "n": 162
    }
   },
   "news_windows": {
    "open": {
-    "mean": -0.38848258747914155,
-    "unc": 0.3419802536794336,
-    "days": 18,
-    "n": 563
+    "mean": -0.3863326267346253,
+    "unc": 0.3235684458625761,
+    "days": 19,
+    "n": 569
    },
    "midday": {
-    "mean": -0.4039233963585434,
-    "unc": 0.34685114184688937,
-    "days": 14,
-    "n": 177
+    "mean": -0.3701008842203548,
+    "unc": 0.3439164014170424,
+    "days": 15,
+    "n": 184
    },
    "close": {
-    "mean": -0.22848170787545788,
-    "unc": 0.30826904063359734,
-    "days": 13,
-    "n": 125
+    "mean": -0.23709730017006805,
+    "unc": 0.2869902677299059,
+    "days": 14,
+    "n": 127
    }
   },
-  "observations": 12770
+  "observations": 13350
  }
 }
