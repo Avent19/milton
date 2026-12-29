@@ -1,0 +1,104 @@
+{
+ "date": "2026-12-29",
+ "label": "Open (8:35 CT)",
+ "checks": 4,
+ "stocks": {
+  "MSFT": {
+   "checks": 4,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 4,
+    "not near the top of today's range": 4,
+    "below today's average price (VWAP)": 1
+   },
+   "closest": {
+    "time": "2026-12-29 16:26:49",
+    "missed": [
+     "not up on the day",
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "NVDA": {
+   "checks": 4,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 4,
+    "below today's average price (VWAP)": 4,
+    "not near the top of today's range": 4,
+    "not rising in the last 30 minutes": 4,
+    "trading less than usual": 4
+   },
+   "closest": {
+    "time": "2026-12-29 16:26:49",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes",
+     "trading less than usual"
+    ]
+   }
+  },
+  "MU": {
+   "checks": 4,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 4,
+    "below today's average price (VWAP)": 4,
+    "not near the top of today's range": 4,
+    "not rising in the last 30 minutes": 4,
+    "trading less than usual": 4
+   },
+   "closest": {
+    "time": "2026-12-29 16:26:49",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes",
+     "trading less than usual"
+    ]
+   }
+  },
+  "AMZN": {
+   "checks": 4,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 4,
+    "below today's average price (VWAP)": 3,
+    "not near the top of today's range": 4,
+    "trading less than usual": 4
+   },
+   "closest": {
+    "time": "2026-12-29 16:32:00",
+    "missed": [
+     "not up on the day",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "TSLA": {
+   "checks": 4,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 4,
+    "below today's average price (VWAP)": 4,
+    "not near the top of today's range": 4,
+    "not rising in the last 30 minutes": 4,
+    "trading less than usual": 4
+   },
+   "closest": {
+    "time": "2026-12-29 16:26:49",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "not rising in the last 30 minutes",
+     "trading less than usual"
+    ]
+   }
+  }
+ }
+}
