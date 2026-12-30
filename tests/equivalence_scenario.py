@@ -53,10 +53,11 @@ def _write_news(day, rng):
 
 
 def run(out_dir):
-    from trading import paper_trader, planner, review, settings, sprint
+    from trading import paper_trader, planner, review, settings, shadow, sprint
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    old = os.getcwd()
+    old, old_start = os.getcwd(), shadow.START
+    shadow.START = date.min                     # these days lie before the current shadow version began
     os.chdir(out_dir)
     try:
         Path("data").mkdir(exist_ok=True)
@@ -95,6 +96,7 @@ def run(out_dir):
             review.run(at(16, 30), fetch=mk, universe=UNI, cfg=cfg)
         return snapshot(Path("data"))
     finally:
+        shadow.START = old_start
         os.chdir(old)
 
 

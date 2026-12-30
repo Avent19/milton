@@ -107,7 +107,8 @@ def collect(now, getter, universe=None, pause=1.1, environ=None):
             both = both.drop_duplicates(subset="_k", keep="first").drop(columns="_k")
             new += len(both) - len(old)
             write_csv(both[COLS], path)
-    return {"status": "ok", "new": new, "failed": failed}
+    ok = failed <= len(universe) / 2                  # mostly failed: what is on file says nothing about today
+    return {"status": "ok" if ok else "failed", "new": new, "failed": failed}
 
 
 def summarize(df, since, until, fresh_hours=3):

@@ -4,7 +4,11 @@ Source: yfinance (free, no key; unofficial, so it can fail or lag; the Data sour
 All symbols are fetched in ONE request per kind, so a run makes 2 requests to Yahoo, not 70.
 NOT Alpaca, and nothing that costs money.
 """
+from datetime import timedelta
+
 import pandas as pd
+
+from datafeeds import market_calendar as cal
 
 # A fixed list of big, busy US stocks (they trade many times a second, so prices are fresh and spreads small).
 # symbol: (name, sector). SPY is fetched too, but only as "the market" for context; Milton does not trade it.
@@ -52,6 +56,33 @@ def split_download(df, symbols, intraday=True):
     return out
 
 
+def fill_missing_days(md, now):
+    """Yahoo's daily history sometimes lacks the latest day (Dec 23: all 33 stocks), which turned a two-day-old close into
+    "yesterday's". A finished market day that is missing is rebuilt from its 1-minute bars, if they are nearly complete
+    (at least 90% of the minutes, the last one within 5 minutes of the close). Never adds today."""
+    today = now.astimezone(cal.ET).date()
+    daily = dict(md["daily"])
+    for sym, d in daily.items():
+        b = md["bars"].get(sym)
+        if b is None or not len(b) or not len(d):
+            continue
+        have, new = {x.date() for x in d.index}, {}
+        for day, g in b.groupby(b.index.tz_convert(cal.ET).date):
+            try:
+                s = cal.session(day)
+            except cal.CalendarNotCovered:
+                s = None
+            if s is None or day >= today or day in have:
+                continue
+            g = g[(g.index >= s[0]) & (g.index < s[1])]
+            if len(g) >= 0.9 * (s[1] - s[0]).total_seconds() / 60 and g.index[-1] >= s[1] - timedelta(minutes=5):
+                new[pd.Timestamp(day)] = {"open": g["open"].iloc[0], "high": g["high"].max(), "low": g["low"].min(),
+                                          "close": g["close"].iloc[-1], "volume": g["volume"].sum()}
+        if new:
+            daily[sym] = pd.concat([d, pd.DataFrame.from_dict(new, orient="index")]).sort_index()
+    return {"bars": md["bars"], "daily": daily}
+
+
 def fetch(symbols, now):
     """The real download (needs internet). Tests replace this with tests/fakes.FakeMarket."""
     import yfinance as yf
@@ -59,7 +90,7 @@ def fetch(symbols, now):
     common = dict(group_by="ticker", auto_adjust=False, progress=False, threads=False, prepost=False)
     bars = split_download(yf.download(symbols, period="5d", interval=BAR_INTERVAL, **common), symbols)
     daily = split_download(yf.download(symbols, period="3mo", interval="1d", **common), symbols, intraday=False)
-    return {"bars": bars, "daily": daily}
+    return fill_missing_days({"bars": bars, "daily": daily}, now)
 
 
 def fetch_intraday(symbols):

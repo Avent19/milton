@@ -131,7 +131,11 @@ def run_day(now, cfg, collect, plan, sprint, review, trade_once, output=None, ma
     if ph == "collect":
         collect(now, cfg=cfg)
     elif ph == "plan":
-        res = collect(now, cfg=cfg)
+        try:
+            res = collect(now, cfg=cfg)
+        except Exception:                                    # no fresh headlines: plan without news, not without a plan
+            traceback.print_exc()
+            res = {"status": "failed"}
         try:
             today_plan = plan(now, news_ok=res.get("status") == "ok", cfg=cfg)
         except Exception as e:                              # a planning bug must never cost a whole trading day

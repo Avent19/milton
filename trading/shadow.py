@@ -18,11 +18,13 @@ outcome). Costs: the same spread + slippage both ways as every real trade. What 
 no second-source (Finnhub) price check, no late GitHub starts, and no circuit breaker (bets are only $25 a day).
 So A is "Milton on a perfect day"; every shadow gets the same perfect day, which keeps the comparison fair.
 
+Each day A begins with live Milton's own trade counts, so it uses the same exit plans as he did.
+
 Each strategy is FROZEN at `VERSION`: change a rule and you must raise VERSION, and the scores start again.
 Files: data/shadows/trades.csv (every pretend trade), data/shadows/daily.csv (one row per day, shadow and seed).
 """
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -33,7 +35,8 @@ from analyst import fact_sheet
 from strategy import decision_weigher as rules
 from trading import brain, clock, execution, risk, sprint
 
-VERSION = 3            # 3 (Dec 12): shadow G (Z-score ranking) added, all start fresh. 2 (Dec 11): decisions from live Milton's saved fact sheets when they exist
+VERSION = 4            # 4 (Dec 31): lock-out and clock fixes, all start fresh. 3 (Dec 12): shadow G (Z-score ranking) added, all start fresh. 2 (Dec 11): decisions from live Milton's saved fact sheets when they exist
+START = date(2026, 12, 31)       # version 4 scores no day before this one (older days were traded by older rules)
 DATA = Path("data")
 DIR = DATA / "shadows"
 SHADOWS = {
@@ -99,6 +102,7 @@ class Account:
         b = execution.sim_buy(size, quote, self.cfg)
         self.cash -= size
         self.opened += 1
+        t = t.replace(microsecond=0)                 # live Milton stores whole seconds: same time limit, same first bar
         self.open.append({"symbol": sheet["symbol"], "sector": sheet["sector"], "plan": plan, "entry_time": t,
                           "entry_quote": quote, "entry_fill": b["fill_price"], "qty": b["shares"], "stake": size})
 
@@ -153,20 +157,24 @@ def _obs_before(day):
     return obs[obs["date"].astype(str) < str(day)] if len(obs) and "date" in obs else obs   # no peeking at later days
 
 
-def _counts(trades, key, seed, offset):
-    n = int(((trades["shadow"] == key) & (pd.to_numeric(trades["seed"]) == seed)).sum()) if len(trades) else 0
-    return n + offset, n + offset              # every shadow trade is closed the same day
+def _counts(trades, key, seed, start, live=None):
+    """(opened, closed) a shadow begins the day with. A copies live Milton's own counts, so it picks the same exit plans.
+    The others rotate on their own trades since `start`, but leave practice mode on the same day as live Milton."""
+    if live and key == "A":
+        return live
+    n = start + (int(((trades["shadow"] == key) & (pd.to_numeric(trades["seed"]) == seed)).sum()) if len(trades) else 0)
+    return n, live[1] if live else n           # every shadow trade is closed the same day
 
 
-def live_offset(first_day):
-    """Live Milton's trade count before the first shadow day. Every shadow starts its practice/learning count there,
-    so A rotates through the exit plans exactly like live Milton (and everyone starts equal)."""
+def live_counts(day):
+    """Live Milton's (opened, closed) trade counts before `day` began, or None if there is no trade list."""
     try:
         t = pd.read_csv(DATA / "milton_trades.csv")
-        return int((pd.to_datetime(t["opened_at"]).dt.tz_localize("UTC").dt.tz_convert(clock.ET).dt.date.astype(str)
-                    < str(first_day)).sum())
+        before = lambda col: int((pd.to_datetime(t[col], utc=True, errors="coerce").dt.tz_convert(clock.ET).dt.date
+                                  .astype(str).pipe(lambda x: (x < str(day)) & t[col].notna())).sum())
+        return before("opened_at"), before("closed_at")
     except (OSError, ValueError, KeyError, pd.errors.EmptyDataError):
-        return 0
+        return None
 
 
 def load_record(day):
@@ -197,7 +205,7 @@ def _buy_price(sheet, confirms):
     return max(sheet.facts["price"], c["p2"]), True
 
 
-def replay(day, md, cfg, plan, universe=None, obs=None, history=None, record=None, offset=0):
+def replay(day, md, cfg, plan, universe=None, obs=None, history=None, record=None, start=0, live_now=None):
     """All shadows for one market day. Returns (trade rows, daily rows, spy row). Pure: reads and writes no files.
     `record` = live Milton's saved fact sheets (load_record). Shadows trading the PLANNED window decide on those, at
     the same moments as live Milton; a shadow in another window (C on a non-Open day) uses the evening bars."""
@@ -207,7 +215,7 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None, record=Non
     deadline = clock.deadline(s[0], cfg)
     news = plan.get("news") if plan.get("news_ok") else None
     focus = [f["symbol"] if isinstance(f, dict) else f for f in plan.get("focus") or []] or None
-    stats, plans = brain.factor_stats(obs, cfg), brain.plan_stats(obs, cfg)
+    stats, plans = brain.buying_stats(obs, cfg), brain.plan_stats(obs, cfg)
     history = history if history is not None else pd.DataFrame(columns=TRADE_COLS)
     seeds = int(cfg["shadow_random_seeds"])
     planned = plan.get("window") or sprint.DEFAULT
@@ -217,7 +225,7 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None, record=Non
         w = sh["window"] or planned
         windows[key] = w
         for seed in (range(seeds) if key == "E" else [-1]):
-            accounts[(key, seed)] = Account(key, seed, cfg, w, *_counts(history, key, seed, offset))
+            accounts[(key, seed)] = Account(key, seed, cfg, w, *_counts(history, key, seed, start, live_now))
     bounds = {k: sprint.bounds(w, day, cfg) for k, w in windows.items()}
     live = {t: (fl, sh, cf) for t, fl, sh, cf in (record or [])}
     basis = {k: "live record" if live and windows[k] == planned else "evening bars" for k in SHADOWS}
@@ -328,6 +336,8 @@ def replay(day, md, cfg, plan, universe=None, obs=None, history=None, record=Non
 def run_day(day, md, cfg, plan, universe=None):
     """Replay `day` once (skipped if already scored, or if a LATER day already is: days are scored in order).
     Returns True if it was scored now."""
+    if day < START:
+        return False
     trades, daily = _read(DIR / "trades.csv", TRADE_COLS), _read(DIR / "daily.csv", DAILY_COLS)
     mine = daily[pd.to_numeric(daily["version"]) == VERSION]
     if len(mine) and str(day) <= str(mine["date"].astype(str).max()):
@@ -335,7 +345,7 @@ def run_day(day, md, cfg, plan, universe=None):
     hist = trades[pd.to_numeric(trades["version"]) == VERSION]
     first = str(mine["date"].astype(str).min()) if len(mine) else str(day)
     new_t, new_d, spy = replay(day, md, cfg, plan, universe, obs=_obs_before(day), history=hist,
-                               record=load_record(day), offset=live_offset(first))
+                               record=load_record(day), start=(live_counts(first) or (0, 0))[0], live_now=live_counts(day))
     DIR.mkdir(parents=True, exist_ok=True)
     if new_t or not (DIR / "trades.csv").exists():
         write_csv(pd.concat([trades, pd.DataFrame(new_t, columns=TRADE_COLS)], ignore_index=True)[TRADE_COLS],

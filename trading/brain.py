@@ -12,7 +12,9 @@ HOW HE LEARNS (all from his own observations, nothing typed in by hand):
  3. Practice -> learning switch (counted from his closed trades, never typed in):
     - practice mode (fewer than `practice_goal` closed trades): rotate through every exit plan, ignore lessons.
     - learning mode: use the exit plan with the best cautious estimate (average minus uncertainty), still try a
-      different plan every `explore_every`-th trade, and skip stocks with a factor that is proven to hurt.
+      different plan every `explore_every`-th trade, and skip stocks with a factor that is proven to hurt AMONG Strong
+      setups (buying_stats). He only ever buys Strong setups, so "Strong stocks did worse than the others" cannot help
+      him choose between them; before Dec 31 it blocked every possible buy.
 """
 import statistics
 from datetime import timedelta
@@ -171,6 +173,14 @@ def factor_stats(obs, cfg=None):
         effect, unc = _mean_unc(diffs, cfg)
         out[k] = {"effect": effect if effect is not None else 0.0, "unc": unc, "days": len(diffs), "n": n, "n_with": n_with}
     return out
+
+
+def buying_stats(obs, cfg=None):
+    """factor_stats among Strong setups only: the choice he really has when he buys. Used for vetoes and ranking, live and
+    in the shadows. What every Strong setup has (strong, above VWAP, rising) has nothing to compare with: no verdict."""
+    if obs is None or obs.empty or "bucket" not in obs:
+        return factor_stats(None, cfg)
+    return factor_stats(obs[obs["bucket"] == "STRONGER"], cfg)
 
 
 def verdict(fx, cfg):

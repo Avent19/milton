@@ -457,7 +457,8 @@ def page_brain(cfg=None):
                     + dtable(["Factor", "Effect on a trade's return", "Uncertainty", "Verdict"], learned, num={2})
                     + '<p class="cap">Learned from his observations: stocks with each factor against stocks without it, '
                       'on the same day, using the Balanced plan\'s result after costs. Uncertainty shows "-" until he has '
-                      'enough market days. With little evidence, most rows say "not sure yet". That is honest, not broken. '
+                      'enough market days. This table compares with ALL watched stocks. He only buys Strong setups, so only a factor '
+                      'that hurts among Strong setups can stop a buy. With little evidence, most rows say "not sure yet". That is honest, not broken. '
                       'The bar shows each factor\'s effect: green to the right helps, red to the left hurts.</p></div>')
     journal = "".join(journal_item(*j) for j in d.JOURNAL)
     journal_card = f'<div class="card"><h3>Journal{badge}</h3><ul class="feed">{journal}</ul></div>'
@@ -581,7 +582,7 @@ def page_shadows(data_dir, cfg=None):
 
 # ---- Overview: the terminal dashboard. Presentation only: it reads the shadow files and graduation.status (the same
 # numbers as the Shadow tests page) and draws them. Nothing here is saved or fed back into Milton.
-FREEZE = (date(2026, 12, 14), date(2027, 1, 26))      # the frozen 30-market-day shadow run agreed with the owner
+FREEZE = (shadow.START, date(2027, 2, 12))      # the frozen 30-market-day shadow run, restarted Dec 31 (version 4)
 OUTCOME = {"take profit": ("TAKE_PROFIT", term.TAKE_PROFIT), "stop loss": ("STOP_LOSS", term.STOP_LOSS),
            "time limit": ("TIME_LIMIT", term.TIME_LIMIT)}
 STATUS_TAG = {"too early": ("TOO_EARLY", ""), "ready": ("READY: ASK OWNER", "hot"), "not better": ("NOT_BETTER", "bad"),

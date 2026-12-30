@@ -79,11 +79,11 @@ def run(now, cfg=None, universe=None, news_ok=True):
         news_obs = obs.iloc[0:0]
     news_stats = sprint.window_stats(news_obs, cfg)
     urgent_now = [f["symbol"] for f in focus if _is_urgent(f)]
-    w_news, why_news = sprint.choose_window(news_stats, cfg, day)
-    w_all, why_all = sprint.choose_window(stats, cfg, day)
+    w_news, why_news = sprint.choose_window(news_stats, cfg, day, now)
+    w_all, why_all = sprint.choose_window(stats, cfg, day, now)
     if focus and "best so far" in why_news:
         window, rule, why = w_news, "evidence", f"for stocks in the news, {why_news}"
-    elif urgent_now and sprint.bounds("midday", day, cfg):
+    elif urgent_now and sprint.time_left("midday", day, cfg, now):
         window, rule = "midday", "starting rule"
         why = (f"urgent news for {', '.join(urgent_now)}: waiting for Midday so the first reaction can settle "
                "(a starting rule, not proven yet; his reviews will test it)")
@@ -115,7 +115,7 @@ def run(now, cfg=None, universe=None, news_ok=True):
 def backup(now, cfg, reason):
     """If planning crashes, a simple plan so the day is not lost: the default window, the whole watchlist."""
     day = clock.market_date(now)
-    window, _ = sprint.choose_window({}, cfg, day)
+    window, _ = sprint.choose_window({}, cfg, day, now)
     b = sprint.bounds(window, day, cfg)
     plan = {"date": str(day), "made_at": clock.utc_text(now), "window": window, "label": sprint.LABELS[window],
             "start": clock.utc_text(b[0]) if b else "", "end": clock.utc_text(b[1]) if b else "", "rule": "backup plan",

@@ -37,7 +37,7 @@ class DipBuyer(Rule):
 
     def wants(self, sheet):
         f = sheet.facts
-        return (sheet.bucket in ("WEAK", "STRONGER") and (f["day_pct"] or 0) >= 0.5 and (f["range_pos"] or 1) <= 0.4
+        return (sheet.bucket in ("WEAK", "STRONGER") and (f["day_pct"] or 0) >= 0.5 and f["range_pos"] is not None and f["range_pos"] <= 0.4
                 and (f["mom_30"] or 0) < 0 and (f["rvol"] or 0) >= 1.0)
 
     def rank(self, sheet, stats, cfg):

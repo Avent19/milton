@@ -79,11 +79,22 @@ def window_stats(obs, cfg=None):
     return out
 
 
-def choose_window(stats, cfg, day=None):
-    """(window, why). Only windows that exist on `day` can be chosen."""
+def time_left(window, day, cfg, now):
+    """True if `window` exists on `day` and has at least MIN_LEFT still to go at `now`."""
+    b = bounds(window, day, cfg)
+    return bool(b) and b[1] - now >= MIN_LEFT
+
+
+def choose_window(stats, cfg, day=None, now=None):
+    """(window, why). Only windows that exist on `day`, with at least MIN_LEFT still to go at `now`, can be chosen."""
     exists = [w for w in WINDOWS if day is None or bounds(w, day, cfg)]
     if not exists:
         return DEFAULT, "the market is closed"
+    if day is not None and now is not None:
+        left = [w for w in exists if time_left(w, day, cfg, now)]
+        if not left:
+            return exists[-1], "too late: under 30 minutes are left of every window today, so no buys"
+        exists = left
     ok = [(s["mean"] - s["unc"], w) for w in exists for s in [stats.get(w) or {}]
           if s.get("unc") is not None and s.get("days", 0) >= cfg["learn_min_days"]]
     if not ok:
