@@ -158,7 +158,7 @@ class Run:
         if halted:
             self.say_once("alert", f"No new buys: {why}.")
         elif buy_ok and not self.exits_only:
-            self.buy(rows, stats, brain.plan_stats(obs, cfg), mode)
+            self.buy(rows, brain.buying_stats(obs, cfg), brain.plan_stats(obs, cfg), mode)
         if self.window is not None and not self.exits_only:
             self.explain(rows, halted, why, buy_ok, buy_why)
             record_sheets(now, rows, self.confirms, self.flatten)

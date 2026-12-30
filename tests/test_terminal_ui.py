@@ -130,7 +130,7 @@ class Site(unittest.TestCase):
             self.assertIn('<aside class="rail">', html, name)
             self.assertIn("[01]</span>OVERVIEW", html, name)
             self.assertIn('href="/overview.html"', html, name)
-            self.assertRegex(html, r"DAY \d+ OF 29", name)          # Dec 14 - Jan 26 has 29 market days
+            self.assertRegex(html, r"DAY \d+ OF 30", name)          # Dec 31 - Feb 12 has 30 market days
 
     def test_owner_logo_in_header_and_tab_icon(self):
         for name, html in self.pages.items():
@@ -151,9 +151,9 @@ class Site(unittest.TestCase):
 
 class Freeze(unittest.TestCase):
     def test_freeze_day_counter(self):
-        self.assertEqual(build_site.freeze_progress(datetime(2026, 12, 1, tzinfo=timezone.utc)), (0, 29))
-        self.assertEqual(build_site.freeze_progress(NOW), (9, 29))
-        self.assertEqual(build_site.freeze_progress(datetime(2027, 3, 1, tzinfo=timezone.utc)), (29, 29))
+        self.assertEqual(build_site.freeze_progress(datetime(2026, 12, 1, tzinfo=timezone.utc)), (0, 30))
+        self.assertEqual(build_site.freeze_progress(datetime(2027, 1, 13, 18, tzinfo=timezone.utc)), (9, 30))
+        self.assertEqual(build_site.freeze_progress(datetime(2027, 3, 1, tzinfo=timezone.utc)), (30, 30))
 
 
 if __name__ == "__main__":

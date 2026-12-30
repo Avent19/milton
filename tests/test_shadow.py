@@ -42,6 +42,17 @@ def market(day=DAY, n=390):
 PLAN = {"date": "2026-11-25", "window": "open", "focus": [], "news": {}, "news_ok": False}
 
 
+_START = shadow.START
+
+
+def setUpModule():                      # these examples use days in November, before version 4 began
+    shadow.START = date.min
+
+
+def tearDownModule():
+    shadow.START = _START
+
+
 class Replay(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -113,7 +124,7 @@ class Replay(unittest.TestCase):
         self.assertIn("G", set(daily.shadow))
         self.assertEqual(set(t[t.shadow == "G"].symbol), set(t[t.shadow == "A"].symbol))   # one Strong stock: same picks
         self.assertIn("G", graduation.CANDIDATES)
-        self.assertEqual(shadow.VERSION, 3)
+        self.assertEqual(shadow.VERSION, 4)
 
     def test_f_is_cash(self):
         _, daily = self.run_day()

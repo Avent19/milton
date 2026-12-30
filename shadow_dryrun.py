@@ -7,7 +7,7 @@ import json
 import shutil
 import sys
 import tempfile
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -54,8 +54,9 @@ def run(now, fetch=None, universe=None, work=None):
     shutil.copytree(src, work / "data", dirs_exist_ok=True)
     shutil.rmtree(work / "data" / "shadows", ignore_errors=True)        # start the scores from nothing
     md = (fetch or market_data.fetch)(sorted(set(universe) | {market_data.MARKET}), now)
-    old_data, old_dir = shadow.DATA, shadow.DIR
+    old_data, old_dir, old_start = shadow.DATA, shadow.DIR, shadow.START
     shadow.DATA, shadow.DIR = work / "data", work / "data" / "shadows"
+    shadow.START = date.min                                              # a rehearsal may replay older days
     days = []
     try:
         spy = md["bars"].get(market_data.MARKET)
@@ -68,7 +69,7 @@ def run(now, fetch=None, universe=None, work=None):
                 days.append(str(day))
         trades, daily, spy_rows = shadow.read()
     finally:
-        shadow.DATA, shadow.DIR = old_data, old_dir
+        shadow.DATA, shadow.DIR, shadow.START = old_data, old_dir, old_start
     try:
         live = pd.read_csv(work / "data" / "milton_trades.csv")
     except (OSError, ValueError, pd.errors.EmptyDataError):

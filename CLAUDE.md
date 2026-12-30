@@ -271,16 +271,30 @@
   - research/milton_regime_review.py: 1-second tolerance (78 of 237 trades had wrong tags), 1 price = "unknown" VWAP,
     missing SPY = "unknown", cut-off sheet files keep their good checks. Report regenerated.
   - tests/test_guard_rails.py: catches all 22 replanted mistakes in graduation, ledger, breaker, sizing, exits, scanner.
-- ON HOLD, OWNER DECIDES (changes the experiment; probably a new shadow VERSION and a restarted 30-day count):
+- Were ON HOLD, all FIXED in the restart below (Dec 30):
   1. LOCK-OUT: learning mode vetoes "strong"/"above_vwap" (rated Hurts, about -0.16% a trade), which every Strong stock
      has, so live + A, B, C, G cannot buy. 2. Shadow A's exit-plan count is off live by one since Dec 9, and microseconds
      delay its time limits by one check. 3. Shadows leave practice mode on different days. 4. A missing daily bar makes
      "yesterday's close" two days old (Dec 23, all 33 stocks). 5. A late plan can pick a window that is already over.
      6. A total news outage is recorded as "no news".
 - Smaller, not fixed yet: a typo in bot_settings.json silently restores all defaults; the daily loss limit can lift again
-  the same day; prices exactly 120 s old are rejected; the dip rule treats range_pos 0.0 as missing; a failed shadow day
+  the same day; prices exactly 120 s old are rejected; a failed shadow day
   is never retried; a key with a trailing line break could reach quote_age_log.csv; backtester: one missing price
   switches a 200-day average off, and its cache can mix days.
 
+## Restart: shadow VERSION 4, scores from Dec 31 (Dec 30, owner: "Fix and restart count")
+- Freeze is now Dec 31, 2026 - Feb 12, 2027 = 30 market days (shadow.START, build_site.FREEZE). Version 3 rows (15 days)
+  are kept in data/shadows, hidden. Days before START are never scored. Do not change rules until the count ends.
+- LOCK-OUT: vetoes and ranking use brain.buying_stats() = factor_stats among STRONG setups only, live and in the shadows.
+  Factors every Strong setup has can never veto. Real data: 483 of 483 saved Strong sheets were blocked, now 0. The Brain
+  page table still compares with ALL watched stocks (it says so).
+- Shadow A begins each day with live Milton's own trade counts (live_counts), the others leave practice mode with him;
+  entries are stored in whole seconds like live. Replays of Dec 16-18: A's stocks, minutes and exit plans = live.
+- Missing daily bar: market_data.fill_missing_days() rebuilds it from complete 1-minute bars; if it cannot, the stock is
+  Avoid ("missing daily history"), never an older close.
+- Late plan / backup plan: only windows with 30+ minutes left (sprint.time_left). News: more than half the requests failed,
+  or a crash while collecting -> plan says "News unknown today". Dip rule: range position 0.0 counts (deepest dip).
+- Equivalence golden re-recorded once on purpose (reason in tests/test_equivalence.py). Tests: tests/test_restart_v4.py.
+
 ## Next step
-Owner decides on the ON HOLD list above (lock-out first) and whether to restart the shadow count.
+Let version 4 run. From Feb 12: read the Shadow tests page together. Smaller unfixed list above: offer later.

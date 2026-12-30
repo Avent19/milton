@@ -44,6 +44,17 @@ def session(d):
     return datetime.combine(d, OPEN, ET), datetime.combine(d, close, ET)
 
 
+def previous_session(d):
+    """The last market day before `d`, or None if the calendar does not cover it."""
+    try:
+        for back in range(1, 11):
+            if session(d - timedelta(days=back)):
+                return d - timedelta(days=back)
+    except CalendarNotCovered:
+        pass
+    return None
+
+
 def probe_window(now_utc):
     """(allowed, reason). `now_utc` must be timezone-aware."""
     if now_utc.tzinfo is None:

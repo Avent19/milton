@@ -12,7 +12,7 @@ from datetime import timedelta
 
 import pandas as pd
 
-from datafeeds import market_data
+from datafeeds import market_calendar as cal, market_data
 from trading import clock
 
 SESSION_MIN = 390.0                 # 9:30 to 16:00
@@ -73,7 +73,9 @@ def features(bars, daily, now, sector):
     vol = float(day["volume"].sum())
     opens_at = clock.session(now)[0]
     minutes_open = max(1.0, (now - opens_at).total_seconds() / 60)
-    prev_close = float(prior["close"].iloc[-1]) if prior is not None else None
+    prev_day = cal.previous_session(clock.market_date(now))
+    stale = prior is not None and prev_day is not None and prior.index[-1].date() < prev_day     # yesterday is missing
+    prev_close = float(prior["close"].iloc[-1]) if prior is not None and not stale else None
     avg_vol = float(prior["volume"].tail(20).mean()) if prior is not None else None
     expected = avg_vol * min(1.0, minutes_open / SESSION_MIN) if avg_vol else None
     back = day[day.index <= now - timedelta(minutes=30)]
