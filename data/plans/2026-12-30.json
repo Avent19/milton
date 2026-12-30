@@ -1,0 +1,328 @@
+{
+ "date": "2026-12-30",
+ "made_at": "2026-12-30 11:46:38",
+ "window": "close",
+ "label": "Close (12:45 CT)",
+ "start": "2026-12-30 18:45:00",
+ "end": "2026-12-30 20:45:00",
+ "why": "for stocks in the news, best so far: Close (12:45 CT) (cautious estimate -0.50% a trade)",
+ "rule": "evidence",
+ "focus": [
+  {
+   "symbol": "NVDA",
+   "count": 59,
+   "tone": 0,
+   "urgent": 4,
+   "fresh": 9,
+   "headlines": [
+    "Stock Market Today: Alphabet Hack (GOOGL), Micron Slide (MU) and a Death Cross (SPY) Weigh on Wall Street",
+    "If You'd Invested $5,000 in VGT 10 Years Ago, Here's What It Would Be Worth Today",
+    "Should You Buy Nvidia Stock Before Jan. 5?"
+   ],
+   "reason": "59 headlines since the last close, tone +0, 4 urgent, 9 in the last 3 hours"
+  },
+  {
+   "symbol": "MU",
+   "count": 17,
+   "tone": 0,
+   "urgent": 1,
+   "fresh": 1,
+   "headlines": [
+    "Stock Market Today: Alphabet Hack (GOOGL), Micron Slide (MU) and a Death Cross (SPY) Weigh on Wall Street",
+    "NVDA, INTC, MU Face Emboldened China In 2027 \u2014 Huawei Touts Record $150B Sales This Year, More Investment",
+    "MU Risks Its Longest Losing Streak Of 2026 As China Deadline Looms \u2014 Analyst Downplays Memory Price Crash Fears"
+   ],
+   "reason": "17 headlines since the last close, tone +0, 1 urgent, 1 in the last 3 hours"
+  },
+  {
+   "symbol": "TSLA",
+   "count": 9,
+   "tone": 1,
+   "urgent": 1,
+   "fresh": 0,
+   "headlines": [
+    "Amazon Ousts Tesla As Tom Lee\u2019s Top Mag 7 Bet Ahead Of 2027 \u2014 Ron Baron Sees $100K Annual Revenue Per Robotaxi",
+    "Toyota Could Challenge GM For US Market Lead By 2027, Hyundai Eyes Ford\u2019s Spot, Says Former Ford CEO",
+    "Tesla Q4 Deliveries Forecast To Rise 15% YoY Despite Slight Sequential Dip"
+   ],
+   "reason": "9 headlines since the last close, tone +1, 1 urgent"
+  },
+  {
+   "symbol": "CVX",
+   "count": 4,
+   "tone": 0,
+   "urgent": 2,
+   "fresh": 1,
+   "headlines": [
+    "The Best Reason Not to Sell Dad\u2019s Old Chevron Stock Disappears the Day You Inherit It",
+    "Chevron (CVX) Stock May Be A Bargain As Iraq Oilfield Deals Loom",
+    "John D. Rockefeller Told a Priest to \u2018Buy Standard Oil\u2019 When the Supreme Court Broke Up His Company. A Quarter of Exxon Mobil\u2019s Dividend Is Now More Than $4 Billion a Year. Here\u2019s What 1,000 Shares Pay a 70-Year-Old"
+   ],
+   "reason": "4 headlines since the last close, tone +0, 2 urgent, 1 in the last 3 hours"
+  },
+  {
+   "symbol": "XOM",
+   "count": 2,
+   "tone": 0,
+   "urgent": 1,
+   "fresh": 0,
+   "headlines": [
+    "John D. Rockefeller Told a Priest to \u2018Buy Standard Oil\u2019 When the Supreme Court Broke Up His Company. A Quarter of Exxon Mobil\u2019s Dividend Is Now More Than $4 Billion a Year. Here\u2019s What 1,000 Shares Pay a 70-Year-Old",
+    "Why India Just Joined Trump\u2019s Secretive 100-Year Venezuela Oil Power Play"
+   ],
+   "reason": "2 headlines since the last close, tone +0, 1 urgent"
+  }
+ ],
+ "avoid": [
+  {
+   "symbol": "AVGO",
+   "count": 14,
+   "tone": -1,
+   "headlines": [
+    "Fed minutes, AI financing and cyberattacks - what\u2019s moving markets",
+    "5 Stocks I Like More Than Nvidia for 2027"
+   ]
+  },
+  {
+   "symbol": "GOOGL",
+   "count": 29,
+   "tone": -2,
+   "headlines": [
+    "Stock Market Today: Alphabet Hack (GOOGL), Micron Slide (MU) and a Death Cross (SPY) Weigh on Wall Street",
+    "Fed minutes, AI financing and cyberattacks - what\u2019s moving markets"
+   ]
+  },
+  {
+   "symbol": "NFLX",
+   "count": 4,
+   "tone": -1,
+   "headlines": [
+    "Michael Burry Worries Netflix Will Make a Bad Acquisition. Here's Why I'm Less Concerned.",
+    "Netflix (NFLX) Dips More Than Broader Market: What You Should Know"
+   ]
+  },
+  {
+   "symbol": "GS",
+   "count": 4,
+   "tone": -1,
+   "headlines": [
+    "Goldman and JPMorgan Got China Stocks Wrong. Can 2027 Prove Them Right?",
+    "Goldman Sachs: The Market Thinks It's 2021 Again"
+   ]
+  }
+ ],
+ "focus_note": "",
+ "news_ok": true,
+ "news": {
+  "AAPL": {
+   "count": 9,
+   "tone": 2,
+   "urgent": 0
+  },
+  "MSFT": {
+   "count": 8,
+   "tone": 1,
+   "urgent": 0
+  },
+  "NVDA": {
+   "count": 59,
+   "tone": 0,
+   "urgent": 4
+  },
+  "AMD": {
+   "count": 8,
+   "tone": 3,
+   "urgent": 0
+  },
+  "AVGO": {
+   "count": 14,
+   "tone": -1,
+   "urgent": 1
+  },
+  "ORCL": {
+   "count": 10,
+   "tone": 1,
+   "urgent": 0
+  },
+  "CRM": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "INTC": {
+   "count": 6,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MU": {
+   "count": 17,
+   "tone": 0,
+   "urgent": 1
+  },
+  "PLTR": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 0
+  },
+  "META": {
+   "count": 11,
+   "tone": 0,
+   "urgent": 0
+  },
+  "GOOGL": {
+   "count": 29,
+   "tone": -2,
+   "urgent": 1
+  },
+  "NFLX": {
+   "count": 4,
+   "tone": -1,
+   "urgent": 1
+  },
+  "AMZN": {
+   "count": 17,
+   "tone": 1,
+   "urgent": 0
+  },
+  "TSLA": {
+   "count": 9,
+   "tone": 1,
+   "urgent": 1
+  },
+  "HD": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "NKE": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "MCD": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "WMT": {
+   "count": 6,
+   "tone": 1,
+   "urgent": 0
+  },
+  "COST": {
+   "count": 4,
+   "tone": 1,
+   "urgent": 0
+  },
+  "KO": {
+   "count": 1,
+   "tone": 1,
+   "urgent": 1
+  },
+  "JPM": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 0
+  },
+  "BAC": {
+   "count": 0,
+   "tone": 0,
+   "urgent": 0
+  },
+  "GS": {
+   "count": 4,
+   "tone": -1,
+   "urgent": 1
+  },
+  "V": {
+   "count": 3,
+   "tone": 1,
+   "urgent": 0
+  },
+  "UNH": {
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
+  },
+  "LLY": {
+   "count": 2,
+   "tone": 1,
+   "urgent": 0
+  },
+  "PFE": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "JNJ": {
+   "count": 6,
+   "tone": 1,
+   "urgent": 0
+  },
+  "XOM": {
+   "count": 2,
+   "tone": 0,
+   "urgent": 1
+  },
+  "CVX": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 2
+  },
+  "CAT": {
+   "count": 1,
+   "tone": 0,
+   "urgent": 0
+  },
+  "BA": {
+   "count": 4,
+   "tone": 0,
+   "urgent": 0
+  }
+ },
+ "inputs": {
+  "news_since": "2026-12-29 21:00:00",
+  "headlines_considered": 252,
+  "windows": {
+   "open": {
+    "mean": -0.33578500586657745,
+    "unc": 0.27761828561297974,
+    "days": 25,
+    "n": 752
+   },
+   "midday": {
+    "mean": -0.3323549262459464,
+    "unc": 0.2927920385203344,
+    "days": 20,
+    "n": 259
+   },
+   "close": {
+    "mean": -0.20720548008278272,
+    "unc": 0.21553310893696007,
+    "days": 19,
+    "n": 163
+   }
+  },
+  "news_windows": {
+   "open": {
+    "mean": -0.40823662039789405,
+    "unc": 0.31639255796800425,
+    "days": 20,
+    "n": 577
+   },
+   "midday": {
+    "mean": -0.3701008842203548,
+    "unc": 0.3439164014170424,
+    "days": 15,
+    "n": 184
+   },
+   "close": {
+    "mean": -0.23430414682539683,
+    "unc": 0.2673521949834635,
+    "days": 15,
+    "n": 128
+   }
+  },
+  "observations": 13930
+ }
+}
