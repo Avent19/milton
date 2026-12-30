@@ -1,0 +1,104 @@
+{
+ "date": "2026-12-30",
+ "label": "Close (12:45 CT)",
+ "checks": 11,
+ "stocks": {
+  "NVDA": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 10,
+    "trading less than usual": 6
+   },
+   "closest": {
+    "time": "2026-12-30 18:45:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "MU": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 2
+   },
+   "closest": {
+    "time": "2026-12-30 18:45:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range"
+    ]
+   }
+  },
+  "TSLA": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "trading less than usual": 11,
+    "not rising in the last 30 minutes": 10
+   },
+   "closest": {
+    "time": "2026-12-30 18:45:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "XOM": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "trading less than usual": 11,
+    "not rising in the last 30 minutes": 8
+   },
+   "closest": {
+    "time": "2026-12-30 18:45:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  },
+  "CVX": {
+   "checks": 11,
+   "bought": false,
+   "reasons": {
+    "not up on the day": 11,
+    "below today's average price (VWAP)": 11,
+    "not near the top of today's range": 11,
+    "not rising in the last 30 minutes": 9,
+    "trading less than usual": 11
+   },
+   "closest": {
+    "time": "2026-12-30 18:51:00",
+    "missed": [
+     "not up on the day",
+     "below today's average price (VWAP)",
+     "not near the top of today's range",
+     "trading less than usual"
+    ]
+   }
+  }
+ }
+}
