@@ -8,6 +8,7 @@ name: Bot update
 #           everything at the end on its own clock, so a late GitHub start cannot strand a position.
 #           While it trades it also republishes the website every 15 minutes (main.publish_live: the pinned Cloudflare
 #           tool "wrangler", run with npx, using the job's CF_* secrets), so the Live Trading tab is up to 15 min behind.
+#   cleanup any later run that day: closes a position the sprint's final check could not close
 #   review  ~ 4:20 p.m. NY        replay the day to learn, without trading
 # GitHub's scheduler often starts jobs late and sometimes skips one: a missed plan is written by the next run, and a
 # missed review is caught up the next evening.
@@ -42,7 +43,11 @@ jobs:
       CF_PROJECT: ${{ secrets.CLOUDFLARE_PAGES_PROJECT }}
       PYTHONIOENCODING: utf-8
     steps:
+      # ref: main = the newest data. Without it, a run that waited in the queue starts from an old copy of data/ and its
+      # save collides with what was saved in the meantime.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -79,7 +84,7 @@ jobs:
 
       # The website is rebuilt after a plan, a sprint or a review (not after every news collection).
       - name: Build the private website files
-        if: contains(fromJSON('["plan","sprint","review","crashed"]'), steps.milton.outputs.phase) || github.event_name == 'workflow_dispatch'
+        if: contains(fromJSON('["plan","sprint","review","crashed","cleanup"]'), steps.milton.outputs.phase) || github.event_name == 'workflow_dispatch'
         run: python build_site.py
 
       - name: Save progress
@@ -87,7 +92,7 @@ jobs:
         run: bash cloud_save.sh
 
       - name: Publish to Cloudflare Pages
-        if: (contains(fromJSON('["plan","sprint","review","crashed"]'), steps.milton.outputs.phase) || github.event_name == 'workflow_dispatch') && env.CF_TOKEN != '' && env.CF_ACCOUNT != '' && env.CF_PROJECT != ''
+        if: (contains(fromJSON('["plan","sprint","review","crashed","cleanup"]'), steps.milton.outputs.phase) || github.event_name == 'workflow_dispatch') && env.CF_TOKEN != '' && env.CF_ACCOUNT != '' && env.CF_PROJECT != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

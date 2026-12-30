@@ -42,11 +42,15 @@ def _obs_path(day):
 
 
 class Run:
-    def __init__(self, now, cfg, fetch, confirm, universe, window=None, flatten=False, observe=True, news=None, focus=None):
+    def __init__(self, now, cfg, fetch, confirm, universe, window=None, flatten=False, observe=True, news=None, focus=None,
+                 exits_only=False):
         self.now, self.cfg, self.fetch, self.confirm, self.universe = now, cfg, fetch, confirm, universe
         self.window, self.flatten, self.observe, self.news, self.focus = window, flatten, observe, news, focus
+        self.exits_only = exits_only     # True: only close what must be closed (no buys, no sprint record)
         self.trades = _read(DATA / "milton_trades.csv", TRADE_COLS).astype(object)   # mixed text and numbers
         self.journal_rows = []
+        old = _read(DATA / "journal.csv", JOURNAL_COLS)
+        self.last_text = str(old["text"].iloc[-1]) if len(old) else None      # the journal's last line before this run
         self.bought = []
         self.blocks = {}                 # symbol -> what stopped the buy at buying time (for "why no trade")
         self.confirms = {}               # symbol -> second-price check result this run (saved for the shadow replay)
@@ -118,6 +122,10 @@ class Run:
         s = clock.session(self.now)
         return s is not None and s[0] <= self.now < s[1]
 
+    def unsold(self):
+        """Positions still open that COULD be sold right now (after the bell they wait for the next open)."""
+        return len(self.open_trades()) if self.market_open_now() else 0
+
     # ---------- the run ----------
     def go(self):
         cfg, now = self.cfg, self.now
@@ -128,6 +136,7 @@ class Run:
         if ledger.read().empty:
             ledger.add("deposit", float(cfg["start_cash"]), note="practice account opened", ts=clock.utc_text(now))
             self.say("system", f"Milton opened a practice account with ${cfg['start_cash']:,.0f} of pretend money.")
+        self.repair()
         symbols = sorted(set(self.universe) | {market_data.MARKET} | set(self.open_trades()["symbol"]))
         try:
             self.md = self.fetch(symbols, now)
@@ -135,7 +144,7 @@ class Run:
             self.say("alert", f"Milton could not download prices ({type(e).__name__}: {str(e)[:120]}). No trades this run; "
                               "open positions are kept and checked next run.")
             self.save()
-            return {"status": "no_data", "mode": brain.mode(self.closed_count(), cfg), "bought": []}
+            return {"status": "no_data", "mode": brain.mode(self.closed_count(), cfg), "bought": [], "unsold": self.unsold()}
 
         rows = fact_sheet.build(self.md, now, cfg, self.universe, news=self.news)   # the analyst's fact sheets
         write_csv(scanner.watchlist_frame(rows, now), DATA / "watchlist.csv")
@@ -148,9 +157,9 @@ class Run:
         buy_ok, buy_why = self.can_buy()
         if halted:
             self.say_once("alert", f"No new buys: {why}.")
-        elif buy_ok:
+        elif buy_ok and not self.exits_only:
             self.buy(rows, stats, brain.plan_stats(obs, cfg), mode)
-        if self.window is not None:
+        if self.window is not None and not self.exits_only:
             self.explain(rows, halted, why, buy_ok, buy_why)
             record_sheets(now, rows, self.confirms, self.flatten)
         if self.observe:                                     # sprints skip this: the after-close review observes
@@ -164,7 +173,45 @@ class Run:
             charts.write_all(self.trades, self.md["bars"], now)
         except Exception as e:                               # a chart problem must never stop trading
             print(f"chart files not written: {type(e).__name__}: {e}")
-        return {"status": "ran", "mode": mode, "bought": self.bought, "halted": halted, "buy_window": buy_why or "open"}
+        return {"status": "ran", "mode": mode, "bought": self.bought, "halted": halted, "buy_window": buy_why or "open",
+                "unsold": self.unsold()}
+
+    # ---------- crash repair ----------
+    def repair(self):
+        """The ledger is written first, the trade list right after it. If a run dies between the two, the ledger knows
+        about a buy or a sale that the trade list does not. The ledger is the truth: put the trade back, or mark it
+        sold. Without this the next check would sell the same shares twice, or never manage the position."""
+        led = ledger.read()
+        led = led[led["trade_id"] != ""]
+        known, fixed = {ledger.tid(x) for x in self.trades["id"]}, []
+        for _, b in led[(led["kind"] == "buy") & ~led["trade_id"].isin(known)].iterrows():
+            p = next((x for x in brain._plans(self.cfg) if x["name"] == b["note"]), brain._plans(self.cfg)[2])
+            row = {c: None for c in TRADE_COLS}
+            row.update({"id": int(b["trade_id"]), "symbol": b["symbol"], "status": "open", "flags": "{}", "proceeds": 0.0,
+                        "sector": (self.universe.get(b["symbol"]) or ("", "Other"))[1],
+                        "mode": brain.mode(self.closed_count(), self.cfg), "plan_key": p["key"], "plan": p["name"],
+                        "tp": p["tp"], "sl": p["sl"], "limit_min": p["limit_min"], "opened_at": b["ts"],
+                        "why_plan": "restored from the ledger after an interrupted run", "quote": b["price"],
+                        "entry_fill": b["price"], "qty": b["share_delta"], "qty_open": b["share_delta"],
+                        "stake": -float(b["cash_delta"])})
+            self.trades = pd.concat([self.trades, pd.DataFrame([row]).astype(object)], ignore_index=True)
+            fixed.append(f"the purchase of {b['symbol']} (trade {b['trade_id']})")
+        for i, t in self.open_trades().iterrows():
+            sub = led[led["trade_id"] == ledger.tid(t["id"])]
+            sells = sub[sub["kind"] == "sell"]
+            if sells.empty or abs(float(sub["share_delta"].sum())) > 1e-6 * float(t["qty"]):
+                continue
+            s, got = sells.iloc[-1], float(sells["cash_delta"].sum())
+            held = max(0, int((pd.Timestamp(s["ts"]) - pd.Timestamp(t["opened_at"])).total_seconds() // 60))
+            self.trades.loc[i, ["status", "closed_at", "exit_level", "exit_fill", "proceeds", "reason", "return_pct",
+                                "held_min", "lesson", "qty_open"]] = [
+                "closed", s["ts"], s["price"], s["price"], got, s["note"], round((got / float(t["stake"]) - 1) * 100, 4),
+                held, "Restored from the ledger after an interrupted run.", 0.0]
+            fixed.append(f"the sale of {t['symbol']} (trade {ledger.tid(t['id'])})")
+        if fixed:
+            self.say("alert", "An earlier run was interrupted while saving. Milton repaired his trade list from the ledger: "
+                              + "; ".join(fixed) + ".")
+            self.save()
 
     # ---------- exits ----------
     def manage_exits(self, stats):
@@ -222,6 +269,7 @@ class Run:
             "closed", clock.utc_text(pd.Timestamp(when).to_pydatetime()), level, sell["fill_price"], sell["proceeds"], reason,
             round(ret, 4), spy_now, None if spy_ret is None else round(spy_ret, 4), held, text, 0.0]
         self.say("sell", reason, t["symbol"], round(ret, 2), "Lesson saved: " + text)
+        self.save()                       # at once, so a crash later in this run cannot make him sell it again
 
     # ---------- money ----------
     def value(self):
@@ -247,8 +295,7 @@ class Run:
         return risk.check_breaker(self.cfg, equity["equity"], log if len(log) else None, rec["ok"], self.base, now=self.now)
 
     def say_once(self, kind, text):
-        old = _read(DATA / "journal.csv", JOURNAL_COLS)
-        if not len(old) or str(old["text"].iloc[-1]) != text:
+        if self.last_text != text:
             self.say(kind, text)
 
     # ---------- buys ----------
@@ -318,6 +365,7 @@ class Run:
                      f"{'Practice' if mode == 'practice' else 'Learning'} trade; exit plan: {why}. "
                      f"yfinance price at most {f['quote_age_s']:.0f} s old"
                      + (f", confirmed by {src2} ({age2:.0f} s old) within {quotes.gap_pct(f['price'], p2):.2f}%." if src2 else "."))
+            self.save()                   # at once, so a crash later in this run cannot lose the position
 
     # ---------- files ----------
     def load_obs(self):
@@ -347,6 +395,7 @@ class Run:
         if self.journal_rows:
             old = _read(DATA / "journal.csv", JOURNAL_COLS)
             write_csv(pd.concat([old, pd.DataFrame(self.journal_rows)], ignore_index=True)[JOURNAL_COLS], DATA / "journal.csv")
+            self.journal_rows = []        # written: saving again in the same run must not repeat them
 
 
 def record_sheets(now, sheets, confirms, flatten):
@@ -366,9 +415,11 @@ def record_sheets(now, sheets, confirms, flatten):
 
 
 def run(now, fetch=None, confirm=None, universe=None, cfg=None, window=None, flatten=False, observe=True, news=None,
-        focus=None):
+        focus=None, exits_only=False):
     """One run. `fetch` and `confirm` are swapped for fakes in tests. In a sprint, `window` = (start, end),
-    `flatten=True` on the final check, `observe=False`, and `news` = the plan's news labels, and `focus` = the plan's focus stocks."""
+    `flatten=True` on the final check, `observe=False`, and `news` = the plan's news labels, and `focus` = the plan's focus stocks.
+    `exits_only=True` closes what must be closed and nothing else: no buys, and no sprint record (the shadow tests
+    replay those records, so a clean-up run must not add to them)."""
     r = Run(now, cfg or settings.load(), fetch or market_data.fetch, confirm or quotes.confirm,
-            universe or market_data.UNIVERSE, window, flatten, observe, news, focus)
+            universe or market_data.UNIVERSE, window, flatten, observe, news, focus, exits_only)
     return r.go()

@@ -506,7 +506,7 @@ table[data-log] td{white-space:nowrap}
 .ov-fit .mx th.num,.ov-fit .mx td.num{text-align:right}
 .ov-fit .mx td{padding:6px 8px}.ov-fit .mx td.k{font-weight:700}.ov-fit .mx .nm3{white-space:normal;min-width:150px;font-size:.7rem}
 .ov-fit .mx .spark{width:84px;height:22px}.ov-fit .mx td:last-child{padding-right:2px}
-.gates .gcap{min-height:2.6em}.gates .ph2{flex-wrap:nowrap}.gates .gwrap{min-height:0}.gates .gwrap .gauge{flex:0 1 auto;min-height:0}
+.gates .gcap{min-height:2.6em}.gates .ph2{flex-wrap:wrap}.gates .gwrap{min-height:0}.gates .gwrap .gauge{flex:0 1 auto;min-height:0}
 @media(max-width:1700px){.ov-fit .mx .dcol{display:none}.ov-fit .mx .nm3{min-width:96px}.ov-fit .mx td,.ov-fit .mx th{padding-left:5px;padding-right:5px}}
 .evl{list-style:none;margin:0;padding:0}
 .evl li{padding:8px 0;border-bottom:1px solid #1a202b}
@@ -682,7 +682,7 @@ if($('#grid')){
 [].slice.call(document.querySelectorAll('tr.pos')).forEach(function(r){
  function t(){var d=r.nextElementSibling;if(d){d.hidden=!d.hidden;r.classList.toggle('open',!d.hidden)}}
  r.addEventListener('click',t);r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
-function live(){[].slice.call(document.querySelectorAll('[data-live-until]')).forEach(function(x){var u=new Date(x.getAttribute('data-live-until'));if(!isNaN(u)&&Date.now()>u){if(x.id==='livebadge'){x.style.display='none'}else{x.className='ldot off'}}})}
+function live(){[].slice.call(document.querySelectorAll('[data-live-until]')).forEach(function(x){var u=new Date(x.getAttribute('data-live-until'));if(!isNaN(u)&&Date.now()>u){if(x.id==='livebadge'){x.style.display='none'}else if(x.className.indexOf('feed-live')>=0){x.className='tg';x.innerHTML='[FEED: <b>IDLE</b>]'}else{x.className='ldot off'}}})}
 fmt();stale();live();
 })();
 """
@@ -711,7 +711,7 @@ def shell(title, active, body, with_js=True, legend=False, scripts=()):
 
 
 def _iso(dt):
-    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def header(legend=False):
@@ -725,7 +725,7 @@ def header(legend=False):
     if t.get("freeze_days"):
         tags.append(f'<span class="tg opt" title="Freeze {esc(t.get("freeze_label", ""))}">[FREEZE // '
                     f'<b>DAY {t["freeze_day"]} OF {t["freeze_days"]}</b>]</span>')
-    tags.append(f'<span class="tg feed-live">[FEED: <b>LIVE</b>]</span>' if LIVE_UNTIL
+    tags.append(f'<span class="tg feed-live" data-live-until="{_iso(LIVE_UNTIL)}">[FEED: <b>LIVE</b>]</span>' if LIVE_UNTIL
                 else '<span class="tg">[FEED: <b>IDLE</b>]</span>')
     if t.get("gate_need"):
         tags.append(f'<span class="tg opt">[SHADOW_GATE: <b>{t["gate_done"]}/{t["gate_need"]}</b> TRADES]</span>')
@@ -778,7 +778,9 @@ def tag_pill(c):
 
 
 def money(x):
-    return f"{'+' if x >= 0 else '-'}${abs(x):,.0f}"
+    """With cents: Milton's bets are $25, so whole dollars would hide almost everything."""
+    x = round(x, 2)
+    return f"{'+' if x >= 0 else '-'}${abs(x):,.2f}"
 
 
 def signed(x, fmt="{:+.1f}%"):

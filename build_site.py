@@ -66,7 +66,7 @@ def page_home():
     side = (f'<div class="gerb"><div class="nm2">{icon("bot", ACCENT, 20, 1.5)}{esc(BOT.upper())}</div>{chip}</div>'
             f'<div class="lab">{tagline}{sample_badge()}</div>{prac}'
             f'<div class="gcard"><div class="lab">TOTAL_PORTFOLIO_VALUE</div><div class="tpv">${whole}<small>.{cents}</small></div>'
-            f'<div class="today" style="color:{GOOD}">{a["return_pct"]:+.2f}% since start</div>'
+            f'<div class="today" style="color:{GOOD if a["return_pct"] >= 0 else BAD}">{a["return_pct"]:+.2f}% since start</div>'
             f'<dl class="kv"><dt>CASH</dt><dd>${a["cash"]:,.2f}</dd><dt>POSITIONS</dt><dd>${a["market_value"]:,.2f}</dd>'
             f'<dt>STARTED_WITH</dt><dd>${a["start"]:,.0f}</dd><dt>ALL_TIME</dt><dd>{signed(a["equity"] - a["start"], "{:+,.2f}")}</dd></dl>'
             f'{equity_line(d.EQUITY, a["start"], base_label=True)}'
@@ -95,7 +95,7 @@ def page_results():
             '<div class="kpis">' + kp("Account value", f"${a['equity']:,.2f}", f"{money(a['equity'] - a['start'])} since start", main=True)
             + kp("Open trades", len(d.POSITIONS), f"${a['market_value']:,.2f} market value")
             + kp("Closed trades", len(d.CLOSED), f"{wins}W / {len(d.CLOSED) - wins}L")
-            + kp("Win rate", f"{wins / len(d.CLOSED) * 100:.0f}%" if d.CLOSED else "-", "Need 5+ trades") + '</div>')
+            + kp("Win rate", f"{wins / len(d.CLOSED) * 100:.0f}%" if d.CLOSED else "-", "Need 5+ trades" if len(d.CLOSED) < 5 else "small samples are mostly luck") + '</div>')
     body += '<div class="fgrid">' + scoreboard_card(getattr(d, "SCOREBOARD", None))
     body += (f'<div class="r2"><div class="card">{account_card(a)}</div><div class="card"><h3>Account value over time</h3>'
              f'{equity_line(d.EQUITY, a["start"], w=900, h=230)}<p class="cap">The dashed line is the starting amount.</p></div></div>')
@@ -188,7 +188,7 @@ def page_live(now):
         body += ('<div class="fgrid one"><div class="card"><p class="note">No trades yet. When Milton buys during a sprint, the trade and its chart '
                  'appear here.</p></div>' + why_card() + '</div>')
         return shell("Live Trading", "live", f'<div class="fit fit-live">{body}</div>')
-    label = "Today's sprint" if day == clock.market_date(now) else f"Last sprint ({day:%b %d})"
+    label = "Today's sprint" if day == clock.market_date(now) else f"Last sprint with trades ({day:%b %d})"
     rows = [trade_row([f"<b>{esc(t['symbol'])}</b>", pill("Open", "g") if t["status"] == "open" else pill("Closed", "n"),
                        esc(t["plan"]), esc(t["opened"]), f"${t['entry']:,.2f}",
                        "open" if t["ret"] is None else signed(t["ret"], "{:+.2f}%"),
@@ -379,7 +379,8 @@ def sample_badge():
 
 def practice_progress():
     """(closed practice trades, goal, percent of the way there). Counted from the log, never typed in."""
-    done, goal = len(d.PRACTICE_LOG), d.PRACTICE_GOAL
+    goal = d.PRACTICE_GOAL
+    done = min(len(d.PRACTICE_LOG), goal)                    # later trades are "learning" trades, not practice
     return done, goal, (min(done / goal, 1.0) * 100.0 if goal else 0.0)
 
 
@@ -388,6 +389,11 @@ def factor_verdict(effect, unc):
     if unc is None or abs(effect) <= unc:
         return "Not sure yet", "n"
     return ("Helps", "g") if effect > 0 else ("Hurts", "r")
+
+
+def factor_scale(factors):
+    """What a full-length bar stands for: the biggest effect on the page (real effects are often under 1%)."""
+    return max([abs(e) for _, items in factors for _, e, _ in items] + [0.01])
 
 
 def factor_bar(effect, scale=25.0):
@@ -408,9 +414,9 @@ def plan_stats(log, plans):
     return out
 
 
-def effect_cell(effect):
+def effect_cell(effect, scale=25.0):
     cls = "pos-c" if effect > 0 else "neg-c" if effect < 0 else ""
-    return f'<span class="ef"><b class="{cls}">{effect:+.1f}%</b>{factor_bar(effect)}</span>'
+    return f'<span class="ef"><b class="{cls}">{effect:+.2f}%</b>{factor_bar(effect, scale)}</span>'
 
 
 def journal_item(when, kind, sym, txt, extra, sub):
@@ -441,12 +447,12 @@ def page_brain(cfg=None):
                 + (f'<p class="cap">Observations: <b>{d.OBS["watched"]}</b> stocks watched, <b>{d.OBS["resolved"]}</b> '
                    f'finished, over <b>{d.OBS["days"]}</b> market day{"" if d.OBS["days"] == 1 else "s"}.</p>' if hasattr(d, "OBS") else "")
                 + '</div>')
-    learned = []
+    learned, scale = [], factor_scale(d.FACTORS)
     for group, items in d.FACTORS:
         learned.append(f'<tr class="grp"><td colspan="4">{esc(group)}</td></tr>')
         for label, effect, unc in items:
             text, kind = factor_verdict(effect, unc)
-            learned.append([esc(label), effect_cell(effect), "-" if unc is None else f"±{unc:.1f}", pill(text, kind)])
+            learned.append([esc(label), effect_cell(effect, scale), "-" if unc is None else f"±{unc:.2f}", pill(text, kind)])
     learned_card = (f'<div class="card"><h3>What Milton has learned{badge}</h3>'
                     + dtable(["Factor", "Effect on a trade's return", "Uncertainty", "Verdict"], learned, num={2})
                     + '<p class="cap">Learned from his observations: stocks with each factor against stocks without it, '
@@ -486,7 +492,7 @@ def page_brain(cfg=None):
     sections = "".join(f'<div class="gsec"><h4 class="gh">{esc(name)}</h4><div class="pgrid">'
                        + "".join(setting_tile(k, cfg[k]) for k in keys) + '</div></div>' for name, keys in groups if keys)
     guard = ('<div class="card guard below"><h3>Guardrails in force</h3>' + sections
-             + '<div class="callout">To change a guardrail, edit <code class="chip">data/bot_settings.json</code> in your private GitHub '
+             + '<div class="callout">To change a guardrail, edit <code class="chip">data/bot_settings.json</code> in your GitHub '
                'repository (open the file, click the pencil, change the number, click Commit). The page and Milton pick it up on the next update.</div></div>')
     intro = (("Milton decides" if d.IS_TRADING else "Once he is trading, Milton will decide")
              + " what to buy, how much, and when to sell, and learns from every finished trade. This page is read-only.")

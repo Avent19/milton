@@ -16,7 +16,7 @@ import pandas as pd
 
 from core.io import write_csv
 from datafeeds import market_data
-from trading import brain, clock, scanner, settings, shadow, sprint
+from trading import brain, clock, scanner, settings, shadow, sprint, whynot
 
 DATA = Path("data")
 REVIEWS = DATA / "reviews.csv"
@@ -97,6 +97,29 @@ def _plan_news(day):
     return None
 
 
+def missed_sprint_note(day, cfg):
+    """A journal line when the planned sprint never ran, or ran for less than half its checks. None if all was well."""
+    plan = shadow.plan_for(day)
+    if plan is None:
+        if not any((DATA / "plans").glob("*.json")):
+            return None                                      # before Milton made plans
+        return (f"Missed sprint on {day}: no plan was written, so there was no sprint and no trade. GitHub probably started "
+                "none of his morning runs in time.")
+    b = sprint.bounds(plan.get("window"), day, cfg)
+    if b is None:
+        return None
+    label = plan.get("label") or plan["window"]
+    planned = int((b[1] - b[0]).total_seconds() // (60 * float(cfg["check_every_min"]))) + 1
+    checks = int((whynot.load(day) or {}).get("checks") or 0)
+    if checks == 0:
+        return (f"Missed sprint on {day}: the plan was the {label} window, but no check ran, so there was no chance to trade. "
+                "Usually GitHub started no run in time; it can also mean no prices could be downloaded.")
+    if checks < planned / 2:
+        return (f"Short sprint on {day}: only {checks} of about {planned} checks ran in the {label} window. "
+                "Usually GitHub started the run late.")
+    return None
+
+
 def run(now, fetch=None, universe=None, cfg=None):
     """Review every finished market day in Yahoo's recent bars that has not been reviewed yet."""
     cfg, universe = cfg or settings.load(), universe or market_data.UNIVERSE
@@ -122,6 +145,9 @@ def run(now, fetch=None, universe=None, cfg=None):
                  "observations (watched, not traded)."
                  + (f" Today's best window on paper: {sprint.LABELS[best[1]]} ({best[0]:+.2f}% a Strong-setup trade). "
                     "One day proves little." if best else ""), now)
+        note = missed_sprint_note(day, cfg)
+        if note:
+            _journal(note, now)
         out.append(str(day))
     for day in _days_in(md):                                 # shadow tests: score each finished day once, in order
         s = clock.session(datetime(day.year, day.month, day.day, 12, 0, tzinfo=clock.ET))

@@ -255,7 +255,32 @@
 - Logo (owner design): steel-gray M + amber upward slash, inline SVG in kit.LOGO_SHAPES; also the tab icon (data: SVG).
 - Tests: tests/test_terminal_ui.py (10). Logic, shadows, data and workflows untouched.
 
+## Bug review + safe fixes (Dec 30)
+- Five-part review of all code. Books correct. FIXED (tests first; equivalence test proves decisions unchanged; shadow.py,
+  brain, scanner, planner, weigher, settings untouched):
+  - Crash safety: trades + journal are saved right after every buy/sale; Run.repair() restores the trade list from the
+    ledger if a run died between the two files (before: sold twice, or a lost position).
+  - Overnight: the sprint's final check is retried (sprint.FINAL_RETRIES = 3, 1 min apart) if it crashed or left something
+    unsold; any later run that day with an open position is phase "cleanup" (exits_only=True: no buys, no sprint record;
+    manual clicks use it too, so they no longer add records the shadows replay).
+  - Saving: bot.yml checks out ref: main; cloud_save.sh aborts a conflicting rebase (no conflict marks) and pushes that
+    run's data to branch rescue/bot-<run id> (merge by hand); an unsent save is no longer called "nothing new".
+  - Journal: "Missed sprint on ..." / "Short sprint on ..." (< half the checks), written by the review.
+  - Website: header times converted to UTC (false "update is late" after sprints), rating at purchase, "Last sprint with
+    trades", cents, factor bars scaled to the biggest effect, practice counter capped, small label fixes, late chart answers.
+  - research/milton_regime_review.py: 1-second tolerance (78 of 237 trades had wrong tags), 1 price = "unknown" VWAP,
+    missing SPY = "unknown", cut-off sheet files keep their good checks. Report regenerated.
+  - tests/test_guard_rails.py: catches all 22 replanted mistakes in graduation, ledger, breaker, sizing, exits, scanner.
+- ON HOLD, OWNER DECIDES (changes the experiment; probably a new shadow VERSION and a restarted 30-day count):
+  1. LOCK-OUT: learning mode vetoes "strong"/"above_vwap" (rated Hurts, about -0.16% a trade), which every Strong stock
+     has, so live + A, B, C, G cannot buy. 2. Shadow A's exit-plan count is off live by one since Dec 9, and microseconds
+     delay its time limits by one check. 3. Shadows leave practice mode on different days. 4. A missing daily bar makes
+     "yesterday's close" two days old (Dec 23, all 33 stocks). 5. A late plan can pick a window that is already over.
+     6. A total news outage is recorded as "no news".
+- Smaller, not fixed yet: a typo in bot_settings.json silently restores all defaults; the daily loss limit can lift again
+  the same day; prices exactly 120 s old are rejected; the dip rule treats range_pos 0.0 as missing; a failed shadow day
+  is never retried; a key with a trailing line break could reach quote_age_log.csv; backtester: one missing price
+  switches a 200-day average off, and its cache can mix days.
+
 ## Next step
-Monday Dec 14: the first sprint that saves fact sheets. After the evening review, the Shadow tests page should show
-1 "live record" day (plus Dec 8-11 on evening bars) and the journal/trades should match shadow A for Dec 14.
-No verdict before 30 market days.
+Owner decides on the ON HOLD list above (lock-out first) and whether to restart the shadow count.

@@ -7,6 +7,7 @@ phase it is and does only that:
   sprint   one long run: a check every 3 minutes inside the planned window, focus stocks only, everything closed at
            the end (trading/sprint.py). If the moment never comes, no trade, and the journal says so.
   review   after the close: replay the day to learn (trading/review.py), then collect the evening's news
+  cleanup  the sprint is over but a position is still open (its final check failed): close it now
   idle     nothing to do (a manual "Run workflow" click still checks open positions)
 
 If anything crashes, the full error is printed (see the GitHub Actions log) and an alert goes into the journal so it
@@ -43,10 +44,16 @@ def real_sprint(start, end, plan, cfg):
             return md
         return {"bars": market_data.fetch_intraday(symbols), "daily": cache["daily"]}
 
+    final = {}
+
     def run(at, flatten=False):
+        # A second final check (a retry) only closes what is left: the sprint's record and summary exist already.
         res = paper_trader.run(datetime.now(timezone.utc), fetch=fetch, cfg=cfg, window=(start, end), flatten=flatten,
-                               observe=False, news=news, focus=focus)
+                               observe=False, news=news, focus=focus, exits_only=bool(final))
+        if flatten and res.get("status") == "ran":
+            final["done"] = True
         print(datetime.now(timezone.utc).strftime("%H:%M:%S"), res, flush=True)
+        return res
 
     live_state = {}
     n = sprint.run_sprint(start, end, now=lambda: datetime.now(timezone.utc), sleep=time.sleep, run=run, save=save_progress,
@@ -104,6 +111,14 @@ def publish_live(run=subprocess.run, build=None, environ=None, alert=None, state
     return True
 
 
+def leftover_positions(now):
+    """True if a position is still open while the market is open (it can still be sold today)."""
+    from trading import clock
+    from trading.paper_trader import DATA, TRADE_COLS, _read
+    s = clock.session(now)
+    return bool(s and s[0] <= now < s[1] and (_read(DATA / "milton_trades.csv", TRADE_COLS)["status"] == "open").any())
+
+
 def run_day(now, cfg, collect, plan, sprint, review, trade_once, output=None, manual=False, time_now=None):
     """Decide the phase, do it, and write `phase=...` for the workflow. Returns the phase.
     `time_now` gives the current time AFTER slow steps (collecting news and planning take about a minute)."""
@@ -131,6 +146,9 @@ def run_day(now, cfg, collect, plan, sprint, review, trade_once, output=None, ma
     elif ph == "review":
         review(now, cfg=cfg)
         collect(now, cfg=cfg)
+    elif ph == "idle" and leftover_positions(now):
+        ph = "cleanup"
+        trade_once(now, cfg=cfg)
     elif ph == "idle" and manual:
         trade_once(now, cfg=cfg)
     if ph == "sprint":
@@ -153,7 +171,7 @@ def main():
                 plan=lambda n, news_ok, cfg: planner.run(n, cfg=cfg, news_ok=news_ok),
                 sprint=lambda s, e, plan, cfg: real_sprint(s, e, plan, cfg),
                 review=lambda n, cfg: review.run(n, cfg=cfg),
-                trade_once=lambda n, cfg: paper_trader.run(n, cfg=cfg, window=(n, n), observe=False),
+                trade_once=lambda n, cfg: paper_trader.run(n, cfg=cfg, window=(n, n), observe=False, exits_only=True),
                 output=os.environ.get("GITHUB_OUTPUT"), manual=os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch")
     except Exception as e:
         traceback.print_exc()
