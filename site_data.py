@@ -82,6 +82,17 @@ def _latest_sprint(data):
         return None
 
 
+def bucket_at_buy(t, now_bucket):
+    """The rating a trade had when Milton BOUGHT it (saved with the trade), not the stock's rating today."""
+    try:
+        f = json.loads(t["flags"])
+    except (TypeError, ValueError):
+        f = {}
+    if "strong" not in f:
+        return now_bucket                                    # no record (a trade restored after a crash)
+    return "STRONGER" if f["strong"] else "VOLATILE" if f.get("volatile") else "WEAK"
+
+
 def load(data_dir, now=None, cfg=None):
     data = Path(data_dir)
     if not (data / "milton_ledger.csv").exists():
@@ -129,9 +140,9 @@ def load(data_dir, now=None, cfg=None):
         last = _num(last, _num(t["entry_fill"]))
         held = span(pd.to_datetime(t["opened_at"], utc=True).to_pydatetime(), now)
         age_txt = "-" if age is None or pd.isna(age) else f"{_num(age):.0f} s"
-        positions.append((t["symbol"], t["sector"], buckets.get(t["symbol"], "WEAK"), _num(t["qty_open"]),
+        positions.append((t["symbol"], t["sector"], bucket_at_buy(t, buckets.get(t["symbol"], "WEAK")), _num(t["qty_open"]),
                           _num(t["entry_fill"]), last, held, age_txt, int(_num(t["id"]))))
-    closed_rows = [(t["symbol"], buckets.get(t["symbol"], "WEAK"), _num(t["stake"]), _num(t["return_pct"]),
+    closed_rows = [(t["symbol"], bucket_at_buy(t, buckets.get(t["symbol"], "WEAK")), _num(t["stake"]), _num(t["return_pct"]),
                     str(t["reason"]), _when(t["closed_at"]), int(_num(t["id"]))) for _, t in closed.iterrows()]
     history = []
     for _, r in led.iloc[::-1].iterrows():

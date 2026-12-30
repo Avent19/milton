@@ -1,17 +1,17 @@
 # Milton regime review (research only, read-only)
 
-Generated 2026-12-26T22:27:46+00:00 UTC. Shadow version 3. Live-record days: 9 (2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24). Costs 0.10% per side.
+Generated 2026-12-30T22:16:33+00:00 UTC. Shadow version 3. Live-record days: 11 (2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2026-12-29, 2026-12-30). Costs 0.10% per side.
 
 **Not a verdict.** The 30-day freeze (Dec 14, 2026 - Jan 26, 2027) and graduation rules are unchanged. With this few days every interval below is wide; an interval that includes 0 means "can't tell".
 
 ## 1. Regimes seen (checks per tag)
 
-- spy_day: up 161, down 114
-- spy_vwap: below 138, above 137
-- spy_sma: unknown 205, above 70
-- vol: high 219, normal 56
-- weekday: Thu 61, Wed 60, Tue 58, Mon 55, Fri 41
-- tod: midday 12:00-14:00 174, late morning 10:30-12:00 101
+- spy_day: up 161, down 159
+- spy_vwap: below 169, above 140, unknown 11
+- spy_sma: unknown 205, above 74, below 41
+- vol: high 254, normal 66
+- weekday: Wed 101, Tue 62, Thu 61, Mon 55, Fri 41
+- tod: midday 12:00-14:00 179, late morning 10:30-12:00 105, afternoon 14:00-16:00 36
 
 ## 2. Ruler: shadows vs matched random baseline R
 
@@ -30,12 +30,12 @@ Shadow G (Z-score): 12 trades on 5 days, net -0.18% [-0.62, -0.06]; edge vs R -0
 
 ### Net return % by regime at entry (trades)
 
-- **A** spy_day: no record -0.38 (n=6); up -0.01 (n=5) | spy_vwap: above +0.02 (n=4); below -0.12 (n=1); no record -0.38 (n=6) | vol: high -0.01 (n=5); no record -0.38 (n=6) | tod: late morning 10:30-12:00 -0.23 (n=8); midday 12:00-14:00 -0.15 (n=3)
-- **B** spy_day: down -0.40 (n=2); no record -0.16 (n=19); up -0.09 (n=17) | spy_vwap: above -0.08 (n=13); below -0.22 (n=6); no record -0.16 (n=19) | vol: high -0.13 (n=19); no record -0.16 (n=19) | tod: late morning 10:30-12:00 -0.19 (n=22); midday 12:00-14:00 -0.08 (n=16)
+- **A** spy_day: no record -0.50 (n=3); up -0.10 (n=8) | spy_vwap: above +0.02 (n=4); below -0.12 (n=1); no record -0.50 (n=3); unknown -0.25 (n=3) | vol: high -0.10 (n=8); no record -0.50 (n=3) | tod: late morning 10:30-12:00 -0.23 (n=8); midday 12:00-14:00 -0.15 (n=3)
+- **B** spy_day: down -0.40 (n=2); no record -0.10 (n=16); up -0.15 (n=20) | spy_vwap: above -0.08 (n=13); below -0.22 (n=6); no record -0.10 (n=16); unknown -0.45 (n=3) | vol: high -0.17 (n=22); no record -0.10 (n=16) | tod: late morning 10:30-12:00 -0.19 (n=22); midday 12:00-14:00 -0.08 (n=16)
 - **C** spy_day: no record +0.06 (n=26) | spy_vwap: no record +0.06 (n=26) | vol: no record +0.06 (n=26) | tod: late morning 10:30-12:00 +0.31 (n=2); open 9:30-10:30 +0.04 (n=24)
-- **D** spy_day: down -0.27 (n=10); no record -0.11 (n=7); up -0.29 (n=14) | spy_vwap: above -0.24 (n=12); below -0.32 (n=12); no record -0.11 (n=7) | vol: high -0.27 (n=23); no record -0.11 (n=7); normal -0.47 (n=1) | tod: late morning 10:30-12:00 -0.27 (n=13); midday 12:00-14:00 -0.23 (n=18)
-- **E** spy_day: no record -0.07 (n=120); up -0.07 (n=100) | spy_vwap: above -0.04 (n=80); below -0.19 (n=20); no record -0.07 (n=120) | vol: high -0.07 (n=100); no record -0.07 (n=120) | tod: late morning 10:30-12:00 -0.05 (n=160); midday 12:00-14:00 -0.11 (n=60)
-- **G** spy_day: no record -0.27 (n=6); up -0.09 (n=6) | spy_vwap: above -0.03 (n=4); below -0.20 (n=2); no record -0.27 (n=6) | vol: high -0.09 (n=6); no record -0.27 (n=6) | tod: late morning 10:30-12:00 -0.25 (n=8); midday 12:00-14:00 -0.03 (n=4)
+- **D** spy_day: down -0.35 (n=13); no record -0.30 (n=3); up -0.14 (n=15) | spy_vwap: above -0.22 (n=11); below -0.33 (n=13); no record -0.30 (n=3); unknown +0.04 (n=4) | vol: high -0.23 (n=27); no record -0.30 (n=3); normal -0.47 (n=1) | tod: late morning 10:30-12:00 -0.27 (n=13); midday 12:00-14:00 -0.23 (n=18)
+- **E** spy_day: no record -0.17 (n=60); up -0.03 (n=160) | spy_vwap: above -0.04 (n=80); below -0.19 (n=20); no record -0.17 (n=60); unknown +0.03 (n=60) | vol: high -0.03 (n=160); no record -0.17 (n=60) | tod: late morning 10:30-12:00 -0.05 (n=160); midday 12:00-14:00 -0.11 (n=60)
+- **G** spy_day: no record -0.50 (n=3); up -0.07 (n=9) | spy_vwap: above -0.03 (n=4); below -0.20 (n=2); no record -0.50 (n=3); unknown -0.04 (n=3) | vol: high -0.07 (n=9); no record -0.50 (n=3) | tod: late morning 10:30-12:00 -0.25 (n=8); midday 12:00-14:00 -0.03 (n=4)
 
 ## 3. Counterfactual reject audit
 
@@ -43,9 +43,9 @@ Stocks Milton saw but did not buy, priced from saved sheets; forward = last save
 
 | Kind | Count | 1d mean % | 1d vs SPY | 1d up | 1d n (pending) | 5d mean % | 5d vs SPY | 5d up | 5d n (pending) | Top reasons |
 |---|---|---|---|---|---|---|---|---|---|---|
-| focus, setup never appeared | 38 | +0.51 | -0.04 | 42% | 33 (5) | +6.65 | +2.38 | 94% | 18 (20) | moving too much today (Volatile) (9); not up on the day (9); below today's average price (VWAP) (8); trading less than usual (5); Avoid: price is 120 s old (4) |
-| strong, focus, blocked at buy | 1 | +0.88 | +1.50 | 100% | 1 (0) | n/a | n/a | n/a | 0 (1) | price check / risk / buy-time rule (1) |
-| strong, not a focus stock | 32 | +0.19 | -0.59 | 61% | 31 (1) | +1.04 | -3.03 | 60% | 15 (17) | not a focus stock today (32) |
+| focus, setup never appeared | 48 | +0.23 | -0.12 | 42% | 38 (10) | +3.83 | +0.81 | 70% | 27 (21) | not up on the day (18); moving too much today (Volatile) (9); below today's average price (VWAP) (8); trading less than usual (5); Avoid: price is 120 s old (4) |
+| strong, focus, blocked at buy | 1 | +0.88 | +1.50 | 100% | 1 (0) | +1.66 | +0.92 | 100% | 1 (0) | price check / risk / buy-time rule (1) |
+| strong, not a focus stock | 32 | +0.19 | -0.59 | 61% | 31 (1) | +1.25 | -2.11 | 68% | 19 (13) | not a focus stock today (32) |
 
 ## Limits
 

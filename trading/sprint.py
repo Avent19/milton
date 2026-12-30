@@ -29,6 +29,7 @@ MIN_LEFT = timedelta(minutes=30)          # a window cut shorter than this by an
 PLAN_FROM = (6, 45)                       # the day's plan is written from 6:45 a.m. New York time
 EARLY_START = timedelta(minutes=60)       # a sprint job may start up to an hour early and wait
 REVIEW_AFTER_CLOSE = timedelta(minutes=10)
+FINAL_RETRIES = 3                         # extra tries, a minute apart, if the final check could not close everything
 
 
 def bounds(window, day, cfg):
@@ -125,6 +126,7 @@ def waited_note(trades, plan):
 def run_sprint(start, end, now, sleep, run, save, every_min=3, save_every_min=30, on_error=None, publish=None,
                publish_every_min=15):
     """Wait for `start`, call run(at) every `every_min` minutes until `end`, then run(at, flatten=True) once.
+    The final check is tried again (FINAL_RETRIES times, a minute apart) if it crashed or left a position unsold.
     Progress is saved every `save_every_min` minutes and at the end. If `publish` is given, the website is
     republished after the first check and then every `publish_every_min` minutes (the workflow publishes the final
     state after the sprint). A failing publish never stops the sprint. Returns the number of checks."""
@@ -155,10 +157,15 @@ def run_sprint(start, end, now, sleep, run, save, every_min=3, save_every_min=30
         nxt = min(start + k * step, end)
         if nxt > now():
             sleep((nxt - now()).total_seconds())
-    try:
-        run(now(), flatten=True)
-    except Exception as e:
-        if on_error:
-            on_error(e)
+    for k in range(1 + FINAL_RETRIES):
+        if k:
+            sleep(60)
+        try:
+            res = run(now(), flatten=True)
+            if not (isinstance(res, dict) and res.get("unsold")):
+                break
+        except Exception as e:
+            if on_error:
+                on_error(e)
     save()
     return checks + 1

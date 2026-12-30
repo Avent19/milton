@@ -69,8 +69,8 @@ def load_sheets(data_dir):
                         t = datetime.fromisoformat(r["t"])
                         t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
                         checks.append((t.astimezone(timezone.utc), {s["symbol"]: s for s in r.get("sheets", [])}))
-        except (OSError, ValueError, EOFError):
-            continue
+        except (OSError, ValueError, KeyError, EOFError):
+            pass                                             # a cut-off line: keep the good checks before it
         if checks:
             out[day] = sorted(checks, key=lambda c: c[0])
     return out
@@ -118,12 +118,15 @@ def vol_bucket(median_range):
     return "low" if median_range < VOL_CUTS[0] else "normal" if median_range < VOL_CUTS[1] else "high"
 
 
+SAME_CHECK = timedelta(seconds=1)      # saved checks carry fractions of a second, trades store whole seconds
+
+
 def regime_at(sheets_by_day, day, t_utc):
     """Tags for the moment t_utc on `day`, using only checks at or before t_utc and earlier days."""
     weekday = date.fromisoformat(day).strftime("%a")
     tags = {"weekday": weekday, "tod": tod_bucket(t_utc), "spy_day": "no record", "spy_vwap": "no record",
             "spy_sma": "no record", "vol": "no record"}
-    today = [c for c in sheets_by_day.get(day, []) if c[0] <= t_utc]
+    today = [c for c in sheets_by_day.get(day, []) if c[0] <= t_utc + SAME_CHECK]
     if not today:
         return tags
     now_sheets = today[-1][1]
@@ -131,7 +134,11 @@ def regime_at(sheets_by_day, day, t_utc):
     tags["spy_day"] = ("up" if sum(ups) * 2 >= len(ups) else "down") if ups else "unknown"
     seen = [p for p in (_spy(c[1]) for c in today) if p is not None]
     spy_now = _spy(now_sheets)
-    if spy_now is not None and seen:
+    if spy_now is None:
+        tags["spy_day"] = "unknown"             # no SPY price: the saved "spy_up" is False only by default
+    if spy_now is None or len(seen) < 2:
+        tags["spy_vwap"] = "unknown"            # one price is not an average
+    else:
         tags["spy_vwap"] = "above" if spy_now >= statistics.fmean(seen) else "below"
     closes = [_spy(sheets_by_day[d][-1][1]) for d in sorted(sheets_by_day) if d < day]
     closes = [c for c in closes if c is not None][-SMA_DAYS:]
@@ -191,7 +198,7 @@ def _check_index(checks, t_utc):
     """Index of the latest check at or before t_utc (None if t_utc is before the first check)."""
     idx = None
     for i, (t, _) in enumerate(checks):
-        if t <= t_utc + timedelta(seconds=1):
+        if t <= t_utc + SAME_CHECK:
             idx = i
         else:
             break

@@ -140,7 +140,7 @@ class BrainPageTests(Short):
         with mock.patch.object(d, "PRACTICE_LOG", log):
             html = build_site.page_brain(dict(build_site.settings.DEFAULTS))
         self.has('<i style="width:100.0%"></i>', html)
-        self.has("30 / 20 trades", text(html))
+        self.has("20 / 20 trades", text(html))
 
     def test_no_practice_trades_yet_says_so_and_does_not_crash(self):
         with mock.patch.object(d, "PRACTICE_LOG", []):

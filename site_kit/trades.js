@@ -6,7 +6,7 @@
   var LC = window.LightweightCharts;
   if (!panel || !LC) return;
   var box = document.getElementById('tchart-box'), head = document.getElementById('tchart-head');
-  var note = document.getElementById('tchart-note'), chart = null, current = null;
+  var note = document.getElementById('tchart-note'), chart = null, current = null, wanted = null;
   var C = { bg: '#0b0e14', grid: '#151b25', line: '#1f2633', text: '#94a3b8', up: '#22c55e', down: '#ef4444',
             amber: '#f59e0b', white: '#e5e7eb' };
   var MONO = 'ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace';
@@ -106,19 +106,21 @@
 
   function open(id, row, quiet) {
     if (current) current.classList.remove('sel');
+    wanted = id;                                       // a slow answer for an earlier click must not replace this one
     current = row; if (row) row.classList.add('sel');
     panel.hidden = false;
     head.textContent = ''; note.textContent = 'Loading trade ' + id + '…';
     if (!quiet) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     fetch('/data/trades/trade_' + encodeURIComponent(id) + '.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(render)
+      .then(function (d) { if (wanted === id) render(d); })
       .catch(function (e) {
+        if (wanted !== id) return;
         if (chart) { chart.remove(); chart = null; }
         note.textContent = 'No chart for this trade yet (' + e.message + '). Charts are written by the next run.';
       });
   }
-  function close() { panel.hidden = true; if (chart) { chart.remove(); chart = null; } if (current) current.classList.remove('sel'); }
+  function close() { panel.hidden = true; wanted = null; if (chart) { chart.remove(); chart = null; } if (current) current.classList.remove('sel'); }
 
   [].slice.call(document.querySelectorAll('tr[data-trade]')).forEach(function (r) {
     r.addEventListener('click', function () { open(r.getAttribute('data-trade'), r); });

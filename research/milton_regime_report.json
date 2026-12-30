@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T22:27:46+00:00",
+ "generated_utc": "2026-12-30T22:16:33+00:00",
  "shadow_version": 3,
  "live_record_days": [
   "2026-12-14",
@@ -10,7 +10,9 @@
   "2026-12-21",
   "2026-12-22",
   "2026-12-23",
-  "2026-12-24"
+  "2026-12-24",
+  "2026-12-29",
+  "2026-12-30"
  ],
  "cost_per_side_pct": 0.1,
  "commission_usd": 0.0,
@@ -255,27 +257,27 @@
    },
    "spy_day": {
     "no record": {
-     "trades": 6,
+     "trades": 3,
      "win_rate": 0.0,
      "profit_factor": 0.0,
-     "net_return_pct": -0.375342,
-     "pnl_usd": -0.563013
+     "net_return_pct": -0.4982933333333333,
+     "pnl_usd": -0.37372
     },
     "up": {
-     "trades": 5,
-     "win_rate": 0.2,
-     "profit_factor": 0.9168004998876349,
-     "net_return_pct": -0.012143200000000002,
-     "pnl_usd": -0.015179000000000003
+     "trades": 8,
+     "win_rate": 0.125,
+     "profit_factor": 0.4499507712504102,
+     "net_return_pct": -0.102236,
+     "pnl_usd": -0.204472
     }
    },
    "spy_vwap": {
     "no record": {
-     "trades": 6,
+     "trades": 3,
      "win_rate": 0.0,
      "profit_factor": 0.0,
-     "net_return_pct": -0.375342,
-     "pnl_usd": -0.563013
+     "net_return_pct": -0.4982933333333333,
+     "pnl_usd": -0.37372
     },
     "above": {
      "trades": 4,
@@ -283,6 +285,13 @@
      "profit_factor": 1.1057840421523062,
      "net_return_pct": 0.016000999999999994,
      "pnl_usd": 0.016000999999999994
+    },
+    "unknown": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.25239066666666665,
+     "pnl_usd": -0.189293
     },
     "below": {
      "trades": 1,
@@ -294,34 +303,34 @@
    },
    "spy_sma": {
     "no record": {
-     "trades": 6,
+     "trades": 3,
      "win_rate": 0.0,
      "profit_factor": 0.0,
-     "net_return_pct": -0.375342,
-     "pnl_usd": -0.563013
+     "net_return_pct": -0.4982933333333333,
+     "pnl_usd": -0.37372
     },
     "unknown": {
-     "trades": 5,
-     "win_rate": 0.2,
-     "profit_factor": 0.9168004998876349,
-     "net_return_pct": -0.012143200000000002,
-     "pnl_usd": -0.015179000000000003
+     "trades": 8,
+     "win_rate": 0.125,
+     "profit_factor": 0.4499507712504102,
+     "net_return_pct": -0.102236,
+     "pnl_usd": -0.204472
     }
    },
    "vol": {
     "no record": {
-     "trades": 6,
+     "trades": 3,
      "win_rate": 0.0,
      "profit_factor": 0.0,
-     "net_return_pct": -0.375342,
-     "pnl_usd": -0.563013
+     "net_return_pct": -0.4982933333333333,
+     "pnl_usd": -0.37372
     },
     "high": {
-     "trades": 5,
-     "win_rate": 0.2,
-     "profit_factor": 0.9168004998876349,
-     "net_return_pct": -0.012143200000000002,
-     "pnl_usd": -0.015179000000000003
+     "trades": 8,
+     "win_rate": 0.125,
+     "profit_factor": 0.4499507712504102,
+     "net_return_pct": -0.102236,
+     "pnl_usd": -0.204472
     }
    }
   },
@@ -374,11 +383,18 @@
    },
    "spy_day": {
     "no record": {
-     "trades": 19,
-     "win_rate": 0.42105263157894735,
-     "profit_factor": 0.6054017536939704,
-     "net_return_pct": -0.15543200000000001,
-     "pnl_usd": -0.738302
+     "trades": 16,
+     "win_rate": 0.4375,
+     "profit_factor": 0.7334435131625546,
+     "net_return_pct": -0.100481,
+     "pnl_usd": -0.401924
+    },
+    "up": {
+     "trades": 20,
+     "win_rate": 0.25,
+     "profit_factor": 0.40739615617051944,
+     "net_return_pct": -0.146696,
+     "pnl_usd": -0.73348
     },
     "down": {
      "trades": 2,
@@ -386,22 +402,22 @@
      "profit_factor": 0.0,
      "net_return_pct": -0.396386,
      "pnl_usd": -0.198193
-    },
-    "up": {
-     "trades": 17,
-     "win_rate": 0.23529411764705882,
-     "profit_factor": 0.5459304319985364,
-     "net_return_pct": -0.09343576470588236,
-     "pnl_usd": -0.397102
     }
    },
    "spy_vwap": {
     "no record": {
-     "trades": 19,
-     "win_rate": 0.42105263157894735,
-     "profit_factor": 0.6054017536939704,
-     "net_return_pct": -0.15543200000000001,
-     "pnl_usd": -0.738302
+     "trades": 16,
+     "win_rate": 0.4375,
+     "profit_factor": 0.7334435131625546,
+     "net_return_pct": -0.100481,
+     "pnl_usd": -0.401924
+    },
+    "unknown": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.0738083175470285,
+     "net_return_pct": -0.44850399999999996,
+     "pnl_usd": -0.336378
     },
     "below": {
      "trades": 6,
@@ -420,34 +436,34 @@
    },
    "spy_sma": {
     "no record": {
-     "trades": 19,
-     "win_rate": 0.42105263157894735,
-     "profit_factor": 0.6054017536939704,
-     "net_return_pct": -0.15543200000000001,
-     "pnl_usd": -0.738302
+     "trades": 16,
+     "win_rate": 0.4375,
+     "profit_factor": 0.7334435131625546,
+     "net_return_pct": -0.100481,
+     "pnl_usd": -0.401924
     },
     "unknown": {
-     "trades": 19,
-     "win_rate": 0.21052631578947367,
-     "profit_factor": 0.44506694582901807,
-     "net_return_pct": -0.12532526315789475,
-     "pnl_usd": -0.595295
+     "trades": 22,
+     "win_rate": 0.22727272727272727,
+     "profit_factor": 0.3511651439463423,
+     "net_return_pct": -0.1693950909090909,
+     "pnl_usd": -0.931673
     }
    },
    "vol": {
     "no record": {
-     "trades": 19,
-     "win_rate": 0.42105263157894735,
-     "profit_factor": 0.6054017536939704,
-     "net_return_pct": -0.15543200000000001,
-     "pnl_usd": -0.738302
+     "trades": 16,
+     "win_rate": 0.4375,
+     "profit_factor": 0.7334435131625546,
+     "net_return_pct": -0.100481,
+     "pnl_usd": -0.401924
     },
     "high": {
-     "trades": 19,
-     "win_rate": 0.21052631578947367,
-     "profit_factor": 0.44506694582901807,
-     "net_return_pct": -0.12532526315789475,
-     "pnl_usd": -0.595295
+     "trades": 22,
+     "win_rate": 0.22727272727272727,
+     "profit_factor": 0.3511651439463423,
+     "net_return_pct": -0.1693950909090909,
+     "pnl_usd": -0.931673
     }
    }
   },
@@ -591,64 +607,71 @@
    },
    "spy_day": {
     "no record": {
-     "trades": 7,
-     "win_rate": 0.42857142857142855,
-     "profit_factor": 0.6970299298660501,
-     "net_return_pct": -0.10878685714285713,
-     "pnl_usd": -0.19037699999999996
-    },
-    "up": {
-     "trades": 14,
-     "win_rate": 0.2857142857142857,
-     "profit_factor": 0.13249720950713237,
-     "net_return_pct": -0.2904488571428572,
-     "pnl_usd": -1.0165710000000001
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.35036521410730687,
+     "net_return_pct": -0.302748,
+     "pnl_usd": -0.227061
     },
     "down": {
-     "trades": 10,
+     "trades": 13,
+     "win_rate": 0.3076923076923077,
+     "profit_factor": 0.17683894094458236,
+     "net_return_pct": -0.3528615384615385,
+     "pnl_usd": -1.1468
+    },
+    "up": {
+     "trades": 15,
      "win_rate": 0.4,
-     "profit_factor": 0.26586450262232103,
-     "net_return_pct": -0.27211759999999996,
-     "pnl_usd": -0.680294
+     "profit_factor": 0.4783657021392472,
+     "net_return_pct": -0.13690159999999998,
+     "pnl_usd": -0.513381
     }
    },
    "spy_vwap": {
     "no record": {
-     "trades": 7,
-     "win_rate": 0.42857142857142855,
-     "profit_factor": 0.6970299298660501,
-     "net_return_pct": -0.10878685714285713,
-     "pnl_usd": -0.19037699999999996
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.35036521410730687,
+     "net_return_pct": -0.302748,
+     "pnl_usd": -0.227061
     },
     "below": {
-     "trades": 12,
-     "win_rate": 0.3333333333333333,
-     "profit_factor": 0.2019590435460508,
-     "net_return_pct": -0.324505,
-     "pnl_usd": -0.973515
+     "trades": 13,
+     "win_rate": 0.3076923076923077,
+     "profit_factor": 0.18454285258429357,
+     "net_return_pct": -0.3349664615384615,
+     "pnl_usd": -1.088641
+    },
+    "unknown": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "profit_factor": 1.1315555428046824,
+     "net_return_pct": 0.03668400000000002,
+     "pnl_usd": 0.03668400000000002
     },
     "above": {
-     "trades": 12,
-     "win_rate": 0.3333333333333333,
-     "profit_factor": 0.17671562629820795,
-     "net_return_pct": -0.2411166666666667,
-     "pnl_usd": -0.72335
+     "trades": 11,
+     "win_rate": 0.36363636363636365,
+     "profit_factor": 0.20336245839822184,
+     "net_return_pct": -0.22117236363636364,
+     "pnl_usd": -0.608224
     }
    },
    "spy_sma": {
     "no record": {
-     "trades": 7,
-     "win_rate": 0.42857142857142855,
-     "profit_factor": 0.6970299298660501,
-     "net_return_pct": -0.10878685714285713,
-     "pnl_usd": -0.19037699999999996
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.35036521410730687,
+     "net_return_pct": -0.302748,
+     "pnl_usd": -0.227061
     },
     "unknown": {
-     "trades": 21,
-     "win_rate": 0.38095238095238093,
-     "profit_factor": 0.22108452968116965,
-     "net_return_pct": -0.2695255238095238,
-     "pnl_usd": -1.415009
+     "trades": 25,
+     "win_rate": 0.4,
+     "profit_factor": 0.3422415208295156,
+     "net_return_pct": -0.220532,
+     "pnl_usd": -1.378325
     },
     "above": {
      "trades": 3,
@@ -660,18 +683,18 @@
    },
    "vol": {
     "no record": {
-     "trades": 7,
-     "win_rate": 0.42857142857142855,
-     "profit_factor": 0.6970299298660501,
-     "net_return_pct": -0.10878685714285713,
-     "pnl_usd": -0.19037699999999996
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.35036521410730687,
+     "net_return_pct": -0.302748,
+     "pnl_usd": -0.227061
     },
     "high": {
-     "trades": 23,
-     "win_rate": 0.34782608695652173,
-     "profit_factor": 0.20263424365391575,
-     "net_return_pct": -0.27485530434782607,
-     "pnl_usd": -1.5804179999999999
+     "trades": 27,
+     "win_rate": 0.37037037037037035,
+     "profit_factor": 0.31720286240372736,
+     "net_return_pct": -0.22870133333333334,
+     "pnl_usd": -1.543734
     },
     "normal": {
      "trades": 1,
@@ -731,27 +754,27 @@
    },
    "spy_day": {
     "no record": {
-     "trades": 120,
-     "win_rate": 0.39166666666666666,
-     "profit_factor": 0.6505355400495779,
-     "net_return_pct": -0.06943523333333332,
-     "pnl_usd": -2.0830569999999997
+     "trades": 60,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.3685201078459786,
+     "net_return_pct": -0.16501259999999998,
+     "pnl_usd": -2.475189
     },
     "up": {
-     "trades": 100,
-     "win_rate": 0.33,
-     "profit_factor": 0.5934262947247646,
-     "net_return_pct": -0.06752568,
-     "pnl_usd": -1.688142
+     "trades": 160,
+     "win_rate": 0.375,
+     "profit_factor": 0.7907354655115009,
+     "net_return_pct": -0.03240025,
+     "pnl_usd": -1.2960099999999999
     }
    },
    "spy_vwap": {
     "no record": {
-     "trades": 120,
-     "win_rate": 0.39166666666666666,
-     "profit_factor": 0.6505355400495779,
-     "net_return_pct": -0.06943523333333332,
-     "pnl_usd": -2.0830569999999997
+     "trades": 60,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.3685201078459786,
+     "net_return_pct": -0.16501259999999998,
+     "pnl_usd": -2.475189
     },
     "above": {
      "trades": 80,
@@ -759,6 +782,13 @@
      "profit_factor": 0.76442841666222,
      "net_return_pct": -0.0379658,
      "pnl_usd": -0.759316
+    },
+    "unknown": {
+     "trades": 60,
+     "win_rate": 0.45,
+     "profit_factor": 1.1921228702117737,
+     "net_return_pct": 0.026142133333333335,
+     "pnl_usd": 0.39213200000000004
     },
     "below": {
      "trades": 20,
@@ -770,34 +800,34 @@
    },
    "spy_sma": {
     "no record": {
-     "trades": 120,
-     "win_rate": 0.39166666666666666,
-     "profit_factor": 0.6505355400495779,
-     "net_return_pct": -0.06943523333333332,
-     "pnl_usd": -2.0830569999999997
+     "trades": 60,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.3685201078459786,
+     "net_return_pct": -0.16501259999999998,
+     "pnl_usd": -2.475189
     },
     "unknown": {
-     "trades": 100,
-     "win_rate": 0.33,
-     "profit_factor": 0.5934262947247646,
-     "net_return_pct": -0.06752568,
-     "pnl_usd": -1.688142
+     "trades": 160,
+     "win_rate": 0.375,
+     "profit_factor": 0.7907354655115009,
+     "net_return_pct": -0.03240025,
+     "pnl_usd": -1.2960099999999999
     }
    },
    "vol": {
     "no record": {
-     "trades": 120,
-     "win_rate": 0.39166666666666666,
-     "profit_factor": 0.6505355400495779,
-     "net_return_pct": -0.06943523333333332,
-     "pnl_usd": -2.0830569999999997
+     "trades": 60,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.3685201078459786,
+     "net_return_pct": -0.16501259999999998,
+     "pnl_usd": -2.475189
     },
     "high": {
-     "trades": 100,
-     "win_rate": 0.33,
-     "profit_factor": 0.5934262947247646,
-     "net_return_pct": -0.06752568,
-     "pnl_usd": -1.688142
+     "trades": 160,
+     "win_rate": 0.375,
+     "profit_factor": 0.7907354655115009,
+     "net_return_pct": -0.03240025,
+     "pnl_usd": -1.2960099999999999
     }
    }
   },
@@ -850,27 +880,27 @@
    },
    "spy_day": {
     "no record": {
-     "trades": 6,
-     "win_rate": 0.16666666666666666,
-     "profit_factor": 0.13006239083757062,
-     "net_return_pct": -0.2692926666666667,
-     "pnl_usd": -0.403939
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.4982933333333333,
+     "pnl_usd": -0.37372
     },
     "up": {
-     "trades": 6,
-     "win_rate": 0.16666666666666666,
-     "profit_factor": 0.347088540014002,
-     "net_return_pct": -0.08642066666666666,
-     "pnl_usd": -0.129631
+     "trades": 9,
+     "win_rate": 0.2222222222222222,
+     "profit_factor": 0.44718039522192327,
+     "net_return_pct": -0.07104444444444444,
+     "pnl_usd": -0.15985
     }
    },
    "spy_vwap": {
     "no record": {
-     "trades": 6,
-     "win_rate": 0.16666666666666666,
-     "profit_factor": 0.13006239083757062,
-     "net_return_pct": -0.2692926666666667,
-     "pnl_usd": -0.403939
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.4982933333333333,
+     "pnl_usd": -0.37372
     },
     "above": {
      "trades": 4,
@@ -878,6 +908,13 @@
      "profit_factor": 0.7117096647594655,
      "net_return_pct": -0.027914000000000005,
      "pnl_usd": -0.027914
+    },
+    "unknown": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "profit_factor": 0.6664974451225569,
+     "net_return_pct": -0.040292,
+     "pnl_usd": -0.030219
     },
     "below": {
      "trades": 2,
@@ -889,34 +926,34 @@
    },
    "spy_sma": {
     "no record": {
-     "trades": 6,
-     "win_rate": 0.16666666666666666,
-     "profit_factor": 0.13006239083757062,
-     "net_return_pct": -0.2692926666666667,
-     "pnl_usd": -0.403939
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.4982933333333333,
+     "pnl_usd": -0.37372
     },
     "unknown": {
-     "trades": 6,
-     "win_rate": 0.16666666666666666,
-     "profit_factor": 0.347088540014002,
-     "net_return_pct": -0.08642066666666666,
-     "pnl_usd": -0.129631
+     "trades": 9,
+     "win_rate": 0.2222222222222222,
+     "profit_factor": 0.44718039522192327,
+     "net_return_pct": -0.07104444444444444,
+     "pnl_usd": -0.15985
     }
    },
    "vol": {
     "no record": {
-     "trades": 6,
-     "win_rate": 0.16666666666666666,
-     "profit_factor": 0.13006239083757062,
-     "net_return_pct": -0.2692926666666667,
-     "pnl_usd": -0.403939
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_return_pct": -0.4982933333333333,
+     "pnl_usd": -0.37372
     },
     "high": {
-     "trades": 6,
-     "win_rate": 0.16666666666666666,
-     "profit_factor": 0.347088540014002,
-     "net_return_pct": -0.08642066666666666,
-     "pnl_usd": -0.129631
+     "trades": 9,
+     "win_rate": 0.2222222222222222,
+     "profit_factor": 0.44718039522192327,
+     "net_return_pct": -0.07104444444444444,
+     "pnl_usd": -0.15985
     }
    }
   }
@@ -1562,9 +1599,9 @@
    "fwd_1d_pct": 0.027852653468518618,
    "spy_1d_pct": -0.6211744985667123,
    "excess_1d_pct": 0.6490271520352309,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": 0.8077180033807974,
+   "spy_5d_pct": 0.7388488308644581,
+   "excess_5d_pct": 0.06886917251633928
   },
   {
    "date": "2026-12-21",
@@ -1576,9 +1613,9 @@
    "fwd_1d_pct": 0.8804877813232581,
    "spy_1d_pct": -0.6211744985667123,
    "excess_1d_pct": 1.5016622798899704,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": 1.6567317901467815,
+   "spy_5d_pct": 0.7388488308644581,
+   "excess_5d_pct": 0.9178829592823234
   },
   {
    "date": "2026-12-21",
@@ -1590,9 +1627,9 @@
    "fwd_1d_pct": -0.8665363165146656,
    "spy_1d_pct": -0.6211744985667123,
    "excess_1d_pct": -0.2453618179479533,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": -1.5820484220195552,
+   "spy_5d_pct": 0.7388488308644581,
+   "excess_5d_pct": -2.3208972528840133
   },
   {
    "date": "2026-12-21",
@@ -1604,9 +1641,9 @@
    "fwd_1d_pct": -3.5528685213637945,
    "spy_1d_pct": -0.6211744985667123,
    "excess_1d_pct": -2.9316940227970822,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": -8.713659631014181,
+   "spy_5d_pct": 0.7388488308644581,
+   "excess_5d_pct": -9.45250846187864
   },
   {
    "date": "2026-12-21",
@@ -1618,9 +1655,9 @@
    "fwd_1d_pct": 0.8274765871105316,
    "spy_1d_pct": -0.6211744985667123,
    "excess_1d_pct": 1.4486510856772439,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": 4.808733887446137,
+   "spy_5d_pct": 0.7388488308644581,
+   "excess_5d_pct": 4.069885056581679
   },
   {
    "date": "2026-12-21",
@@ -1632,9 +1669,9 @@
    "fwd_1d_pct": -4.8426444374496285,
    "spy_1d_pct": -0.6211744985667123,
    "excess_1d_pct": -4.221469938882916,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": -0.8604560384797177,
+   "spy_5d_pct": 0.7388488308644581,
+   "excess_5d_pct": -1.5993048693441758
   },
   {
    "date": "2026-12-21",
@@ -1646,9 +1683,9 @@
    "fwd_1d_pct": -2.1371878908205466,
    "spy_1d_pct": -0.6211744985667123,
    "excess_1d_pct": -1.5160133922538344,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": 0.08142844540226513,
+   "spy_5d_pct": 0.7388488308644581,
+   "excess_5d_pct": -0.657420385462193
   },
   {
    "date": "2026-12-21",
@@ -1660,9 +1697,9 @@
    "fwd_1d_pct": -1.3658114190211235,
    "spy_1d_pct": -0.6211744985667123,
    "excess_1d_pct": -0.7446369204544112,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": -2.598895760112807,
+   "spy_5d_pct": 0.7388488308644581,
+   "excess_5d_pct": -3.337744590977265
   },
   {
    "date": "2026-12-22",
@@ -1674,9 +1711,9 @@
    "fwd_1d_pct": -0.38827178845488586,
    "spy_1d_pct": 0.3175167001015389,
    "excess_1d_pct": -0.7057884885564247,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": -0.12328780508733539,
+   "spy_5d_pct": 0.30651809007080644,
+   "excess_5d_pct": -0.4298058951581418
   },
   {
    "date": "2026-12-22",
@@ -1688,9 +1725,9 @@
    "fwd_1d_pct": 0.2757117908550155,
    "spy_1d_pct": 0.4708145636420191,
    "excess_1d_pct": -0.1951027727870036,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": 2.3687376500206803,
+   "spy_5d_pct": 0.45979914634297625,
+   "excess_5d_pct": 1.908938503677704
   },
   {
    "date": "2026-12-22",
@@ -1702,9 +1739,9 @@
    "fwd_1d_pct": -0.09154268365473284,
    "spy_1d_pct": 0.4251901501212574,
    "excess_1d_pct": -0.5167328337759902,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": -2.2800901330321532,
+   "spy_5d_pct": 0.41417973499080496,
+   "excess_5d_pct": -2.694269868022958
   },
   {
    "date": "2026-12-22",
@@ -1716,9 +1753,9 @@
    "fwd_1d_pct": -0.5708320964840086,
    "spy_1d_pct": 0.24449273081799117,
    "excess_1d_pct": -0.8153248273019997,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": 0.3794663699422829,
+   "spy_5d_pct": 0.2335021269878279,
+   "excess_5d_pct": 0.14596424295445498
   },
   {
    "date": "2026-12-22",
@@ -1730,9 +1767,9 @@
    "fwd_1d_pct": -0.19469501760349672,
    "spy_1d_pct": 0.24449273081799117,
    "excess_1d_pct": -0.4391877484214879,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": 0.15429190575670937,
+   "spy_5d_pct": 0.2335021269878279,
+   "excess_5d_pct": -0.07921022123111854
   },
   {
    "date": "2026-12-22",
@@ -1744,9 +1781,9 @@
    "fwd_1d_pct": 0.8716528339123286,
    "spy_1d_pct": 0.4735751279663747,
    "excess_1d_pct": 0.39807770594595393,
-   "fwd_5d_pct": null,
-   "spy_5d_pct": null,
-   "excess_5d_pct": null
+   "fwd_5d_pct": -0.744042451401794,
+   "spy_5d_pct": 0.4625594080046147,
+   "excess_5d_pct": -1.2066018594064087
   },
   {
    "date": "2026-12-23",
@@ -1915,38 +1952,178 @@
    "fwd_5d_pct": null,
    "spy_5d_pct": null,
    "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-29",
+   "symbol": "AMZN",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-29T16:32:00.000259+00:00",
+   "price": 273.1361999511719,
+   "fwd_1d_pct": -0.6429741164566738,
+   "spy_1d_pct": -0.9178435698078524,
+   "excess_1d_pct": 0.2748694533511786,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-29",
+   "symbol": "MSFT",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-29T16:26:49.219248+00:00",
+   "price": 461.5899963378906,
+   "fwd_1d_pct": 0.0021685404156146504,
+   "spy_1d_pct": -0.9490191932947534,
+   "excess_1d_pct": 0.951187733710368,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-29",
+   "symbol": "MU",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-29T16:26:49.219248+00:00",
+   "price": 729.0,
+   "fwd_1d_pct": -4.338820971579215,
+   "spy_1d_pct": -0.9490191932947534,
+   "excess_1d_pct": -3.389801778284462,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-29",
+   "symbol": "NVDA",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-29T16:26:49.219248+00:00",
+   "price": 141.22000122070312,
+   "fwd_1d_pct": -3.46975913760722,
+   "spy_1d_pct": -0.9490191932947534,
+   "excess_1d_pct": -2.5207399443124667,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-29",
+   "symbol": "TSLA",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-29T16:26:49.219248+00:00",
+   "price": 385.3699951171875,
+   "fwd_1d_pct": 0.2698727348001251,
+   "spy_1d_pct": -0.9490191932947534,
+   "excess_1d_pct": 1.2188919280948785,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-30",
+   "symbol": "CVX",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-30T18:51:00.000127+00:00",
+   "price": 213.56500244140625,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-30",
+   "symbol": "MU",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-30T18:45:00.000134+00:00",
+   "price": 698.1699829101562,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-30",
+   "symbol": "NVDA",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-30T18:45:00.000134+00:00",
+   "price": 136.48019409179688,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-30",
+   "symbol": "TSLA",
+   "kind": "focus, setup never appeared",
+   "why": "not near the top of today's range",
+   "t": "2026-12-30T20:21:00.000125+00:00",
+   "price": 385.8999938964844,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
+  },
+  {
+   "date": "2026-12-30",
+   "symbol": "XOM",
+   "kind": "focus, setup never appeared",
+   "why": "not up on the day",
+   "t": "2026-12-30T18:45:00.000134+00:00",
+   "price": 162.0,
+   "fwd_1d_pct": null,
+   "spy_1d_pct": null,
+   "excess_1d_pct": null,
+   "fwd_5d_pct": null,
+   "spy_5d_pct": null,
+   "excess_5d_pct": null
   }
  ],
  "reject_summary": {
   "focus, setup never appeared": {
-   "count": 38,
+   "count": 48,
    "fwd_1d": {
-    "n": 33,
-    "pending": 5,
-    "mean_pct": 0.5142428030901642,
-    "share_up": 0.42424242424242425
+    "n": 38,
+    "pending": 10,
+    "mean_pct": 0.23132893556705386,
+    "share_up": 0.42105263157894735
    },
    "fwd_5d": {
-    "n": 18,
-    "pending": 20,
-    "mean_pct": 6.650835834550917,
-    "share_up": 0.9444444444444444
+    "n": 27,
+    "pending": 21,
+    "mean_pct": 3.8276415946839983,
+    "share_up": 0.7037037037037037
    },
    "excess_1d": {
-    "n": 33,
-    "pending": 5,
-    "mean_pct": -0.03566251607226603,
-    "share_up": 0.3939393939393939
+    "n": 38,
+    "pending": 10,
+    "mean_pct": -0.12216988520592849,
+    "share_up": 0.42105263157894735
    },
    "excess_5d": {
-    "n": 18,
-    "pending": 20,
-    "mean_pct": 2.3766567857545033,
-    "share_up": 0.8333333333333334
+    "n": 27,
+    "pending": 21,
+    "mean_pct": 0.8076090136160293,
+    "share_up": 0.5925925925925926
    },
    "top_reasons": {
+    "not up on the day": 18,
     "moving too much today (Volatile)": 9,
-    "not up on the day": 9,
     "below today's average price (VWAP)": 8,
     "trading less than usual": 5,
     "Avoid: price is 120 s old": 4
@@ -1961,10 +2138,10 @@
     "share_up": 1.0
    },
    "fwd_5d": {
-    "n": 0,
-    "pending": 1,
-    "mean_pct": null,
-    "share_up": null
+    "n": 1,
+    "pending": 0,
+    "mean_pct": 1.6567317901467815,
+    "share_up": 1.0
    },
    "excess_1d": {
     "n": 1,
@@ -1973,10 +2150,10 @@
     "share_up": 1.0
    },
    "excess_5d": {
-    "n": 0,
-    "pending": 1,
-    "mean_pct": null,
-    "share_up": null
+    "n": 1,
+    "pending": 0,
+    "mean_pct": 0.9178829592823234,
+    "share_up": 1.0
    },
    "top_reasons": {
     "price check / risk / buy-time rule": 1
@@ -1991,10 +2168,10 @@
     "share_up": 0.6129032258064516
    },
    "fwd_5d": {
-    "n": 15,
-    "pending": 17,
-    "mean_pct": 1.040416163474863,
-    "share_up": 0.6
+    "n": 19,
+    "pending": 13,
+    "mean_pct": 1.2459400230722537,
+    "share_up": 0.6842105263157895
    },
    "excess_1d": {
     "n": 31,
@@ -2003,10 +2180,10 @@
     "share_up": 0.45161290322580644
    },
    "excess_5d": {
-    "n": 15,
-    "pending": 17,
-    "mean_pct": -3.0345851085884146,
-    "share_up": 0.4666666666666667
+    "n": 19,
+    "pending": 13,
+    "mean_pct": -2.1120265411322467,
+    "share_up": 0.5263157894736842
    },
    "top_reasons": {
     "not a focus stock today": 32
@@ -2017,30 +2194,33 @@
  "regime_counts": {
   "spy_day": {
    "up": 161,
-   "down": 114
+   "down": 159
   },
   "spy_vwap": {
-   "below": 138,
-   "above": 137
+   "below": 169,
+   "above": 140,
+   "unknown": 11
   },
   "spy_sma": {
    "unknown": 205,
-   "above": 70
+   "above": 74,
+   "below": 41
   },
   "vol": {
-   "high": 219,
-   "normal": 56
+   "high": 254,
+   "normal": 66
   },
   "weekday": {
+   "Wed": 101,
+   "Tue": 62,
    "Thu": 61,
-   "Wed": 60,
-   "Tue": 58,
    "Mon": 55,
    "Fri": 41
   },
   "tod": {
-   "midday 12:00-14:00": 174,
-   "late morning 10:30-12:00": 101
+   "midday 12:00-14:00": 179,
+   "late morning 10:30-12:00": 105,
+   "afternoon 14:00-16:00": 36
   }
  }
 }
