@@ -1,16 +1,16 @@
 {
  "date": "2026-12-31",
  "label": "Close (12:45 CT)",
- "checks": 33,
+ "checks": 41,
  "stocks": {
   "MSFT": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 33,
+    "not up on the day": 41,
     "below today's average price (VWAP)": 25,
-    "not near the top of today's range": 33,
-    "trading less than usual": 33,
+    "not near the top of today's range": 41,
+    "trading less than usual": 41,
     "not rising in the last 30 minutes": 13
    },
    "closest": {
@@ -23,14 +23,14 @@
    }
   },
   "MU": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 33,
-    "below today's average price (VWAP)": 33,
-    "not near the top of today's range": 33,
-    "trading less than usual": 33,
-    "not rising in the last 30 minutes": 18
+    "not up on the day": 41,
+    "below today's average price (VWAP)": 41,
+    "not near the top of today's range": 41,
+    "trading less than usual": 41,
+    "not rising in the last 30 minutes": 20
    },
    "closest": {
     "time": "2026-12-31 18:45:00",
@@ -43,13 +43,13 @@
    }
   },
   "PLTR": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 33,
+    "not up on the day": 41,
     "below today's average price (VWAP)": 31,
-    "not near the top of today's range": 33,
-    "trading less than usual": 33,
+    "not near the top of today's range": 41,
+    "trading less than usual": 41,
     "not rising in the last 30 minutes": 9
    },
    "closest": {
@@ -62,13 +62,14 @@
    }
   },
   "GOOGL": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 33,
+    "not up on the day": 41,
     "below today's average price (VWAP)": 14,
     "not near the top of today's range": 25,
-    "trading less than usual": 33
+    "trading less than usual": 41,
+    "not rising in the last 30 minutes": 2
    },
    "closest": {
     "time": "2026-12-31 19:57:00",
@@ -79,14 +80,14 @@
    }
   },
   "AMZN": {
-   "checks": 33,
+   "checks": 41,
    "bought": false,
    "reasons": {
-    "not up on the day": 33,
+    "not up on the day": 41,
     "below today's average price (VWAP)": 8,
-    "not near the top of today's range": 31,
-    "trading less than usual": 33,
-    "not rising in the last 30 minutes": 4
+    "not near the top of today's range": 39,
+    "trading less than usual": 41,
+    "not rising in the last 30 minutes": 8
    },
    "closest": {
     "time": "2026-12-31 20:18:00",
