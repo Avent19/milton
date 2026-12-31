@@ -1,113 +1,123 @@
 {
- "date": "2026-12-30",
- "made_at": "2026-12-30 11:46:38",
+ "date": "2026-12-31",
+ "made_at": "2026-12-31 12:09:16",
  "window": "close",
  "label": "Close (12:45 CT)",
- "start": "2026-12-30 18:45:00",
- "end": "2026-12-30 20:45:00",
+ "start": "2026-12-31 18:45:00",
+ "end": "2026-12-31 20:45:00",
  "why": "for stocks in the news, best so far: Close (12:45 CT) (cautious estimate -0.50% a trade)",
  "rule": "evidence",
  "focus": [
   {
-   "symbol": "NVDA",
-   "count": 59,
-   "tone": 0,
-   "urgent": 4,
-   "fresh": 9,
+   "symbol": "GOOGL",
+   "count": 47,
+   "tone": 5,
+   "urgent": 3,
+   "fresh": 2,
    "headlines": [
-    "Stock Market Today: Alphabet Hack (GOOGL), Micron Slide (MU) and a Death Cross (SPY) Weigh on Wall Street",
-    "If You'd Invested $5,000 in VGT 10 Years Ago, Here's What It Would Be Worth Today",
-    "Should You Buy Nvidia Stock Before Jan. 5?"
+    "Market Chatter: Anthropic Targeted in Hacking Attack Similar to Google",
+    "New Chip Curbs And Gemini AI Hack Keep Tech Investors On Alert As 2026 Closes",
+    "Alphabet: Winning The AI Race Comes At A Price"
    ],
-   "reason": "59 headlines since the last close, tone +0, 4 urgent, 9 in the last 3 hours"
+   "reason": "47 headlines since the last close, tone +5, 3 urgent, 2 in the last 3 hours"
+  },
+  {
+   "symbol": "MSFT",
+   "count": 14,
+   "tone": 2,
+   "urgent": 1,
+   "fresh": 0,
+   "headlines": [
+    "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down \u2014 So Why Are Investors Still Worried?",
+    "AMD Could Steal The Spotlight From Nvidia And Intel In 2027, Says SemiAnalysis \u2014 Sees AI\u2019s \u2018Most Underappreciated\u2019 Trade Taking Off",
+    "Dan Ives Says MSFT Could Be A $700 Stock Despite A Rough 2026 \u2014 Calls It \u2018Probably The Most Underestimated\u2019 Large Cap"
+   ],
+   "reason": "14 headlines since the last close, tone +2, 1 urgent"
+  },
+  {
+   "symbol": "AMZN",
+   "count": 9,
+   "tone": 2,
+   "urgent": 1,
+   "fresh": 0,
+   "headlines": [
+    "Symbotic And Why The Walmart Dependency Doesn't Worry Me",
+    "AMD Could Steal The Spotlight From Nvidia And Intel In 2027, Says SemiAnalysis \u2014 Sees AI\u2019s \u2018Most Underappreciated\u2019 Trade Taking Off",
+    "Jeff Bezos-backed Tesla rival gives buyers a July 2027 problem"
+   ],
+   "reason": "9 headlines since the last close, tone +2, 1 urgent"
   },
   {
    "symbol": "MU",
-   "count": 17,
-   "tone": 0,
-   "urgent": 1,
-   "fresh": 1,
-   "headlines": [
-    "Stock Market Today: Alphabet Hack (GOOGL), Micron Slide (MU) and a Death Cross (SPY) Weigh on Wall Street",
-    "NVDA, INTC, MU Face Emboldened China In 2027 \u2014 Huawei Touts Record $150B Sales This Year, More Investment",
-    "MU Risks Its Longest Losing Streak Of 2026 As China Deadline Looms \u2014 Analyst Downplays Memory Price Crash Fears"
-   ],
-   "reason": "17 headlines since the last close, tone +0, 1 urgent, 1 in the last 3 hours"
-  },
-  {
-   "symbol": "TSLA",
    "count": 9,
    "tone": 1,
-   "urgent": 1,
-   "fresh": 0,
-   "headlines": [
-    "Amazon Ousts Tesla As Tom Lee\u2019s Top Mag 7 Bet Ahead Of 2027 \u2014 Ron Baron Sees $100K Annual Revenue Per Robotaxi",
-    "Toyota Could Challenge GM For US Market Lead By 2027, Hyundai Eyes Ford\u2019s Spot, Says Former Ford CEO",
-    "Tesla Q4 Deliveries Forecast To Rise 15% YoY Despite Slight Sequential Dip"
-   ],
-   "reason": "9 headlines since the last close, tone +1, 1 urgent"
-  },
-  {
-   "symbol": "CVX",
-   "count": 4,
-   "tone": 0,
-   "urgent": 2,
+   "urgent": 3,
    "fresh": 1,
    "headlines": [
-    "The Best Reason Not to Sell Dad\u2019s Old Chevron Stock Disappears the Day You Inherit It",
-    "Chevron (CVX) Stock May Be A Bargain As Iraq Oilfield Deals Loom",
-    "John D. Rockefeller Told a Priest to \u2018Buy Standard Oil\u2019 When the Supreme Court Broke Up His Company. A Quarter of Exxon Mobil\u2019s Dividend Is Now More Than $4 Billion a Year. Here\u2019s What 1,000 Shares Pay a 70-Year-Old"
+    "Micron Technology (NASDAQ:MU) Delivers High Growth and Improving Fundamentals Across Earnings, Sales, and Cash Flow",
+    "Nvidia's Business Strength, Trump Support And Mounting Probes \u2014 Wall Street's 2027 Price Targets Show A 167% Chasm",
+    "MU, SKHY, SNDK In Focus As TrendForce Says Soaring Memory Costs Dent Gadget Sales \u2014 Flags January 2027 Demand Risks"
    ],
-   "reason": "4 headlines since the last close, tone +0, 2 urgent, 1 in the last 3 hours"
+   "reason": "9 headlines since the last close, tone +1, 3 urgent, 1 in the last 3 hours"
   },
   {
-   "symbol": "XOM",
-   "count": 2,
-   "tone": 0,
+   "symbol": "PLTR",
+   "count": 6,
+   "tone": 3,
    "urgent": 1,
    "fresh": 0,
    "headlines": [
-    "John D. Rockefeller Told a Priest to \u2018Buy Standard Oil\u2019 When the Supreme Court Broke Up His Company. A Quarter of Exxon Mobil\u2019s Dividend Is Now More Than $4 Billion a Year. Here\u2019s What 1,000 Shares Pay a 70-Year-Old",
-    "Why India Just Joined Trump\u2019s Secretive 100-Year Venezuela Oil Power Play"
+    "PLTR Stock Hits Record High As Beth Kindig Flags \u2018Rare\u2019 AI Growth \u2014 Analyst Sees Pentagon AI Business Doubling In 2027",
+    "Palantir Stock Climbs to an Intraday All-Time High",
+    "Michael Burry Shorted Palantir Stock at $208. It Just Hit a One-Year High"
    ],
-   "reason": "2 headlines since the last close, tone +0, 1 urgent"
+   "reason": "6 headlines since the last close, tone +3, 1 urgent"
   }
  ],
  "avoid": [
   {
-   "symbol": "AVGO",
-   "count": 14,
+   "symbol": "NVDA",
+   "count": 49,
    "tone": -1,
    "headlines": [
-    "Fed minutes, AI financing and cyberattacks - what\u2019s moving markets",
-    "5 Stocks I Like More Than Nvidia for 2027"
+    "Where Will Nvidia Stock Be in 2028?",
+    "What Is One of the Best Dividend Stocks to Buy With $5,000 Right Now?"
    ]
   },
   {
-   "symbol": "GOOGL",
-   "count": 29,
-   "tone": -2,
-   "headlines": [
-    "Stock Market Today: Alphabet Hack (GOOGL), Micron Slide (MU) and a Death Cross (SPY) Weigh on Wall Street",
-    "Fed minutes, AI financing and cyberattacks - what\u2019s moving markets"
-   ]
-  },
-  {
-   "symbol": "NFLX",
+   "symbol": "INTC",
    "count": 4,
    "tone": -1,
    "headlines": [
-    "Michael Burry Worries Netflix Will Make a Bad Acquisition. Here's Why I'm Less Concerned.",
-    "Netflix (NFLX) Dips More Than Broader Market: What You Should Know"
+    "AMD Could Steal The Spotlight From Nvidia And Intel In 2027, Says SemiAnalysis \u2014 Sees AI\u2019s \u2018Most Underappreciated\u2019 Trade Taking Off",
+    "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation \u2014  ANT, UBER, INTC, NVDA, SPCX In Focus"
    ]
   },
   {
-   "symbol": "GS",
-   "count": 4,
+   "symbol": "TSLA",
+   "count": 12,
+   "tone": -5,
+   "headlines": [
+    "Jeff Bezos-backed Tesla rival gives buyers a July 2027 problem",
+    "'I Cut Them Off': Elon Musk Says Tesla and SpaceX Lost Anthropic Access Over 'Tainted Data', but Got It Back Within Days"
+   ]
+  },
+  {
+   "symbol": "HD",
+   "count": 3,
    "tone": -1,
    "headlines": [
-    "Goldman and JPMorgan Got China Stocks Wrong. Can 2027 Prove Them Right?",
-    "Goldman Sachs: The Market Thinks It's 2021 Again"
+    "The Smartest Dividend Stocks to Buy With $2,000 Right Now",
+    "New Year\u2019s Day 2027: What\u2019s open & what\u2019s closed?"
+   ]
+  },
+  {
+   "symbol": "JPM",
+   "count": 8,
+   "tone": -1,
+   "headlines": [
+    "JPMorgan CEO Jamie Dimon warns \u2018someone\u2019s gonna get hurt\u2019 as one debt triggers big risk for retirees",
+    "MGV: Vanguard's Mega-Cap Value Fund Had A Very Good Year"
    ]
   }
  ],
@@ -115,84 +125,84 @@
  "news_ok": true,
  "news": {
   "AAPL": {
-   "count": 9,
-   "tone": 2,
-   "urgent": 0
+   "count": 5,
+   "tone": 0,
+   "urgent": 1
   },
   "MSFT": {
-   "count": 8,
-   "tone": 1,
-   "urgent": 0
+   "count": 14,
+   "tone": 2,
+   "urgent": 1
   },
   "NVDA": {
-   "count": 59,
-   "tone": 0,
-   "urgent": 4
+   "count": 49,
+   "tone": -1,
+   "urgent": 9
   },
   "AMD": {
    "count": 8,
-   "tone": 3,
-   "urgent": 0
-  },
-  "AVGO": {
-   "count": 14,
-   "tone": -1,
-   "urgent": 1
-  },
-  "ORCL": {
-   "count": 10,
    "tone": 1,
    "urgent": 0
   },
+  "AVGO": {
+   "count": 11,
+   "tone": 1,
+   "urgent": 0
+  },
+  "ORCL": {
+   "count": 12,
+   "tone": 3,
+   "urgent": 0
+  },
   "CRM": {
-   "count": 3,
+   "count": 0,
    "tone": 0,
    "urgent": 0
   },
   "INTC": {
-   "count": 6,
-   "tone": 0,
+   "count": 4,
+   "tone": -1,
    "urgent": 0
   },
   "MU": {
-   "count": 17,
-   "tone": 0,
-   "urgent": 1
+   "count": 9,
+   "tone": 1,
+   "urgent": 3
   },
   "PLTR": {
-   "count": 4,
-   "tone": 1,
-   "urgent": 0
+   "count": 6,
+   "tone": 3,
+   "urgent": 1
   },
   "META": {
-   "count": 11,
-   "tone": 0,
+   "count": 10,
+   "tone": 1,
    "urgent": 0
   },
   "GOOGL": {
-   "count": 29,
-   "tone": -2,
-   "urgent": 1
+   "count": 47,
+   "tone": 5,
+   "urgent": 3
   },
   "NFLX": {
-   "count": 4,
-   "tone": -1,
+   "count": 3,
+   "tone": 1,
    "urgent": 1
   },
   "AMZN": {
-   "count": 17,
-   "tone": 1,
-   "urgent": 0
-  },
-  "TSLA": {
    "count": 9,
-   "tone": 1,
+   "tone": 2,
    "urgent": 1
   },
+  "TSLA": {
+   "count": 12,
+   "tone": -5,
+   "urgent": 4
+  },
   "HD": {
-   "count": 0,
-   "tone": 0,
-   "urgent": 0
+   "count": 3,
+   "tone": -1,
+   "urgent": 1
   },
   "NKE": {
    "count": 1,
@@ -200,29 +210,29 @@
    "urgent": 0
   },
   "MCD": {
-   "count": 0,
+   "count": 2,
    "tone": 0,
    "urgent": 0
   },
   "WMT": {
-   "count": 6,
-   "tone": 1,
+   "count": 2,
+   "tone": 0,
    "urgent": 0
   },
   "COST": {
    "count": 4,
-   "tone": 1,
+   "tone": 0,
    "urgent": 0
   },
   "KO": {
-   "count": 1,
+   "count": 2,
    "tone": 1,
-   "urgent": 1
+   "urgent": 2
   },
   "JPM": {
-   "count": 2,
-   "tone": 0,
-   "urgent": 0
+   "count": 8,
+   "tone": -1,
+   "urgent": 1
   },
   "BAC": {
    "count": 0,
@@ -230,12 +240,12 @@
    "urgent": 0
   },
   "GS": {
-   "count": 4,
-   "tone": -1,
-   "urgent": 1
+   "count": 3,
+   "tone": 0,
+   "urgent": 0
   },
   "V": {
-   "count": 3,
+   "count": 5,
    "tone": 1,
    "urgent": 0
   },
@@ -245,50 +255,50 @@
    "urgent": 0
   },
   "LLY": {
-   "count": 2,
-   "tone": 1,
+   "count": 1,
+   "tone": 0,
    "urgent": 0
   },
   "PFE": {
    "count": 1,
    "tone": 0,
-   "urgent": 0
+   "urgent": 1
   },
   "JNJ": {
-   "count": 6,
-   "tone": 1,
+   "count": 1,
+   "tone": 0,
    "urgent": 0
   },
   "XOM": {
    "count": 2,
    "tone": 0,
-   "urgent": 1
+   "urgent": 0
   },
   "CVX": {
    "count": 4,
    "tone": 0,
-   "urgent": 2
+   "urgent": 1
   },
   "CAT": {
-   "count": 1,
-   "tone": 0,
+   "count": 2,
+   "tone": 1,
    "urgent": 0
   },
   "BA": {
-   "count": 4,
+   "count": 2,
    "tone": 0,
    "urgent": 0
   }
  },
  "inputs": {
-  "news_since": "2026-12-29 21:00:00",
-  "headlines_considered": 252,
+  "news_since": "2026-12-30 21:00:00",
+  "headlines_considered": 245,
   "windows": {
    "open": {
-    "mean": -0.33578500586657745,
-    "unc": 0.27761828561297974,
-    "days": 25,
-    "n": 752
+    "mean": -0.35517763384606804,
+    "unc": 0.27522756147727656,
+    "days": 26,
+    "n": 767
    },
    "midday": {
     "mean": -0.3323549262459464,
@@ -305,10 +315,10 @@
   },
   "news_windows": {
    "open": {
-    "mean": -0.40823662039789405,
-    "unc": 0.31639255796800425,
-    "days": 20,
-    "n": 577
+    "mean": -0.4287964638710102,
+    "unc": 0.3094328284565738,
+    "days": 21,
+    "n": 592
    },
    "midday": {
     "mean": -0.3701008842203548,
@@ -323,6 +333,6 @@
     "n": 128
    }
   },
-  "observations": 13930
+  "observations": 14510
  }
 }
